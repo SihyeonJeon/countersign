@@ -44,9 +44,10 @@ const ourMark = '<!-- countersign '
 export function earlierLines(comment: Comment): string[] {
   const lines = comment.body.split('\n'), kept = lines.filter(line => line.startsWith('Earlier, '))
   const after = (start: string) => lines.find(line => line.startsWith(start))?.slice(start.length).replace(/\.$/, '')
-  const why = after('Why it was not merged: ')?.replace("SonarQube's gate is ", "SonarQube's gate was "), missing = after('What is missing: ')
+  // The first wording is today's, the second one stands in comments written before.
+  const why = (after("Why it wasn't merged: ") ?? after('Why it was not merged: '))?.replace("SonarQube's gate is ", "SonarQube's gate was "), missing = after('What is missing: ')
   const words = lines.find(line => /\bresults? differs?\b/.test(line))?.split(' ') ?? [], at = words.findIndex(word => word.startsWith('differ'))
-  const said = why ? `not merged, ${why}` : missing ? `the tests could not tell, ${missing}` : at > 1 ? `behaviour changed, ${words.slice(at - 2, at).join(' ')} differed`
+  const said = why ? `not merged, ${why}` : missing ? `the tests couldn't tell, ${missing}` : at > 1 ? `behaviour changed, ${words.slice(at - 2, at).join(' ')} differed`
     : (lines.find(line => line.startsWith('**')) ?? 'an earlier result').replaceAll('**', '').replace(/\.$/, '')
   const time = new Date(comment.updatedAt ?? comment.createdAt ?? Number.NaN)
   const when = Number.isNaN(time.getTime()) ? '' : `, ${time.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} ${time.toISOString().slice(11, 16)} UTC`
@@ -89,7 +90,7 @@ export class Gatekeeper {
     const closed = this.closed(pull)
     if (closed) return this.stop(g, closed)
     if (pull.base.ref !== this.ctx.target.branch) return this.stop(g, `the pull request goes to ${pull.base.ref}, and this crew only merges into ${this.ctx.target.branch}`)
-    if (pull.head.repo?.full_name !== repository) return this.stop(g, 'the branch of the pull request is in another repository, where the tests cannot be added')
+    if (pull.head.repo?.full_name !== repository) return this.stop(g, "the branch of the pull request is in another repository, where the tests can't be added")
     const parent = g.commit ?? v.head, subject = String(g.repairs), files = this.accepted(v)
     // Same head, files, author, date and message give the same commit, so after a
     // restart it is made again and compared, not remembered.
@@ -105,7 +106,7 @@ export class Gatekeeper {
     const who = this.ctx.target.commitAs!, date = await this.local('show', '-s', '--format=%cI', v.head)
     const message = this.forge.text(`${old.length ? 'Replace the' : 'Add'} tests that record the behaviour this change keeps\n\n${count(v.evidence?.base?.tests ?? 0, 'test')} gave the same results before and after the change.`)
     const made = await this.ctx.exec([this.recovery.bins.node, fileURLToPath(new URL('./commit.ts', import.meta.url)), this.recovery.bins.git, this.ctx.referee, who.name, who.email, date, parent, message], this.ctx.root, 'git')
-    if (made.exitCode) throw new Error(`cannot make the commit with the tests: ${made.stderr}`)
+    if (made.exitCode) throw new Error(`can't make the commit with the tests: ${made.stderr}`)
     const commit = made.stdout.trim()
     await this.local('push', '--quiet', '--force', this.ctx.mirror, `${commit}:refs/countersign/${this.id}/tests-${g.repairs}`)
     const adopt = () => { g.commit = commit; if (!g.commits.includes(commit)) g.commits.push(commit) }
@@ -131,7 +132,7 @@ export class Gatekeeper {
       if (metricKey === copiedLines) {
         let found = false
         for (const [file, ranges] of Object.entries(r.copies)) {
-          if (!ranges) { unknown.push(`${metricKey}: SonarQube does not show the duplicated lines of ${file}`); continue }
+          if (!ranges) { unknown.push(`${metricKey}: SonarQube doesn't show the duplicated lines of ${file}`); continue }
           if (!ranges.length) continue
           if (this.tests.includes(file)) { own.push(copied(file, ranges)); found = true; continue }
           // The gate counts new lines only; older copies in a changed file are not the change's.
@@ -139,10 +140,10 @@ export class Gatekeeper {
           const fresh = ranges.flatMap(([first, last]) => hunks.map(([from, to]): Range => [Math.max(first, from), Math.min(last, to)])).filter(([first, last]) => first <= last)
           if (fresh.length) { change.push(copied(file, fresh)); found = true }
         }
-        if (!found) unknown.push(`${metricKey}: whose lines these are is not known`)
+        if (!found) unknown.push(`${metricKey}: whose lines these are isn't known`)
       } else {
         const kind = /hotspot|security_review/.test(metricKey) ? r.findings.filter(f => !f.rule) : metricKey.endsWith('_rating') || /violations|issues|bugs|vulnerabilities|code_smells/.test(metricKey) ? r.findings.filter(f => f.rule) : []
-        if (!kind.length) unknown.push(`${metricKey}: SonarQube does not say whose files this is about`)
+        if (!kind.length) unknown.push(`${metricKey}: SonarQube doesn't say whose files this is about`)
       }
     }
     if (r.status !== 'OK' && !failed.length) unknown.push('it names no failed condition')
@@ -172,7 +173,7 @@ export class Gatekeeper {
           const { own, change, unknown, failed } = await this.whose(v, r, changed)
           g.findings = own; delete g.about
           if (own.length) {
-            g.about = `SonarQube objects to the tests that Countersign added${change.length ? `, and to the change itself: ${list(change)}` : unknown.length ? `; whether it also objects to the change itself is not known: ${unknown.join('; ')}` : ', not to the change itself, which has no findings'}`
+            g.about = `SonarQube objects to the tests that Countersign added${change.length ? `, and to the change itself: ${list(change)}` : unknown.length ? `; whether it also objects to the change itself isn't known: ${unknown.join('; ')}` : ', not to the change itself, which has no findings'}`
             if (g.repairs >= 2) this.stop(g, `${g.about}. Left in the tests after two repairs: ${list(own)}`)
           } else if (r.status !== 'OK') {
             this.stop(g, change.length && !unknown.length ? `SonarQube's gate is ${r.status} for the change itself (${failed}): ${list(change)}`
@@ -200,17 +201,17 @@ export class Gatekeeper {
   async mergeCheck(v: Verdict, g: GateState) {
     if (!g.commit || g.reason || g.findings?.length || g.gate?.status !== 'OK' || g.gate.commit !== g.commit) return
     const { ctx } = this, branch = ctx.target.branch, tip = await this.forge.tip(branch)
-    if (!tip) return this.stop(g, `the branch ${branch} does not exist`)
+    if (!tip) return this.stop(g, `the branch ${branch} doesn't exist`)
     g.testedBase = tip
     if (tip === v.base) return
     const fetched = await ctx.exec(['git', 'fetch', '--no-tags', '--force', ctx.target.repository, `+refs/heads/${branch}:refs/countersign/${this.id}/target`], ctx.mirror, 'git')
-    if (fetched.exitCode) throw new (networkFailure(fetched.stderr) ? Unavailable : Error)(`cannot fetch ${branch}: ${fetched.stderr}`)
+    if (fetched.exitCode) throw new (networkFailure(fetched.stderr) ? Unavailable : Error)(`can't fetch ${branch}: ${fetched.stderr}`)
     await checkout(ctx, tip, ctx.referee)
     await git(ctx, ['fetch', '--no-tags', ctx.mirror, g.commit], ctx.referee)
     const merge = await ctx.exec(['git', '-c', 'user.name=Countersign', '-c', 'user.email=countersign@localhost', 'merge', '--no-ff', '--no-edit', '-m', 'merge check', g.commit], ctx.referee, 'git')
     if (merge.exitCode) {
       const conflicts = (await this.local('diff', '--name-only', '--diff-filter=U')).split('\n').filter(Boolean)
-      if (!conflicts.length) throw new Error(`cannot build the merge: ${merge.stderr || merge.stdout}`)
+      if (!conflicts.length) throw new Error(`can't build the merge: ${merge.stderr || merge.stdout}`)
       return this.stop(g, `merge conflict with ${branch} at ${short(tip)} in ${conflicts.join(', ')}`)
     }
     await install(ctx, await this.local('rev-parse', 'HEAD'), ctx.referee)
@@ -224,7 +225,7 @@ export class Gatekeeper {
       const run = await runTests(ctx, ctx.referee, [file], { coverage: false })
       tests += run.tests
       failed.push(...run.failures.map(f => ({ input: f.input, file, error: oneLine(f.after ? `${f.before ?? 'passed'} became ${f.after}` : f.error) })))
-      if (!run.ok && !run.failures.length) failed.push({ input: file, file, error: 'the test run did not finish' })
+      if (!run.ok && !run.failures.length) failed.push({ input: file, file, error: "the test run didn't finish" })
     }
     const ok = !failed.length && tests > 0
     atomic(path.join(ctx.artifacts, 'merge-check.json'), JSON.parse(relativeText(JSON.stringify({ target: tip, commit: g.commit, ok, tests, files, failures: failed.slice(0, 20) }), ctx)))
@@ -262,13 +263,13 @@ export class Gatekeeper {
     const { evidence: e } = v, kept = v.verdict === 'kept', lines: string[] = []
     const runs = `${count(e?.base?.tests ?? 0, 'test')} recorded what the changed code does before this pull request; then the same tests ran with it.`
     if (g.merged) lines.push('**This change keeps the behaviour that was tested, and it was merged.**', '', runs + ' The results are the same.', '', `Merged as ${short(g.merged)}. SonarQube's gate was ${g.gate?.status} on ${short(g.gate?.commit ?? '')}, which holds the change and these tests.`)
-    else if (kept) lines.push('**This change keeps the behaviour that was tested, but it was not merged automatically.**', '', runs + ' The results are the same.', '', `Why it was not merged: ${oneLine(g.reason ?? 'the merge could not be completed', 1000)}.`)
+    else if (kept) lines.push("**This change keeps the behaviour that was tested, but it wasn't merged automatically.**", '', runs + ' The results are the same.', '', `Why it wasn't merged: ${oneLine(g.reason ?? "the merge couldn't be completed", 1000)}.`)
     else if (v.verdict === 'changed') {
       const saved = v as Verdict & { failuresNotListed?: number; grouped?: GroupedFailures } // as in verdict.json
       const n = v.failures.length + (saved.failuresNotListed ?? 0)
       lines.push('**This change alters behaviour.**', '', `${runs} ${count(n, 'result')} differ${n === 1 ? 's' : ''}${n > 1 ? ', grouped by what changed' : ''}:`, '', ...groupTable(saved.grouped ?? groupFailures(v.failures)),
         '', 'Whether the new results are wanted is for a person to decide. This check changed nothing on the branch.')
-    } else lines.push('**The tests could not establish whether this change keeps behaviour.**', '', v.reason === 'the crew failed on this one' ? 'The check itself stopped with an error, which says nothing about this change.' : `What is missing: ${e?.missing?.length ? 'no test reached ' + e.missing.slice(0, 10).map(l => `line ${l.line} of ${l.file} ${l.side === 'base' ? 'before' : 'after'} the change`).join(', ') : oneLine(v.reason ?? 'no complete set of results', 1000)}.`, '', 'This check changed nothing on the branch.')
+    } else lines.push("**The tests couldn't establish whether this change keeps behaviour.**", '', v.reason === 'the crew failed on this one' ? 'The check itself stopped with an error, which says nothing about this change.' : `What is missing: ${e?.missing?.length ? 'no test reached ' + e.missing.slice(0, 10).map(l => `line ${l.line} of ${l.file} ${l.side === 'base' ? 'before' : 'after'} the change`).join(', ') : oneLine(v.reason ?? 'no complete set of results', 1000)}.`, '', 'This check changed nothing on the branch.')
     if (v.claim && !v.claim.startsWith('Claim missing')) lines.push('', 'What the change says it does, summarised from its commit message and diff:', '', ...v.claim.trim().split('\n').map(line => `> ${line}`))
     if (e?.present.length && v.base) lines.push('', 'To run the same tests on both versions again, in the folder of the Countersign crew that made this check:', '', '```sh', v.reproduce, '```')
     return lines.join('\n')

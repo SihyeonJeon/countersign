@@ -107,7 +107,7 @@ export async function intake(options: IntakeOptions, hooks: IntakeHooks = {}): P
   const sourceUrl = hooks.source ?? `https://github.com/${from}.git`
   const pushesTo = githubRepository(ourUrl)
   if (same(from, forge.repository) || same(ourUrl, sourceUrl) || (pushesTo && same(pushesTo, from))) throw new Error('the source is our own repository; nothing to bring in')
-  if (pushesTo && !same(pushesTo, forge.repository)) throw new Error(`repository (${pushesTo}) and pullRequests.repository (${forge.repository}) are not the same`)
+  if (pushesTo && !same(pushesTo, forge.repository)) throw new Error(`repository (${pushesTo}) and pullRequests.repository (${forge.repository}) aren't the same`)
 
   const account = from.split('/')[0]!, print = hooks.print ?? console.log
   const sleep = hooks.sleep ?? (ms => new Promise<void>(resolve => setTimeout(resolve, ms)))
@@ -126,7 +126,7 @@ export async function intake(options: IntakeOptions, hooks: IntakeHooks = {}): P
   const ourGit = async (...args: string[]) => checked(`git ${args[0]}`, await ours(forge.git, args, folder))
   const api = async (args: string[], body?: unknown) => {
     const text = checked('GitHub', await ours(forge.command, ['api', ...args], root, body === undefined ? undefined : JSON.stringify(body), 120000))
-    try { return JSON.parse(text) } catch { throw new Error(`GitHub did not answer with JSON: ${text.slice(0, 200)}`) }
+    try { return JSON.parse(text) } catch { throw new Error(`GitHub didn't answer with JSON: ${text.slice(0, 200)}`) }
   }
 
   await mkdir(folder, { recursive: true })
@@ -134,7 +134,7 @@ export async function intake(options: IntakeOptions, hooks: IntakeHooks = {}): P
   await git(['config', 'gc.auto', '0'])
   const refs = (await git(['ls-remote', '--symref', sourceUrl, 'HEAD', 'refs/pull/*/head'])).split('\n')
   const mainRef = refs.map(row => /^ref: (refs\/heads\/\S+)\tHEAD$/.exec(row)?.[1]).find(Boolean)
-  if (!mainRef) throw new Error('the source does not name a default branch')
+  if (!mainRef) throw new Error('the source names no default branch')
   const main = mainRef.slice('refs/heads/'.length)
   const offered = refs.flatMap(row => /\trefs\/pull\/(\d+)\/head$/.exec(row)?.[1] ?? []).map(Number).sort((a, b) => a - b)
   const numbers = wanted ?? offered, present = numbers.filter(n => offered.includes(n))
@@ -173,7 +173,7 @@ export async function intake(options: IntakeOptions, hooks: IntakeHooks = {}): P
     const base = await run(['git', 'merge-base', 'refs/source/default', head], folder, bareEnv)
     if (base.code) return `it shares no history with the source's ${main}`
     const merged = await run(['git', 'merge-tree', '--write-tree', '--name-only', '--no-messages', `--merge-base=${base.stdout.trim()}`, 'refs/ours/target', head], folder, bareEnv)
-    if (merged.code === 1) return `does not apply cleanly to our ${target.branch}: ${line(merged.stdout.split('\n').slice(1).filter(Boolean).join(', '))}`
+    if (merged.code === 1) return `doesn't apply cleanly to our ${target.branch}: ${line(merged.stdout.split('\n').slice(1).filter(Boolean).join(', '))}`
     const tree = checked('git merge-tree', merged).split('\n')[0]!
     if (tree === await git(['rev-parse', 'refs/ours/target^{tree}'])) return `our ${target.branch} already has this change`
     const first = own[0]!, message = `${harmless(await show(first, '%B')).trim()}\n\n${carriedLine(from, number, head)}`.trim()
@@ -227,7 +227,7 @@ export async function intake(options: IntakeOptions, hooks: IntakeHooks = {}): P
       sent = true
       if (!found) await ourGit('push', ourUrl, `${plan.tip}:refs/heads/${branch}`)
       const created = await api(['-X', 'POST', `repos/${forge.repository}/pulls`, '--input', '-'], request)
-      if (!Number.isSafeInteger(created.number)) throw new Error('GitHub did not name the new pull request')
+      if (!Number.isSafeInteger(created.number)) throw new Error("GitHub didn't name the new pull request")
       row.ours = created.number; remember(created.number, number, plan); failures = 0
     } catch (error) { row.note = `failed: ${line(error instanceof Error ? error.message : String(error)).slice(0, 300)}`; row.failed = true; failures++ }
   }

@@ -28,7 +28,7 @@ export class Forge {
       const candidates = program.includes('/') ? [path.resolve(this.ctx.root, program)] : (process.env.PATH ?? '').split(path.delimiter).filter(Boolean).map(p => path.join(p, program))
       let found: string | undefined
       for (const file of candidates) { try { await access(file, constants.X_OK); found = file; break } catch {} }
-      if (!found) throw new Unavailable(`cannot run ${program}`)
+      if (!found) throw new Unavailable(`can't run ${program}`)
       program = found
     }
     const stdin = options.body === undefined ? undefined : JSON.stringify(options.body, (_key, value) => typeof value === 'string' ? this.text(value) : value)
@@ -39,7 +39,7 @@ export class Forge {
     const { command, repository } = this.ctx.target.pullRequests!
     const result = await this.run(command, ['api', ...(method ? ['-X', method] : []), `repos/${repository}/${endpoint}`, ...(body ? ['--input', '-'] : [])], { body })
     let value: any
-    try { value = JSON.parse(result.stdout) } catch { throw new Unavailable(`GitHub does not answer: ${(result.stderr || result.stdout || 'no output').trim()}`) }
+    try { value = JSON.parse(result.stdout) } catch { throw new Unavailable(`GitHub doesn't answer: ${(result.stderr || result.stdout || 'no output').trim()}`) }
     if (result.exitCode || result.timedOut) {
       const status = Number(value?.status)
       if (endpoint.endsWith('/merge') && [405, 409].includes(status)) return { merged: false, message: value.message }
@@ -66,7 +66,7 @@ export class Forge {
     for (let after = ''; ;) {
       const answer = await this.run(command, ['api', 'graphql', '-f', `query=${commentsQuery}`, '-f', `o=${owner}`, '-f', `r=${name}`, '-F', `n=${this.number}`, ...(after ? ['-f', `after=${after}`] : [])])
       let value: any
-      try { value = JSON.parse(answer.stdout) } catch { throw new Unavailable(`GitHub does not answer: ${(answer.stderr || answer.stdout || 'no output').trim()}`) }
+      try { value = JSON.parse(answer.stdout) } catch { throw new Unavailable(`GitHub doesn't answer: ${(answer.stderr || answer.stdout || 'no output').trim()}`) }
       const errors: { type?: string; message?: string }[] = value?.errors ?? [], page = value?.data?.repository?.pullRequest?.comments
       if (answer.exitCode || answer.timedOut || errors.length || !page) { // errors come with HTTP 200
         const text = `GitHub: ${errors.map(e => e.message).join('; ') || value?.message || answer.stderr.trim() || 'no answer'}`

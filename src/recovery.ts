@@ -56,7 +56,7 @@ export class Recovery {
     this.db = new DatabaseSync(path.join(state, 'crew.sqlite'))
     this.db.exec('PRAGMA busy_timeout=5000; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS crew (id INTEGER PRIMARY KEY, owner TEXT NOT NULL)')
     const all = processes(bins.ps), self = all.find(p => p.pid === process.pid)
-    if (!self) throw new Error('ps could not identify this crew')
+    if (!self) throw new Error("ps couldn't identify this crew")
     this.owner = { token: randomUUID(), process: self, pr, run }
     this.db.exec('BEGIN IMMEDIATE')
     try {
@@ -99,7 +99,7 @@ export class Recovery {
     for (let tries = 0; tries < 100; tries++) {
       const live = processes(this.bins.ps)
       if (!owned.some(p => live.some(now => sameProcess(p, now)))) break
-      if (tries === 99) throw new Error('owned child did not end; refusing to reset its checkout')
+      if (tries === 99) throw new Error("owned child didn't end; refusing to reset its checkout")
       await pause(20)
     }
     if (owned.length) this.event('recovery', `ended ${owned.length} owned processes`, undefined, { event: 'done', human: recovering && launch.kind === 'tirion' ? `ended the leftover Tirion (pid ${owned.find(p => p.command.includes('--session-id'))?.pid ?? owned[0]!.pid})` : false, processes: owned.map(p => ({ pid: p.pid, program: path.basename(p.command.split(' ')[0]!) })) })
@@ -146,7 +146,7 @@ export class Recovery {
   private async execute(argv: string[], cwd: string, kind: CommandKind, stdin?: string, timeoutMs = 120000, repository?: string): Promise<CommandResult> {
     this.controller.signal.throwIfAborted()
     const program = this.bins[argv[0] as keyof Binaries] ?? argv[0]!
-    if (!path.isAbsolute(program)) throw new Error(`command is not resolved: ${program}`)
+    if (!path.isAbsolute(program)) throw new Error(`command isn't resolved: ${program}`)
     timeoutMs *= (argv as Command).timeoutFactor ?? 1
     argv = [program, ...argv.slice(1)]
     if (kind === 'git') return this.short(argv, cwd, stdin, timeoutMs)

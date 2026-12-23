@@ -81,10 +81,15 @@ function takeCoverage(files: Measured[]): { path: string; lines: number[] }[] {
 // --permission alone leaves two ways to write any file: node:sqlite, and V8 options set
 // while running, such as --redirect-code-traces-to. The README lists what stays open.
 export const closed = ['--no-experimental-sqlite', '--freeze-flags-after-init']
+// Node checks no permission for the crash report that process.report asks for, and its
+// file name is free. Gone before any file of the checkout loads, and for good: nothing
+// else that this code can reach leads to the same settings.
+const withoutReport = "Object.defineProperty(process, 'report', { value: undefined, writable: false, enumerable: false, configurable: false })"
+const preload = (code: string) => ['--import', `data:text/javascript,${encodeURIComponent(code)}`]
 function restricted(node: string, checkout: string, measure: string[]): string[] {
   const start = `import { startCoverage } from ${JSON.stringify(import.meta.url)}; startCoverage(${JSON.stringify(measure.map(file => path.join(checkout, file)))})`
-  return [node, '--permission', ...closed, `--allow-fs-read=${checkout}`, `--allow-fs-read=${fileURLToPath(import.meta.url)}`,
-    ...(measure.length ? ['--allow-natives-syntax', '--import', `data:text/javascript,${encodeURIComponent(start)}`] : [])]
+  return [node, '--permission', ...closed, `--allow-fs-read=${checkout}`, `--allow-fs-read=${fileURLToPath(import.meta.url)}`, ...preload(withoutReport),
+    ...(measure.length ? ['--allow-natives-syntax', ...preload(start)] : [])]
 }
 // --permission follows symbolic links, so one committed (or installed) in the
 // checkout would open whatever it points at.
@@ -136,10 +141,10 @@ const firstLine = (text: string) => text.split('\n')[0]!
 function caseFailure(data: any, level: CaseFailure['level']): CaseFailure {
   const error = data.details?.error, assert = assertion(error)
   const failure: CaseFailure = { input: data.name, level, kind: 'runner', error: assert?.message ?? error?.message ?? 'test failed' }
-  if (data.skip || data.todo) return { ...failure, error: 'skipped/todo tests are not executed evidence' }
+  if (data.skip || data.todo) return { ...failure, error: "skipped/todo tests aren't executed evidence" }
   if (assert && !/^doesNot(Throw|Reject)$/.test(assert.operator)) {
     const missing = /^(throws|rejects)$/.test(assert.operator) && assert.message.startsWith('Missing expected')
-    Object.assign(failure, { kind: 'assertion', before: missing ? 'throws' : assert.expected, after: missing ? 'does not throw' : assert.actual })
+    Object.assign(failure, { kind: 'assertion', before: missing ? 'throws' : assert.expected, after: missing ? "doesn't throw" : assert.actual })
   } else if (assert) Object.assign(failure, { kind: 'throw', after: `throws ${firstLine(String(assert.actual))}` })
   else if (['testCodeFailure', 'hookFailed', 'uncaughtException', 'unhandledRejection'].includes(error?.failureType)) Object.assign(failure, { kind: 'throw', after: thrown(error.cause ?? error) })
   return explainDenied(failure, [error?.cause?.permission, error?.cause?.resource].filter(Boolean).join(' '))

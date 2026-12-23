@@ -15,6 +15,7 @@ import { retryDelay } from '../src/shift.ts'
 import { failureOutput } from '../src/publication.ts'
 import { groupFailures, groupTable } from '../src/verdict.ts'
 import { Forge } from '../src/forge.ts'
+import { earlierLines } from '../src/gatekeeper.ts'
 import type { Context } from '../src/contracts.ts'
 
 test('an error of a GraphQL answer is a failure of GitHub, not an empty list of comments', async () => {
@@ -25,6 +26,14 @@ test('an error of a GraphQL answer is a failure of GitHub, not an empty list of 
   await assert.rejects(ask({ message: 'Bad credentials', status: '401' }, 1), /INFRASTRUCTURE: GitHub: Bad credentials/)
   for (const value of [none, '']) await assert.rejects(ask(value), /INFRASTRUCTURE: GitHub/)
   await assert.rejects(ask({ ...none, errors: [{ type: 'NOT_FOUND', message: 'no such pull request' }] }, 1), /^Error: GitHub: no such pull request$/)
+})
+
+test('an earlier comment is read in the wording of today and in the one before', () => {
+  const said = (body: string) => earlierLines({ body, updatedAt: '2026-12-23T05:57:00Z' } as Parameters<typeof earlierLines>[0])
+  const reason = "SonarQube's gate is ERROR (new_coverage is 0.0, limit 80)."
+  for (const [title, why] of [['it was not merged automatically', 'Why it was not merged'], ["it wasn't merged automatically", "Why it wasn't merged"]])
+    assert.deepEqual(said(`**This change keeps the behaviour that was tested, but ${title}.**\n\n${why}: ${reason}`), ["Earlier, 23 December 2026 05:57 UTC: not merged, SonarQube's gate was ERROR (new_coverage is 0.0, limit 80)."])
+  for (const title of ['could not', "couldn't"]) assert.deepEqual(said(`**The tests ${title} establish whether this change keeps behaviour.**\n\nWhat is missing: no test reached line 3.`), ["Earlier, 23 December 2026 05:57 UTC: the tests couldn't tell, no test reached line 3."])
 })
 
 test('differing results are grouped by kind, with the plainest input, public groups first', () => {
@@ -83,7 +92,7 @@ test('what Tirion says when it fails names the reason; an unknown one is marked 
   for (const error of ["Claude Code isn't signed in", "Your Claude plan's limit is reached", "Fable's weekly limit reached", "provider stream failed: Claude's service didn't take the request · try again in a moment; gave up after 5 reconnect attempts over 21s; try again",
     'Your ChatGPT sign-in expired', 'OpenAI no longer accepts your ChatGPT sign-in', 'quota exhausted; resets in 2h 10m (18:40)', 'reached your weekly (7-day) usage limit',
     "Choose primary credentials in this Provider profile's Authentication settings", "Couldn't reach the provider after retrying", 'not signed in']) {
-    assert.deepEqual(failed(error), { reason: `Tirion cannot work: ${error}`, unclear: false })
+    assert.deepEqual(failed(error), { reason: `Tirion can't work: ${error}`, unclear: false })
   }
   assert.deepEqual(failed('', { code: 75, classification: 'connection_lost' }), { reason: 'Tirion lost the connection to its provider after 3.2 s', unclear: false })
   assert.deepEqual(failed("agent error: the run's time limit ended it while the provider was being retried (--timeout 40s): connection lost", { code: 143, classification: 'cancelled', timedOut: true, ms: 40000 }),

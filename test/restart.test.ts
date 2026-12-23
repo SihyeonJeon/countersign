@@ -58,7 +58,7 @@ test('a review on its own says why Tirion cannot work, stops with 75 and no verd
   const stopped = await f.start('alone').finished
   assert.notEqual(stopped.code, 0); assert.match(stopped.output, /Claude Code isn't signed in/)
   assert.equal(await f.text('runs/alone/test-repo-1/verdict.json'), ''); assert.ok(!(await f.log('alone')).includes('cannot tell'))
-  assert.match(await f.log('alone'), /stopped without a verdict: Tirion cannot work: Claude Code isn't signed in; the same command continues later/)
+  assert.match(await f.log('alone'), /stopped without a verdict: Tirion can't work: Claude Code isn't signed in; the same command continues later/)
   await f.json('tirion.json', { ...await f.load('tirion.json'), down: undefined })
   await f.json('kill-at-done.json', [])
   let kills = 0, crew = await f.start('alone').finished
@@ -68,7 +68,7 @@ test('a review on its own says why Tirion cannot work, stops with 75 and no verd
   assert.equal(count(log, /Referee +verdict/), 1); assert.equal(count(log, 'running tests on head'), 1); assert.equal(count(log, 'attempt 1 of 3'), 1)
   // The command line, on the finished review and with another --run.
   const cliRun = (...args: string[]) => exec(process.execPath, [cli, 'review', '--target', 'target.json', '--state', 'state', ...args, 'test/repo#1'], { cwd: f.root })
-  assert.match((await cliRun('--run', 'trial')).stdout, /already finished; its files are in runs\/alone\/test-repo-1\/\. --run trial was not used/)
+  assert.match((await cliRun('--run', 'trial')).stdout, /already finished; its files are in runs\/alone\/test-repo-1\/\. --run trial wasn't used/)
 })
 
 test('a tool that stays away gives no verdict: end of the queue, set aside, and tried by a later start', async t => {
@@ -80,7 +80,7 @@ test('a tool that stays away gives no verdict: end of the queue, set aside, and 
   assert.match(log, /repo#1\s+crew\s+done\s+no verdict yet, a later start tries again: Tirion crashed/)
   assert.equal((await f.outcome(1)).action, 'not finished'); assert.equal((await f.outcome(1)).verdict, null)
   assert.equal((await f.outcome(2)).verdict, 'cannot tell'); assert.match((await f.outcome(2)).reason, /^the crew failed on this one/)
-  assert.match(log, /an error in the crew, trying once more: cannot fetch the pull request/)
+  assert.match(log, /an error in the crew, trying once more: can't fetch the pull request/)
   assert.deepEqual(forge.labels, { 2: ['countersign: cannot tell'], 3: ['countersign: out of scope'] })
   assert.deepEqual(Object.keys(forge.comments).filter(n => forge.comments[n].length), ['2']); assert.equal((await f.outcome(3)).action, 'labelled only')
   assert.equal(count(log, 'only 0 MB of disk free'), 1); assert.match(log, /500 MB of disk free again/)

@@ -57,7 +57,7 @@ export async function main(argv = process.argv.slice(2)) {
   if (!target || positional.length !== 1) throw new Error('review needs --target and one owner/repository#number')
   let found = ''
   const result = await review({ root: process.cwd(), state, run, target, pr: positional[0]! }, { found: before => {
-    const unused = seen.has('--run') && before.run !== run ? ` --run ${run} was not used; for a fresh review give another --state folder.` : ''
+    const unused = seen.has('--run') && before.run !== run ? ` --run ${run} wasn't used; for a fresh review give another --state folder.` : ''
     if (before.finished) found = `This review is already finished; its files are in ${before.folder}/.${unused}`
     else console.error(`Continuing the review begun as run ${before.run}; its files are in ${before.folder}/.${unused}`)
   } })

@@ -11,6 +11,8 @@ import type { Line, Records } from './report-fixture.ts'
 import { buildPractice } from '../plug-test/practice.ts'
 import { until, cli } from './workflow-fixture.ts'
 
+// Negatives written out; `cannot tell` is the name of a verdict, and code is quoted.
+const writtenOut = (text: string) => text.replace(/(`+)[^\n]*?\1/g, '').match(/\b(?:is|are|was|were|does|do|did|has|have|had|can|could|will|would|should) not\b|\bcannot\b(?! tell)/gi) ?? []
 const section = (text: string, name: string) => { const from = text.indexOf(`## ${name}`); assert.ok(from >= 0, `no section ${name}`); const to = text.indexOf('\n## ', from + 1); return text.slice(from, to < 0 ? undefined : to) }
 async function report(t: { after: (fn: () => Promise<void>) => void }, records: Records) {
   const root = await mkdtemp(path.join(tmpdir(), 'countersign-report-')), run = path.join(root, 'runs/night')
@@ -27,7 +29,7 @@ async function report(t: { after: (fn: () => Promise<void>) => void }, records: 
 
 test('an empty night leaves the empty sections out and nothing went wrong', async t => {
   const { md, html } = await report(t, {})
-  assert.match(md, /^# Night shift of 23 December 2026\n\nRun night, 05:00 to 05:00 UTC, 0 s\n/); assert.match(html, /<h1>Night shift of 23 December 2026<\/h1>\n<p class="quiet">Run night, /); assert.match(md, /The queue was empty\./); assert.match(md, /The crew was not stopped/)
+  assert.match(md, /^# Night shift of 23 December 2026\n\nRun night, 05:00 to 05:00 UTC, 0 s\n/); assert.match(html, /<h1>Night shift of 23 December 2026<\/h1>\n<p class="quiet">Run night, /); assert.match(md, /The queue was empty\./); assert.match(md, /The crew wasn't stopped/)
   assert.deepEqual([...md.matchAll(/^## (.*)$/gm)].map(m => m[1]), ['The night in a paragraph', 'What went wrong tonight', 'What it cost'])
   assert.match(section(md, 'What went wrong'), /\nNothing\.\n/); assert.doesNotMatch(md, /Missing records/); assert.doesNotMatch(md, /counts up to/)
   assert.match(html, /<details>\n<summary>/)
@@ -47,7 +49,7 @@ test('each verdict lands in its section, with credit, inputs, command, gate and 
       9: {}
     }
   })
-  assert.match(md, /The queue had 9 pull requests.* 1 was merged\. 2 changed behaviour, and 1 of them needs a person, .* For 2 the crew could not tell\. 2 kept behaviour but were not merged\. Of the others, 1 is out of scope, 1 is not reached\./)
+  assert.match(md, /The queue had 9 pull requests.* 1 was merged\. 2 changed behaviour, and 1 of them needs a person, .* For 2 the crew couldn't tell\. 2 kept behaviour but weren't merged\. Of the others, 1 is out of scope, 1 wasn't reached\./)
   assert.match(md, /In \[#1\].* by \[author1\]\(https:\/\/github\.com\/author1\)\), `f\(3\)` gave `4` before and gives `5` with the change\./)
   const seen = section(md, 'Needs a person')
   assert.match(seen, /### \[#1\]\(https:\/\/github\.com\/me\/lib\/pull\/1\) Change 1: 6 of 12 results differ\n\nOriginal: \[author1\/lib#101\]\(https:\/\/github\.com\/author1\/lib\/pull\/101\) by \[author1\]/)
@@ -55,7 +57,7 @@ test('each verdict lands in its section, with credit, inputs, command, gate and 
   assert.doesNotMatch(seen, /Symbol|valueOf/); assert.equal(seen.match(/^\| `/gm)!.length, 2)
   assert.match(seen, /5 of the 6 differences show through the public entry/); assert.match(seen, /```sh\nnode src\/cli\.ts reproduce 'runs\/night\/me-lib-1'\n```/)
   const direct = section(md, 'Changed on direct'); assert.match(direct, /\| Input \| Before \| After \| Results \|\n.*\n\| `g\(3\)` \| `4` \| `throws TypeError: no` \| 1 \|[\s\S]*No test went through the public entry here/)
-  const unclear = section(md, "Couldn't tell"); assert.match(unclear, /The tests did not reach every changed line: 1 pull request\./); assert.match(unclear, /a\\?\.js:3 in the old code/); assert.match(unclear, /The crew itself failed, .*: 1 pull request\./)
+  const unclear = section(md, "Couldn't tell"); assert.match(unclear, /The tests didn't reach every changed line: 1 pull request\./); assert.match(unclear, /a\\?\.js:3 in the old code/); assert.match(unclear, /The crew itself failed, .*: 1 pull request\./)
   assert.match(section(md, 'Merged'), /\| \[#5\]\(.*\) Change 5 \| \[author5\/lib#105\].* \| 12 \| \[OK\]\(https:\/\/sonarcloud\.io\/.*\) on \[ddddddd\]\(https:\/\/github\.com\/me\/lib\/commit\/d{40}\) \| \[eeeeeee\]/)
   const kept = section(md, 'Kept but not merged'); assert.match(kept, /Change 6: merge conflict\n/); assert.match(kept, /Change 7: waiting for SonarQube\n/)
   const queue = section(md, 'Every pull request'); assert.equal(queue.match(/^\| \[#/gm)!.length, 9); assert.match(queue, /out of scope: no included source changes/); assert.match(queue, /\| not reached \|/)
@@ -94,19 +96,19 @@ test('a night with stops, waits, repairs, a failed call and crew errors: by time
   })
   assert.match(md, /^# Night shift of 22 to 23 December 2026\n\nRun night, 22:00 on 22 December to 05:00 on 23 December UTC, 7 h\n/); assert.match(md, /The crew was stopped twice and went on both times\./)
   const wrong = section(md, 'What went wrong'), titles = [...wrong.matchAll(/^### (?:\[#(\d)\]\([^)]*\): )?(.*)$/gm)].map(m => `${m[1] ?? ''} ${m[2]}`)
-  assert.deepEqual(titles, ['2 waited 2 h for a service that did not answer', "1 the crew's tests were sent back once", '1 the crew was stopped without warning while writing tests', '1 a Tirion call for writing tests failed after 57 s', '2 an error in the crew, trying once more', '2 the crew was stopped while reading the pull request'])
+  assert.deepEqual(titles, ["2 waited 2 h for a service that didn't answer", "1 the crew's tests were sent back once", '1 the crew was stopped without warning while writing tests', '1 a Tirion call for writing tests failed after 57 s', '2 an error in the crew, trying once more', '2 the crew was stopped while reading the pull request'])
   assert.match(wrong, /22:30:00 on 22 December to 00:30:00 on 23 December, 2 h\. This cost the most time\./); assert.match(wrong, /The crew tried again 2 times/)
   assert.match(wrong, /22:06:00 to 22:20:00 on 22 December, 14 min\n\nThe last record before it is from 22:06:00 on 22 December; the next crew started at 22:20:00 on 22 December\. It went on with \[#1\]\(.*\): writing tests, attempt 1\. A Tirion call was cut off/)
-  assert.match(wrong, /told to stop \(SIGTERM\) at 00:32:00 on 23 December\. It went on with \[#2\]\(.*\): summarising the claim\./); assert.match(wrong, /Something broke\./); assert.match(wrong, /still not good enough after the last attempt/)
+  assert.match(wrong, /told to stop \(SIGTERM\) at 00:32:00 on 23 December\. It went on with \[#2\]\(.*\): summarising the claim\./); assert.match(wrong, /Something broke\./); assert.match(wrong, /still weren't good enough after the last attempt/)
   const cost = section(md, 'What it cost')
   assert.match(cost, /\| Time \| 7 h; the crew was down for 22 min of it \|/); assert.match(cost, /median 6 min, longest 10 min \(\[#1\]/)
-  assert.match(cost, /\| Tirion calls \| 4, 2 of them cut off .*; 1 did not report tokens \|/); assert.match(cost, /\| Tokens in \| 1,000 \|/); assert.match(cost, /\| Tokens cached \| 400 \|/); assert.match(cost, /`model-a`/); assert.match(cost, /879 MB/)
+  assert.match(cost, /\| Tirion calls \| 4, 2 of them cut off .*; 1 didn't report tokens \|/); assert.match(cost, /\| Tokens in \| 1,000 \|/); assert.match(cost, /\| Tokens cached \| 400 \|/); assert.match(cost, /`model-a`/); assert.match(cost, /879 MB/)
 })
 
 test('during the shift it says up to when it counts, and a stop nobody continued is told as one', async t => {
   const { md } = await report(t, { pulls: { 1: { verdict: verdict(1, 'kept') }, 2: {} }, active: 1, events: [['01:00:00', 1, 'Clerk', 'clerk', 'start', 'clerk started'], ['01:09:00', 1, 'Gatekeeper', 'publish', 'start', 'publish started'], ['01:10:00', 1, 'crew', 'publish', 'done', 'SIGINT; ending children, review remains resumable']] })
-  assert.match(md, /Everything here counts up to 01:10:00 UTC on 23 December 2026/); assert.match(md, /The crew was stopped once and has not gone on since\./)
-  assert.match(section(md, 'What went wrong'), /while pushing the tests\n[\s\S]*It has not gone on since\./)
+  assert.match(md, /Everything here counts up to 01:10:00 UTC on 23 December 2026/); assert.match(md, /The crew was stopped once and hasn't gone on since\./)
+  assert.match(section(md, 'What went wrong'), /while pushing the tests\n[\s\S]*It hasn't gone on since\./)
   assert.match(section(md, 'Every pull request'), /kept, not finished: last seen pushing the tests, 01:10:00 \|/); assert.match(md, /\n\nSo far no change was found to alter a result, /); assert.doesNotMatch(md, /outcome\.json is missing/)
 })
 
@@ -121,11 +123,11 @@ test('HTML and Markdown in titles, inputs and values are shown, not obeyed', asy
 
 test('missing records are named and never guessed', async t => {
   const { md } = await report(t, { events: null, queue: null, intake: null, pulls: { 1: { verdict: verdict(1, 'kept', { origin: undefined }) }, 2: { verdict: verdict(2, 'changed', { failures: [failure('f(1)', '1', '2')], failuresNotListed: 5 }), outcome: outcome('commented', 'changed') } } })
-  assert.match(md, /events\.jsonl is missing/); assert.match(md, /The saved queue of this run was not found/); assert.match(md, /me-lib-1\/outcome\.json is missing/); assert.match(md, /me\/lib#1: no intake file names an original for it/)
-  assert.match(section(md, 'What went wrong'), /Not known: events\.jsonl is missing/); assert.match(section(md, 'Kept but not merged'), /outcome\.json is missing, so the reason is not known/)
+  assert.match(md, /events\.jsonl is missing/); assert.match(md, /The saved queue of this run is missing/); assert.match(md, /me-lib-1\/outcome\.json is missing/); assert.match(md, /me\/lib#1: no intake file names an original for it/)
+  assert.match(section(md, 'What went wrong'), /Not known: events\.jsonl is missing/); assert.match(section(md, 'Kept but not merged'), /outcome\.json is missing, so the reason isn't known/)
   assert.match(section(md, 'Needs a person'), /6 of 12 results differ[\s\S]*At least 1 of the 6 differences shows? through the public entry\. .* lists the first 1 of the 6, and only these are counted by kind\./)
   const other = await report(t, { intake: null, pulls: { 1: { outcome: outcome('commented', 'changed', { reason: '3 results differ on head' }) } } })
-  assert.match(other.md, /me-lib-1\/verdict\.json is missing/); assert.match(other.md, /intake\/lib\.json is missing/); assert.match(section(other.md, 'Needs a person'), /3 results differ on head\. The inputs, .* are not known/)
+  assert.match(other.md, /me-lib-1\/verdict\.json is missing/); assert.match(other.md, /intake\/lib\.json is missing/); assert.match(section(other.md, 'Needs a person'), /3 results differ on head\. The inputs, .* aren't known/)
 })
 
 test("the authors' own lists: both, only they, only we, with what was measured", async t => {
@@ -148,16 +150,16 @@ test("what the crew's own tests got wrong: refused by SonarQube with or without 
       ['01:10:00', 3, 'Gatekeeper', 'gate', 'done', `not merging: ${about}. Left in the tests after two repairs: test/a.mjs:9 javascript:S1481: Remove it`], ['01:11:00', 4, 'Gatekeeper', 'gate', 'done', "not merging: SonarQube's gate is ERROR for the change itself (new_violations is 1, limit 0): a.js:1 javascript:S1: No"], end] })
   const section6 = section(md, 'Kept but not merged'), wrong = section(md, 'What went wrong')
   assert.match(section6, /Change 1: SonarQube refused the crew's own tests\n[\s\S]*\n\nSonarQube counted 31\.1 % of the new lines as duplicated; the limit is 3 % \(condition `new_duplicated_lines_density`\)\. The commit has 1 new line from the change and 1,000 from the crew's own tests, .* of about 311, at most 1 can be the change's\./)
-  assert.match(section6, /Change 4: SonarQube's gate is not OK\n[\s\S]*SonarQube counted 1 new issue; the limit is 0 \(condition `new_violations`\)\. SonarQube rated the reliability of the new code C; it has to be A \(condition `new_reliability_rating`\)\. This is about the change itself: a\.js:1/)
+  assert.match(section6, /Change 4: SonarQube's gate isn't OK\n[\s\S]*SonarQube counted 1 new issue; the limit is 0 \(condition `new_violations`\)\. SonarQube rated the reliability of the new code C; it has to be A \(condition `new_reliability_rating`\)\. This is about the change itself: a\.js:1/)
   assert.equal(wrong.match(/^### .*SonarQube refused the crew's own tests$/gm)!.length, 5); assert.doesNotMatch(wrong, /\[#4\]/)
-  assert.match(wrong, /01:00:00 to 01:01:00, 1 min\n\nSonarQube counted 31\.1 %[\s\S]*?The pull request was not merged\./); assert.match(wrong, /01:02:00 to 01:05:00, 3 min[\s\S]*?gave the same results on the old and the new code\. The pull request was merged\./)
+  assert.match(wrong, /01:00:00 to 01:01:00, 1 min\n\nSonarQube counted 31\.1 %[\s\S]*?The pull request wasn't merged\./); assert.match(wrong, /01:02:00 to 01:05:00, 3 min[\s\S]*?gave the same results on the old and the new code\. The pull request was merged\./)
   assert.match(md, /No change was found to alter a result, and there was nothing the crew couldn't tell\./)
 })
 
 test('duplicated lines: when the crew saved whose they are, the report says that and does not count', async t => {
   const gate = "SonarQube's gate is ERROR", failed = '(new_duplicated_lines_density is 31.1, limit 3)', copies = 'new_duplicated_lines_density: 26 duplicated lines: 6-11, 30-49', about = 'SonarQube objects to the tests that Countersign added, not to the change itself, which has no findings'
   const reasons: Record<number, string> = { 2: `${about}. Left in the tests after two repairs: test/a.mjs:6 ${copies}`, 3: `${gate} for the change itself ${failed}: b.js:4 new_duplicated_lines_density: 1 duplicated line: 4`,
-    5: `${gate} ${failed}. new_duplicated_lines_density: whose lines these are is not known`, 6: `${gate} ${failed}. new_duplicated_lines_density: SonarQube does not show the duplicated lines of test/a.mjs`, 7: `${about}. The repair of these tests failed: the test files did not change.` }
+    5: `${gate} ${failed}. new_duplicated_lines_density: whose lines these are isn't known`, 6: `${gate} ${failed}. new_duplicated_lines_density: SonarQube doesn't show the duplicated lines of test/a.mjs`, 7: `${about}. The repair of these tests failed: the test files didn't change.` }
   // One new line from the change and 13 from the tests: counting would blame the tests every time.
   const files = { 'diff.patch': 'diff --git a/b.js b/b.js\n@@ -4 +4 @@\n-a\n+b\n', 'replay.json': { tests: { 'test/a.mjs': 'x' } }, 'test/a.mjs': 'x\n'.repeat(13) }
   const start = (at: string, n: number): Line => [at, n, 'Pinner', 'sonar-repair', 'start', 'repairing the tests for SonarQube', { findings: [`test/a.mjs:6 ${copies}`] }], done = (at: string, n: number, message = 'repaired tests accepted'): Line => [at, n, 'Referee', 'sonar-repair', 'done', message]
@@ -166,14 +168,15 @@ test('duplicated lines: when the crew saved whose they are, the report says that
     events: [start('01:00:00', 1), done('01:01:00', 1), start('01:02:00', 2), done('01:03:00', 2), start('01:04:00', 2), done('01:05:00', 2), stop('01:06:00', 2), stop('01:07:00', 3), stop('01:08:00', 5), stop('01:09:00', 6), start('01:10:00', 7), done('01:11:00', 7, reasons[7]), end] })
   const wrong = section(md, 'What went wrong'), entry = (n: number) => section(md, 'Kept but not merged').split('\n### ').find(x => x.startsWith(`[#${n}]`))!.replaceAll('\\', '')
   assert.deepEqual([...wrong.matchAll(/#(\d+)\]\(\S+\): SonarQube refused the crew's own tests/g)].map(m => m[1]).sort(), ['1', '2', '2', '2', '7']); assert.doesNotMatch(wrong, /#[356]\]/)
-  assert.match(wrong, /The repair failed: The test files did not change\./)
-  assert.match(entry(3), /This is about the change itself: b\.js:4 .*1 duplicated line: 4\./); assert.match(entry(5), /whose lines these are is not known\./); assert.match(entry(6), /SonarQube does not show the duplicated lines of test\/a\.mjs\./)
+  assert.match(wrong, /The repair failed: The test files didn't change\./)
+  assert.match(entry(3), /This is about the change itself: b\.js:4 .*1 duplicated line: 4\./); assert.match(entry(5), /whose lines these are isn't known\./); assert.match(entry(6), /SonarQube doesn't show the duplicated lines of test\/a\.mjs\./)
   for (const n of [3, 5, 6]) assert.doesNotMatch(entry(n), /crew's own tests|can be the change's/)
   for (const n of [2, 7]) assert.match(entry(n), /SonarQube refused the crew's own tests\n/)
 })
 
 test('a night of eighty: the ones that need a person are on top, the plainest first, and none is left out', async t => {
   const { md, html } = await report(t, wholeNight()), seen = section(md, 'Needs a person'), n = nightCounts
+  assert.deepEqual(writtenOut(md), [])
   assert.match(md, new RegExp(`The queue had 80 pull requests\\. ${n.merged} were merged\\. ${n.public + n.direct} changed behaviour, and ${n.public} of them need a person`))
   const [list, ...entries] = seen.split('\n### '), rows = list!.match(/^\| \[#\d+\].*$/gm)!, number = (text: string) => /\[#(\d+)\]/.exec(text)![1]
   assert.equal(rows.length, n.public); assert.deepEqual(entries.map(number), rows.map(number)); assert.ok(entries.every(e => e.includes('Original: [')))
@@ -189,7 +192,7 @@ test('a night of eighty: the ones that need a person are on top, the plainest fi
 test('small parts: visible differences, one sentence, list formats, durations', () => {
   const f = (input: string, before: string, after: string) => ({ input, before, after })
   const long = change(f('f(1)', 'x'.repeat(300) + 'before', 'x'.repeat(300) + 'after')); assert.match(long.before, /before$/); assert.match(long.after, /after$/)
-  assert.equal(change(f('f(-0)', '0', '0')).note, 'prints the same, but is not equal')
+  assert.equal(change(f('f(-0)', '0', '0')).note, "prints the same, but isn't equal")
   assert.equal(claimSentence('Replaces `a.B` in `x.js` e.g. here. Then more.'), 'Replaces `a.B` in `x.js` e.g. here.'); assert.equal(claimSentence('Claim missing: Clerk failed after one retry.'), undefined)
   assert.deepEqual([...publishedList('[{"repository":"A/b","number":3,"url":"https://github.com/A/b/pull/3"},"c/d#4"]')], ['a/b#3', 'c/d#4']); assert.equal(publishedList('[]').size, 0); assert.throws(() => publishedList('nothing here'), /names no pull request/)
   assert.deepEqual([400, 42000, 60000, 326000, 3600000, 5400000].map(duration), ['0.4 s', '42 s', '1 min', '5 min 26 s', '1 h', '1 h 30 min'])
@@ -218,6 +221,7 @@ describe('the real crew over the practice repository', () => {
     assert.match(section(md, 'Needs a person'), /`invalidWeight\('heavy'\)`, `invalidWeight\(undefined\)` \| `true` \| `false` \| 3 \| 2 \|/); assert.match(section(md, 'Merged'), /\[#3\]/)
     assert.match(section(md, 'What went wrong'), /\[#2\]\(.*\): the crew was stopped without warning while writing tests/); assert.match(section(md, 'What went wrong'), /\[#6\]\(.*\): the crew's tests were sent back twice/)
     assert.match(section(md, 'Every pull request'), /\[#4\].*out of scope/)
+    for (const name of ['report.md', 'crew.log', ...[2, 3, 4, 6].map(n => `practice-parcel-${n}/report.md`)]) { const written = await text(name); assert.ok(written, name); assert.deepEqual(writtenOut(written), [], name) }
     const written = await run('report', '--run', 'practice').finished; assert.equal(written.stdout, 'runs/practice/report.md\nruns/practice/report.html\n'); assert.equal(await text('report.md'), md)
     assert.notEqual((await run('report').finished).code, 0); assert.match((await run('report', '--run', 'none').finished).output, /there is no folder runs\/none/)
   })

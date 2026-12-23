@@ -171,7 +171,7 @@ export async function workflow(outer: Context, recovery: Recovery, id: string, p
         // Counted apart from the three attempts: these calls are numbered from 101.
         const answer = await pin(s, 100 + round, `${pinnerPrompt(ctx, s.clerk!)}\nThe tests you wrote are in the folder and correct. SonarQube repair ${round} of 2: it reports these findings in them. Change the test files so that the findings are gone and keep every input and every recorded result.\n${findings.join('\n')}\n${g.findings!.some(f => f.rule === copiedLines) ? copiesHelp + '\n' : ''}`)
         if (answer.rejected?.length) throw new Error(answer.rejected.join('; '))
-        if (JSON.stringify(answer.files) === JSON.stringify(s.tests)) throw new Error('the test files did not change')
+        if (JSON.stringify(answer.files) === JSON.stringify(s.tests)) throw new Error("the test files didn't change")
         await checkout(ctx, s.clerk!.base, ctx.pinner); await put(answer.files)
         const evidence = await referee(ctx, s.clerk!)
         if (verdict(ctx, s.clerk!, evidence).verdict !== 'kept') throw new Error(evidence.reason ?? 'the repaired tests differ on head')

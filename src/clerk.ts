@@ -21,7 +21,7 @@ export async function clerk(ctx: Context): Promise<ClerkResult> {
   await git(ctx, ['init', '--bare', ctx.mirror], ctx.root) // completes a half-made one
   const fetched = await ctx.exec(['git', 'fetch', '--no-tags', '--force', ctx.target.repository,
     `+refs/heads/${ctx.target.branch}:refs/heads/review-base`, `+refs/pull/${match[3]}/head:refs/heads/review-head`], ctx.mirror, 'git')
-  if (fetched.exitCode) throw new (fetched.timedOut || networkFailure(fetched.stderr) ? Unavailable : Error)(`cannot fetch the pull request: ${fetched.stderr.trim()}`)
+  if (fetched.exitCode) throw new (fetched.timedOut || networkFailure(fetched.stderr) ? Unavailable : Error)(`can't fetch the pull request: ${fetched.stderr.trim()}`)
   return inventory(ctx)
 }
 
@@ -55,7 +55,7 @@ export async function inventory(ctx: Context): Promise<ClerkResult> {
       if (!found.exitCode) return found.stdout
       const listed = await git(ctx, ['ls-tree', '--name-only', revision, '--', file])
       if (!listed) return ''
-      throw new Error(`cannot read ${revision}:${file}: ${found.stderr}`)
+      throw new Error(`can't read ${revision}:${file}: ${found.stderr}`)
     }
     const patch = await git(ctx, ['diff', '--no-ext-diff', '--no-renames', '--unified=0', base, head, '--', file])
     const analyzed = await analyzeSyntax(file, await contents(base), await contents(head), patch)

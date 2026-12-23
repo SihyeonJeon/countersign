@@ -63,7 +63,7 @@ export async function review(options: ReviewOptions, hooks: ReviewHooks = {}): P
     const log = logger(ctx); ctx.event = log.event; recovery.event = log.event
     const intake = `intake/${path.basename(config, '.json')}.json`
     try { ctx.origin = (await readJSON<Record<string, Origin>>(path.join(root, intake)))?.[number] }
-    catch (error) { ctx.event('crew', `cannot read ${intake}, so the report does not name the original: ${String(error)}`, undefined, { event: 'done' }) }
+    catch (error) { ctx.event('crew', `can't read ${intake}, so the report doesn't name the original: ${String(error)}`, undefined, { event: 'done' }) }
     await mkdir(ctx.artifacts, { recursive: true })
     await recovery.recover([ctx.pinner, ctx.referee, ctx.mirror])
     const completed = await readJSON<{ verdict: string }>(path.join(dir, 'complete.json'))

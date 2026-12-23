@@ -172,7 +172,7 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
         else if (first) say(`${e.parked.reason}; it stays waiting, and the crew goes on with the next pull request`)
       } else if (e.failureReason) {
         // Even the last word failed. It is recorded here, and the night goes on.
-        say(`could not finish: ${reason}`)
+        say(`couldn't finish: ${reason}`)
         atomic(outcome, JSON.parse(relativeText(JSON.stringify({ action: 'recorded only', verdict: 'cannot tell', reason: `${e.failureReason}; ${reason}` }), ctx)))
         e.verdict = 'cannot tell'; e.action = 'recorded only'; delete e.parked; delete s.active; save()
       } else if (unavailable(error)) {
@@ -255,7 +255,7 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
     ctx.pr = 'shift'; say(`end of the shift: ${summary()}`)
     // Before the last publish, so that the branch gets it.
     try { await writeReport(options) }
-    catch (error) { say(`cannot write the morning report: ${plainReason(error)}`) }
+    catch (error) { say(`can't write the morning report: ${plainReason(error)}`) }
     s.closed = true; save()
     await journal?.publish(`Night shift: ${summary()}`)
   } finally { process.off('SIGINT', stopInt); process.off('SIGTERM', stopTerm); await recovery.close() }

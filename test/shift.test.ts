@@ -60,7 +60,7 @@ test('a usage limit uses no attempt; killed after the comment landed, it is ther
   const forge = await f.forge(), log = await f.log(), outcome = await f.outcome(1), calls = await f.calls()
   assert.deepEqual(forge.effects, ['comment 1']); assert.equal(await f.git('rev-parse', 'change-1'), await f.git('rev-parse', 'refs/pull/1/head'))
   assert.equal(calls.length, 3); once([...new Set(calls.map(c => c.session))]); assert.ok(calls.every(c => !c.prompt.includes('Repair 1 of 2')))
-  assert.equal(count(log, /retry\s+waiting 0\.0 s: Tirion cannot work: You have reached your usage limit/), 2)
+  assert.equal(count(log, /retry\s+waiting 0\.0 s: Tirion can't work: You have reached your usage limit/), 2)
   assert.equal(count(log, 'attempt 1 of 3'), 1); assert.equal(count(log, 'attempt 2 of 3'), 0); assert.equal(count(log, /resume/), 1)
   const { body } = forge.comments['1'][0]
   assert.doesNotMatch(body, /@|#\d|\/pull\/|\/home\/|github\.com/)
@@ -107,19 +107,19 @@ test('duplicated lines: ours are repaired, or named as ours; the change is only 
   assert.equal((await f.outcome(1)).action, 'merged'); assert.equal(calls.length, 2)
   assert.match(calls[1].prompt, /pr-1-public\.test\.mjs:6 new_duplicated_lines_density: 26 duplicated lines: 6-11, 30-49\nWhat helps against duplicated lines: .*template literals/)
   assert.equal((await f.calls(2)).length, 3); assert.equal((await f.outcome(2)).commits.length, 3)
-  assert.match(body(2), /Why it was not merged: SonarQube objects to the tests that Countersign added, not to the change itself, which has no findings\. Left in the tests after two repairs: test\/countersign\/pr-2-public\.test\.mjs:6 .*6-11, 30-49\./)
+  assert.match(body(2), /Why it wasn't merged: SonarQube objects to the tests that Countersign added, not to the change itself, which has no findings\. Left in the tests after two repairs: test\/countersign\/pr-2-public\.test\.mjs:6 .*6-11, 30-49\./)
   assert.match(body(3), /ERROR for the change itself \(new_duplicated_lines_density is 31\.1, limit 3\): b\.js:4 new_duplicated_lines_density: 1 duplicated line: 4\./)
-  assert.match(body(4), /\(new_coverage is 0\.0, limit 80\)\. new_coverage: SonarQube does not say whose files this is about/)
-  assert.match(body(5), /whose lines these are is not known/)
-  assert.match(body(6), /SonarQube does not show the duplicated lines of test\/countersign\/pr-6-public\.test\.mjs/)
-  assert.match(body(7), /not to the change itself, which has no findings\. The repair of these tests failed: the test files did not change\./)
+  assert.match(body(4), /\(new_coverage is 0\.0, limit 80\)\. new_coverage: SonarQube doesn't say whose files this is about/)
+  assert.match(body(5), /whose lines these are isn't known/)
+  assert.match(body(6), /SonarQube doesn't show the duplicated lines of test\/countersign\/pr-6-public\.test\.mjs/)
+  assert.match(body(7), /not to the change itself, which has no findings\. The repair of these tests failed: the test files didn't change\./)
   for (const n of [2, 4, 5, 6, 7]) assert.doesNotMatch(body(n), /for the change itself/)
   for (const n of [3, 4, 5, 6]) assert.equal((await f.calls(n)).length, 1)
   assert.equal(count(await f.log(), 'for the change itself'), 2) // said once when it stops, once as the outcome
   const report = await f.text('runs/night/report.md'), wrong = report.slice(report.indexOf('## What went wrong tonight'), report.indexOf('## Every pull request'))
-  // 2: two repairs and the last refusal. 3 is the change's own line; whose lines 5 and 6 are is not known.
+  // 2: two repairs and the last refusal. 3 is the change's own line; whose lines 5 and 6 are isn't known.
   assert.deepEqual([...wrong.matchAll(/#(\d+)\]\(\S+\): SonarQube refused the crew's own tests/g)].map(m => m[1]).sort(), ['1', '2', '2', '2', '7']); assert.doesNotMatch(wrong, /#[356]\]/)
-  assert.match(wrong, /The repair failed: The test files did not change\./); assert.ok(!wrong.includes('The repair is not finished'))
+  assert.match(wrong, /The repair failed: The test files didn't change\./); assert.ok(!wrong.includes("The repair isn't finished"))
 })
 
 test('reviewed again with our tests on the branch: they are not the change, and are replaced, kept or removed', async t => {
@@ -146,7 +146,7 @@ test('reviewed again with our tests on the branch: they are not the change, and 
   assert.match(comments['1'][0].body, /it was merged\.\*\*\n\n1 test recorded[^]*Merged as \w{7}\. SonarQube's gate was OK on \w{7}/)
   assert.match(comments['1'][0].body, /\nEarlier, 23 December 2026 05:57 UTC: not merged, SonarQube objects to the tests/)
   assert.match(comments['2'][0].body, /\nEarlier, 23 December 2026 05:57 UTC: not merged, SonarQube's gate was ERROR \(new_coverage is 0\.0, limit 80\)/)
-  for (const n of [1, 2, 3]) { assert.doesNotMatch(comments[n][0].body, /was not merged/); assert.equal(comments[n][0].body.split('<!-- countersign ').length, 2) }
+  for (const n of [1, 2, 3]) { assert.doesNotMatch(comments[n][0].body, /was(?:n't| not) merged/); assert.equal(comments[n][0].body.split('<!-- countersign ').length, 2) }
   assert.equal(count(await f.log('second'), 'already there: the comment'), 1); assert.equal((await f.outcome(1, 'second')).action, 'merged')
   // For a pull request answered before comments were updated: a person does it from the saved outcome.
   const fresh = await f.forge(), right = comments['2'][0].body

@@ -44,14 +44,14 @@ async function run(ctx: Context, clerk: ClerkResult, e: Evidence, key: string) {
 }
 function covered(clerk: ClerkResult, e: Evidence, side: 'base' | 'head', run: TestRun) {
   e.missing = clerk.lines.filter(l => l.side === side && !run.covered[l.file]?.includes(l.line))
-  if (e.missing.length) stop(e, `tests did not execute: ${e.missing.map(location).join(', ')}`)
+  if (e.missing.length) stop(e, `tests didn't execute: ${e.missing.map(location).join(', ')}`)
 }
 export async function runBase(ctx: Context, clerk: ClerkResult, e: Evidence): Promise<Evidence> {
   await setup(ctx, clerk, e, 'base')
   for (let i = 1; i <= 2; i++) {
     const base = await run(ctx, clerk, e, `base-${i}`)
     e.baseRuns!.push(base); e.base = base
-    if (!base.ok) return stop(e, `base run ${i} failed: ${base.failures.map(f => `${f.input}: ${f.error}`).join('\n')}${base.failures.some(needsMore) ? '\nERR_ACCESS_DENIED: the tests run restricted and may not read outside the checkout, write files, or start processes or workers. Reach the changed lines without that.' : ''}`)
+    if (!base.ok) return stop(e, `base run ${i} failed: ${base.failures.map(f => `${f.input}: ${f.error}`).join('\n')}${base.failures.some(needsMore) ? "\nERR_ACCESS_DENIED: the tests run restricted and can't read outside the checkout, write files, or start processes or workers. Reach the changed lines without that." : ''}`)
     if (i === 2 && JSON.stringify(base.names) !== JSON.stringify(e.baseRuns![0]!.names)) return stop(e, 'base test inventory is unstable between runs')
   }
   covered(clerk, e, 'base', e.base!)
@@ -77,7 +77,7 @@ export async function runFaults(ctx: Context, clerk: ClerkResult, e: Evidence, s
   for (const fault of clerk.faults.filter(f => f.side === side)) {
     const result = await ctx.activity<FaultResult>(`referee:${e.fingerprint}:fault:${hash(fault)}`, async () => {
       const file = path.join(ctx.referee, fault.file), source = await readFile(file, 'utf8')
-      if (source.slice(fault.start, fault.end) !== fault.original) throw new Error(`fault source does not match: ${fault.id}`)
+      if (source.slice(fault.start, fault.end) !== fault.original) throw new Error(`fault source doesn't match: ${fault.id}`)
       const attempts: FaultResult['attempts'] = []
       try {
         for (const replacement of [fault.replacement, ...(fault.alternatives ?? [])]) {

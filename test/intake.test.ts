@@ -117,7 +117,7 @@ test('takes in what is on our branch, carries over the rest, leaves out conflict
   assert.deepEqual((await w.db()).calls.filter((c: string) => c.includes('POST')), []); assert.equal(git(w.our, 'for-each-ref', 'refs/heads/intake'), '')
   await assert.rejects(access(path.join(w.dir, 'intake'))); assert.deepEqual(w.waits, [])
   assert.deepEqual(brief(dry), [[1, 'to be created', 'as it was'], [2, "nothing left to bring in: the source's develop already contains it", undefined], [3, 'to be created', 'carried over'],
-    [4, 'does not apply cleanly to our develop: a.txt', undefined], [10, 'to be created', 'carried over'], [11, 'to be created', 'carried over']])
+    [4, "doesn't apply cleanly to our develop: a.txt", undefined], [10, 'to be created', 'carried over'], [11, 'to be created', 'carried over']])
 
   const rows = await w.run({}, text => printed.push(text))
   assert.deepEqual(brief(rows).map(r => r[1]), [101, dry[1]!.note, 102, dry[3]!.note, 103, 104]); assert.deepEqual(rows.map(r => r.how), dry.map(r => r.how)); assert.deepEqual(rows.map(r => r.title), dry.map(r => r.title))

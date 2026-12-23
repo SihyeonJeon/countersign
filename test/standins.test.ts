@@ -201,7 +201,7 @@ describe('prepared tests go through the real review crew', { concurrency: 3 }, (
       else if (n === 6) {
         const calls = (await readFile(path.join(dir, 'tirion-calls.log'), 'utf8')).trim().split('\n').map(line => JSON.parse(line))
         assert.equal(calls.filter(c => c.role === 'pinner' && c.finished).length, 3)
-        assert.match(verdict.reason, /tests did not execute/)
+        assert.match(verdict.reason, /tests didn't execute/)
       }
       if (n === 1) {
         const calls = await readFile(path.join(dir, 'tirion-calls.log'), 'utf8')

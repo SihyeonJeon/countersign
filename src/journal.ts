@@ -34,7 +34,7 @@ export async function scan(folder: string, machine = thisMachine()): Promise<{ f
   for (const entry of (await readdir(folder, { withFileTypes: true, recursive: true })).sort((a, b) => a.name.localeCompare(b.name))) {
     const full = path.join(entry.parentPath, entry.name), file = path.relative(folder, full)
     if (entry.isDirectory()) continue
-    if (!entry.isFile()) return { file, kind: 'something that is not a plain file' }
+    if (!entry.isFile()) return { file, kind: 'something other than a plain file' }
     const text = await readFile(full, 'utf8')
     for (const [kind, pattern] of checks) if (pattern.test(text) || pattern.test(file)) return { file, kind }
   }
@@ -89,7 +89,7 @@ export class Journal {
       this.failing = false
     } catch (error) {
       this.recovery.controller.signal.throwIfAborted()
-      if (!this.failing) say(`cannot publish the log, trying again every ${this.settings.everyMinutes} minutes: ${plainReason(error)}`, 'retry')
+      if (!this.failing) say(`can't publish the log, trying again every ${this.settings.everyMinutes} minutes: ${plainReason(error)}`, 'retry')
       this.failing = true
     }
   }

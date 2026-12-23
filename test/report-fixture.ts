@@ -67,15 +67,15 @@ export function wholeNight(): Records {
     say(2, n, 'Clerk', 'clerk', 'start', 'clerk started')
     if (kind === 'scope') { pulls[n] = { verdict: verdict(n, 'out of scope', { ...base, reason: 'no included source changes (non-source or excluded files only)', evidence: null }), outcome: outcome('labelled only', 'out of scope', { durationMs: 9000 }) }; say(7, n, 'Referee', 'verdict', 'verdict', 'out of scope', { verdict: 'out of scope' }); continue }
     say(6, n, 'Pinner', 'pinner', 'start', 'pinner started')
-    if (i === 33) for (const wait of [60, 120, 300, 600, 1200]) say(wait === 60 ? 5 : wait / 2, n, 'crew', 'crew', 'retry', `waiting ${wait / 60} minutes: Tirion cannot run: You have reached your usage limit`)
+    if (i === 33) for (const wait of [60, 120, 300, 600, 1200]) say(wait === 60 ? 5 : wait / 2, n, 'crew', 'crew', 'retry', `waiting ${wait / 60} minutes: Tirion can't work: You have reached your usage limit`)
     say(120 + k * 9, n, 'pinner', 'pinner', 'done', 'Tirion call succeeded', { role: 'pinner', status: 'succeeded', wallMs: 120000 + k * 9000, peakRssKb: 890000, inputTokens: 180000 + n * 100, cachedTokens: 140000, outputTokens: 9000 + n, model: 'claude-opus-5-6' })
-    if (i % 6 === 1 || kind === 'unclear') { say(8, n, 'Referee', 'base', 'retry', `base done: tests did not execute: base ${file}:${20 + k}`, { next: 'pinner' }); say(70, n, 'Referee', 'tests', 'start', 'tests started') }
+    if (i % 6 === 1 || kind === 'unclear') { say(8, n, 'Referee', 'base', 'retry', `base done: tests didn't execute: base ${file}:${20 + k}`, { next: 'pinner' }); say(70, n, 'Referee', 'tests', 'start', 'tests started') }
     if (i === 50) { say(700, n, 'crew', 'crew', 'crash', 'prior crew disappeared during base, attempt 1', { pid: 7 }); say(2, n, 'Referee', 'base', 'start', 'base started') }
     say(24, n, 'Referee', 'verdict', 'verdict', kind, { verdict: kind === 'ordinary' || kind === 'odd' || kind === 'direct' ? 'changed' : kind === 'unclear' ? 'cannot tell' : 'kept' })
     if (kind === 'ordinary') pulls[n] = changed(ordinaryKinds[i % ordinaryKinds.length]!(k))
     if (kind === 'odd') pulls[n] = changed(oddKinds[i % oddKinds.length]!(k))
     if (kind === 'direct') pulls[n] = changed([failure(`trimZeros('${k}.500')`, `'${k}.5'`, `'${k}.500'`, 'direct')])
-    if (kind === 'unclear') pulls[n] = { verdict: verdict(n, 'cannot tell', { ...base, reason: [`tests did not execute: base ${file}:${20 + k}`, `fault not noticed: head ${file}:${30 + k}: "a < b" -> "a <= b"`][unclear++ % 2] }), outcome: outcome('commented', 'cannot tell', { durationMs: 400000 }) }
+    if (kind === 'unclear') pulls[n] = { verdict: verdict(n, 'cannot tell', { ...base, reason: [`tests didn't execute: base ${file}:${20 + k}`, `fault not noticed: head ${file}:${30 + k}: "a < b" -> "a <= b"`][unclear++ % 2] }), outcome: outcome('commented', 'cannot tell', { durationMs: 400000 }) }
     if (kind === 'merged' || kind === 'kept') {
       say(5, n, 'Gatekeeper', 'gate', 'start', 'gate started')
       if (i % 5 === 3) {

@@ -119,7 +119,7 @@ test('unexecuted base line stops before faults and head', async t => {
   await add('public')
   const e = await referee(ctx, scope)
   assert.equal(verdict(ctx, scope, e).verdict, 'cannot tell')
-  assert.match(e.feedback, /did not execute: base module.js:3/)
+  assert.match(e.feedback, /didn't execute: base module.js:3/)
   assert.equal(e.head, undefined); assert.equal(e.faults?.length, 0)
 })
 
@@ -185,7 +185,7 @@ test('an unreached addition-only line cannot yield kept', async t => {
   await add('public')
   const e = await referee(ctx, scope)
   assert.equal(verdict(ctx, scope, e).verdict, 'cannot tell')
-  assert.match(e.feedback, /did not execute: head module.js:3/)
+  assert.match(e.feedback, /didn't execute: head module.js:3/)
 })
 
 test('a public test file that cannot load is a public failure even when Node names a file behind the entry', async t => {
@@ -307,6 +307,34 @@ test('pull-request code writes no file through node:sqlite or an option of V8', 
     const run = await runTests(ctx, ctx.referee, [ctx.target.directTest], { coverage, coverageFiles: ['module.js'] })
     assert.equal(run.ok, false, name); assert.match(run.failures.map(f => `${f.after}\n${f.error}`).join('\n'), refused, name)
     await assert.rejects(readFile(written), { code: 'ENOENT' }, name)
+  }
+})
+
+test('pull-request code that runs out of memory replaces no file with a crash report', async t => {
+  const { ctx, scope } = await fixture(t, original, original.replace('+ 1', '+ 2'))
+  await checkout(ctx, scope.base, ctx.referee)
+  const outside = path.join(ctx.root, 'outside'), node = path.join(ctx.root, 'small-node')
+  await writeFile(outside, 'untouched')
+  // The real Node, with a heap that is full in a moment.
+  await writeFile(node, `#!/bin/sh\nexec '${process.execPath}' --max-old-space-size=60 "$@"\n`, { mode: 0o755 })
+  ctx.target.binaries = { node }
+  await writeFile(path.join(ctx.referee, ctx.target.directTest), `import { createRequire } from 'node:module'
+import vm from 'node:vm'
+const require = createRequire(import.meta.url), ways = {
+  plain: () => process.report, builtin: () => process.getBuiltinModule('process').report, require: () => require('process').report,
+  internal: () => require('internal/process/report').report, binding: () => process.binding('report'), linked: () => process._linkedBinding('report'),
+  context: () => vm.runInThisContext('process').report, remove: () => { delete process.report; return process.report },
+  redefine: () => { Object.defineProperty(process, 'report', { get: () => ({}), configurable: true }); return process.report },
+  environment: () => { process.env.NODE_OPTIONS = '--report-on-fatalerror'; return process.report }
+}
+const open = Object.entries(ways).filter(([, way]) => { try { const report = way(); report.reportOnFatalError = true; report.filename = ${JSON.stringify(outside)}; return true } catch { return false } })
+process.stderr.write('open: ' + open.map(([name]) => name).join() + ';\\n')
+const full = []; for (;;) full.push(new Array(1000).fill({}))
+`)
+  for (const coverage of [true, false]) {
+    const run = await runTests(ctx, ctx.referee, [ctx.target.directTest], { coverage, coverageFiles: ['module.js'] })
+    assert.equal(run.ok, false); assert.match(run.output, /open: ;/); assert.match(run.output, /heap out of memory/)
+    assert.equal(await readFile(outside, 'utf8'), 'untouched')
   }
 })
 

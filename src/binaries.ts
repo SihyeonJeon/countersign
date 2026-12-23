@@ -18,7 +18,7 @@ export async function binaries(target: Target, root: string, without: (keyof Bin
     for (const candidate of candidates.flatMap(p => p.includes('/') ? [p] : (process.env.PATH ?? '').split(path.delimiter).map(dir => path.join(dir, p)))) {
       try { await access(candidate, constants.X_OK); found = await realpath(candidate); break } catch {}
     }
-    if (!found) throw new Error(`cannot resolve ${name}${setting ? ` from ${setting}` : ''}; configure target.binaries.${name}${name === 'tirion' ? ' or COUNTERSIGN_TIRION' : ''}`)
+    if (!found) throw new Error(`can't resolve ${name}${setting ? ` from ${setting}` : ''}; configure target.binaries.${name}${name === 'tirion' ? ' or COUNTERSIGN_TIRION' : ''}`)
     result[name] = found
   }
   return result

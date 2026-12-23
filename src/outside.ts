@@ -29,7 +29,7 @@ export function tirionFailure(call: TirionCall): { reason: string; unclear: bool
     || /\bsign(?:ed)?[ -]?(?:in|out)\b|\blog(?:ged)?[ -]?(?:in|out)\b|credential|authenticat|unauthori[sz]ed|api key/i.test(said)
     || /(?:usage|rate|weekly|hour|monthly|plan's|spend|billing|extra usage) ?limit|limit.{0,20}reached|quota|credit|too many requests|usage_not_included/i.test(said) && !/(?:step|turn|continuation) limit/i.test(said)
     || /overloaded|service.?unavailable|provider (?:request|stream) failed|(?:request to|reply from) the provider|the provider's reply|didn't take the request|internal.server.error|\b(?:401|429|500|502|503|504|529)\b/i.test(said) && !/invalid.prompt|usage policy|refus/i.test(said)
-  const reason = said ? `Tirion cannot work: ${said}`
+  const reason = said ? `Tirion can't work: ${said}`
     : call.classification === 'connection_lost' || call.code === 75 ? `Tirion lost the connection to its provider ${after}`
     : call.classification === 'incomplete' ? `Tirion stopped with unfinished work ${after}${call.outcome ? ` (${call.outcome})` : ''}`
     : `Tirion crashed ${after}, with exit code ${call.code} and no message`

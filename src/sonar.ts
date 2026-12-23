@@ -28,7 +28,7 @@ export class Sonar {
     catch (error) {
       this.signal.throwIfAborted()
       const cause = (error as Error).cause as NodeJS.ErrnoException | undefined
-      throw new SonarError(0, `SonarQube does not answer (${cause?.code ?? (error as Error).message})`)
+      throw new SonarError(0, `SonarQube doesn't answer (${cause?.code ?? (error as Error).message})`)
     }
     if (!response.ok) throw new SonarError(response.status, `SonarQube answered ${response.status}`)
     try { return await response.json() } catch { this.signal.throwIfAborted(); throw new SonarError(0, 'SonarQube sent an unreadable answer') }
