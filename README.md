@@ -10,7 +10,7 @@ npm ci && npm run plug-test
 
 This needs Node 22.18 or later, npm, Git and `ps`, but no accounts. It kills the crew four times during a shift against local stand-ins, restarts it each time, and checks that no finished work is lost or done twice.
 
-- **The night:** still running. Its log and morning report will be in `runs/night/`. <!-- night-links -->
+- **The night:** 88 of 94 pull requests reviewed and 43 merged in 6 h 33 min, without a person: [report](runs/night/report.md), [log](runs/night/crew.log), [our note](runs/night/note/README.md)
 - **SonarQube:** [our project](https://sonarcloud.io/project/overview?id=SihyeonJeon_countersign); its gate on `main` passes.
 - **Omega:** [how it runs the crew](#how-omega-runs-the-crew)
 - **Tirion at run time:** [its work with SonarQube](#tirion-and-sonarqube-at-work)
@@ -184,7 +184,25 @@ Afterwards read `runs/first/report.html`, or `report.md` beside it. After any st
 
 More in the docs: [the options of a review](docs/how-it-works.md#command-options), [waiting, retries and the queue](docs/how-it-works.md#a-shift), [merging and commenting](docs/how-it-works.md#what-the-gatekeeper-does), [publishing the log](docs/how-it-works.md#the-published-log), [the report during a shift](docs/how-it-works.md#the-morning-report).
 
-<!-- night -->
+## The night
+
+On 23 December 2026 the crew worked through its queue on [our fork of mathjs](https://github.com/SihyeonJeon/mathjs/pulls), from 08:17:52 to 14:51:46 UTC: 6 h 33 min without a person. It didn't crash or restart, and it ended by itself.
+
+| Pull requests | Number |
+|---|---|
+| In the queue | 94 |
+| Reviewed | 88 |
+| Kept, all merged | 43 |
+| Changed behaviour | 18, of which 16 through the public entry |
+| Cannot tell | 4 |
+| Out of scope | 23 |
+| Not reached | 6 |
+
+[The report](runs/night/report.md) starts with the changes that need a person. [The log](runs/night/crew.log) has every step.
+
+**SonarQube:** its gate was OK for all 43 merges. It never refused the crew's tests that night, so none of its findings went back to Tirion. That hand-back hasn't run on a real pull request yet, only against stand-ins in the tests.
+
+**Checked again:** `main` got stricter rules during the night, and we checked all 43 merges with them afterwards. In 6, the tests miss a fault that these rules plant. In all 6, the old and the new code still give the same results. [Our note](runs/night/note/README.md) shows how we know.
 
 ## What pull-request code is kept from doing
 

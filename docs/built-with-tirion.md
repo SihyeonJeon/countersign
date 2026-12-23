@@ -6,7 +6,7 @@ A few things came about in other ways:
 
 - The first commit is empty.
 - [`intake/mathjs.json`](../intake/mathjs.json) is written by the crew's own `intake` command.
-- The run folders in [`runs/`](../runs/) are written by the crew. Tirion wrote the `README.md` there. One log was taken out, and that page says which and why.
+- The run folders in [`runs/`](../runs/) are written by the crew. Tirion wrote the `README.md` there and the note in [`runs/night/note/`](../runs/night/note/README.md), from check results that it was given. One log was taken out, and that page says which and why.
 - Branches that joined without conflicts were joined with plain `git merge`, by Claude Code or within a Tirion session. Tirion resolved the conflicts.
 
 Commits carry the owner's name and the time of the working commit or merge they come from. Claude Code wrote the commits listed here. On the working branches, Tirion made some of the merge commits itself, where the prompt asked for it. Related working commits were put together before they were pushed. The first four commits were pushed early and later replaced by commits with new IDs, with the same files and times.
@@ -15,18 +15,18 @@ This page and the prompts come from the records of the sessions. The full sessio
 
 ## Totals
 
-Counted by a script from the session data, up to `66-join`. That session wrote these totals: it counts as a session, but its length and tool calls aren't in them.
+Counted by a script from the session data, up to `68-night-pages`. That session wrote these totals: it counts as a session, but its length and tool calls aren't in them.
 
 | Model | Sessions | Hours | Tool calls |
 |---|---|---|---|
 | `gpt-5.6-terra` | 3 | 0.02 | 18 |
 | `gpt-6.1-sol` | 16 | 2.16 | 445 |
-| `claude-opus-5-6` | 69 | 12.31 | 1,469 + two not recorded |
-| **All** | 88 | 14.50 | 1,932 + two not recorded |
+| `claude-opus-5-6` | 73 | 12.51 | 1,531 + two not recorded |
+| **All** | 92 | 14.70 | 1,994 + two not recorded |
 
-Sessions often ran side by side, so the hours add up to more than the clock shows: the first one started at 11:26 and the last one that had ended by then did so at 22:52.
+Sessions often ran side by side, so the hours add up to more than the clock shows: the first one started at 11:26 and the last one that had ended by then did so at 23:57.
 
-11 sessions were stopped by us, 5 ended with an error or at a limit, 3 have no recorded end, and `66-join` was still running. All others ended normally. Six further starts were refused within two seconds, because another process still held the session; they aren't counted.
+11 sessions were stopped by us, 5 ended with an error or at a limit, 3 have no recorded end, and `68-night-pages` was still running. All others ended normally. Six further starts were refused within two seconds, because another process still held the session; they aren't counted.
 
 ## The models
 
@@ -177,8 +177,8 @@ The newer rules that decide "kept" are in [`branches.ts`](../src/branches.ts), w
 |---|---|---|---|---|---|---|---|---|
 | 19:16 | 3 min 04 s | countersign-built | claude-opus-5-6 | 24 | this page and the copies of the prompts |  | [`97ab013`](https://github.com/SihyeonJeon/countersign/commit/97ab013) | [45-built-with.md](prompts/45-built-with.md) |
 | 19:23 | 13 s | countersign-first-screen | claude-opus-5-6 | 2 | words for dashes in the tables |  | [`8a1a3a8`](https://github.com/SihyeonJeon/countersign/commit/8a1a3a8) | [49-dashes.md](prompts/49-dashes.md) |
-| 22:37 | 2 min 15 s | countersign-built | claude-opus-5-6 | 16 | the later sessions on this page |  | this one | [65-built-later.md](prompts/65-built-later.md) |
-| 22:49 | still running when this was written | countersign-limits | claude-opus-5-6 | none counted | three pieces of work made to agree; the newest sessions and totals here | still running | this one | [66-join.md](prompts/66-join.md) |
+| 22:37 | 2 min 15 s | countersign-built | claude-opus-5-6 | 16 | the later sessions on this page |  | [`2aa89d0`](https://github.com/SihyeonJeon/countersign/commit/2aa89d0) | [65-built-later.md](prompts/65-built-later.md) |
+| 22:49 | 4 min 20 s | countersign-limits | claude-opus-5-6 | 17 | three pieces of work made to agree; the newest sessions and totals here |  | [`2aa89d0`](https://github.com/SihyeonJeon/countersign/commit/2aa89d0) | [66-join.md](prompts/66-join.md) |
 
 ### What decides "kept"
 
@@ -190,7 +190,7 @@ The newer rules that decide "kept" are in [`branches.ts`](../src/branches.ts), w
 | 20:33 | 21 min 30 s | countersign-branches | claude-opus-5-6 | 35 | changed lines by whole tokens; every changed file accounted for |  | [`4d84209`](https://github.com/SihyeonJeon/countersign/commit/4d84209) | [53-lines-files.md](prompts/53-lines-files.md) |
 | 21:00 | 26 min 55 s | countersign-branches | claude-opus-5-6 | 30 | faults for comparisons, limits and numbers |  | [`5beca26`](https://github.com/SihyeonJeon/countersign/commit/5beca26) | [54-three-faults.md](prompts/54-three-faults.md) |
 | 21:28 | 29 s | countersign-branches | claude-opus-5-6 | 4 | S7727: a function passed to `filter` |  | [`adc3039`](https://github.com/SihyeonJeon/countersign/commit/adc3039) | [57-sonar-filter.md](prompts/57-sonar-filter.md) |
-| 22:37 | 14 min 54 s | countersign-branches | claude-opus-5-6 | 15 | reasons that are true; lines of only commas or semicolons |  | this one | [63-true-reasons.md](prompts/63-true-reasons.md) |
+| 22:37 | 14 min 54 s | countersign-branches | claude-opus-5-6 | 15 | reasons that are true; lines of only commas or semicolons |  | [`2aa89d0`](https://github.com/SihyeonJeon/countersign/commit/2aa89d0) | [63-true-reasons.md](prompts/63-true-reasons.md) |
 
 ### Which Countersign made a record
 
@@ -206,7 +206,7 @@ The newer rules that decide "kept" are in [`branches.ts`](../src/branches.ts), w
 | 21:02 | 15 min 14 s | countersign-limits | claude-opus-5-6 | 48 | when a verdict is wrong or unhelpful, with examples to run |  | [`0f5aba7`](https://github.com/SihyeonJeon/countersign/commit/0f5aba7) | [55-limits.md](prompts/55-limits.md) |
 | 21:20 | 4 min 28 s | countersign-limits | claude-opus-5-6 | 12 | the page after the new faults; one merge conflict |  | [`0f5aba7`](https://github.com/SihyeonJeon/countersign/commit/0f5aba7) | [56-limits-after-faults.md](prompts/56-limits-after-faults.md) |
 | 21:34 | 2 min 32 s | countersign-limits | claude-opus-5-6 | 7 | the page as the only source of its examples |  | [`0f5aba7`](https://github.com/SihyeonJeon/countersign/commit/0f5aba7) | [58-limits-one-source.md](prompts/58-limits-one-source.md) |
-| 22:37 | 4 min 22 s | countersign-limits | claude-opus-5-6 | 16 | more examples on the page about limits |  | this one | [64-limits-more.md](prompts/64-limits-more.md) |
+| 22:37 | 4 min 22 s | countersign-limits | claude-opus-5-6 | 16 | more examples on the page about limits |  | [`2aa89d0`](https://github.com/SihyeonJeon/countersign/commit/2aa89d0) | [64-limits-more.md](prompts/64-limits-more.md) |
 
 ### The plug test's report and timing
 
@@ -222,10 +222,17 @@ The newer rules that decide "kept" are in [`branches.ts`](../src/branches.ts), w
 |---|---|---|---|---|---|---|---|---|
 | 18:44 | 16 min 49 s | countersign-plug | claude-opus-5-6 | 26 | `reproduce` from a fresh clone; page about the run folders |  | [`2f145a0`](https://github.com/SihyeonJeon/countersign/commit/2f145a0) | [42-reproduce.md](prompts/42-reproduce.md) |
 | 19:01 | 10 min 02 s | countersign-plug | claude-opus-5-6 | 12 | one log left out; exit code of `reproduce` |  | [`2f145a0`](https://github.com/SihyeonJeon/countersign/commit/2f145a0) | [43-runs-readme.md](prompts/43-runs-readme.md) |
-<!-- later sessions -->
 
-The sessions for the note on the night follow when the night's folder is added.
+### The note on the night and the last pages
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 21:59 | 5 min 30 s | countersign-note | claude-opus-5-6 | 30 | the note: were the merges right? |  | this one | [59-night-note.md](prompts/59-night-note.md) |
+| 22:07 | 35 s | countersign-note | claude-opus-5-6 | 2 | links to the original pull requests in it |  | this one | [61-note-links.md](prompts/61-note-links.md) |
+| 23:55 | 1 min 54 s | countersign-note | claude-opus-5-6 | 13 | the note brought up to all 43 merges |  | this one | [67-note-final.md](prompts/67-note-final.md) |
+| 23:55 | still running when this was written | countersign-built | claude-opus-5-6 | none counted | what the night did, in the README and the run folders; sessions and totals here | still running | this one | [68-night-pages.md](prompts/68-night-pages.md) |
+<!-- later sessions -->
 
 ## How this was cleaned
 
-In the prompts, local paths were replaced with `[local path cut]`; nothing else was changed. They still have their mistakes and their references to things a reader can't see. Where a prompt says that a judge or an independent check looked at the repository, that was another AI session playing that part, not a judge of the event. The first plan was typed into Tirion's own screen; its text is [`01-plan.md`](prompts/01-plan.md). There are 81 prompt files. Six sessions of the first trials have none here: three tried whether Tirion runs with and without a screen, two were the first calls to the Claude model, and one checked whether a session goes on with the new model.
+In the prompts, local paths were replaced with `[local path cut]`; nothing else was changed. They still have their mistakes and their references to things a reader can't see. Where a prompt says that a judge or an independent check looked at the repository, that was another AI session playing that part, not a judge of the event. The first plan was typed into Tirion's own screen; its text is [`01-plan.md`](prompts/01-plan.md). There are 85 prompt files. Six sessions of the first trials have none here: three tried whether Tirion runs with and without a screen, two were the first calls to the Claude model, and one checked whether a session goes on with the new model.
