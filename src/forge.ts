@@ -9,7 +9,8 @@ export interface Pull {
   number: number; title: string; body: string; state: string; merged_at?: string | null; merged?: boolean; merge_commit_sha?: string | null; html_url: string
   head: { ref: string; sha: string; repo: { full_name: string } | null }; base: { ref: string; sha: string }; labels?: (string | { name: string })[]
 }
-export interface Comment { id: number; body: string; html_url: string; user?: { login: string } | null; created_at?: string; updated_at?: string }
+export interface Comment { databaseId: number; viewerDidAuthor: boolean; body: string; url: string; createdAt?: string; updatedAt?: string }
+const commentsQuery = 'query($o:String!,$r:String!,$n:Int!,$after:String){repository(owner:$o,name:$r){pullRequest(number:$n){comments(first:100,after:$after){nodes{databaseId viewerDidAuthor body url createdAt updatedAt} pageInfo{hasNextPage endCursor}}}}}'
 // Every call to GitHub goes through here: `command` for the API, `git` for pushes and lookups.
 export class Forge {
   readonly ctx: Context
@@ -57,17 +58,26 @@ export class Forge {
       result.push(...rows); if (rows.length < 100) return result
     }
   }
-  // The account our comments are written by. A credential that belongs to no account
-  // may not ask; then the account of `commitAs` counts.
-  async account(): Promise<string> {
-    const result = await this.run(this.ctx.target.pullRequests!.command, ['api', 'user'])
-    let value: any
-    try { value = JSON.parse(result.stdout) } catch { throw new Unavailable(`GitHub does not answer: ${(result.stderr || 'no output').trim()}`) }
-    if (!result.exitCode && typeof value?.login === 'string') return value.login
-    if ([403, 404].includes(Number(value?.status))) return this.ctx.target.commitAs!.name
-    throw new Unavailable(`GitHub: ${value?.message ?? (result.stderr.trim() || 'no answer')}`)
+  // The comments this credential wrote. GitHub itself says which: a credential of a
+  // GitHub App belongs to no account that could be asked for its name.
+  async ourComments(): Promise<Comment[]> {
+    const { command, repository } = this.ctx.target.pullRequests!, [owner, name] = repository.split('/')
+    const result: Comment[] = []
+    for (let after = ''; ;) {
+      const answer = await this.run(command, ['api', 'graphql', '-f', `query=${commentsQuery}`, '-f', `o=${owner}`, '-f', `r=${name}`, '-F', `n=${this.number}`, ...(after ? ['-f', `after=${after}`] : [])])
+      let value: any
+      try { value = JSON.parse(answer.stdout) } catch { throw new Unavailable(`GitHub does not answer: ${(answer.stderr || answer.stdout || 'no output').trim()}`) }
+      const errors: { type?: string; message?: string }[] = value?.errors ?? [], page = value?.data?.repository?.pullRequest?.comments
+      if (answer.exitCode || answer.timedOut || errors.length || !page) { // errors come with HTTP 200
+        const text = `GitHub: ${errors.map(e => e.message).join('; ') || value?.message || answer.stderr.trim() || 'no answer'}`
+        if (errors.some(e => e.type === 'NOT_FOUND')) throw new Error(text) // as a 404 above
+        throw new Unavailable(text)
+      }
+      result.push(...page.nodes.filter((c: Comment | null) => c?.viewerDidAuthor))
+      if (!page.pageInfo.hasNextPage) return result
+      after = page.pageInfo.endCursor
+    }
   }
-  comments(): Promise<Comment[]> { return this.pages(`issues/${this.number}/comments?`) }
   open(): Promise<Pull[]> { return this.pages('pulls?state=open&sort=created&direction=asc&') }
   async git(args: string[], options: { cwd?: string; repository?: string } = {}) {
     const result = await this.run(this.ctx.target.pullRequests!.git, args, options)

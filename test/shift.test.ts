@@ -134,13 +134,14 @@ test('reviewed again with our tests on the branch: they are not the change, and 
   const before = (await f.text('tirion-calls.jsonl')).split('\n').length - 1
   // Someone else's comment that carries our mark is not ours to change.
   const forge = await f.forge(), first1 = forge.comments['1'][0]
-  forge.comments['1'].push({ ...first1, id: 999, user: { login: 'someone' } }); forge.stop = ['update']
+  forge.comments['1'].unshift({ ...first1, id: 998, user: { login: 'someone' } }); forge.comments['1'].push({ ...first1, id: 999, user: { login: 'someone' } }); forge.stop = ['update']
   await f.json('forge.json', forge)
   await killAt(f, 'stopped-update', 'second')
   await finish(f, 'second')
   assert.deepEqual((await f.forge()).effects.slice(6), ['push 1', 'merge 1', 'update 1', 'merge 2', 'update 2', 'push 3', 'merge 3', 'update 3'])
-  const { comments } = await f.forge()
-  assert.equal(comments['1'].length, 2); assert.equal(comments['1'][1].body, first1.body); assert.equal(comments['2'].length, 1); assert.equal(comments['3'].length, 1)
+  const { comments } = await f.forge(), others = comments['1'].filter((c: any) => c.user.login === 'someone')
+  assert.deepEqual(others.map((c: any) => c.body), [first1.body, first1.body])
+  comments['1'] = comments['1'].filter((c: any) => !others.includes(c)); assert.equal(comments['1'].length, 1); assert.equal(comments['2'].length, 1); assert.equal(comments['3'].length, 1)
   assert.match(comments['1'][0].body, /it was merged\.\*\*\n\n1 test recorded[^]*Merged as \w{7}\. SonarQube's gate was OK on \w{7}/)
   assert.match(comments['1'][0].body, /\nEarlier, 23 December 2026 05:57 UTC: not merged, SonarQube objects to the tests/)
   assert.match(comments['2'][0].body, /\nEarlier, 23 December 2026 05:57 UTC: not merged, SonarQube's gate was ERROR \(new_coverage is 0\.0, limit 80\)/)

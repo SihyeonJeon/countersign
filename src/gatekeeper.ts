@@ -48,7 +48,7 @@ export function earlierLines(comment: Comment): string[] {
   const words = lines.find(line => /\bresults? differs?\b/.test(line))?.split(' ') ?? [], at = words.findIndex(word => word.startsWith('differ'))
   const said = why ? `not merged, ${why}` : missing ? `the tests could not tell, ${missing}` : at > 1 ? `behaviour changed, ${words.slice(at - 2, at).join(' ')} differed`
     : (lines.find(line => line.startsWith('**')) ?? 'an earlier result').replaceAll('**', '').replace(/\.$/, '')
-  const time = new Date(comment.updated_at ?? comment.created_at ?? NaN)
+  const time = new Date(comment.updatedAt ?? comment.createdAt ?? NaN)
   const when = Number.isNaN(time.getTime()) ? '' : `, ${time.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} ${time.toISOString().slice(11, 16)} UTC`
   return [...kept, `Earlier${when}: ${oneLine(said, 500)}.`]
 }
@@ -276,14 +276,13 @@ export class Gatekeeper {
   async comment(v: Verdict, g: GateState) {
     const marker = `${ourMark}${this.effect('comment')} -->`, number = this.forge.number
     await this.lastWord(g, 'comment', async () => {
-      const all = await this.forge.comments(), existing = all.find(c => c.body.includes(marker))
-      if (existing) { g.comment = existing.html_url; return this.event('comment', '', 'already there: the comment', { event: 'skipped' }) }
+      const ours = await this.forge.ourComments(), existing = ours.find(c => c.body.includes(marker))
+      if (existing) { g.comment = existing.url; return this.event('comment', '', 'already there: the comment', { event: 'skipped' }) }
       // One comment per pull request: that of an earlier review is brought up to date.
-      const marked = all.filter(c => c.body.includes(ourMark)), account = marked.length ? await this.forge.account() : ''
-      const earlier = marked.findLast(c => c.user?.login.toLowerCase() === account.toLowerCase())
+      const earlier = ours.findLast(c => c.body.includes(ourMark))
       if (earlier) {
         this.event('comment', '', "updating the earlier review's comment", { event: 'start', human: false })
-        const updated = await this.forge.api(`issues/comments/${earlier.id}`, 'PATCH', { body: [this.commentText(v, g), ...earlierLines(earlier), marker].join('\n\n') })
+        const updated = await this.forge.api(`issues/comments/${earlier.databaseId}`, 'PATCH', { body: [this.commentText(v, g), ...earlierLines(earlier), marker].join('\n\n') })
         g.comment = updated.html_url; return this.event('comment', '', "updated the earlier review's comment")
       }
       if (v.verdict === 'out of scope' || g.merged) return

@@ -6,6 +6,10 @@ import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { buildPractice } from '../plug-test/practice.ts'
+import { Forge } from '../src/forge.ts'
+import { unavailable } from '../src/outside.ts'
+import type { Context } from '../src/contracts.ts'
+import type { Recovery } from '../src/recovery.ts'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const standin = (name: string) => path.join(root, 'plug-test', name)
 async function command(program: string, args: string[], cwd: string, input = '', extra: Record<string, string> = {}) {
@@ -37,6 +41,26 @@ test('practice has reproducible commits and a passing package test', async t => 
   assert.equal(r.code, 0, r.stdout + r.stderr)
   assert.equal((await load(a.targetFile)).gate.url, 'http://127.0.0.1:9001')
   assert.equal((await load(a.shiftFile)).targets[0].target, a.targetFile)
+})
+
+test('the crew finds and changes its own comment, not one by somebody else with the same marker', async t => {
+  const dir = await temporary(t), f = await buildPractice(dir, 0), mark = '<!-- countersign x -->'
+  await fast(dir)
+  const { pullRequests } = await load(f.targetFile)
+  const forge = (number: number) => new Forge({ root: dir, state: dir, artifacts: dir, pr: `practice/parcel#${number}`, target: { pullRequests } } as unknown as Context, { exec: async (argv: string[], cwd: string, _kind: string, stdin?: string) => {
+    const r = await command(argv[0]!, argv.slice(1), cwd, stdin, { COUNTERSIGN_PRACTICE: dir }); return { ...r, exitCode: r.code, timedOut: false }
+  } } as unknown as Recovery)
+  await forge(2).api('issues/2/comments', 'POST', { body: `ours ${mark}` })
+  // A full page by somebody else comes first, so ours is only on the second.
+  const db = await load(path.join(dir, 'github.json')), list = db.pulls[1].comments
+  for (let i = 0; i < 100; i++) list.unshift({ ...list.at(-1), id: 1000 + i, body: `theirs ${mark}`, user: { login: 'someone' } })
+  await writeFile(path.join(dir, 'github.json'), JSON.stringify(db))
+  const [own, ...more] = await forge(2).ourComments()
+  assert.deepEqual(more, []); assert.equal(own!.body, `ours ${mark}`)
+  await forge(2).api(`issues/comments/${own!.databaseId}`, 'PATCH', { body: `updated ${mark}` })
+  assert.deepEqual((await forge(2).ourComments()).map(c => c.body), [`updated ${mark}`])
+  assert.equal((await load(path.join(dir, 'github.json'))).pulls[1].comments.filter((c: any) => c.body === `theirs ${mark}`).length, 100)
+  await assert.rejects(forge(99).ourComments(), error => !unavailable(error) && /Could not resolve to a PullRequest/.test(String(error)))
 })
 
 test('GitHub calls, real merges, moved heads, conflicts, concurrent comments and delayed Sonar results', async t => {

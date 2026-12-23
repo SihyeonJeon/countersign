@@ -14,6 +14,18 @@ import { scan } from '../src/journal.ts'
 import { retryDelay } from '../src/shift.ts'
 import { failureOutput } from '../src/publication.ts'
 import { groupFailures, groupTable } from '../src/verdict.ts'
+import { Forge } from '../src/forge.ts'
+import type { Context } from '../src/contracts.ts'
+
+test('an error of a GraphQL answer is a failure of GitHub, not an empty list of comments', async () => {
+  const ask = (value: unknown, exitCode = 0) => new Forge({ root: '/', pr: 'o/r#1', target: { pullRequests: { repository: 'o/r', command: [process.execPath] } } } as unknown as Context,
+    { exec: async () => ({ stdout: typeof value === 'string' ? value : JSON.stringify(value), stderr: '', exitCode, timedOut: false }) } as unknown as Recovery).ourComments()
+  const none = { data: { repository: { pullRequest: null } } }
+  for (const code of [0, 1]) await assert.rejects(ask({ ...none, errors: [{ type: 'RATE_LIMITED', message: 'too many' }] }, code), /INFRASTRUCTURE: GitHub: too many/)
+  await assert.rejects(ask({ message: 'Bad credentials', status: '401' }, 1), /INFRASTRUCTURE: GitHub: Bad credentials/)
+  for (const value of [none, '']) await assert.rejects(ask(value), /INFRASTRUCTURE: GitHub/)
+  await assert.rejects(ask({ ...none, errors: [{ type: 'NOT_FOUND', message: 'no such pull request' }] }, 1), /^Error: GitHub: no such pull request$/)
+})
 
 test('differing results are grouped by kind, with the plainest input, public groups first', () => {
   const f = (input: string, before: string, after: string, level: 'public' | 'direct' = 'public') => ({ input, before, after, level, kind: 'assertion' as const, error: 'x' })
