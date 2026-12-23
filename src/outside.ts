@@ -97,10 +97,12 @@ export function harmless(text: string): string {
   return text
 }
 // This machine's paths: the crew's own folders first, then anything that looks like one.
+// A file address goes as a whole, before a folder inside it does. The mark holds a space, so
+// both patterns take a mark they meet as one piece and never leave half of it.
 function withoutPaths(text: string, roots: string[]): string {
+  text = text.replace(/file:\/\/(?:\[local path\]|[^\s<>"'`])*/gi, '[local path]')
   for (const root of [...roots, homedir(), tmpdir()].filter(root => root.length > 1).sort((a, b) => b.length - a.length)) text = text.replaceAll(root, '[local path]')
-  return text.replace(/file:\/\/[^\s<>"'`]*/gi, '[local path]')
-    .replace(/(?:\b[A-Za-z]:\\|(?<![\w.])\/(?:home|Users|root|tmp|var|private|mnt|opt|workspace|usr|srv)\/)[^\s<>"'`|)]*/g, '[local path]')
+  return text.replace(/(?:\b[A-Za-z]:\\|(?<![\w.])\/(?:home|Users|root|tmp|var|private|mnt|opt|workspace|usr|srv)\/)(?:\[local path\]|[^\s<>"'`|)])*/g, '[local path]')
 }
 // Cleans quoted text for GitHub. One removal can uncover another, so repeat.
 export function githubText(text: string, roots: string[] = []): string {
