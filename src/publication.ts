@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto'
 import type { CaseFailure, ClerkResult, Context, TestRun, Verdict } from './contracts.ts'
 import { atomic, relativeText } from './log.ts'
 import { SqliteWorkflowRunStore } from './omega.ts'
+import { mark } from './runner.ts'
+import { valueChange } from './referee.ts'
 
 export interface Origin { repository: string; number: number; account: string; url: string; commit: string; title: string }
 const digest = (text: string) => createHash('sha256').update(text).digest('hex')
@@ -23,7 +25,7 @@ export function publicVerdict(v: Verdict, clerk: ClerkResult) {
         base: run(e.base), head: run(e.head), baseRuns: e.baseRuns?.map(run), testNames: names.slice(0, listed).map(name => cut(name, text)), commands: [...new Set(e.commands)].slice(0, 6),
         coverage: clerk.lines.map(l => ({ side: l.side, file: l.file, line: l.line, executed: !!(l.side === 'base' ? e.base : e.head)?.covered[l.file]?.includes(l.line) })),
         faults: e.faults?.map(f => ({ side: f.fault.side, file: f.fault.file, line: f.fault.line, original: cut(f.fault.original, text), planted: f.attempts.map(a => cut(a.replacement, text)), result: f.status,
-          noticedBy: (f.attempts.at(-1)?.run.failures ?? []).filter(x => x.kind === 'assertion' && x.before !== x.after).slice(0, noticed).map(x => ({ input: cut(x.input, text), level: x.level, before: cut(x.before, text), after: cut(x.after, text) })) })) } }
+          noticedBy: (f.attempts.at(-1)?.run.failures ?? []).filter(valueChange).slice(0, noticed).map(x => ({ input: cut(x.input, text), level: x.level, before: cut(x.before, text), after: cut(x.after, text) })) })) } }
   }
   for (const [text, noticed, listed] of [[500, 3, 500], [200, 3, 300], [120, 2, 150]] as const) {
     const result = build(text, noticed, listed)
@@ -37,7 +39,7 @@ export function failureOutput(output: string): string {
   const own = (text: unknown) => String(text ?? '').split('\n').filter(line => !/^\s+at .*(?:node:|internal\/)/.test(line)).join('\n')
   const lines = output.split('\n').filter(Boolean).flatMap(line => {
     let event: any
-    try { event = JSON.parse(line) } catch { return [own(line)] }
+    try { event = JSON.parse(line.startsWith(mark) ? line.slice(mark.length) : line) } catch { return [own(line)] }
     const { type, data } = event ?? {}
     if (type === 'test:fail') {
       const error = data.details?.error?.cause ?? data.details?.error

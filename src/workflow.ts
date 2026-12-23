@@ -153,7 +153,7 @@ export async function workflow(ctx: Context, recovery: Recovery, id: string, pro
         if (JSON.stringify(answer.files) === JSON.stringify(s.tests)) throw new Error('the test files did not change')
         await checkout(ctx, s.clerk!.base, ctx.pinner); await put(answer.files)
         const evidence = await referee(ctx, s.clerk!)
-        if (!evidence.ok || !evidence.head?.ok) throw new Error(evidence.reason ?? 'the repaired tests differ on head')
+        if (verdict(ctx, s.clerk!, evidence).verdict !== 'kept') throw new Error(evidence.reason ?? 'the repaired tests differ on head')
         s.tests = answer.files; s.evidence = evidence; g.findings = []; delete g.gate
         ctx.event('Referee', 'repaired tests accepted', 'publish', { event: 'done', human: `repaired tests: ${evidence.base!.tests} passed on base and head, every planted fault noticed`, humanNext: 'the push' })
       } catch (error) {

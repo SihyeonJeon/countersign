@@ -48,6 +48,8 @@ export interface CommandResult {
   peakRssKb?: number
 }
 export type CommandKind = 'target' | 'tirion' | 'git' | 'forge' | 'look' // look: a forge call that only reads
+// A command may ask for a multiple of the time limit its caller configured.
+export interface Command extends Array<string> { timeoutFactor?: number }
 export interface Context {
   root: string
   state: string
@@ -72,7 +74,7 @@ export interface Context {
 export interface CaseFailure {
   input: string
   level: 'public' | 'direct'
-  kind?: 'assertion' | 'load' | 'hang' | 'runner'
+  kind?: 'assertion' | 'throw' | 'load' | 'hang' | 'runner'
   import?: string
   before?: string
   after?: string
@@ -92,7 +94,7 @@ export interface TestRun {
 }
 export interface FaultResult {
   fault: Fault
-  status: 'noticed' | 'miss' | 'no value-changing fault possible'
+  status: 'noticed' | 'miss' | 'left out: only throws' | 'left out: only hangs'
   attempts: { replacement: string; run: TestRun }[]
 }
 export interface Evidence {

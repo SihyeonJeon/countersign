@@ -59,6 +59,8 @@ function valueExpression(node: ts.Node): node is ts.Expression {
       || (ts.isCallExpression(p) || ts.isNewExpression(p)) && !!p.arguments?.some(a => a === node)
       || ts.isArrayLiteralExpression(p) && p.elements.some(a => a === node)
       || ts.isConditionalExpression(p) || ts.isParenthesizedExpression(p)
+      || ts.isArrowFunction(p) && p.body === node
+      || (ts.isForOfStatement(p) || ts.isForInStatement(p) || ts.isSwitchStatement(p)) && p.expression === node
   }
   if (ts.isStringLiteral(node) && (ts.isImportDeclaration(node.parent) || ts.isExportDeclaration(node.parent))) return false
   if (ts.isLiteralExpression(node) && ts.isPropertyAssignment(node.parent) && node.parent.name === node) return false
@@ -123,6 +125,18 @@ export function analyze(file: string, base: string, head: string, diff: string):
         selected = smallest(nodes.filter(n => (ts.isExpressionStatement(n) || ts.isThrowStatement(n)
           || ts.isBreakStatement(n) || ts.isContinueStatement(n) || (ts.isReturnStatement(n) && !n.expression)) && inside(n) && overlaps(n) && covers(n)))
         if (selected) replacements = ['']
+      }
+      if (!selected && statement) {
+        // A keyword or a name changed along with its value, so no expression holds the
+        // whole change (`return a` became `if (b) return a`). Take the statement's own
+        // value: the condition of the first statement the change touches, else the first whole expression.
+        const touching = nodes.filter(n => inside(n) && overlaps(n))
+        selected = touching.filter(ts.isStatement).map(condition).find(n => n && overlaps(n))
+        if (selected) replacements = ['true', 'false']
+        else {
+          selected = touching.find(valueExpression)
+          if (selected) replacements = ['undefined']
+        }
       }
       if (!selected) { obligation.noFault = 'changed code has no supported expression or removable statement'; continue }
       const start = selected.getStart(tree), stop = selected.end

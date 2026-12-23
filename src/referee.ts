@@ -4,13 +4,14 @@ import path from 'node:path'
 import { checkout } from './clerk.ts'
 import { atomic } from './log.ts'
 import { checkPolicy } from './policy.ts'
-import { runTests } from './runner.ts'
-import type { ClerkResult, CodeLine, Context, Evidence, FaultResult, TestRun } from './contracts.ts'
+import { needsMore, runTests } from './runner.ts'
+import type { CaseFailure, ClerkResult, CodeLine, Context, Evidence, FaultResult, TestRun } from './contracts.ts'
 
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 const location = (line: CodeLine) => `${line.side} ${line.file}:${line.line}`
-const valueChanged = (run: TestRun) => run.failures.some(f => f.kind === 'assertion' && f.before !== f.after
-  && !(f.after?.startsWith('throws ') && !f.before?.startsWith('throws ')))
+// A failed assertion saw something else than on base. A value that became an error does not count.
+export const valueChange = (f: CaseFailure) => f.kind === 'assertion' && !(f.after?.startsWith('throws ') && !f.before?.startsWith('throws'))
+const valueChanged = (run: TestRun) => run.failures.some(valueChange)
 export const emptyEvidence = (): Evidence => ({ ok: false, feedback: '', present: [], omitted: [], missing: [], survivors: [], faults: [], noFault: [], baseRuns: [], commands: [] })
 const stop = (e: Evidence, reason: string) => { e.reason = reason; e.feedback = reason; return e }
 const files = (ctx: Context, e: Evidence) => [ctx.target.publicTest, ctx.target.directTest].filter(f => e.present.includes(f === ctx.target.publicTest ? 'public' : 'direct'))
@@ -50,7 +51,7 @@ export async function runBase(ctx: Context, clerk: ClerkResult, e: Evidence): Pr
   for (let i = 1; i <= 2; i++) {
     const base = await run(ctx, clerk, e, `base-${i}`)
     e.baseRuns!.push(base); e.base = base
-    if (!base.ok) return stop(e, `base run ${i} failed: ${base.failures.map(f => `${f.input}: ${f.error}`).join('\n')}`)
+    if (!base.ok) return stop(e, `base run ${i} failed: ${base.failures.map(f => `${f.input}: ${f.error}`).join('\n')}${base.failures.some(needsMore) ? '\nERR_ACCESS_DENIED: the tests run restricted and may not read outside the checkout, write files, or start processes or workers. Reach the changed lines without that.' : ''}`)
     if (i === 2 && JSON.stringify(base.names) !== JSON.stringify(e.baseRuns![0]!.names)) return stop(e, 'base test inventory is unstable between runs')
   }
   covered(clerk, e, 'base', e.base!)
@@ -58,12 +59,14 @@ export async function runBase(ctx: Context, clerk: ClerkResult, e: Evidence): Pr
 }
 export async function runHead(ctx: Context, clerk: ClerkResult, e: Evidence): Promise<Evidence> {
   await setup(ctx, clerk, e, 'head')
-  e.head = await run(ctx, clerk, e, 'head')
+  const head = await run(ctx, clerk, e, 'head')
+  // Base passed, so a test that throws here did not throw there, whatever it compares.
+  e.head = { ...head, failures: head.failures.map(f => f.kind === 'throw' ? { before: 'passed', ...f } : f) }
   if (!e.head.ok) {
-    if (e.head.failures.some(f => ['assertion', 'load', 'hang'].includes(f.kind ?? ''))) {
+    if (e.head.failures.some(f => ['assertion', 'throw', 'load', 'hang'].includes(f.kind ?? ''))) {
       e.ok = true; e.feedback = 'head differs from base'; return e
     }
-    return stop(e, 'head runner failed without an interpretable comparison')
+    return stop(e, `head runner failed without an interpretable comparison: ${e.head.failures.map(f => `${f.input}: ${f.error}`).join('\n')}`)
   }
   if (JSON.stringify(e.head.names) !== JSON.stringify(e.base!.names)) return stop(e, 'head test inventory differs from base')
   covered(clerk, e, 'head', e.head)
@@ -71,7 +74,6 @@ export async function runHead(ctx: Context, clerk: ClerkResult, e: Evidence): Pr
 }
 export async function runFaults(ctx: Context, clerk: ClerkResult, e: Evidence, side: 'base' | 'head'): Promise<Evidence> {
   await setup(ctx, clerk, e, side)
-  e.noFault!.push(...clerk.lines.filter(l => l.side === side && l.noFault))
   for (const fault of clerk.faults.filter(f => f.side === side)) {
     const result = await ctx.activity<FaultResult>(`referee:${e.fingerprint}:fault:${hash(fault)}`, async () => {
       const file = path.join(ctx.referee, fault.file), source = await readFile(file, 'utf8')
@@ -85,7 +87,7 @@ export async function runFaults(ctx: Context, clerk: ClerkResult, e: Evidence, s
           if (valueChanged(result)) return { fault, status: 'noticed', attempts }
           if (result.ok) return { fault: { ...fault, replacement }, status: 'miss', attempts }
         }
-        return { fault, status: 'no value-changing fault possible', attempts }
+        return { fault, status: attempts.every(a => a.run.failures.some(f => f.kind === 'hang')) ? 'left out: only hangs' : 'left out: only throws', attempts }
       } finally { await writeFile(file, source) }
     })
     e.faults!.push(result)
@@ -94,17 +96,19 @@ export async function runFaults(ctx: Context, clerk: ClerkResult, e: Evidence, s
       e.survivors.push(result.fault)
       return stop(e, `fault not noticed: ${location(fault)}: ${JSON.stringify(fault.original)} -> ${JSON.stringify(result.fault.replacement)}`)
     }
-    if (result.status === 'no value-changing fault possible') e.noFault!.push({ file: fault.file, line: fault.line, side, noFault: result.status })
   }
+  // A miss has returned above, so one noticed fault covers its line; those left out do not count.
   for (const line of clerk.lines.filter(l => l.side === side)) {
-    if (!clerk.faults.some(f => f.side === side && f.file === line.file && f.line === line.line)
-      && !e.noFault!.some(l => l.side === side && l.file === line.file && l.line === line.line)) {
-      e.noFault!.push({ ...line, noFault: 'no value-changing fault possible: no fault supplied' })
-    }
+    const planted = e.faults!.filter(({ fault: f }) => f.side === side && f.file === line.file && f.line === line.line)
+    if (planted.some(f => f.status === 'noticed')) continue
+    e.noFault!.push({ ...line, noFault: planted.length ? 'no value-changing fault possible: every planted fault only throws or hangs' : line.noFault ?? 'no value-changing fault possible: no fault supplied' })
   }
   if (side === 'head') {
-    if (e.noFault!.length) return stop(e, e.noFault!.map(l => `${location(l)}: ${l.noFault}`).join('\n'))
-    e.ok = true; e.feedback = 'all listed lines executed and faults noticed on base and head'
+    // Settled either way: better tests cannot make a fault possible, so `ok` keeps
+    // the job from the Pinner while the verdict reads noFault as "cannot tell".
+    e.ok = true
+    if (e.noFault!.length) { stop(e, e.noFault!.map(l => `${location(l)}: ${l.noFault}`).join('\n')) }
+    else e.feedback = 'all listed lines executed and faults noticed on base and head'
   }
   return e
 }

@@ -3,7 +3,7 @@ import type { ClerkResult, Context, Evidence, Verdict } from './contracts.ts'
 
 export function verdict(ctx: Context, clerk: ClerkResult, evidence: Evidence | null, claim?: string): Verdict {
   const decision = clerk.status !== 'ready' ? clerk.status : !evidence?.ok ? 'cannot tell'
-    : evidence.head && !evidence.head.ok ? 'changed' : 'kept'
+    : evidence.head && !evidence.head.ok ? 'changed' : evidence.noFault?.length ? 'cannot tell' : 'kept'
   return { verdict: decision, reason: clerk.reason ?? evidence?.reason, pr: ctx.pr, base: clerk.base, head: clerk.head,
     failures: evidence?.head?.failures ?? [], evidence, noFault: [...clerk.lines.filter(l => l.noFault), ...(evidence?.noFault ?? [])],
     origin: ctx.origin, reproduce: ctx.reproduce ?? `node --test ${[ctx.target.publicTest, ctx.target.directTest].filter(f => evidence?.present.includes(f === ctx.target.publicTest ? 'public' : 'direct')).map(quote).join(' ')}`, claim }
@@ -28,8 +28,9 @@ export function report(_ctx: Context, result: Verdict): string {
   if (!seen.size) lines.push('| — | No differing observations recorded | — | — |')
   lines.push('', '## Reproduce', '', '```sh', result.reproduce, '```', '', '## Executed evidence', '')
   const base = e?.baseRuns?.[0]
+  const whole = e?.head?.failures.filter(f => f.kind === 'hang' || f.kind === 'load').length ?? 0
   const levels = (['public', 'direct'] as const).map(level => `${level}: ${base?.names.filter(n => n.startsWith(level + ':')).length ?? 0} tests`)
-  lines.push(`${levels.join('; ')}. Base: ${e?.baseRuns?.length ?? 0} runs${e?.baseRuns?.length ? (e.baseRuns.every(r => r.ok) ? ', passed' : ', failed') : ''}. Head: ${e?.head ? `${e.head.tests} tests, ${e.head.ok ? 'passed' : 'differed'}` : 'not run'}.`,
+  lines.push(`${levels.join('; ')}. Base: ${e?.baseRuns?.length ?? 0} runs${e?.baseRuns?.length ? (e.baseRuns.every(r => r.ok) ? ', passed' : ', failed') : ''}. Head: ${e?.head ? `${e.head.tests} tests, ${e.head.ok ? 'passed' : 'differed'}${whole ? ` (${whole} of them a whole test file that hung or did not load)` : ''}` : 'not run'}.`,
     `Changed lines: ${e?.lines?.base ?? 0} on base, ${e?.lines?.head ?? 0} on head.${e?.missing.length ? ` Not executed: ${e.missing.map(l => `${l.side} ${l.file}:${l.line}`).join(', ')}.` : base ? ' Every required line reached on each completed passing side.' : ''}`,
     `Omitted levels: ${e?.omitted.join(', ') || 'none'}. A kept verdict covers these inputs, not every input.`, '',
     '## Planted faults', '', '| Line | Original → planted | Result |', '| --- | --- | --- |')

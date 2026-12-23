@@ -13,7 +13,9 @@ If the changed lines cannot be reached one of these ways, leave that file out an
 
 One test per input, named as the call a person would type, comparing outcome(() => call) with the recorded text. outcome() is a small function at the top of the file that returns util.inspect(value) or "throws Name: message"; each failing test becomes one line in a report with the input, the outcome before and the outcome after.
 
-Run them with: node --test ${[ctx.target.publicTest, ctx.target.directTest].map(quote).join(' ')} (omit the path of a file you leave out). They have to pass here. Add only these two files.
+The tests run restricted. They may read only this checkout; they may not read anything else (no home folder, no other process's environment), write files, or start processes or workers. A test that needs more fails with ERR_ACCESS_DENIED. Do not use the network either.
+
+Run them the same way, from the root of this checkout: node --permission --allow-fs-read="$PWD" --test --experimental-test-isolation=none ${[ctx.target.publicTest, ctx.target.directTest].map(quote).join(' ')} (omit the path of a file you leave out). They have to pass here. Add only these two files.
 
 Changed lines the tests have to execute and check: ${JSON.stringify(clerk.lines)}
 

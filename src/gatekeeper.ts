@@ -4,6 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { atomic, count, relativeText } from './log.ts'
 import { checkout, git, install } from './clerk.ts'
+import { runTests } from './runner.ts'
 import { Forge } from './forge.ts'
 import type { Pull } from './forge.ts'
 import { missingProject, Sonar } from './sonar.ts'
@@ -171,16 +172,19 @@ export class Gatekeeper {
     const patterns = (ctx.testPatterns ?? this.tests).map(template => new RegExp('^' + template.split('{number}').map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\d+') + '$'))
     const files = (await this.local('ls-files', '-z')).split('\0').filter(file => patterns.some(p => p.test(file)))
     if (!this.accepted(v).every(file => files.includes(file))) throw new Error('the merged result lacks the tests of this pull request')
-    // One Node process for all files: late in the night there are many of them.
-    const run = await this.recovery.exec([this.recovery.bins.node, '--test', '--test-reporter', fileURLToPath(new URL('./runner.ts', import.meta.url)), '--test-reporter-destination', 'stdout', ...files],
-      ctx.referee, 'target', undefined, ctx.target.timeoutMs * Math.ceil(files.length / 10))
-    const events = run.stdout.split('\n').flatMap(line => { try { return [JSON.parse(line)] } catch { return [] } })
-      .filter(e => ['test:pass', 'test:fail'].includes(e.type) && e.data.details?.type !== 'suite' && e.data.details?.error?.failureType !== 'subtestsFailed')
-    const failed = events.filter(e => e.type === 'test:fail').map(e => ({ input: String(e.data.name), file: path.relative(ctx.referee, e.data.file ?? e.data.name), error: oneLine(String(e.data.details?.error?.cause?.message ?? e.data.details?.error?.message ?? 'failed')) }))
-    const ok = run.exitCode === 0 && !run.timedOut && !failed.length && events.length > 0
-    atomic(path.join(ctx.artifacts, 'merge-check.json'), JSON.parse(relativeText(JSON.stringify({ target: tip, commit: g.commit, ok, tests: events.length, files, failures: failed.slice(0, 20) }), ctx)))
-    if (!ok) return this.stop(g, `the merge with ${branch} at ${short(tip)} fails ${failed.length || 'the'} of ${count(events.length, 'test')}: ${failed.slice(0, 3).map(f => `${f.input} (${f.file}): ${f.error}`).join('; ') || (run.timedOut ? 'ran out of time' : 'the test run did not finish')}`)
-    this.event('merge-check', `${g.commit}:${tip}`, `merged with ${branch} at ${short(tip)}: ${count(events.length, 'test')} in ${count(files.length, 'file')} passed`, { commit: g.commit, gate: 'OK' })
+    // Pull-request code: the same restricted runs as the Referee's, one per file.
+    let tests = 0
+    const failed: { input: string; file: string; error: string }[] = []
+    for (const file of files) {
+      const run = await runTests(ctx, ctx.referee, [file], { coverage: false })
+      tests += run.tests
+      failed.push(...run.failures.map(f => ({ input: f.input, file, error: oneLine(f.after ? `${f.before ?? 'passed'} became ${f.after}` : f.error) })))
+      if (!run.ok && !run.failures.length) failed.push({ input: file, file, error: 'the test run did not finish' })
+    }
+    const ok = !failed.length && tests > 0
+    atomic(path.join(ctx.artifacts, 'merge-check.json'), JSON.parse(relativeText(JSON.stringify({ target: tip, commit: g.commit, ok, tests, files, failures: failed.slice(0, 20) }), ctx)))
+    if (!ok) return this.stop(g, `the merge with ${branch} at ${short(tip)} fails ${failed.length} of ${count(tests, 'test')}: ${failed.slice(0, 3).map(f => `${f.input} (${f.file}): ${f.error}`).join('; ') || 'no test ran'}`)
+    this.event('merge-check', `${g.commit}:${tip}`, `merged with ${branch} at ${short(tip)}: ${count(tests, 'test')} in ${count(files.length, 'file')} passed`, { commit: g.commit, gate: 'OK' })
   }
 
   async merge(v: Verdict, g: GateState) {

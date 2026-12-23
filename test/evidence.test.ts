@@ -1,12 +1,12 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises'
+import { mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { clerk, checkout } from '../src/clerk.ts'
-import { referee } from '../src/referee.ts'
+import { checkTests, referee, runBase, runHead } from '../src/referee.ts'
 import { verdict, report } from '../src/verdict.ts'
 import { runTests } from '../src/runner.ts'
 import type { Context } from '../src/contracts.ts'
@@ -129,6 +129,7 @@ test('throw-only faults try alternatives; exhausting them counts against kept', 
   const exhausted = await referee(ctx, scope)
   assert.equal(verdict(ctx, scope, exhausted).verdict, 'cannot tell')
   assert.match(exhausted.feedback, /no value-changing fault possible/)
+  assert.equal(exhausted.ok, true, 'settled: the workflow sends only unsettled evidence back to the Pinner')
 })
 
 test('recorded error becoming a value is a noticed fault', async t => {
@@ -168,14 +169,15 @@ test('an unreached addition-only line cannot yield kept', async t => {
   assert.match(e.feedback, /did not execute: head module.js:3/)
 })
 
-test('head file load failure caused by an internal path is not labelled public', async t => {
+test('a public test file that cannot load is a public failure even when Node names a file behind the entry', async t => {
   const { ctx, scope, add } = await fixture(t, original, "import './missing.js'\n" + original)
   await add('public')
   const e = await referee(ctx, scope), v = verdict(ctx, scope, e)
   assert.equal(v.verdict, 'changed', e.feedback)
-  assert.equal(v.failures[0]?.kind, 'load'); assert.equal(v.failures[0]?.level, 'direct')
+  assert.equal(v.failures[0]?.kind, 'load'); assert.equal(v.failures[0]?.level, 'public')
   assert.match(v.failures[0]?.import ?? '', /missing.js/)
-  assert.match(report(ctx, v), /internal path/)
+  assert.match(report(ctx, v), /public entry/)
+  assert.equal(e.head?.tests, 1, 'a file that fails as a whole counts as one test')
 })
 
 test('head file load failure caused by the public entry is labelled public', async t => {
@@ -189,14 +191,96 @@ test('head file load failure caused by the public entry is labelled public', asy
   assert.match(v.failures[0]?.import ?? '', /index.js/)
 })
 
-test('a head hang is changed, labelled non-public, and bounded', async t => {
+test('hangs keep the level of their own test file, count as tests, and are bounded', async t => {
   const { ctx, scope, add } = await fixture(t, original, original.replace('return x + 1', 'while (true) {}'))
-  ctx.target.timeoutMs = 5000 // enough for a normal run on a busy machine
-  await add('public')
-  const start = Date.now(), e = await referee(ctx, scope), v = verdict(ctx, scope, e)
+  await add('public'); await add('direct')
+  const base = await runBase(ctx, scope, await checkTests(ctx, scope))
+  assert.ok(base.base?.ok, base.feedback)
+  ctx.target.timeoutMs = 1000
+  const start = Date.now(), e = await runHead(ctx, scope, base), v = verdict(ctx, scope, e)
   assert.equal(v.verdict, 'changed', e.feedback)
-  assert.equal(v.failures[0]?.kind, 'hang'); assert.equal(v.failures[0]?.level, 'direct')
-  assert.ok(Date.now() - start < 25000)
+  assert.deepEqual(v.failures.map(f => [f.level, f.kind]), [['public', 'hang'], ['direct', 'hang']])
+  assert.equal(e.head?.tests, 2)
+  assert.match(report(ctx, v), /Head: 2 tests, differed \(2 of them a whole test file/)
+  assert.ok(Date.now() - start < 20000)
+})
+
+test('a public test file that cannot load for a package of its own is not a public failure', async t => {
+  const { ctx, scope } = await fixture(t, original, original.replace('+ 1', '+ 2'))
+  await checkout(ctx, scope.head, ctx.referee)
+  await writeFile(path.join(ctx.referee, ctx.target.publicTest), "import 'not-installed'\n" + tests('./index.js'))
+  const run = await runTests(ctx, ctx.referee, [ctx.target.publicTest])
+  assert.deepEqual(run.failures.map(f => [f.level, f.kind, f.import]), [['direct', 'load', 'not-installed']])
+  assert.equal(run.tests, 1)
+})
+
+test('a file cut off once by the time limit but not at twice the limit does not hang', async t => {
+  const { ctx, scope } = await fixture(t, original, 'await new Promise(resolve => setTimeout(resolve, 5000))\n' + original)
+  ctx.target.timeoutMs = 4000
+  await checkout(ctx, scope.head, ctx.referee)
+  await writeFile(path.join(ctx.referee, ctx.target.publicTest), tests('./index.js'))
+  const run = await runTests(ctx, ctx.referee, [ctx.target.publicTest])
+  assert.equal(run.ok, true, run.output)
+  assert.equal(run.command?.split('\n').length, 2); assert.equal(run.tests, 1)
+})
+
+test('a directly written test that throws only on head is changed, with the error as its result', async t => {
+  const base = "export function f(zone) {\n return zone === 'home' ? 900 : 500\n}\n"
+  const { ctx, scope, add } = await fixture(t, base, base.replace("zone === 'home'", 'zone.isHome()'))
+  await add('public', tests('./index.js', []) + "test(\"f('home')\", () => assert.equal(f('home'), 900))\ntest(\"f('away')\", () => assert.equal(f('away'), 500))\n")
+  const e = await referee(ctx, scope), v = verdict(ctx, scope, e)
+  assert.equal(v.verdict, 'changed', e.feedback)
+  assert.deepEqual(v.failures.map(f => [f.input, f.before, f.after]), [
+    ["f('home')", 'passed', 'throws TypeError: zone.isHome is not a function'], ["f('away')", 'passed', 'throws TypeError: zone.isHome is not a function']])
+})
+
+test('a condition is covered by its value-changing fault; the one that only throws is left out and listed', async t => {
+  const base = "const ZONES = new Set(['home'])\nexport function f(zone) {\n if (!ZONES.has(zone)) throw new RangeError('unknown zone')\n return zone.length\n}\n"
+  const { ctx, scope, add } = await fixture(t, base, base.replace('!ZONES.has(zone)', 'ZONES.has(zone) === false'))
+  await add('public', tests('./index.js', [["f('home')", '4'], ["f('moon')", 'throws RangeError: unknown zone']]))
+  const e = await referee(ctx, scope), v = verdict(ctx, scope, e)
+  assert.equal(v.verdict, 'kept', e.feedback)
+  assert.deepEqual(e.faults?.map(f => [f.fault.side, f.fault.replacement, f.status]), [
+    ['base', 'true', 'left out: only throws'], ['base', 'false', 'noticed'], ['head', 'true', 'left out: only throws'], ['head', 'false', 'noticed']])
+  assert.match(report(ctx, v), /true \| left out: only throws \|/)
+})
+
+test('pull-request code runs restricted: refused on base goes back with the reason, on head it is a difference', async t => {
+  const outside = await mkdtemp(path.join(tmpdir(), 'countersign-secret-'))
+  t.after(() => rm(outside, { recursive: true, force: true }))
+  const token = JSON.stringify(path.join(outside, 'token'))
+  await writeFile(path.join(outside, 'token'), 'secret')
+  const attempts: Record<string, string> = {
+    "the parent's environment": "readFileSync('/proc/' + process.ppid + '/environ')", 'a folder outside': `readdirSync(${JSON.stringify(outside)})`,
+    'writing in the checkout': "writeFileSync('written', '')", 'a process': "execFileSync(process.execPath, ['-v'])", 'a worker': "new Worker('1', { eval: true })", 'the inspector': 'new Session().connect()' }
+  const imports = "import { readFileSync, readdirSync, writeFileSync } from 'node:fs'\nimport { execFileSync } from 'node:child_process'\nimport { Worker } from 'node:worker_threads'\nimport { Session } from 'node:inspector'\n"
+  const { ctx, scope, add } = await fixture(t, original, imports + original.replace('return x + 1', `readFileSync(${token}); return x + 1`))
+  await checkout(ctx, scope.base, ctx.referee)
+  await writeFile(path.join(ctx.referee, ctx.target.directTest), "import { test } from 'node:test'\n" + imports + Object.entries(attempts).map(([name, code]) => `test(${JSON.stringify(name)}, () => { ${code} })`).join('\n'))
+  for (const coverage of [true, false]) {
+    const run = await runTests(ctx, ctx.referee, [ctx.target.directTest], { coverage })
+    assert.deepEqual(run.failures.map(f => f.input), Object.keys(attempts))
+    for (const f of run.failures) assert.match(f.after ?? '', /ERR_ACCESS_DENIED/, f.input)
+  }
+  await add('public')
+  let e = await referee(ctx, scope), v = verdict(ctx, scope, e)
+  assert.equal(v.verdict, 'changed', e.feedback)
+  assert.match(v.failures[0]?.after ?? '', /^throws Error: Access to this API has been restricted.*ERR_ACCESS_DENIED/)
+  await add('direct', `import { readFileSync } from 'node:fs'\n${tests('./module.js')}test('token', () => { readFileSync(${token}) })\n`)
+  e = await referee(ctx, scope)
+  assert.match(e.feedback, /^base run 1 failed: token: ERR_ACCESS_DENIED/)
+  assert.match(e.feedback, /tests run restricted/)
+})
+
+test('a symbolic link out of the checkout is refused, since the restriction would follow it', async t => {
+  const { ctx, scope } = await fixture(t, original, original.replace('+ 1', '+ 2'))
+  await checkout(ctx, scope.base, ctx.referee)
+  await writeFile(path.join(ctx.referee, ctx.target.publicTest), tests('./index.js'))
+  await symlink('module.js', path.join(ctx.referee, 'inside'))
+  assert.equal((await runTests(ctx, ctx.referee, [ctx.target.publicTest])).ok, true)
+  await symlink(tmpdir(), path.join(ctx.referee, 'outside'))
+  const run = await runTests(ctx, ctx.referee, [ctx.target.publicTest])
+  assert.equal(run.ok, false); assert.match(run.failures[0]?.error ?? '', /symbolic link leads out of the checkout.*outside/)
 })
 
 test('extra files and source edits are rejected before execution', async t => {
@@ -293,22 +377,25 @@ test('fault activity replay skips completed faults after an interruption', async
   assert.equal(await readFile(path.join(ctx.referee, 'module.js'), 'utf8'), base.replace('x > 0', 'x >= 1'))
 })
 
-test('a timed out run also ends its spawned child process', async t => {
+test('a timed out run ends its process', async t => {
   const { ctx, scope } = await fixture(t, original, original.replace('+ 1', '+ 2'))
   await checkout(ctx, scope.base, ctx.referee)
-  ctx.target.timeoutMs = 5000 // enough for a normal run on a busy machine
-  const text = `import { spawn } from 'node:child_process'\nimport { writeFileSync } from 'node:fs'\nconst child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'])\nwriteFileSync('child.pid', String(child.pid))\nwhile (true) {}\n`
+  ctx.target.timeoutMs = 1000
+  const text = `process.stdout.write('pid=' + process.pid + '\\n')\nwhile (true) {}\n`
   await writeFile(path.join(ctx.referee, ctx.target.directTest), text)
   const run = await runTests(ctx, ctx.referee, [ctx.target.directTest])
   assert.equal(run.ok, false); assert.equal(run.failures[0]?.kind, 'hang')
-  const pid = (await readFile(path.join(ctx.referee, 'child.pid'), 'utf8')).trim()
-  const stat = await readFile(`/proc/${pid}/stat`, 'utf8').catch(() => '')
-  assert.ok(!stat || /\) Z /.test(stat), `child is still running: ${stat}`)
+  const pids = [...run.output.matchAll(/pid=(\d+)/g)].map(m => m[1])
+  assert.ok(pids.length, 'no process got as far as the test file')
+  for (const pid of pids) {
+    const stat = await readFile(`/proc/${pid}/stat`, 'utf8').catch(() => '')
+    assert.ok(!stat || /\) Z /.test(stat), `still running: ${stat}`)
+  }
 })
 
 test('a base test inventory change is rejected before faults', async t => {
   const { ctx, scope, add } = await fixture(t, original, original.replace('+ 1', '+ 2'))
-  await add('direct', `import { test } from 'node:test'\nimport { f } from './module.js'\nimport { existsSync, writeFileSync } from 'node:fs'\nconst name = existsSync('ran') ? 'second' : 'first'\nwriteFileSync('ran', '')\ntest(name, () => f(1))\n`)
+  await add('direct', `import { test } from 'node:test'\nimport { f } from './module.js'\nconst name = 'process ' + process.pid\ntest(name, () => f(1))\n`)
   const e = await referee(ctx, scope)
   assert.match(e.feedback, /inventory is unstable/)
   assert.equal(e.faults?.length, 0)
@@ -343,7 +430,10 @@ test('a similarly named bare package is not the configured public source entry',
 
 test('a second base-run assertion failure is not compared with head', async t => {
   const { ctx, scope, add } = await fixture(t, original, original.replace('+ 1', '+ 2'))
-  await add('direct', `import { existsSync, writeFileSync } from 'node:fs'\n` + tests('./module.js', [['f(x)', '2']]).replace('const outcome', "const x = existsSync('ran') ? 2 : 1; writeFileSync('ran', ''); const outcome"))
+  await add('direct', `import { existsSync } from 'node:fs'\n` + tests('./module.js', [['f(x)', '2']]).replace('const outcome', "const x = existsSync('ran') ? 2 : 1; const outcome"))
+  // Tests may not write, so the change between the two runs comes from outside.
+  const activity = ctx.activity
+  ctx.activity = async (key, fn) => { const run = await activity(key, fn); if (key.endsWith(':base-1')) await writeFile(path.join(ctx.referee, 'ran'), ''); return run }
   const e = await referee(ctx, scope)
   assert.match(e.feedback, /base run 2 failed/)
   assert.equal(e.baseRuns?.length, 2); assert.equal(e.head, undefined)

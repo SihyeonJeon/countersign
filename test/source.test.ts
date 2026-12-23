@@ -54,6 +54,13 @@ test('value identifiers and property accesses are faults without escaping their 
   assert.ok(found.faults.every(f => !f.original.includes('factory')))
 })
 
+test('a statement rewritten as another kind still has a value to change', () => {
+  const base = 'return fee + (express ? 500 : 0)', head = 'if (express) return fee + 500'
+  const planted = (from: string, to: string) => analyze('a.js', from, to, diff(from, to)).faults.map(f => [f.side, f.original, f.replacement])
+  assert.deepEqual(planted(' ' + base, ' ' + head), [['base', 'fee + (express ? 500 : 0)', 'undefined'], ['head', 'express', 'true'], ['head', 'express', 'false']])
+  assert.deepEqual(planted(' const total = fee + 1', ' sum.total = tax * 2'), [['base', 'fee + 1', 'undefined'], ['head', 'sum.total = tax * 2', 'undefined']])
+})
+
 test('standalone additions and removals are inventoried on the side where they exist', () => {
   const addition = 'diff --git a/a.js b/a.js\n--- a/a.js\n+++ b/a.js\n@@ -0,0 +1 @@\n+x = Math.abs(x)\n'
   const added = analyze('a.js', '', 'x = Math.abs(x)\n', addition)

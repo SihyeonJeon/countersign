@@ -11,7 +11,8 @@ import { forgePrefix } from './outside.ts'
 import { family, pause, processes, sameProcess, seal, signal } from './processes.ts'
 import type { ProcessIdentity } from './processes.ts'
 import type { Binaries } from './binaries.ts'
-import type { CommandKind, CommandResult, Context } from './contracts.ts'
+import { temporaryFolder } from './runner.ts'
+import type { Command, CommandKind, CommandResult, Context } from './contracts.ts'
 
 export interface Launch { inheritEnv?: boolean; repository?: string; argv: string[]; cwd: string; env: Record<string, string>; ps: string; token: string; processes: ProcessIdentity[]; kind?: CommandKind; startedAt?: number; peakRssKb?: number; ended?: boolean }
 interface Owner { token: string; process: ProcessIdentity; pr: string; run: string; step?: string; attempt?: number }
@@ -129,12 +130,14 @@ export class Recovery {
     this.controller.signal.throwIfAborted()
     const program = this.bins[argv[0] as keyof Binaries] ?? argv[0]!
     if (!path.isAbsolute(program)) throw new Error(`command is not resolved: ${program}`)
+    timeoutMs *= (argv as Command).timeoutFactor ?? 1
     argv = [program, ...argv.slice(1)]
     if (kind === 'git') return this.short(argv, cwd, stdin, timeoutMs)
     // Left over after a crash, a read does no harm; only writes need the guard.
     if (kind === 'look') return this.short([...forgePrefix(repository ?? ''), ...argv], cwd, stdin, timeoutMs, process.env)
     const homeRoot = path.join(this.state, 'homes'); await mkdir(homeRoot, { recursive: true })
     const home = await mkdtemp(path.join(homeRoot, 'command-'))
+    if (kind === 'target') argv = argv.map(arg => arg.replaceAll(temporaryFolder, home))
     const env: Record<string, string> = kind === 'forge' ? { ...process.env } as Record<string, string> : kind === 'tirion'
       ? { HOME: process.env.HOME ?? homedir(), PATH: process.env.PATH ?? '/usr/bin:/bin', ...(process.env.TIRION_HOME ? { TIRION_HOME: process.env.TIRION_HOME } : {}) }
       : { HOME: home, TMPDIR: home, PATH: [...new Set([path.dirname(this.bins.node), path.dirname(this.bins.npm), '/usr/bin', '/bin'])].join(path.delimiter), LANG: 'C.UTF-8', TZ: 'UTC' }

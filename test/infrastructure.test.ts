@@ -1,11 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { logger, oneLine } from '../src/log.ts'
 import { parseProcess } from '../src/processes.ts'
-import { rejectedModule } from '../src/runner.ts'
+import { rejectedModule, temporaryFolder } from '../src/runner.ts'
+import { Recovery } from '../src/recovery.ts'
+import type { Command } from '../src/contracts.ts'
 import { saveArtifact, loadArtifact } from '../src/artifacts.ts'
 import { forgePrefix, githubText, tirionUnavailable } from '../src/outside.ts'
 import { scan } from '../src/journal.ts'
@@ -132,6 +134,20 @@ test('a rejected module is named only when its own line says so', () => {
   const modules = "module 'x' ".repeat(Math.ceil(hostile / 11))
   assert.equal(quickly(() => rejectedModule(modules)), undefined)
   assert.equal(quickly(() => rejectedModule(`${modules}\nmodule 'y' not found`)), 'y')
+})
+
+test('a target command gets its own temporary folder and can ask for a longer limit', async t => {
+  const state = await mkdtemp(path.join(tmpdir(), 'countersign-recovery-'))
+  t.after(() => rm(state, { recursive: true, force: true }))
+  await mkdir(path.join(state, 'processes'))
+  const recovery = new Recovery(state, { node: process.execPath, npm: process.execPath, git: '/usr/bin/git', ps: '/usr/bin/ps', tirion: process.execPath }, 'test/repo#1', 'run')
+  try {
+    const argv: Command = [process.execPath, '-e', 'setTimeout(() => console.log(process.argv[1] === process.env.TMPDIR), 3000)', temporaryFolder]
+    assert.equal((await recovery.exec(argv, state, 'target', undefined, 2000)).timedOut, true)
+    argv.timeoutFactor = 10
+    const longer = await recovery.exec(argv, state, 'target', undefined, 2000)
+    assert.equal(longer.timedOut, false); assert.equal(longer.stdout.trim(), 'true')
+  } finally { await recovery.close() }
 })
 
 test('large run details are stored once, round trip, and never enter checkpoint values', async t => {
