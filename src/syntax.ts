@@ -7,7 +7,7 @@ import type { CodeLine, Fault } from './contracts.ts'
 async function parse(request: unknown): Promise<any> {
   return new Promise((resolve, reject) => {
     const child = execFile(process.execPath, [fileURLToPath(new URL('./syntax-worker.ts', import.meta.url))], {
-      timeout: 30000, maxBuffer: 32 * 1024 * 1024, env: { PATH: '/usr/bin:/bin' }
+      timeout: 30000, maxBuffer: 32 * 1024 * 1024, env: { PATH: '/usr/bin:/bin', ...(process.env.NODE_COMPILE_CACHE ? { NODE_COMPILE_CACHE: process.env.NODE_COMPILE_CACHE } : {}) }
     }, (error, stdout) => {
       if (error) reject(error)
       else { try { resolve(JSON.parse(stdout)) } catch (error) { reject(error) } }

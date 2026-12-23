@@ -1,12 +1,15 @@
 {
-  "repository": "https://github.com/Atharva2026/mathjs.git",
+  "repository": "https://github.com/SihyeonJeon/mathjs.git",
   "branch": "develop",
   "install": ["npm", "install", "--omit=dev", "--ignore-scripts"],
   "publicEntry": "src/defaultInstance.js",
-  "publicTest": "test/countersign-public.test.mjs",
-  "directTest": "test/countersign-direct.test.mjs",
+  "publicTest": "test/countersign/pr-{number}-public.test.mjs",
+  "directTest": "test/countersign/pr-{number}-direct.test.mjs",
   "excluded": ["node_modules/", "lib/", "dist/", "test/", "examples/", "docs/"],
   "maxLines": 300,
   "maxFiles": 10,
-  "timeoutMs": 120000
+  "timeoutMs": 120000,
+  "pullRequests": { "repository": "SihyeonJeon/mathjs", "command": ["gh"], "git": ["git"] },
+  "commitAs": { "name": "SihyeonJeon", "email": "120177111+SihyeonJeon@users.noreply.github.com" },
+  "gate": { "url": "https://sonarcloud.io", "project": "SihyeonJeon_mathjs", "pollSeconds": 15, "waitMinutes": 4 }
 }

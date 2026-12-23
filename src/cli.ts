@@ -2,12 +2,23 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { review } from './state.ts'
 import { reproduce } from './reproduce.ts'
+import { shift } from './shift.ts'
 
 export async function main(argv = process.argv.slice(2)) {
   const command = argv.shift()
   if (command === 'reproduce') {
     if (argv.length !== 1) throw new Error('usage: node src/cli.ts reproduce runs/<run>/<pr>')
     console.log(await reproduce(argv[0]!)); return
+  }
+  if (command === 'shift') {
+    const options: Record<string, string> = {}
+    while (argv.length) {
+      const key = argv.shift()!, value = argv.shift()
+      if (!['--shift', '--run', '--state'].includes(key) || !value || value.startsWith('--') || key in options) throw new Error('usage: node src/cli.ts shift --shift NAME-or-path --run NAME [--state DIR]')
+      options[key] = value
+    }
+    if (!options['--shift'] || !options['--run']) throw new Error('shift needs --shift and --run')
+    await shift({ root: process.cwd(), state: options['--state'] ?? '.countersign', shift: options['--shift'], run: options['--run'] }); return
   }
   if (command !== 'review') throw new Error('usage: node src/cli.ts review --target TARGET [--state DIR] [--run NAME] owner/repository#number')
   let target = '', state = '.countersign', run = new Date().toISOString().slice(0, 10)

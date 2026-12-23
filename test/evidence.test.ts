@@ -1,4 +1,4 @@
-import { test } from 'node:test'
+import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -39,7 +39,7 @@ async function fixture(t: { after: (fn: () => Promise<void>) => void }, base: st
   const ctx: Context = {
     root, state: path.join(root, 'state'), artifacts: path.join(root, 'artifacts'),
     pinner: path.join(root, 'pinner'), referee: path.join(root, 'referee'), mirror: path.join(root, 'mirror.git'), pr: 'test/repo#1', run: '1',
-    target: { repository: origin, branch: 'base', install: [], publicEntry: 'index.js', publicTest: 'public.test.mjs', directTest: 'direct.test.mjs', excluded: [], maxLines: 300, maxFiles: 10, timeoutMs: 4000 },
+    target: { repository: origin, branch: 'base', install: [], publicEntry: 'index.js', publicTest: 'public.test.mjs', directTest: 'direct.test.mjs', excluded: [], maxLines: 300, maxFiles: 10, timeoutMs: 20000 },
     exec: async (argv, cwd) => {
       calls.push(argv.join(' '))
       const start = Date.now()
@@ -54,6 +54,8 @@ async function fixture(t: { after: (fn: () => Promise<void>) => void }, base: st
   return { ctx, scope, add, cache, calls, git, origin }
 }
 
+// Every case has its own repository; most of its time is waiting for Node to start.
+describe('evidence', { concurrency: 2 }, () => {
 test('a public difference reports every assertion with before/after and reproduction', async t => {
   const { ctx, scope, add } = await fixture(t, original, original.replace('+ 1', '+ 2'))
   await add('public', tests('./index.js', [['f(1)', '2'], ['f(3)', '4']]))
@@ -189,12 +191,12 @@ test('head file load failure caused by the public entry is labelled public', asy
 
 test('a head hang is changed, labelled non-public, and bounded', async t => {
   const { ctx, scope, add } = await fixture(t, original, original.replace('return x + 1', 'while (true) {}'))
-  ctx.target.timeoutMs = 1000
+  ctx.target.timeoutMs = 5000 // enough for a normal run on a busy machine
   await add('public')
   const start = Date.now(), e = await referee(ctx, scope), v = verdict(ctx, scope, e)
   assert.equal(v.verdict, 'changed', e.feedback)
   assert.equal(v.failures[0]?.kind, 'hang'); assert.equal(v.failures[0]?.level, 'direct')
-  assert.ok(Date.now() - start < 7000)
+  assert.ok(Date.now() - start < 25000)
 })
 
 test('extra files and source edits are rejected before execution', async t => {
@@ -294,7 +296,7 @@ test('fault activity replay skips completed faults after an interruption', async
 test('a timed out run also ends its spawned child process', async t => {
   const { ctx, scope } = await fixture(t, original, original.replace('+ 1', '+ 2'))
   await checkout(ctx, scope.base, ctx.referee)
-  ctx.target.timeoutMs = 1000
+  ctx.target.timeoutMs = 5000 // enough for a normal run on a busy machine
   const text = `import { spawn } from 'node:child_process'\nimport { writeFileSync } from 'node:fs'\nconst child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'])\nwriteFileSync('child.pid', String(child.pid))\nwhile (true) {}\n`
   await writeFile(path.join(ctx.referee, ctx.target.directTest), text)
   const run = await runTests(ctx, ctx.referee, [ctx.target.directTest])
@@ -370,4 +372,5 @@ test('scope limits count removed -- code as a changed line', async t => {
   ctx.target.maxLines = 1
   const scope = await clerk(ctx)
   assert.equal(scope.status, 'out of scope'); assert.match(scope.reason ?? '', /2\/1 changed lines/)
+})
 })

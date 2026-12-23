@@ -7,6 +7,52 @@ import { logger, oneLine } from '../src/log.ts'
 import { parseProcess } from '../src/processes.ts'
 import { rejectedModule } from '../src/runner.ts'
 import { saveArtifact, loadArtifact } from '../src/artifacts.ts'
+import { forgePrefix, githubText, tirionUnavailable } from '../src/outside.ts'
+import { scan } from '../src/journal.ts'
+import { retryDelay } from '../src/shift.ts'
+import { failureOutput } from '../src/publication.ts'
+
+test('texts for GitHub notify nobody, mark no other pull request and name no local path', () => {
+  for (const [text, expected] of [
+    ['thanks @someone, see owner/repo#12 and #13', 'thanks someone, see [number removed] and [number removed]'],
+    ['#@12 and o/r@#7 and GH-8', '[number removed] and [number removed] and [number removed]'],
+    ['https://github.com/o/r/pull/4#issuecomment-1, github.com/o/r/issues/5', '[link removed], [link removed]'],
+    ['[x](https://github.com/o/r/pull/4)', '[x]([link removed])'],
+    ['throws at /home/me/crew/x.js:3 and /srv/crew/state/y', 'throws at [local path] and [local path]/state/y'],
+    ['file:///tmp/a.js', '[local path]'],
+    ["a('#ff') / b, 10 # 2, src/usr/x.js, runs/night/o-r-1", "a('#ff') / b, 10 # 2, src/usr/x.js, runs/night/o-r-1"]
+  ]) assert.equal(githubText(text!, ['/srv/crew']), expected)
+})
+
+test('only a failed call that could not run is a wait, not an attempt', () => {
+  const failed = (error: string, code = 1, timedOut = false) => tirionUnavailable({ code, timedOut, error })
+  for (const error of ['You have hit your usage limit', 'Please sign in again', 'not logged in', 'connect ECONNREFUSED', '429 Too Many Requests', 'network is unreachable']) assert.ok(failed(error), error)
+  assert.ok(failed('', 75))
+  assert.ok(!failed('the step limit was reached')); assert.ok(!failed('usage limit', 143)); assert.ok(!failed('network', 1, true))
+  assert.ok(!tirionUnavailable({ code: 0, success: true, error: 'the network login' }))
+  assert.deepEqual([0, 1, 2, 3, 4, 9].map(n => retryDelay(n) / 60000), [1, 2, 5, 10, 20, 20])
+})
+
+test('the credential prefix is words, with the repository of the call', () => {
+  assert.deepEqual(forgePrefix('o/r', `with-token --repo {repository} 'a b' c\\ d`), ['with-token', '--repo', 'o/r', 'a b', 'c d'])
+  assert.deepEqual(forgePrefix('o/r', ''), []); assert.throws(() => forgePrefix('o/r', "'open"), /unfinished/)
+})
+
+test('the scan names the file and the kind of thing', async t => {
+  const root = await mkdtemp(path.join(tmpdir(), 'countersign-scan-')), machine = { home: '/home/worker', user: 'worker', host: 'box-7' }
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const check = async (text: string) => { await writeFile(path.join(root, 'log.txt'), text); return (await scan(root, machine))?.kind }
+  assert.equal(await check('homeworkers in a sandbox-77 used sk-short and https://example.com/a:b'), undefined)
+  for (const [text, kind] of [['ghs_' + 'x1'.repeat(18), 'a GitHub token'], ['-----BEGIN OPENSSH PRIVATE ' + 'KEY-----', 'a private key'], ['Authorization: Bearer abcdefghijklmnop', 'an authorization header'], ['https://me:secret@host/x', 'a password in a URL'],
+    ['in /home/worker/x', "this machine's home folder"], ['user worker ran', "this machine's user name"], ['on BOX-7.', "this machine's host name"]]) assert.equal(await check(text!), kind)
+})
+
+test('a failed run is published as readable text without Node frames, and cut', () => {
+  const event = (type: string, data: object) => JSON.stringify({ type, data }) + '\n'
+  const text = failureOutput(event('test:pass', { name: 'fine' }) + event('test:fail', { name: 'f(1)', details: { error: { message: 'x', stack: 'Error: 2 !== 3\n    at file:///repo/f.js:1:2\n    at node:internal/test:3' } } }) + 'plain\n')
+  assert.equal(text, '✖ f(1)\n  Error: 2 !== 3\n      at file:///repo/f.js:1:2\nplain\n')
+  assert.ok(failureOutput(event('test:stderr', { message: 'y'.repeat(99999) })).length < 13000)
+})
 
 test('crew.log is aligned prose with UTC day headers, while events retain their fields', async t => {
   const root = await mkdtemp(path.join(tmpdir(), 'countersign-log-'))

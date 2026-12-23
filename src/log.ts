@@ -9,11 +9,17 @@ export function atomic(file: string, value: unknown, raw = false) {
   mkdirSync(path.dirname(file), { recursive: true })
   const temp = `${file}.${process.pid}.tmp`
   const fd = openSync(temp, 'w', 0o600)
-  try { writeFileSync(fd, raw ? String(value) : JSON.stringify(value, null, 2) + '\n'); fsyncSync(fd) } finally { closeSync(fd) }
+  try { writeFileSync(fd, raw ? (Buffer.isBuffer(value) ? value : String(value)) : JSON.stringify(value, null, 2) + '\n'); fsyncSync(fd) } finally { closeSync(fd) }
   renameSync(temp, file)
   const dir = openSync(path.dirname(file), 'r')
   try { fsyncSync(dir) } finally { closeSync(dir) }
 }
+// What a step is called where people read it.
+export const stepName = (step: string) => ({ clerk: 'the Clerk', claim: 'the claim', pinner: 'the Pinner', tests: 'the check of the test files', base: 'the base runs', 'base-faults': 'the faults on base',
+  head: 'the tests on head', 'head-faults': 'the faults on head', verdict: 'the verdict', publish: 'the push', gate: 'SonarQube', 'sonar-repair': 'the repair for SonarQube', 'merge-check': 'the test of the merged result',
+  merge: 'the merge', comment: 'the comment', label: 'the label', outcome: 'the outcome' }[step] ?? step)
+export const count = (n: number, thing: string) => `${n} ${thing}${n === 1 ? '' : 's'}`
+const days = new Map<string, string>() // several loggers may write one file
 export function relativeText(text: string, ctx: Pick<Context, 'root' | 'state' | 'artifacts'> & { target?: Target }): string {
   const programs = Object.values(ctx.target?.binaries ?? {}).filter((p): p is string => !!p).map(p => [p, path.basename(p)])
   const code = fileURLToPath(new URL('../', import.meta.url))
@@ -28,8 +34,7 @@ export function logger(ctx: Pick<Context, 'root' | 'state' | 'artifacts' | 'run'
   const dir = path.dirname(ctx.artifacts)
   mkdirSync(dir, { recursive: true })
   const state = { step: 'crew', attempt: 0 }
-  let day = ''
-  try { day = [...readFileSync(path.join(dir, 'crew.log'), 'utf8').matchAll(/^\d{4}-\d{2}-\d{2}$/gm)].at(-1)?.[0] ?? '' } catch {}
+  if (!days.has(dir)) try { days.set(dir, [...readFileSync(path.join(dir, 'crew.log'), 'utf8').matchAll(/^\d{4}-\d{2}-\d{2}$/gm)].at(-1)?.[0] ?? '') } catch {}
   const event: Context['event'] = (role, message, next, extra = {}) => {
     const { event = 'done', step = state.step, attempt = state.attempt, human, humanNext, ...data } = extra
     if (!['start', 'done', 'skipped', 'retry', 'crash', 'resume', 'verdict'].includes(String(event))) throw new Error(`invalid event word: ${event}`)
@@ -40,11 +45,11 @@ export function logger(ctx: Pick<Context, 'root' | 'state' | 'artifacts' | 'run'
     let line = ''
     if (visible) {
       const date = safe.time.slice(0, 10)
-      if (date !== day) { line += date + '\n'; day = date }
+      if (date !== days.get(dir)) { line += date + '\n'; days.set(dir, date) }
       const label = role === 'claim' ? 'Clerk' : role === 'pinner' ? 'Pinner' : role === 'recovery' ? 'crew' : role
       const text = oneLine(relativeText(String(human ?? safe.message), ctx))
       const destination = humanNext ?? (typeof human === 'string' ? undefined : next)
-      line += `${safe.time.slice(11, 19)}Z  ${safe.pr.split('/').at(-1).padEnd(9)}  ${label.padEnd(10)}${String(event).padEnd(9)}${text}${destination ? ` → ${destination}` : ''}\n`
+      line += `${safe.time.slice(11, 19)}Z  ${safe.pr.split('/').at(-1).padEnd(9)}  ${label.padEnd(12)}${String(event).padEnd(9)}${text}${destination ? ` → ${destination}` : ''}\n`
     }
     for (const [file, text] of [['events.jsonl', json + '\n'], ...(line ? [['crew.log', line]] : [])]) {
       const fd = openSync(path.join(dir, file!), 'a', 0o600)

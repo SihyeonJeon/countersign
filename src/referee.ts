@@ -24,7 +24,7 @@ export async function checkTests(ctx: Context, clerk: ClerkResult): Promise<Evid
   if (policy.errors.length) return stop(e, policy.errors.join('\n'))
   e.fingerprint = hash([clerk, ctx.target, policy.files])
   for (const [file, text] of Object.entries(policy.files)) {
-    const dest = path.join(ctx.artifacts, 'tests', e.fingerprint, file)
+    const dest = path.join(ctx.state, 'tests', ctx.reviewId ?? 'standalone', e.fingerprint, file)
     atomic(dest, text, true)
   }
   return e
@@ -33,7 +33,7 @@ async function setup(ctx: Context, clerk: ClerkResult, e: Evidence, side: 'base'
   await checkout(ctx, clerk[side], ctx.referee)
   for (const file of files(ctx, e)) {
     await mkdir(path.dirname(path.join(ctx.referee, file)), { recursive: true })
-    await writeFile(path.join(ctx.referee, file), await readFile(path.join(ctx.artifacts, 'tests', e.fingerprint!, file)))
+    await writeFile(path.join(ctx.referee, file), await readFile(path.join(ctx.state, 'tests', ctx.reviewId ?? 'standalone', e.fingerprint!, file)))
   }
 }
 async function run(ctx: Context, clerk: ClerkResult, e: Evidence, key: string) {

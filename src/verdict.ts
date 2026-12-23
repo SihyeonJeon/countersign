@@ -6,7 +6,7 @@ export function verdict(ctx: Context, clerk: ClerkResult, evidence: Evidence | n
     : evidence.head && !evidence.head.ok ? 'changed' : 'kept'
   return { verdict: decision, reason: clerk.reason ?? evidence?.reason, pr: ctx.pr, base: clerk.base, head: clerk.head,
     failures: evidence?.head?.failures ?? [], evidence, noFault: [...clerk.lines.filter(l => l.noFault), ...(evidence?.noFault ?? [])],
-    reproduce: ctx.reproduce ?? `node --test ${[ctx.target.publicTest, ctx.target.directTest].filter(f => evidence?.present.includes(f === ctx.target.publicTest ? 'public' : 'direct')).map(quote).join(' ')}`, claim }
+    origin: ctx.origin, reproduce: ctx.reproduce ?? `node --test ${[ctx.target.publicTest, ctx.target.directTest].filter(f => evidence?.present.includes(f === ctx.target.publicTest ? 'public' : 'direct')).map(quote).join(' ')}`, claim }
 }
 
 const firstLine = (text: string) => text.split(/\r?\n/)[0]!
@@ -14,6 +14,7 @@ const cell = (text: unknown) => String(text ?? '').replaceAll('|', '\\|').replac
 export function report(_ctx: Context, result: Verdict): string {
   const e = result.evidence
   const lines = [`# ${result.verdict}`, '', ...(result.reason ? [firstLine(result.reason), ''] : []),
+    ...(result.origin ? [`Original: [${result.origin.repository} pull request ${result.origin.number}](${result.origin.url}) · account: ${result.origin.account} · commit: ${result.origin.commit}`, ''] : []),
     '## What the change claims', '', result.claim ?? 'Claim not supplied.', '',
     '## Differences', '', '| Level | Input | Before | After |', '| --- | --- | --- | --- |']
   // A public observation subsumes the same input via the direct route. Keep all
@@ -35,6 +36,6 @@ export function report(_ctx: Context, result: Verdict): string {
   for (const f of e?.faults ?? []) lines.push(`| ${f.fault.side} ${cell(f.fault.file)}:${f.fault.line} | ${cell(f.fault.original.length > 120 ? f.fault.original.slice(0, 117) + '…' : f.fault.original)} → ${cell(f.attempts.map(a => a.replacement || '(remove)').join(', '))} | ${f.status === 'miss' ? 'not noticed' : f.status} |`)
   const noFault = new Map(result.noFault.map(l => [`${l.side} ${l.file}:${l.line}`, l.noFault]))
   for (const [line, why] of noFault) lines.push(`| ${cell(line)} | — | ${cell(why)} |`)
-  lines.push('', 'Full coverage, test names and commands: verdict.json.', '')
+  lines.push('', 'Test names, executed lines and commands: verdict.json.', '')
   return lines.join('\n')
 }

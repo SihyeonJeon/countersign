@@ -1,0 +1,7 @@
+{
+  "targets": [{ "target": "mathjs", "pulls": "open" }],
+  "hours": 6.5,
+  "idlePollSeconds": 300,
+  "minFreeMb": 1000,
+  "publish": { "repository": "SihyeonJeon/countersign", "branch": "night", "everyMinutes": 30 }
+}

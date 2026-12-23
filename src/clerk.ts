@@ -1,10 +1,11 @@
-import { mkdir, readFile, writeFile, access } from 'node:fs/promises'
+import { mkdir, readFile, rename, rm, writeFile, access } from 'node:fs/promises'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { analyzeSyntax } from './syntax.ts'
+import { networkFailure, Unavailable } from './outside.ts'
 import type { ClerkResult, Context } from './contracts.ts'
 
-async function git(ctx: Context, args: string[], cwd = ctx.mirror): Promise<string> {
+export async function git(ctx: Context, args: string[], cwd = ctx.mirror): Promise<string> {
   const result = await ctx.exec(['git', ...args], cwd, 'git')
   if (result.exitCode !== 0) throw new Error(`git ${args[0]}: ${result.stderr || result.stdout}`)
   return result.stdout.trimEnd()
@@ -16,12 +17,11 @@ export async function clerk(ctx: Context): Promise<ClerkResult> {
   if (!match) throw new Error('pull request must be owner/repository#number')
   await mkdir(ctx.artifacts, { recursive: true })
   await mkdir(path.dirname(ctx.mirror), { recursive: true })
-  if (!await exists(path.join(ctx.mirror, 'HEAD'))) {
-    await mkdir(ctx.mirror, { recursive: true })
-    await git(ctx, ['init', '--bare', ctx.mirror], ctx.root)
-  }
-  await git(ctx, ['fetch', '--no-tags', '--force', ctx.target.repository,
-    `+refs/heads/${ctx.target.branch}:refs/heads/review-base`, `+refs/pull/${match[3]}/head:refs/heads/review-head`])
+  await mkdir(ctx.mirror, { recursive: true })
+  await git(ctx, ['init', '--bare', ctx.mirror], ctx.root) // completes a half-made one
+  const fetched = await ctx.exec(['git', 'fetch', '--no-tags', '--force', ctx.target.repository,
+    `+refs/heads/${ctx.target.branch}:refs/heads/review-base`, `+refs/pull/${match[3]}/head:refs/heads/review-head`], ctx.mirror, 'git')
+  if (fetched.exitCode) throw new (fetched.timedOut || networkFailure(fetched.stderr) ? Unavailable : Error)(`cannot fetch the pull request: ${fetched.stderr.trim()}`)
   return inventory(ctx)
 }
 
@@ -30,6 +30,7 @@ export async function inventory(ctx: Context): Promise<ClerkResult> {
   await mkdir(ctx.artifacts, { recursive: true })
   const head = await git(ctx, ['rev-parse', 'refs/heads/review-head'])
   const base = await git(ctx, ['merge-base', 'refs/heads/review-base', head])
+  if (ctx.reviewId) for (const [name, sha] of [['base', base], ['head', head]]) await git(ctx, ['update-ref', `refs/countersign/${ctx.reviewId}/${name}`, sha!])
   const diff = await git(ctx, ['diff', '--no-ext-diff', '--no-renames', '--unified=0', base, head, '--'])
   const message = await git(ctx, ['show', '-s', '--format=%B', head])
   await writeFile(path.join(ctx.artifacts, 'diff.patch'), diff + '\n')
@@ -64,10 +65,28 @@ export async function inventory(ctx: Context): Promise<ClerkResult> {
 
 export async function checkout(ctx: Context, revision: string, folder: string): Promise<void> {
   await mkdir(path.dirname(folder), { recursive: true })
-  if (!await exists(path.join(folder, '.git'))) await git(ctx, ['clone', '--no-checkout', ctx.mirror, folder], ctx.root)
-  await git(ctx, ['fetch', '--no-tags', ctx.mirror, revision], folder)
-  await git(ctx, ['reset', '--hard', revision], folder)
-  await git(ctx, ['clean', '-ffd', '-e', 'node_modules/'], folder)
+  const place = async () => {
+    if (!await exists(path.join(folder, '.git'))) {
+      // A crash during the clone must not leave half a repository under the final name.
+      await rm(`${folder}.new`, { recursive: true, force: true })
+      await git(ctx, ['clone', '--no-checkout', ctx.mirror, `${folder}.new`], ctx.root)
+      await rm(folder, { recursive: true, force: true }); await rename(`${folder}.new`, folder)
+    }
+    await git(ctx, ['fetch', '--no-tags', ctx.mirror, revision], folder)
+    await git(ctx, ['reset', '--hard', revision], folder)
+    await git(ctx, ['clean', '-ffd', '-e', 'node_modules/'], folder)
+  }
+  try { await place() } catch (error) {
+    // Many reviews share this folder; a damaged one is made again, once.
+    if (!/^Error: git /.test(String(error))) throw error
+    await rm(folder, { recursive: true, force: true }); await rm(receiptFile(ctx, folder), { force: true })
+    await place()
+  }
+  await install(ctx, revision, folder)
+}
+const receiptFile = (ctx: Context, folder: string) => path.join(ctx.state, `install-${createHash('sha256').update(path.resolve(folder)).digest('hex')}.json`)
+// Installs dependencies when the manifests of the checked-out revision ask for others.
+export async function install(ctx: Context, revision: string, folder: string): Promise<void> {
   // The receipt lives outside the checkout, so source resets cannot erase it.
   const manifests = await Promise.all(['package.json', 'package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb'].map(async file => {
     try { return [file, (await readFile(path.join(folder, file))).toString('base64')] }
@@ -75,11 +94,11 @@ export async function checkout(ctx: Context, revision: string, folder: string): 
   }))
   const fingerprint = createHash('sha256').update(JSON.stringify([ctx.target.install, manifests])).digest('hex')
   await mkdir(ctx.state, { recursive: true })
-  const receipt = path.join(ctx.state, `install-${createHash('sha256').update(path.resolve(folder)).digest('hex')}.json`)
+  const receipt = receiptFile(ctx, folder)
   const previous = await readFile(receipt, 'utf8').catch(() => '')
   if (ctx.target.install.length && previous !== fingerprint) {
     const install = await ctx.exec(ctx.target.install, folder, 'target')
-    if (install.exitCode || install.timedOut) throw new Error(`target install failed: ${install.stderr || install.stdout}`)
+    if (install.exitCode || install.timedOut) throw new (networkFailure(install.stderr) ? Unavailable : Error)(`target install failed: ${(install.stderr || install.stdout).trim()}`)
     await git(ctx, ['reset', '--hard', revision], folder)
     await git(ctx, ['clean', '-ffd', '-e', 'node_modules/'], folder)
     await writeFile(receipt, fingerprint)

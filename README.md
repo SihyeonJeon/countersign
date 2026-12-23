@@ -9,18 +9,80 @@ Results are **changed**, **kept**, **cannot tell**, or **out of scope**. `kept` 
 Requires Node **22.18+**, Git, npm, `ps`, and an installed, configured Tirion. Install Countersign's dependencies with `npm ci`, then:
 
 ```sh
-node src/cli.ts review --target mathjs Atharva2026/mathjs#4
+node src/cli.ts review --target mathjs SihyeonJeon/mathjs#4
 ```
 
 The target file `targets/mathjs.json` defines the repository, base branch, dependency installation, public entry, permitted test paths, scope and limits. `--target path/to/target.json` also works. A repository can be a local path or `file:` URL with `refs/heads/<branch>` and `refs/pull/<number>/head`; this works without GitHub.
 
 ```sh
-node src/cli.ts review --target mathjs --state .countersign --run trial Atharva2026/mathjs#4
+node src/cli.ts review --target mathjs --state .countersign --run trial SihyeonJeon/mathjs#4
 ```
 
 `--run` defaults to the UTC date. `--state` defaults to `.countersign/`. The first invocation freezes the target settings and resolved executables for that review. `target.binaries` can override `git`, `node`, `npm`, `ps` and `tirion`; `COUNTERSIGN_TIRION` selects a different Tirion unless the target overrides it. Executables are resolved once to absolute paths. `timeoutMs` bounds each target command/test file; optional `agentTimeoutMs` bounds a Tirion call (default 15 minutes).
 
-Tirion uses your HOME, PATH and optional TIRION_HOME. Target commands receive a small environment and a disposable HOME, without your ambient credentials. Target code and the Pinner run on the local machine, so use a dedicated worker that holds no valuable secrets. Network access and installation must be permitted by the execution environment. No push, merge or PR comment is made.
+Tirion uses your HOME, PATH and optional TIRION_HOME. Target commands receive a small environment and a disposable HOME, without your ambient credentials. Target code and the Pinner run on the local machine, so use a dedicated worker that holds no valuable secrets. Network access and installation must be permitted by the execution environment. `review` changes nothing outside this folder: no push, merge or comment. Only `shift` does that.
+
+## Leave it alone for a night
+
+```sh
+node src/cli.ts shift --shift night --run NAME [--state DIR]
+```
+
+works through a queue of pull requests, one at a time, and acts on the verdicts. The same command after any stop continues the same shift. `shifts/night.json`:
+
+```json
+{
+  "targets": [{ "target": "mathjs", "pulls": "open" }],
+  "hours": 6.5, "idlePollSeconds": 300, "minFreeMb": 1000,
+  "publish": { "repository": "OWNER/REPO", "branch": "night", "everyMinutes": 30 }
+}
+```
+
+- **Queue.** `pulls` is `"open"` (open pull requests into the target's branch) or a list of numbers. The list is saved, and read again when the queue is empty; new pull requests join at the end. After `hours` no new one is started. With `hours: 0` the shift ends when the queue is empty. The log ends with one line per pull request.
+- **Disk.** Under `minFreeMb` no new pull request is started; the crew looks again every five minutes.
+- **Services that don't answer.** A Tirion usage limit, sign-in or connection failure, and GitHub not answering, use up no attempt. The crew waits 1, 2, 5, 10, then every 20 minutes. After three hours of waiting the pull request goes to the end of the queue; the second time it ends as "cannot tell" with that reason. A Tirion call that ran out of its time, or wrote no tests, is an attempt.
+- **Errors in the crew** are logged, tried once more, and recorded as "cannot tell: the crew failed on this one".
+- **Folders.** All reviews of a target share one mirror, one Pinner checkout and one Referee checkout. Each step puts its checkout into the right state first. The commits of each review stay in the mirror under `refs/countersign/<review>/`.
+
+### What the Gatekeeper does
+
+Plain code, in the same workflow after the verdict, with a checkpoint after each step:
+
+```text
+verdict → publish → gate → merge-check → merge → comment → label → outcome
+             ↑        └→ sonar-repair (at most twice)
+             └───────────────┘
+```
+
+1. A **kept** pull request gets one commit with the accepted test files on its branch, by `commitAs`, dated like the reviewed commit. Pushes are never forced. A branch that someone moved is not pushed to and not merged.
+2. The crew reads SonarQube's gate, issues and hotspots, and only accepts a result for exactly that commit. Findings in our tests go back to the Pinner, at most twice, and the Referee checks the repaired tests from the start. Findings in the change itself are named, and it is not merged.
+3. If there is no result after `waitMinutes`, or the SonarQube project does not exist yet, the pull request is **parked**. The crew goes on with the next one, looks at the parked ones between pull requests and while idle, and continues when the result is there. The ones still waiting at the end have the outcome "kept, waiting for SonarQube"; a later start of the same shift picks them up.
+4. If the target branch has moved, the crew builds the merge with its current tip and runs the tests of this pull request there, together with those of every pull request merged before. A conflict or a failing test means no merge. Then it checks both branches again and merges with the exact commit.
+5. **changed** and **cannot tell** get one comment, and so does a kept one that was not merged. Every pull request gets one label, `countersign: <verdict>`. Out of scope gets the label only.
+
+Every action outside is looked for before it is tried: our commit on the branch, a comment with the action's ID, a merged pull request. A crew killed after GitHub acted and before it heard back finds the result and goes on. Texts for GitHub pass one filter that removes `@`, references and links to pull requests, and local paths.
+
+A target needs these fields for a shift; `{number}` in the test paths is the pull request's number:
+
+```json
+{
+  "publicTest": "test/countersign/pr-{number}-public.test.mjs",
+  "directTest": "test/countersign/pr-{number}-direct.test.mjs",
+  "pullRequests": { "repository": "OWNER/REPO", "command": ["gh"], "git": ["git"] },
+  "commitAs": { "name": "NAME", "email": "ADDRESS" },
+  "gate": { "url": "https://sonarcloud.io", "project": "KEY", "pollSeconds": 15, "waitMinutes": 4 }
+}
+```
+
+Calls to GitHub get the crew's full environment. `COUNTERSIGN_FORGE_PREFIX` puts words in front of each of them, for machines that hand out credentials per command; `{repository}` in it becomes the repository of the call. It is read at every start and never saved. Tirion, target code and the crew's own Git commands don't get it.
+
+### The published log
+
+With `publish`, the crew commits `runs/<run>/` to that branch at the start, every `everyMinutes` between pull requests, and at the end. It works in a clone of its own under the state folder. Before each commit it scans the files for credentials and for this machine's home folder, user name and host name. A hit stops publishing, not the shift; the log names the file and the kind of thing. A failed push is tried again at the next interval.
+
+### Whose pull requests these are
+
+If `intake/<target>.json` has an entry for a pull request, `report.md` and `outcome.json` name the original pull request, its author's account and its link.
 
 ## Continue after stopping
 
@@ -42,12 +104,14 @@ Each node occupies its own round, saved synchronously through `createWorkflowChe
 runs/<run>/crew.log                 aligned prose, UTC day headers
 runs/<run>/events.jsonl             full structured events and guarded commands
 runs/<run>/<owner>-<repo>-<number>/
-  verdict.json                     measured decision and evidence
+  verdict.json                     decision, inputs, faults, executed lines
+  outcome.json                     shift only: what was done and why, commits, gate,
+                                   time, tokens, bytes left in the state folder
   report.md                        minute-long reading view and one replay command
   diff.patch, clerk.json            pinned scope and line inventory
   public/direct test files          exact accepted test bytes
-  tests/<fingerprint>/              immutable accepted versions
-  failures/                        output of failed runs/faults
+  failures/                        output of head and of failed base runs, cut
+  merge-check.json                 shift only: tests on the merged result
   calls/                           per-call result, timing, usage and model
   replay.json                      relative state locator and test hashes
 .countersign/                      checkouts, sessions, process identities,
@@ -55,7 +119,7 @@ runs/<run>/<owner>-<repo>-<number>/
                                    objects and compact Omega SQLite checkpoints
 ```
 
-The report puts public differences first, one row per input, then execution counts and a compact fault table. Full test names, commands and changed-file coverage remain in verdict.json. Coverage is collected in the plain runs only. Checkpoints and the activity journal carry artifact references instead of copying test output and coverage; keep the state objects with the SQLite files. Omega uses focused imports and parsing runs in short-lived helpers to keep the crew's memory bounded. Short Git commands run directly without process sampling or command events; Tirion, installs and tests retain the child guard.
+The report puts public differences first, one row per input, then execution counts and a compact fault table. A usual review publishes less than 100 KB: verdict.json has the test names once, each changed line and whether it was executed, and up to three inputs that noticed each fault. Raw output of every run stays compressed in the state folder. When a pull request of a shift is finished, its Tirion session, temporary homes and process records are deleted. Checkpoints and the activity journal carry artifact references instead of copying test output and coverage; keep the state objects with the SQLite files. Omega uses focused imports and parsing runs in short-lived helpers to keep the crew's memory bounded. Short Git commands run directly without process sampling or command events; Tirion, installs and tests retain the child guard.
 
 Reports and logs use relative paths and redact home/account paths. Private process records retain exact commands for identity checks. Per Tirion call, logs/artifacts record wall time, model steps (requests), tokens in/cached/out, model and sampled peak process-tree RSS in KiB. Missing usage is `null`, not a made-up zero. Event words are `start`, `done`, `skipped`, `retry`, `crash`, `resume`, and `verdict`.
 
@@ -74,14 +138,25 @@ npx tsc --noEmit
 npm test
 ```
 
-The offline suite creates small temporary Git repositories and handwritten test cases. A scripted executable in `test/scripted-tirion.mjs` goes through the **real Omega agents and CommandSubagentRunner provider**; verdicts, coverage and fault results still come from the real code. Tests cover all outcomes, repairs, scope/import violations, load failures, timeouts/child cleanup, competing crews, SIGTERM, and deterministic SIGKILL/restart barriers during Tirion and between faults. Files run side by side, and independent workflow cases overlap two at a time. The suite also checks preserved interrupted work, report size, changed-file-only coverage, checkpoints below 100 KB, crew RSS below 450 MiB and checkpoint pauses below a second.
+The offline suite creates small temporary Git repositories and handwritten test cases. A scripted executable in `test/scripted-tirion.mjs` goes through the **real Omega agents and CommandSubagentRunner provider**; verdicts, coverage and fault results still come from the real code. Tests cover all outcomes, repairs, scope/import violations, load failures, timeouts/child cleanup, competing crews, SIGTERM, and deterministic SIGKILL/restart barriers during Tirion and between faults. The shift tests use small fakes of GitHub and SonarQube over real Git repositories: crews killed after the push, the comment and the merge landed, gate repairs, conflicts, moved branches, parked pull requests, usage limits, and a planted token. `test/standins.test.ts` runs the crew against the stand-ins in `plug-test/`. Test files run side by side, and independent cases in them overlap. The suite also checks preserved interrupted work, report size, changed-file-only coverage, checkpoints below 100 KB, crew RSS below 450 MiB and checkpoint pauses below a second.
 
 An explicit **online**, plain-code Clerk smoke check fetches mathjs PR 4 and inventories its diff, lines and faults without starting either agent or running a review:
 
 ```sh
-node test/check-mathjs.ts https://github.com/Atharva2026/mathjs.git
+node test/check-mathjs.ts https://github.com/SihyeonJeon/mathjs.git
 ```
 
 Its result is `.countersign/clerk-smoke/summary.json`. It is deliberately excluded from `npm test`. If the refs were fetched separately into that mirror, add `--fetched` to perform only the offline inventory, without another network call.
+
+## SonarQube on this repository
+
+`.sonarcloud.properties` excludes `runs/**` and nothing else. Those files are records of the crew's work: logs, evidence, and tests written against mathjs, which SonarQube already checks in the pull requests of the mathjs project. Editing them for an analyser would falsify the record. The quality gate is SonarQube's default one.
+
+## Built with
+
+- **Tirion on `gpt-6.1-sol`** wrote every commit up to and including `5d3d0ae`, and the first part of the queue and the Gatekeeper.
+- **Tirion on `claude-opus-5-6`** wrote the code from there on.
+- **Claude (Opus 5.6) in Claude Code** wrote the prompts, read the diffs and ran the checks.
+- [Omega](https://www.npmjs.com/package/@future-agi/omega-core) runs the workflow and its checkpoints.
 
 Licensed under Apache-2.0; see `LICENSE`.

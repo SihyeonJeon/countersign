@@ -1,4 +1,7 @@
 export interface Target {
+  pullRequests?: { repository: string; command: string[]; git: string[] }
+  commitAs?: { name: string; email: string }
+  gate?: { url: string; project: string; pollSeconds: number; waitMinutes: number }
   repository: string
   branch: string
   install: string[]
@@ -44,7 +47,7 @@ export interface CommandResult {
   durationMs: number
   peakRssKb?: number
 }
-export type CommandKind = 'target' | 'tirion' | 'git'
+export type CommandKind = 'target' | 'tirion' | 'git' | 'forge' | 'look' // look: a forge call that only reads
 export interface Context {
   root: string
   state: string
@@ -56,8 +59,13 @@ export interface Context {
   run: string
   target: Target
   managedTests?: boolean
+  reviewId?: string
+  testPatterns?: string[]
+  forcedReason?: string
+  origin?: import('./publication.ts').Origin
   reproduce?: string
   exec: (argv: string[], cwd: string, kind?: CommandKind, stdin?: string) => Promise<CommandResult>
+  freeze?: (result: Verdict) => Promise<void>
   event: (role: string, message: string, next?: string, extra?: Record<string, unknown>) => void
   activity: <T>(key: string, fn: () => Promise<T>) => Promise<T>
 }
@@ -115,4 +123,5 @@ export interface Verdict {
   noFault: CodeLine[]
   reproduce: string
   claim?: string
+  origin?: import('./publication.ts').Origin
 }

@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "engines": { "node": ">=22.18.0" },
   "scripts": {
-    "test": "node --test test/*.test.ts",
+    "test": "NODE_COMPILE_CACHE=\"$PWD/node_modules/.cache/compile\" node --test test/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -6,7 +6,7 @@ import { runTests } from './runner.ts'
 import { makeContext, readJSON } from './state.ts'
 import type { Request } from './state.ts'
 import { Recovery } from './recovery.ts'
-import { logger, relativeText } from './log.ts'
+import { count, logger, relativeText } from './log.ts'
 import { workflowVersion } from './workflow.ts'
 import type { Verdict, TestRun } from './contracts.ts'
 
@@ -32,7 +32,7 @@ export async function reproduce(folder: string) {
   process.on('SIGINT', stop); process.on('SIGTERM', stop)
   try {
     await recovery.recover([ctx.pinner, ctx.referee, ctx.mirror])
-    if (!previous.failures.length) return 'No failing head tests to reproduce.'
+    if (!Object.keys(files).length) return 'This review accepted no tests, so there is nothing to run again.'
     const runs: TestRun[] = []
     for (const side of ['base', 'head'] as const) {
       const cwd = path.join(state, 'reproductions', saved.id, side)
@@ -43,6 +43,7 @@ export async function reproduce(folder: string) {
       runs.push(await runTests(ctx, cwd, Object.keys(files), { coverage: false }))
     }
     if (!runs[0]!.ok) throw new Error(`frozen tests no longer pass on base: ${runs[0]!.failures.map(f => f.error).join('; ')}`)
+    if (!previous.failures.length) return relativeText(runs[1]!.ok ? `${count(runs[0]!.tests, 'test')}: the same results on base and head.` : `Differs from the saved verdict, head now fails: ${runs[1]!.failures.map(f => `${f.input}: ${f.error.split('\n')[0]}`).join('; ')}`, ctx)
     const rows = previous.failures.map(before => {
       const after = runs[1]!.failures.find(f => f.input === before.input && f.level === before.level)
       const passed = runs[1]!.names.includes(`${before.level}:${before.input}`)

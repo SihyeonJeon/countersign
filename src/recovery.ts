@@ -6,14 +6,20 @@ import path from 'node:path'
 import { homedir } from 'node:os'
 import { randomUUID } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { atomic } from './log.ts'
-import { family, pause, processes, sameProcess, signal } from './processes.ts'
+import { atomic, stepName } from './log.ts'
+import { forgePrefix } from './outside.ts'
+import { family, pause, processes, sameProcess, seal, signal } from './processes.ts'
 import type { ProcessIdentity } from './processes.ts'
 import type { Binaries } from './binaries.ts'
 import type { CommandKind, CommandResult, Context } from './contracts.ts'
 
-export interface Launch { argv: string[]; cwd: string; env: Record<string, string>; ps: string; token: string; processes: ProcessIdentity[]; kind?: CommandKind; startedAt?: number; peakRssKb?: number; ended?: boolean }
+export interface Launch { inheritEnv?: boolean; repository?: string; argv: string[]; cwd: string; env: Record<string, string>; ps: string; token: string; processes: ProcessIdentity[]; kind?: CommandKind; startedAt?: number; peakRssKb?: number; ended?: boolean }
 interface Owner { token: string; process: ProcessIdentity; pr: string; run: string; step?: string; attempt?: number }
+function where(owner: Owner): string {
+  if (owner.step === 'pinner') return `during the Pinner's attempt ${owner.attempt}`
+  if (!owner.step || owner.step === 'starting') return owner.pr === 'shift' ? 'while starting' : 'while opening this pull request'
+  return owner.step === 'waiting' ? 'between pull requests' : `during ${stepName(owner.step)}`
+}
 const guardProgram = fileURLToPath(new URL('./child.ts', import.meta.url))
 const workingDirectory = (pid: number | 'self') => { try { return readlinkSync(`/proc/${pid}/cwd`) } catch { return undefined } }
 // A guard's command line carries only its token, which is unique per launch. Where
@@ -31,6 +37,7 @@ export class Recovery {
   event: Context['event'] = () => {}
   private active = new Set<Promise<unknown>>()
   private stopping = false
+  private recovered = false
   readonly state: string
   readonly bins: Binaries
   constructor(state: string, bins: Binaries, pr: string, run: string) {
@@ -50,6 +57,7 @@ export class Recovery {
       this.db.exec('COMMIT')
     } catch (error) { this.db.exec('ROLLBACK'); this.db.close(); throw error }
   }
+  select(pr: string, run: string, step = 'starting') { this.owner.pr = pr; this.owner.run = run; this.progress(step, 0) }
   progress(step: string, attempt: number) {
     this.owner.step = step; this.owner.attempt = attempt
     this.db.prepare('UPDATE crew SET owner=? WHERE id=1').run(JSON.stringify(this.owner))
@@ -87,7 +95,7 @@ export class Recovery {
     return owned.length
   }
   async recover(folders: string[]) {
-    if (this.previous) this.event('crew', `prior crew disappeared during ${this.previous.step ?? 'startup'}, attempt ${this.previous.attempt ?? 0}`, undefined, { event: 'crash', pid: this.previous.process.pid, human: `the crew stopped without warning during ${this.previous.step === 'pinner' ? "the Pinner's attempt " + this.previous.attempt : this.previous.step ?? 'startup'}` })
+    if (this.previous && !this.recovered) this.event('crew', `prior crew disappeared during ${this.previous.step ?? 'startup'}, attempt ${this.previous.attempt ?? 0}`, undefined, { event: 'crash', pid: this.previous.process.pid, human: `the crew stopped without warning ${where(this.previous)}` })
     for (const file of await readdir(path.join(this.state, 'processes')).catch(() => [])) {
       if (!file.endsWith('.json')) continue
       const full = path.join(this.state, 'processes', file)
@@ -109,28 +117,31 @@ export class Recovery {
         else if (entry.name.endsWith('.lock') && entry.isFile()) await rm(file, { force: true })
       }
     }
+    this.recovered = true
     for (const folder of folders) await cleanLocks(await readFile(path.join(folder, 'HEAD'), 'utf8').then(() => folder, () => path.join(folder, '.git')))
   }
-  exec = (argv: string[], cwd: string, kind: CommandKind = 'target', stdin?: string, timeoutMs?: number): Promise<CommandResult> => {
-    const work = this.execute(argv, cwd, kind, stdin, timeoutMs)
+  exec = (argv: string[], cwd: string, kind: CommandKind = 'target', stdin?: string, timeoutMs?: number, repository?: string): Promise<CommandResult> => {
+    const work = this.execute(argv, cwd, kind, stdin, timeoutMs, repository)
     this.active.add(work); work.finally(() => this.active.delete(work)).catch(() => {})
     return work
   }
-  private async execute(argv: string[], cwd: string, kind: CommandKind, stdin?: string, timeoutMs = 120000): Promise<CommandResult> {
+  private async execute(argv: string[], cwd: string, kind: CommandKind, stdin?: string, timeoutMs = 120000, repository?: string): Promise<CommandResult> {
     this.controller.signal.throwIfAborted()
     const program = this.bins[argv[0] as keyof Binaries] ?? argv[0]!
     if (!path.isAbsolute(program)) throw new Error(`command is not resolved: ${program}`)
     argv = [program, ...argv.slice(1)]
-    if (kind === 'git') return this.git(argv, cwd, stdin, timeoutMs)
+    if (kind === 'git') return this.short(argv, cwd, stdin, timeoutMs)
+    // Left over after a crash, a read does no harm; only writes need the guard.
+    if (kind === 'look') return this.short([...forgePrefix(repository ?? ''), ...argv], cwd, stdin, timeoutMs, process.env)
     const homeRoot = path.join(this.state, 'homes'); await mkdir(homeRoot, { recursive: true })
     const home = await mkdtemp(path.join(homeRoot, 'command-'))
-    const env: Record<string, string> = kind === 'tirion'
+    const env: Record<string, string> = kind === 'forge' ? { ...process.env } as Record<string, string> : kind === 'tirion'
       ? { HOME: process.env.HOME ?? homedir(), PATH: process.env.PATH ?? '/usr/bin:/bin', ...(process.env.TIRION_HOME ? { TIRION_HOME: process.env.TIRION_HOME } : {}) }
       : { HOME: home, TMPDIR: home, PATH: [...new Set([path.dirname(this.bins.node), path.dirname(this.bins.npm), '/usr/bin', '/bin'])].join(path.delimiter), LANG: 'C.UTF-8', TZ: 'UTC' }
     const token = randomUUID(), file = path.join(this.state, 'processes', `${token}.json`)
     const start = Date.now()
     // The guard runs in processes/, so the command's own folder must be absolute.
-    atomic(file, { argv, cwd: path.resolve(cwd), env, ps: this.bins.ps, token, processes: [], kind, startedAt: start, peakRssKb: 0 } satisfies Launch)
+    atomic(file, { argv, cwd: path.resolve(cwd), env: kind === 'forge' ? {} : env, inheritEnv: kind === 'forge', repository, ps: this.bins.ps, token, processes: [], kind, startedAt: start, peakRssKb: 0 } satisfies Launch)
     this.event('command', `start ${path.basename(program)}`, undefined, { event: 'start', kind })
     try {
       return await new Promise<CommandResult>((resolve, reject) => {
@@ -144,11 +155,11 @@ export class Recovery {
             const tree = family(all, roots)
             peakRssKb = Math.max(peakRssKb, tree.reduce((sum, p) => sum + p.rss, 0))
             launch.peakRssKb = peakRssKb
-            launch.processes = [...new Map([...launch.processes, ...tree].map(p => [`${p.pid}:${p.start}`, p])).values()]
+            launch.processes = [...new Map([...launch.processes, ...tree].map(p => [`${p.pid}:${p.start}`, kind === 'forge' ? seal(p) : p])).values()]
             atomic(file, launch)
           } catch (error) { reject(error); void end() }
         }
-        const sampler = setInterval(() => { void sample() }, 200)
+        const sampler = setInterval(() => { void sample() }, 500)
         child.once('spawn', () => { void sample() })
         const timer = setTimeout(() => { timedOut = true; void end() }, timeoutMs)
         const abort = () => { void end() }
@@ -173,12 +184,12 @@ export class Recovery {
       })
     } finally { await rm(home, { recursive: true, force: true }) }
   }
-  private async git(argv: string[], cwd: string, stdin: string | undefined, timeoutMs: number): Promise<CommandResult> {
+  private async short(argv: string[], cwd: string, stdin: string | undefined, timeoutMs: number, env?: NodeJS.ProcessEnv): Promise<CommandResult> {
     const home = path.join(this.state, 'homes', 'git')
     await mkdir(home, { recursive: true })
     const start = Date.now()
     return new Promise((resolve, reject) => {
-      const child = spawn(argv[0]!, argv.slice(1), { cwd, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: {
+      const child = spawn(argv[0]!, argv.slice(1), { cwd, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: env ?? {
         HOME: home, TMPDIR: home, PATH: '/usr/bin:/bin', LANG: 'C.UTF-8', TZ: 'UTC', GIT_TERMINAL_PROMPT: '0'
       } })
       let stdout = '', stderr = '', timedOut = false

@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 export interface ProcessIdentity { pid: number; parent: number; group: number; start: string; command: string; rss: number }
 // pid, parent, group, start (weekday month day time year), rss; the command is the rest of the line.
 const columns = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\w+\s+\w+\s+\d+\s+\d+:\d+:\d+\s+\d+)\s+(\d+)\s/
@@ -14,7 +15,10 @@ export function processes(ps: string): ProcessIdentity[] {
   const text = execFileSync(ps, ['-axo', 'pid=,ppid=,pgid=,lstart=,rss=,command='], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, env: { LC_ALL: 'C', TZ: 'UTC' } })
   return text.split('\n').flatMap(line => parseProcess(line) ?? [])
 }
-export const sameProcess = (a: ProcessIdentity, b: ProcessIdentity) => a.pid === b.pid && a.start === b.start && a.command === b.command
+// A forge call's command line begins with the credential prefix, which is never
+// saved: its record keeps a hash that still identifies the process.
+export const seal = (p: ProcessIdentity): ProcessIdentity => p.command.startsWith('sha256:') ? p : { ...p, command: 'sha256:' + createHash('sha256').update(p.command).digest('hex') }
+export const sameProcess = (a: ProcessIdentity, b: ProcessIdentity) => a.pid === b.pid && a.start === b.start && (a.command === b.command || seal(a).command === seal(b).command)
 export function family(all: ProcessIdentity[], roots: ProcessIdentity[]): ProcessIdentity[] {
   const ids = new Set(roots.map(p => p.pid))
   let size = -1

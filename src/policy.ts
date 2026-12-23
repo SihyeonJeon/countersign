@@ -10,21 +10,22 @@ export function resolveImport(file: string, specifier: string): string | undefin
   return specifier.startsWith('.') ? path.posix.normalize(path.posix.join(path.posix.dirname(file), specifier)) : undefined
 }
 
+export const unexpected = (file: string) => `only the two new test files may be added; unexpected change: ${file}`
+async function listFiles(ctx: Context, ...args: string[]) {
+  const r = await ctx.exec(['git', ...args], ctx.pinner, 'git')
+  if (r.exitCode) throw new Error(r.stderr || r.stdout)
+  return r.stdout.split('\0').filter(Boolean)
+}
+export async function changedFiles(ctx: Context): Promise<string[]> {
+  return [...new Set([...await listFiles(ctx, 'diff', '--name-only', '-z', 'HEAD'), ...await listFiles(ctx, 'ls-files', '--others', '-z', '--exclude=node_modules/')])]
+}
+
 // This is a labelling/scope check, not a sandbox for hostile test authors.
 export async function checkPolicy(ctx: Context, clerk: ClerkResult): Promise<TestFiles> {
   const allowed = [ctx.target.publicTest, ctx.target.directTest]
   const result: TestFiles = { files: {}, present: [], omitted: [], errors: [] }
-  const git = async (...args: string[]) => {
-    const r = await ctx.exec(['git', ...args], ctx.pinner, 'git')
-    if (r.exitCode) throw new Error(r.stderr || r.stdout)
-    return r.stdout.split('\0').filter(Boolean)
-  }
-  const tracked = await git('diff', '--name-only', '-z', 'HEAD')
-  const untracked = await git('ls-files', '--others', '-z', '--exclude=node_modules/')
-  const originals = new Set(await git('ls-tree', '-r', '--name-only', '-z', 'HEAD'))
-  for (const file of new Set([...tracked, ...untracked])) {
-    if (!allowed.includes(file) || originals.has(file)) result.errors.push(`only the two new test files may be added; unexpected change: ${file}`)
-  }
+  const originals = new Set(await listFiles(ctx, 'ls-tree', '-r', '--name-only', '-z', 'HEAD'))
+  for (const file of await changedFiles(ctx)) if (!allowed.includes(file) || originals.has(file)) result.errors.push(unexpected(file))
   if (result.errors.length) return result
   for (const file of allowed) {
     if (path.isAbsolute(file) || file.split('/').includes('..')) { result.errors.push(`unsafe test path: ${file}`); continue }
