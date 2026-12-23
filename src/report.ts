@@ -249,8 +249,10 @@ const conditionWords: Record<string, (is: string, limit: string) => string> = {
 }
 const conditions = (reason: string) => [...reason.matchAll(/\b(\w+) is ([\w.]+), limit ([\w.]+)/g)].map(m => ({ name: m[1]!, is: m[2]!, limit: m[3]!.replace(/\.$/, '') }))
 const conditionText = (reason: string): Rich => conditions(reason).flatMap(({ name, is, limit }, i) => [`${i ? ' ' : ''}${conditionWords[name]?.(is, limit) ?? `SonarQube measured ${is}; the limit is ${limit}`} (condition `, { code: name }, ').'])
+// Only for the first records, which blame the change without naming a line; later ones say whose lines they are.
 // The gate counts new lines. When far more of them are duplicated than the change adds, they are our tests'.
 function ourCopies(reason: string, p: Pull): string | undefined {
+  if (!/ for the change itself: (?!.*\S:[\d?]+ )/s.test(reason)) return undefined
   const share = Number(conditions(reason).find(c => c.name === copiedLines)?.is), { change, tests } = p.added ?? { change: 0, tests: 0 }
   const lines = Math.round(share * (change + tests) / 100)
   if (!(lines > change)) return undefined

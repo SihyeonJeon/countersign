@@ -117,8 +117,9 @@ test('duplicated lines: ours are repaired, or named as ours; the change is only 
   for (const n of [3, 4, 5, 6]) assert.equal((await f.calls(n)).length, 1)
   assert.equal(count(await f.log(), 'for the change itself'), 2) // said once when it stops, once as the outcome
   const report = await f.text('runs/night/report.md'), wrong = report.slice(report.indexOf('## What went wrong tonight'), report.indexOf('## Every pull request'))
-  assert.equal(count(wrong, 'SonarQube had findings on our own tests'), 4) // 1 once, 2 twice, 7 once
-  assert.match(wrong, /The repair of these tests failed: the test files did not change\./); assert.ok(!wrong.includes('The repair is not finished'))
+  // 2: two repairs and the last refusal. 3 is the change's own line; whose lines 5 and 6 are is not known.
+  assert.deepEqual([...wrong.matchAll(/#(\d+)\]\(\S+\): SonarQube refused the crew's own tests/g)].map(m => m[1]).sort(), ['1', '2', '2', '2', '7']); assert.doesNotMatch(wrong, /#[356]\]/)
+  assert.match(wrong, /The repair failed: The test files did not change\./); assert.ok(!wrong.includes('The repair is not finished'))
 })
 
 test('reviewed again with our tests on the branch: they are not the change, and are replaced, kept or removed', async t => {

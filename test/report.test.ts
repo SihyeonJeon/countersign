@@ -154,6 +154,24 @@ test("what the crew's own tests got wrong: refused by SonarQube with or without 
   assert.match(md, /No change was found to alter a result, and there was nothing the crew couldn't tell\./)
 })
 
+test('duplicated lines: when the crew saved whose they are, the report says that and does not count', async t => {
+  const gate = "SonarQube's gate is ERROR", failed = '(new_duplicated_lines_density is 31.1, limit 3)', copies = 'new_duplicated_lines_density: 26 duplicated lines: 6-11, 30-49', about = 'SonarQube objects to the tests that Countersign added, not to the change itself, which has no findings'
+  const reasons: Record<number, string> = { 2: `${about}. Left in the tests after two repairs: test/a.mjs:6 ${copies}`, 3: `${gate} for the change itself ${failed}: b.js:4 new_duplicated_lines_density: 1 duplicated line: 4`,
+    5: `${gate} ${failed}. new_duplicated_lines_density: whose lines these are is not known`, 6: `${gate} ${failed}. new_duplicated_lines_density: SonarQube does not show the duplicated lines of test/a.mjs`, 7: `${about}. The repair of these tests failed: the test files did not change.` }
+  // One new line from the change and 13 from the tests: counting would blame the tests every time.
+  const files = { 'diff.patch': 'diff --git a/b.js b/b.js\n@@ -4 +4 @@\n-a\n+b\n', 'replay.json': { tests: { 'test/a.mjs': 'x' } }, 'test/a.mjs': 'x\n'.repeat(13) }
+  const start = (at: string, n: number): Line => [at, n, 'Pinner', 'sonar-repair', 'start', 'repairing the tests for SonarQube', { findings: [`test/a.mjs:6 ${copies}`] }], done = (at: string, n: number, message = 'repaired tests accepted'): Line => [at, n, 'Referee', 'sonar-repair', 'done', message]
+  const stop = (at: string, n: number): Line => [at, n, 'Gatekeeper', 'gate', 'done', `not merging: ${reasons[n]}`]
+  const { md } = await report(t, { pulls: { 1: { verdict: verdict(1, 'kept'), outcome: merged() }, ...Object.fromEntries(Object.entries(reasons).map(([n, reason]) => [n, { verdict: verdict(Number(n), 'kept'), outcome: outcome('not merged', 'kept', { reason, gate: refusedGate }), files }])) },
+    events: [start('01:00:00', 1), done('01:01:00', 1), start('01:02:00', 2), done('01:03:00', 2), start('01:04:00', 2), done('01:05:00', 2), stop('01:06:00', 2), stop('01:07:00', 3), stop('01:08:00', 5), stop('01:09:00', 6), start('01:10:00', 7), done('01:11:00', 7, reasons[7]), end] })
+  const wrong = section(md, 'What went wrong'), entry = (n: number) => section(md, 'Kept but not merged').split('\n### ').find(x => x.startsWith(`[#${n}]`))!.replaceAll('\\', '')
+  assert.deepEqual([...wrong.matchAll(/#(\d+)\]\(\S+\): SonarQube refused the crew's own tests/g)].map(m => m[1]).sort(), ['1', '2', '2', '2', '7']); assert.doesNotMatch(wrong, /#[356]\]/)
+  assert.match(wrong, /The repair failed: The test files did not change\./)
+  assert.match(entry(3), /This is about the change itself: b\.js:4 .*1 duplicated line: 4\./); assert.match(entry(5), /whose lines these are is not known\./); assert.match(entry(6), /SonarQube does not show the duplicated lines of test\/a\.mjs\./)
+  for (const n of [3, 5, 6]) assert.doesNotMatch(entry(n), /crew's own tests|can be the change's/)
+  for (const n of [2, 7]) assert.match(entry(n), /SonarQube refused the crew's own tests\n/)
+})
+
 test('a night of eighty: the ones that need a person are on top, the plainest first, and none is left out', async t => {
   const { md, html } = await report(t, wholeNight()), seen = section(md, 'Needs a person'), n = nightCounts
   assert.match(md, new RegExp(`The queue had 80 pull requests\\. ${n.merged} were merged\\. ${n.public + n.direct} changed behaviour, and ${n.public} of them need a person`))
