@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { lock, json, git, save, event, pull, answerTime, sleep, recover, finishMerge } from './common.mjs'
+import { lock, json, settings, git, save, event, pull, answerTime, sleep, recover, finishMerge } from './common.mjs'
 import { program } from './programs.mjs'
 const dir = process.env.COUNTERSIGN_PRACTICE
 if (!dir) throw new Error('COUNTERSIGN_PRACTICE must name the practice folder')
@@ -22,8 +22,9 @@ if (!match) throw new Error(`Unsupported endpoint ${endpoint}`)
 const [, resource, number, operation, name, query] = match
 const body = input ? JSON.parse(input) : {}, page = Number(new URLSearchParams(query).get('page') ?? 1)
 const release = await lock(path.join(dir, 'github.lock'))
-let changed = false, result, done = ''
+let changed = false, result, done = '', set
 try {
+  set = settings(dir) // before the effect is there to be seen
   const db = json(path.join(dir, 'github.json')); recover(dir, db)
   const stored = number ? db.pulls.find(p => p.number === Number(number)) : undefined
   const p = stored || !graphql && number ? pull(dir, db, number) : undefined
@@ -84,5 +85,5 @@ try {
   } else throw new Error(`Unsupported call ${method} ${endpoint}`)
   if (changed) { save(dir, db); const { action, pr } = db.events.at(-1); done = `${action} ${pr}` }
 } finally { release() }
-if (changed) await sleep(answerTime(dir, done, 'answerSeconds'))
+if (changed) await sleep(answerTime(set, done, 'answerSeconds'))
 console.log(JSON.stringify(result))

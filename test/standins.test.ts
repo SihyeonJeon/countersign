@@ -1,6 +1,8 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, readFile, readdir, writeFile, rm, cp, mkdir } from 'node:fs/promises'
+import { constants, existsSync } from 'node:fs'
+import { mkdtemp, open, readFile, readdir, rename, writeFile, rm, cp, mkdir } from 'node:fs/promises'
+import type { FileHandle } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
@@ -186,6 +188,36 @@ test('Tirion refuses a live session and copies the Sonar repair without inventin
   assert.equal(calls.length, 7); assert.ok(calls.every(c => c.pullRequest === 1 && c.role === 'pinner' && c.started))
   assert.equal(calls.filter(c => c.finished && c.status === 'success').length, 2)
   assert.equal(calls.filter(c => c.finished && c.status === 'failed').length, 1)
+})
+
+test('a stand-in takes its waiting time from before its effect can be seen', async t => {
+  const dir = await temporary(t), f = await buildPractice(dir, 0), work = path.join(dir, 'parcel'), file = path.join(dir, 'settings.json')
+  const db = () => load(path.join(dir, 'github.json')), publicFile = path.join(work, 'test/countersign/pr-1-public.test.mjs')
+  await git(dir, '--git-dir', f.repository, 'update-ref', 'refs/heads/pr-2', f.pulls[2]!.head.sha) // a push whose hook hasn't run
+  const cases: [name: string, args: string[], input: string, seen: () => Promise<boolean>][] = [
+    ['push hook', [path.join(f.repository, 'hooks/pushed.mjs')], '', async () => (await db()).events.some((e: any) => e.action === 'push')],
+    ['GitHub', [standin('gh.mjs'), 'api', '-X', 'POST', 'repos/practice/parcel/issues/1/comments', '--input', '-'], '{"body":"x"}', async () => (await db()).events.some((e: any) => e.action === 'comment')],
+    ['Tirion', [standin('tirion.mjs'), '--in-process', '--session-id', 'order', '--resume-existing', '--session-storage-dir', path.join(dir, 'sessions'), '--mode', 'build', '--no-subagents', '--format', 'result-json', '--result-file', path.join(dir, 'answer.json'), '--timeout', '10', '--prompt', '-'],
+      'Write test/countersign/pr-1-public.test.mjs and test/countersign/pr-1-direct.test.mjs', async () => existsSync(publicFile)]
+  ]
+  for (const [name, args, input, seen] of cases) {
+    // Reading a named pipe waits for its writer, so the stand-in stands still at its first look at the settings.
+    await rm(file); assert.equal((await command('mkfifo', [file], dir)).code, 0)
+    const child = spawn(process.execPath, args, { cwd: work, env: { ...process.env, TIRION_HOME: dir, COUNTERSIGN_PRACTICE: dir }, stdio: ['pipe', 'ignore', 'inherit'], timeout: 20000 })
+    const ended = new Promise<number | null>(resolve => child.once('close', resolve)); child.stdin.end(input)
+    let pipe: FileHandle | undefined
+    while (!pipe) {
+      assert.ok(child.exitCode === null && child.signalCode === null, `${name} ended without reading the settings`)
+      pipe = await open(file, constants.O_WRONLY | constants.O_NONBLOCK).catch(error => { if (error.code !== 'ENXIO') throw error; return undefined })
+      if (!pipe) await new Promise(resolve => setTimeout(resolve, 10))
+    }
+    const early = await seen()
+    // Whoever looks again from here on would wait ten minutes.
+    await writeFile(`${file}.new`, JSON.stringify({ tirionSeconds: 600, gateSeconds: 0, answerSeconds: 600 })); await rename(`${file}.new`, file)
+    await pipe.writeFile(JSON.stringify({ tirionSeconds: 0, gateSeconds: 0, answerSeconds: 0 })); await pipe.close()
+    assert.equal(await ended, 0, `${name} looked at the settings again`)
+    assert.equal(early, false, `${name} showed its effect before it read the settings`); assert.equal(await seen(), true, name)
+  }
 })
 
 describe('prepared tests go through the real review crew', { concurrency: 3 }, () => {
