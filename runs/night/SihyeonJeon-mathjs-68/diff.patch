@@ -1,0 +1,7 @@
+diff --git a/src/function/matrix/matrixFromRows.js b/src/function/matrix/matrixFromRows.js
+index e8eaf8178..fc08c06cb 100644
+--- a/src/function/matrix/matrixFromRows.js
++++ b/src/function/matrix/matrixFromRows.js
+@@ -49 +49 @@ export const createMatrixFromRows = /* #__PURE__ */ factory(name, dependencies,
+-        throw new TypeError('The vectors had different length: ' + (N | 0) + ' ≠ ' + (rowLength | 0))
++        throw new TypeError('The vectors had different length: ' + Math.trunc(N) + ' ≠ ' + Math.trunc(rowLength))

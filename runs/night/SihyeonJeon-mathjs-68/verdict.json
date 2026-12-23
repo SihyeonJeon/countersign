@@ -1,0 +1,534 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#68",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "3a3d455b4b07533eafd146096dc6ca4a3d176f32",
+  "failures": [
+    {
+      "input": "math.matrixFromRows([1], new Array(2 ** 31))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 1 ≠ -2147483648",
+      "after": "throws TypeError: The vectors had different length: 1 ≠ 2147483648",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.matrixFromRows([1], new Array(2 ** 31 + 1))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 1 ≠ -2147483647",
+      "after": "throws TypeError: The vectors had different length: 1 ≠ 2147483649",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.matrixFromRows([1], new Array(2 ** 32 - 1))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 1 ≠ -1",
+      "after": "throws TypeError: The vectors had different length: 1 ≠ 4294967295",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.matrixFromRows([], new Array(3e9))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 0 ≠ -1294967296",
+      "after": "throws TypeError: The vectors had different length: 0 ≠ 3000000000",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.matrixFromRows([1, 2], [new Array(2 ** 31)])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 2 ≠ -2147483648",
+      "after": "throws TypeError: The vectors had different length: 2 ≠ 2147483648",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.matrixFromRows([1, 2], Object.assign(new Array(2 ** 31), [[5]]))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 2 ≠ -2147483648",
+      "after": "throws TypeError: The vectors had different length: 2 ≠ 2147483648",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.matrixFromRows(math.matrix([1]), new Array(2 ** 31))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 1 ≠ -2147483648",
+      "after": "throws TypeError: The vectors had different length: 1 ≠ 2147483648",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`matrixFromRows(a, b)`, { a: [1], b: new Array(2 ** 31) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 1 ≠ -2147483648",
+      "after": "throws TypeError: The vectors had different length: 1 ≠ 2147483648",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "uncopied(new Array(2 ** 31), [1])",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: -2147483648 ≠ 1",
+      "after": "throws TypeError: The vectors had different length: 2147483648 ≠ 1",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "uncopied(new Array(2 ** 32 - 1), [])",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: -1 ≠ 0",
+      "after": "throws TypeError: The vectors had different length: 4294967295 ≠ 0",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "uncopied([new Array(2 ** 31)], [1])",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: -2147483648 ≠ 1",
+      "after": "throws TypeError: The vectors had different length: 2147483648 ≠ 1",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "uncopied(new Array(2 ** 31), new Array(2 ** 32 - 1))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: -2147483648 ≠ -1",
+      "after": "throws TypeError: The vectors had different length: 2147483648 ≠ 4294967295",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sized(1, 2 ** 32)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 1 ≠ 0",
+      "after": "throws TypeError: The vectors had different length: 1 ≠ 4294967296",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sized(1, 2 ** 32 + 1)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 1 ≠ 1",
+      "after": "throws TypeError: The vectors had different length: 1 ≠ 4294967297",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sized(-(2 ** 31) - 1, 1)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 2147483647 ≠ 1",
+      "after": "throws TypeError: The vectors had different length: -2147483649 ≠ 1",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sized(1, 1e21)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 1 ≠ -559939584",
+      "after": "throws TypeError: The vectors had different length: 1 ≠ 1e+21",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sized(Infinity, -Infinity)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 0 ≠ 0",
+      "after": "throws TypeError: The vectors had different length: Infinity ≠ -Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sized(NaN)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 0 ≠ 0",
+      "after": "throws TypeError: The vectors had different length: NaN ≠ NaN",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sized(1, undefined)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 1 ≠ 0",
+      "after": "throws TypeError: The vectors had different length: 1 ≠ NaN",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sized(3, `x`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 3 ≠ 0",
+      "after": "throws TypeError: The vectors had different length: 3 ≠ NaN",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sized(2n, 3n)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot mix BigInt and other types, use explicit conversions",
+      "after": "throws TypeError: Cannot convert a BigInt value to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sized(2, 2n)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot mix BigInt and other types, use explicit conversions",
+      "after": "throws TypeError: Cannot convert a BigInt value to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sized(1, {})",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: The vectors had different length: 1 ≠ 0",
+      "after": "throws TypeError: The vectors had different length: 1 ≠ NaN",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "44846fdb321fca97a419080008147b21352c7f66c6033486dae37b53a3898c70",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 64,
+      "assertions": 64,
+      "durationMs": 2316
+    },
+    "head": {
+      "ok": false,
+      "tests": 64,
+      "assertions": 41,
+      "durationMs": 2317
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 64,
+        "assertions": 64,
+        "durationMs": 2262
+      },
+      {
+        "ok": true,
+        "tests": 64,
+        "assertions": 64,
+        "durationMs": 2316
+      }
+    ],
+    "testNames": [
+      "public:math.matrixFromRows([1, 2, 3], [4, 5])",
+      "public:math.matrixFromRows([1], [2, 3])",
+      "public:math.matrixFromRows([1, 2], [3, 4], [5])",
+      "public:math.matrixFromRows([[1, 2, 3]], [4, 5])",
+      "public:math.matrixFromRows([1, 2], [[3], [4], [5]])",
+      "public:math.matrixFromRows([[1], [2]], [[3, 4, 5]])",
+      "public:math.matrixFromRows([`a`, `b`], [`c`])",
+      "public:math.matrixFromRows([], [1])",
+      "public:math.matrixFromRows([1], [])",
+      "public:math.matrixFromRows([1, 2], [[]])",
+      "public:math.matrixFromRows(math.matrix([]), math.matrix([1]))",
+      "public:math.matrixFromRows([], [[]])",
+      "public:math.matrixFromRows([1], new Array(2 ** 31 - 1))",
+      "public:math.matrixFromRows([1], new Array(2 ** 31))",
+      "public:math.matrixFromRows([1], new Array(2 ** 31 + 1))",
+      "public:math.matrixFromRows([1], new Array(2 ** 32 - 1))",
+      "public:math.matrixFromRows([], new Array(3e9))",
+      "public:math.matrixFromRows([1, 2], [new Array(2 ** 31)])",
+      "public:math.matrixFromRows([1, 2], Object.assign(new Array(2 ** 31), [[5]]))",
+      "public:math.matrixFromRows(math.matrix([1]), new Array(2 ** 31))",
+      "public:math.matrixFromRows(math.matrix([1, 2]), math.matrix([3]))",
+      "public:math.matrixFromRows(math.matrix([[1], [2]]), math.matrix([[3, 4, 5]]))",
+      "public:math.matrixFromRows(math.sparse([1, 2]), math.sparse([1, 2, 3]))",
+      "public:math.matrixFromRows(math.sparse([[0, 0, 0]]), math.matrix([1]))",
+      "public:math.matrixFromRows([1], math.matrix([1, 2]))",
+      "public:math.matrixFromRows(math.range(0, 4), [1])",
+      "public:math.evaluate(`matrixFromRows([1, 2, 3], [4, 5])`)",
+      "public:math.evaluate(`matrixFromRows([1; 2], 1:3)`)",
+      "public:math.evaluate(`matrixFromRows(a, b)`, { a: [1], b: new Array(2 ** 31) })",
+      "public:math.matrixFromRows([1, 2])",
+      "public:math.matrixFromRows([1, 2], [[3, 4]], [[5], [6]])",
+      "public:math.matrixFromRows([1, 2], math.matrix([3, 4]))",
+      "public:math.matrixFromRows(math.matrix([1, 2]), math.sparse([3, 4])).toString()",
+      "public:math.matrixFromRows([1, 2], [[3], [4, 5]])",
+      "public:math.matrixFromRows()",
+      "public:math.matrixFromRows(...[1, 2])",
+      "public:math.matrixFromRows([1], [[1, 2], [3, 4]])",
+      "public:math.matrixFromRows([1], [[], []])",
+      "public:math.matrixFromRows([1], [[[1, 2]]])",
+      "public:math.matrixFromRows([1], [1, 2], [[1, 2], [3, 4]])",
+      "direct:uncopied(new Array(2 ** 31 - 1), [1])",
+      "direct:uncopied(new Array(2 ** 31), [1])",
+      "direct:uncopied(new Array(2 ** 32 - 1), [])",
+      "direct:uncopied([new Array(2 ** 31)], [1])",
+      "direct:uncopied(new Array(2 ** 31), new Array(2 ** 32 - 1))",
+      "direct:uncopied(new Array(2 ** 31), new Array(2 ** 31))",
+      "direct:sized(2.7, 3)",
+      "direct:sized(2, 2.7)",
+      "direct:sized(-2.7, -0.5)",
+      "direct:sized(1, 2 ** 32)",
+      "direct:sized(1, 2 ** 32 + 1)",
+      "direct:sized(-(2 ** 31) - 1, 1)",
+      "direct:sized(1, 1e21)",
+      "direct:sized(Infinity, -Infinity)",
+      "direct:sized(NaN)",
+      "direct:sized(1, undefined)",
+      "direct:sized(null, 1)",
+      "direct:sized(3, `3`)",
+      "direct:sized(3, `x`)",
+      "direct:sized(true, 2)",
+      "direct:sized(2n, 3n)",
+      "direct:sized(2, 2n)",
+      "direct:sized(bignumber(2.5), 1)",
+      "direct:sized(1, {})"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fmatrix%2FmatrixFromRows.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-68-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fmatrix%2FmatrixFromRows.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-68-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-68-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-68-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/matrix/matrixFromRows.js",
+        "line": 49,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/matrix/matrixFromRows.js",
+        "line": 49,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/matrix/matrixFromRows.js",
+        "line": 49,
+        "original": "'The vectors had different length: ' + (N | 0) + ' ≠ ' + (rowLength | 0)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.matrixFromRows([1, 2, 3], [4, 5])",
+            "level": "public",
+            "before": "throws TypeError: The vectors had different length: 3 ≠ 2",
+            "after": "throws TypeError: "
+          },
+          {
+            "input": "math.matrixFromRows([1], [2, 3])",
+            "level": "public",
+            "before": "throws TypeError: The vectors had different length: 1 ≠ 2",
+            "after": "throws TypeError: "
+          },
+          {
+            "input": "math.matrixFromRows([1, 2], [3, 4], [5])",
+            "level": "public",
+            "before": "throws TypeError: The vectors had different length: 2 ≠ 1",
+            "after": "throws TypeError: "
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 47,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/47",
+    "commit": "065d97de90340384197d2d652e0c79c7f3d3773a",
+    "title": "nighttrace(sonar-AaKYT-pC6lLNtZW8rvBd): Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-68'",
+  "claim": "The change claims to fix a major SonarQube code smell by using `Math.trunc` instead of `| 0`, applied to `N` and `rowLength` in the \"The vectors had different length\" `TypeError` message. It names `Math.trunc` and, in the diff, `createMatrixFromRows` (in `src/function/matrix/matrixFromRows.js`), and says it is carried over from commit 065d97de90340384197d2d652e0c79c7f3d3773a, pull request 47 of vitatAkhil/mathjs.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 5,
+        "public": 5,
+        "examples": [
+          {
+            "input": "math.matrixFromRows([1], new Array(2 ** 31))",
+            "level": "public",
+            "before": "throws TypeError: The vectors had different length: 1 ≠ -2147483648",
+            "after": "throws TypeError: The vectors had different length: 1 ≠ 2147483648"
+          },
+          {
+            "input": "math.matrixFromRows(math.matrix([1]), new Array(2 ** 31))",
+            "level": "public",
+            "before": "throws TypeError: The vectors had different length: 1 ≠ -2147483648",
+            "after": "throws TypeError: The vectors had different length: 1 ≠ 2147483648"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.matrixFromRows([1], new Array(2 ** 31 + 1))",
+            "level": "public",
+            "before": "throws TypeError: The vectors had different length: 1 ≠ -2147483647",
+            "after": "throws TypeError: The vectors had different length: 1 ≠ 2147483649"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.matrixFromRows([1], new Array(2 ** 32 - 1))",
+            "level": "public",
+            "before": "throws TypeError: The vectors had different length: 1 ≠ -1",
+            "after": "throws TypeError: The vectors had different length: 1 ≠ 4294967295"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.matrixFromRows([], new Array(3e9))",
+            "level": "public",
+            "before": "throws TypeError: The vectors had different length: 0 ≠ -1294967296",
+            "after": "throws TypeError: The vectors had different length: 0 ≠ 3000000000"
+          }
+        ]
+      },
+      {
+        "results": 3,
+        "public": 0,
+        "examples": [
+          {
+            "input": "sized(3, `x`)",
+            "level": "direct",
+            "before": "throws TypeError: The vectors had different length: 3 ≠ 0",
+            "after": "throws TypeError: The vectors had different length: 3 ≠ NaN"
+          },
+          {
+            "input": "sized(1, undefined)",
+            "level": "direct",
+            "before": "throws TypeError: The vectors had different length: 1 ≠ 0",
+            "after": "throws TypeError: The vectors had different length: 1 ≠ NaN"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 0,
+        "examples": [
+          {
+            "input": "uncopied(new Array(2 ** 31), [1])",
+            "level": "direct",
+            "before": "throws TypeError: The vectors had different length: -2147483648 ≠ 1",
+            "after": "throws TypeError: The vectors had different length: 2147483648 ≠ 1"
+          },
+          {
+            "input": "uncopied([new Array(2 ** 31)], [1])",
+            "level": "direct",
+            "before": "throws TypeError: The vectors had different length: -2147483648 ≠ 1",
+            "after": "throws TypeError: The vectors had different length: 2147483648 ≠ 1"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 0,
+        "examples": [
+          {
+            "input": "sized(2n, 3n)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot mix BigInt and other types, use explicit conversions",
+            "after": "throws TypeError: Cannot convert a BigInt value to a number"
+          },
+          {
+            "input": "sized(2, 2n)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot mix BigInt and other types, use explicit conversions",
+            "after": "throws TypeError: Cannot convert a BigInt value to a number"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "uncopied(new Array(2 ** 32 - 1), [])",
+            "level": "direct",
+            "before": "throws TypeError: The vectors had different length: -1 ≠ 0",
+            "after": "throws TypeError: The vectors had different length: 4294967295 ≠ 0"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "uncopied(new Array(2 ** 31), new Array(2 ** 32 - 1))",
+            "level": "direct",
+            "before": "throws TypeError: The vectors had different length: -2147483648 ≠ -1",
+            "after": "throws TypeError: The vectors had different length: 2147483648 ≠ 4294967295"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "sized(1, 2 ** 32)",
+            "level": "direct",
+            "before": "throws TypeError: The vectors had different length: 1 ≠ 0",
+            "after": "throws TypeError: The vectors had different length: 1 ≠ 4294967296"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "sized(1, 2 ** 32 + 1)",
+            "level": "direct",
+            "before": "throws TypeError: The vectors had different length: 1 ≠ 1",
+            "after": "throws TypeError: The vectors had different length: 1 ≠ 4294967297"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "sized(-(2 ** 31) - 1, 1)",
+            "level": "direct",
+            "before": "throws TypeError: The vectors had different length: 2147483647 ≠ 1",
+            "after": "throws TypeError: The vectors had different length: -2147483649 ≠ 1"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 3,
+    "otherResults": 3
+  }
+}

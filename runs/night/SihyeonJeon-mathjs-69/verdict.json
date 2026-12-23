@@ -1,0 +1,711 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#69",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "919277af4a0670763b3830b13a3e17bbae9142be",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "2a0264dc8cde0b16d050bd425e7c5447ec7d39f99d71f7128bc52cba3814864e",
+    "present": [
+      "public"
+    ],
+    "omitted": [
+      "direct"
+    ],
+    "lines": {
+      "base": 6,
+      "head": 6
+    },
+    "base": {
+      "ok": true,
+      "tests": 123,
+      "assertions": 123,
+      "durationMs": 1522
+    },
+    "head": {
+      "ok": true,
+      "tests": 123,
+      "assertions": 123,
+      "durationMs": 1430
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 123,
+        "assertions": 123,
+        "durationMs": 1494
+      },
+      {
+        "ok": true,
+        "tests": 123,
+        "assertions": 123,
+        "durationMs": 1522
+      }
+    ],
+    "testNames": [
+      "public:math.number(`NaN`)",
+      "public:math.number(` NaN`)",
+      "public:math.number(`nan`)",
+      "public:math.number(`-NaN`)",
+      "public:math.number(`2.3`)",
+      "public:math.number(`-2.1e-3`)",
+      "public:math.number(`.5`)",
+      "public:math.number(`5.`)",
+      "public:math.number(`-0`)",
+      "public:math.number(``)",
+      "public:math.number(` \\t\\n`)",
+      "public:math.number(` 7 `)",
+      "public:math.number(`Infinity`)",
+      "public:math.number(`-Infinity`)",
+      "public:math.number(`1e500`)",
+      "public:math.number(`9007199254740993`)",
+      "public:math.number(`0x1F`)",
+      "public:math.number(`0X1F`)",
+      "public:math.number(`0b101`)",
+      "public:math.number(`0o17`)",
+      "public:math.number(`abc`)",
+      "public:math.number(`23a`)",
+      "public:math.number(`2.3.4`)",
+      "public:math.number(`1,5`)",
+      "public:math.number(`1_000`)",
+      "public:math.number(`5n`)",
+      "public:math.number(`infinity`)",
+      "public:math.number(`undefined`)",
+      "public:math.number(`1e`)",
+      "public:math.number(`-0x10`)",
+      "public:math.number(`0x`)",
+      "public:math.number(`0b12`)",
+      "public:math.number(`0o8`)",
+      "public:math.number(`0x7fi8`)",
+      "public:math.number(`0x80i8`)",
+      "public:math.number(`0b11i2`)",
+      "public:math.number(`0o17i32`)",
+      "public:math.number(`0x100i8`)",
+      "public:math.number(`0x0i`)",
+      "public:math.number(`0x1i`)",
+      "public:math.number(`0x1i2000`)",
+      "public:math.number(`-0xffi8`)",
+      "public:math.number(`ab 0xffi8 cd`)",
+      "public:math.number(`0b2i8`)",
+      "public:math.number(`0o9i8`)",
+      "public:math.number(`0xi8`)",
+      "public:math.number(`0b10.11`)",
+      "public:math.number(`0o17.4`)",
+      "public:math.number(`0xff.8`)",
+      "public:math.number(`0xFf.Cc`)",
+      "public:math.number(`0x0.0`)",
+      "public:math.number(`0x1.`)",
+      "public:math.number(`0b0.0001`)",
+      "public:math.number(`0x1.fffffffffffffff`)",
+      "public:math.number(`0x${`f`.repeat(300)}.8`)",
+      "public:math.number(`0x1.${`0`.repeat(300)}8`)",
+      "public:math.number(`0b12.1`)",
+      "public:math.number(`0o18.4`)",
+      "public:math.number(`0b2.1`)",
+      "public:math.number(`0o8.1`)",
+      "public:math.number(`0b1.2`)",
+      "public:math.number(`0b1.12`)",
+      "public:math.number(`0o1.8`)",
+      "public:math.number(`0b1.1e3`)",
+      "public:math.number(`0x.8`)",
+      "public:math.number(`0x.`)",
+      "public:math.number(` 0x1.8 `)",
+      "public:math.number(`-0x1.8`)",
+      "public:math.number(`5 0x1.8 apples`)",
+      "public:math.number(`0x1.8.8`)",
+      "public:math.number(`0x1.8i8`)",
+      "public:math.number(`0x1.8p1`)",
+      "public:math.number(`a 0b1.2 z`)",
+      "public:math.number(`0X1.8`)",
+      "public:math.number([`NaN`, [`0x1.8`, `2`], `0xffi8`])",
+      "public:math.number([`1`, `x`])",
+      "public:math.number([`1`, `0b1.2`])",
+      "public:math.number(math.matrix([`NaN`, `0b1.1`])).toArray()",
+      "public:math.number(math.matrix([[`1`, `x`]]))",
+      "public:math.evaluate(`2.5`)",
+      "public:math.evaluate(`NaN`)",
+      "public:math.evaluate(`-0x1.8`)",
+      "public:math.evaluate(`0b1.`)",
+      "public:math.evaluate(`0xffi8`)",
+      "public:math.evaluate(`0b1.2`)",
+      "public:math.evaluate(`0x.8`)",
+      "public:math.evaluate(`0b12`)",
+      "public:math.evaluate(`number(\"0o1.4\")`)",
+      "public:math.evaluate(`number(\"two\")`)",
+      "public:math.create({ number: `BigNumber` }).evaluate(`NaN`)",
+      "public:math.numeric(`NaN`, `number`)",
+      "public:math.numeric(`0b1.1`)",
+      "public:math.numeric(`x`)",
+      "public:math.unaryPlus(`0x1.8`)",
+      "public:math.unaryPlus(`x`)",
+      "public:math.sum([`0x1.8`])",
+      "public:math.max([`2`, `10`])",
+      "public:math.prod([`0b1.2`])",
+      "public:JSON.parse(`{\"mathjs\":\"number\",\"value\":\"2.3\"}`, math.reviver)",
+      "public:JSON.parse(`{\"mathjs\":\"number\",\"value\":2.3}`, math.reviver)",
+      "public:JSON.parse(`{\"mathjs\":\"number\",\"value\":null}`, math.reviver)",
+      "public:JSON.parse(`{\"mathjs\":\"number\"}`, math.reviver)",
+      "public:JSON.parse(JSON.stringify([NaN, Infinity, -Infinity], math.replacer), math.reviver)",
+      "public:math.number.fromJSON({ value: `NaN` })",
+      "public:math.number.fromJSON({ value: `-Infinity` })",
+      "public:math.number.fromJSON({ value: ` \\n-1.5e3 ` })",
+      "public:math.number.fromJSON({ value: `2.3abc` })",
+      "public:math.number.fromJSON({ value: `2.3.4` })",
+      "public:math.number.fromJSON({ value: `0x1.8` })",
+      "public:math.number.fromJSON({ value: `-0` })",
+      "public:math.number.fromJSON({ value: `1e500` })",
+      "public:math.number.fromJSON({ value: `` })",
+      "public:math.number.fromJSON({ value: `abc` })",
+      "public:math.number.fromJSON({ value: -0 })",
+      "public:math.number.fromJSON({ value: 1e21 })",
+      "public:math.number.fromJSON({ value: 12n })",
+      "public:math.number.fromJSON({ value: true })",
+      "public:math.number.fromJSON({ value: [1.5, 2] })",
+      "public:math.number.fromJSON({ value: {} })",
+      "public:math.number.fromJSON({ value: math.bignumber(`0.1`) })",
+      "public:math.number.fromJSON({ value: Symbol(`s`) })",
+      "public:math.number.fromJSON({ value: Object.create(null) })",
+      "public:math.number.fromJSON(null)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ftype%2Fnumber.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-69-public.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-69-public.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 30,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 33,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 37,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 79,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 93,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 146,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 30,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 33,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 37,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 79,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 93,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 146,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 30,
+        "original": "parseInt(parts.integerPart, parts.radix)",
+        "planted": [
+          "undefined",
+          "(parts.integerPart)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.number(`0b10.11`)",
+            "level": "public",
+            "before": "2.75",
+            "after": "'100.75'"
+          },
+          {
+            "input": "math.number(`0o17.4`)",
+            "level": "public",
+            "before": "15.5",
+            "after": "'170.5'"
+          },
+          {
+            "input": "math.number(`0x0.0`)",
+            "level": "public",
+            "before": "0",
+            "after": "'00'"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 33,
+        "original": "parseInt(parts.fractionalPart[i], parts.radix)",
+        "planted": [
+          "undefined",
+          "(parts.fractionalPart[i])"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.number(`0b1.2`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0b1.2\" is not a valid number",
+            "after": "2"
+          },
+          {
+            "input": "math.number(`0b1.12`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0b1.12\" is not a valid number",
+            "after": "2"
+          },
+          {
+            "input": "math.number(`0o1.8`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0o1.8\" is not a valid number",
+            "after": "2"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 37,
+        "original": "isNaN(result)",
+        "planted": [
+          "true"
+        ],
+        "result": "left out: only throws",
+        "noticedBy": []
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 37,
+        "original": "isNaN(result)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.number(`0b2.1`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0b2.1\" is not a valid number",
+            "after": "NaN"
+          },
+          {
+            "input": "math.number(`0o8.1`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0o8.1\" is not a valid number",
+            "after": "NaN"
+          },
+          {
+            "input": "math.number(`0b1.2`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0b1.2\" is not a valid number",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 79,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.number(`NaN`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "math.number([`NaN`, [`0x1.8`, `2`], `0xffi8`])",
+            "level": "public",
+            "before": "[ NaN, [ 1.5, 2 ], -1 ]",
+            "after": "[ undefined, [ 1.5, 2 ], -1 ]"
+          },
+          {
+            "input": "math.number(math.matrix([`NaN`, `0b1.1`])).toArray()",
+            "level": "public",
+            "before": "[ NaN, 1.5 ]",
+            "after": "[ undefined, 1.5 ]"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 93,
+        "original": "isNaN(num)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.number(`0x100i8`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0x100\" is out of range",
+            "after": "throws SyntaxError: String \"0x100\" is not a valid number"
+          },
+          {
+            "input": "math.number(`0x1i`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0x1\" is out of range",
+            "after": "throws SyntaxError: String \"0x1\" is not a valid number"
+          },
+          {
+            "input": "math.number([`1`, `x`])",
+            "level": "public",
+            "before": "throws SyntaxError: String \"x\" is not a valid number",
+            "after": "throws SyntaxError: String \"1\" is not a valid number"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 93,
+        "original": "isNaN(num)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.number(` NaN`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \" NaN\" is not a valid number",
+            "after": "NaN"
+          },
+          {
+            "input": "math.number(`nan`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"nan\" is not a valid number",
+            "after": "NaN"
+          },
+          {
+            "input": "math.number(`-NaN`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"-NaN\" is not a valid number",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 146,
+        "original": "parseFloat(json.value)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "JSON.parse(`{\"mathjs\":\"number\",\"value\":\"2.3\"}`, math.reviver)",
+            "level": "public",
+            "before": "2.3",
+            "after": "undefined"
+          },
+          {
+            "input": "JSON.parse(`{\"mathjs\":\"number\",\"value\":2.3}`, math.reviver)",
+            "level": "public",
+            "before": "2.3",
+            "after": "undefined"
+          },
+          {
+            "input": "JSON.parse(`{\"mathjs\":\"number\",\"value\":null}`, math.reviver)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 30,
+        "original": "Number.parseInt(parts.integerPart, parts.radix)",
+        "planted": [
+          "undefined",
+          "(parts.integerPart)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.number(`0b10.11`)",
+            "level": "public",
+            "before": "2.75",
+            "after": "'100.75'"
+          },
+          {
+            "input": "math.number(`0o17.4`)",
+            "level": "public",
+            "before": "15.5",
+            "after": "'170.5'"
+          },
+          {
+            "input": "math.number(`0xff.8`)",
+            "level": "public",
+            "before": "255.5",
+            "after": "'ff0.5'"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 33,
+        "original": "Number.parseInt(parts.fractionalPart[i], parts.radix)",
+        "planted": [
+          "undefined",
+          "(parts.fractionalPart[i])"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.number(`0b1.2`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0b1.2\" is not a valid number",
+            "after": "2"
+          },
+          {
+            "input": "math.number(`0b1.12`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0b1.12\" is not a valid number",
+            "after": "2"
+          },
+          {
+            "input": "math.number(`0o1.8`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0o1.8\" is not a valid number",
+            "after": "2"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 37,
+        "original": "Number.isNaN(result)",
+        "planted": [
+          "true"
+        ],
+        "result": "left out: only throws",
+        "noticedBy": []
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 37,
+        "original": "Number.isNaN(result)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.number(`0b2.1`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0b2.1\" is not a valid number",
+            "after": "NaN"
+          },
+          {
+            "input": "math.number(`0o8.1`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0o8.1\" is not a valid number",
+            "after": "NaN"
+          },
+          {
+            "input": "math.number(`0b1.2`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0b1.2\" is not a valid number",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 79,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.number(`NaN`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "math.number([`NaN`, [`0x1.8`, `2`], `0xffi8`])",
+            "level": "public",
+            "before": "[ NaN, [ 1.5, 2 ], -1 ]",
+            "after": "[ undefined, [ 1.5, 2 ], -1 ]"
+          },
+          {
+            "input": "math.number(math.matrix([`NaN`, `0b1.1`])).toArray()",
+            "level": "public",
+            "before": "[ NaN, 1.5 ]",
+            "after": "[ undefined, 1.5 ]"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 93,
+        "original": "Number.isNaN(num)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.number(`0x100i8`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0x100\" is out of range",
+            "after": "throws SyntaxError: String \"0x100\" is not a valid number"
+          },
+          {
+            "input": "math.number(`0x1i`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0x1\" is out of range",
+            "after": "throws SyntaxError: String \"0x1\" is not a valid number"
+          },
+          {
+            "input": "math.number([`1`, `x`])",
+            "level": "public",
+            "before": "throws SyntaxError: String \"x\" is not a valid number",
+            "after": "throws SyntaxError: String \"1\" is not a valid number"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 93,
+        "original": "Number.isNaN(num)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.number(` NaN`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \" NaN\" is not a valid number",
+            "after": "NaN"
+          },
+          {
+            "input": "math.number(`nan`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"nan\" is not a valid number",
+            "after": "NaN"
+          },
+          {
+            "input": "math.number(`-NaN`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"-NaN\" is not a valid number",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 146,
+        "original": "Number.parseFloat(json.value)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "JSON.parse(`{\"mathjs\":\"number\",\"value\":\"2.3\"}`, math.reviver)",
+            "level": "public",
+            "before": "2.3",
+            "after": "undefined"
+          },
+          {
+            "input": "JSON.parse(`{\"mathjs\":\"number\",\"value\":2.3}`, math.reviver)",
+            "level": "public",
+            "before": "2.3",
+            "after": "undefined"
+          },
+          {
+            "input": "JSON.parse(`{\"mathjs\":\"number\",\"value\":null}`, math.reviver)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 26,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/26",
+    "commit": "919277af4a0670763b3830b13a3e17bbae9142be",
+    "title": "fix(sonar): resolve javascript:S7773 in src/type/number.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-69'",
+  "claim": "The change claims to resolve the Sonar issue `javascript:S7773` in `src/type/number.js` by replacing the global `parseInt`, `isNaN`, `NaN` and `parseFloat` with `Number.parseInt`, `Number.isNaN`, `Number.NaN` and `Number.parseFloat`. It names the functions `makeNumberFromNonDecimalParts` and `createNumber`."
+}

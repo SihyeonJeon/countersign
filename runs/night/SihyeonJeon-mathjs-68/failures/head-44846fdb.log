@@ -1,0 +1,184 @@
+✖ math.matrixFromRows([1], new Array(2 ** 31))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 1 ≠ 2147483648'
+  - 'throws TypeError: The vectors had different length: 1 ≠ -2147483648'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-public.test.mjs:88:57)
+✖ math.matrixFromRows([1], new Array(2 ** 31 + 1))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 1 ≠ 2147483649'
+  - 'throws TypeError: The vectors had different length: 1 ≠ -2147483647'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-public.test.mjs:88:57)
+✖ math.matrixFromRows([1], new Array(2 ** 32 - 1))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 1 ≠ 4294967295'
+  - 'throws TypeError: The vectors had different length: 1 ≠ -1'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-public.test.mjs:88:57)
+✖ math.matrixFromRows([], new Array(3e9))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 0 ≠ 3000000000'
+  - 'throws TypeError: The vectors had different length: 0 ≠ -1294967296'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-public.test.mjs:88:57)
+✖ math.matrixFromRows([1, 2], [new Array(2 ** 31)])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 2 ≠ 2147483648'
+  - 'throws TypeError: The vectors had different length: 2 ≠ -2147483648'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-public.test.mjs:88:57)
+✖ math.matrixFromRows([1, 2], Object.assign(new Array(2 ** 31), [[5]]))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 2 ≠ 2147483648'
+  - 'throws TypeError: The vectors had different length: 2 ≠ -2147483648'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-public.test.mjs:88:57)
+✖ math.matrixFromRows(math.matrix([1]), new Array(2 ** 31))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 1 ≠ 2147483648'
+  - 'throws TypeError: The vectors had different length: 1 ≠ -2147483648'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-public.test.mjs:88:57)
+✖ math.evaluate(`matrixFromRows(a, b)`, { a: [1], b: new Array(2 ** 31) })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 1 ≠ 2147483648'
+  - 'throws TypeError: The vectors had different length: 1 ≠ -2147483648'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-public.test.mjs:88:57)
+✖ uncopied(new Array(2 ** 31), [1])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 2147483648 ≠ 1'
+  - 'throws TypeError: The vectors had different length: -2147483648 ≠ 1'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ uncopied(new Array(2 ** 32 - 1), [])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 4294967295 ≠ 0'
+  - 'throws TypeError: The vectors had different length: -1 ≠ 0'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ uncopied([new Array(2 ** 31)], [1])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 2147483648 ≠ 1'
+  - 'throws TypeError: The vectors had different length: -2147483648 ≠ 1'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ uncopied(new Array(2 ** 31), new Array(2 ** 32 - 1))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 2147483648 ≠ 4294967295'
+  - 'throws TypeError: The vectors had different length: -2147483648 ≠ -1'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ sized(1, 2 ** 32)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 1 ≠ 4294967296'
+  - 'throws TypeError: The vectors had different length: 1 ≠ 0'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ sized(1, 2 ** 32 + 1)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 1 ≠ 4294967297'
+  - 'throws TypeError: The vectors had different length: 1 ≠ 1'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ sized(-(2 ** 31) - 1, 1)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: -2147483649 ≠ 1'
+  - 'throws TypeError: The vectors had different length: 2147483647 ≠ 1'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ sized(1, 1e21)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 1 ≠ 1e+21'
+  - 'throws TypeError: The vectors had different length: 1 ≠ -559939584'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ sized(Infinity, -Infinity)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: Infinity ≠ -Infinity'
+  - 'throws TypeError: The vectors had different length: 0 ≠ 0'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ sized(NaN)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: NaN ≠ NaN'
+  - 'throws TypeError: The vectors had different length: 0 ≠ 0'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ sized(1, undefined)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 1 ≠ NaN'
+  - 'throws TypeError: The vectors had different length: 1 ≠ 0'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ sized(3, `x`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 3 ≠ NaN'
+  - 'throws TypeError: The vectors had different length: 3 ≠ 0'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ sized(2n, 3n)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Cannot convert a BigInt value to a number'
+  - 'throws TypeError: Cannot mix BigInt and other types, use explicit conversions'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ sized(2, 2n)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Cannot convert a BigInt value to a number'
+  - 'throws TypeError: Cannot mix BigInt and other types, use explicit conversions'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)
+✖ sized(1, {})
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: The vectors had different length: 1 ≠ NaN'
+  - 'throws TypeError: The vectors had different length: 1 ≠ 0'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-68-direct.test.mjs:67:57)

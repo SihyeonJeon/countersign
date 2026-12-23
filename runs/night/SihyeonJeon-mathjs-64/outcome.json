@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 24,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/24",
+    "commit": "50509844521dc5f214f3f75d74cc4aa576772706",
+    "title": "fix(sonar): resolve javascript:S7773 in src/type/fraction/function/fraction.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "67f4b7ace688fdd56d03fafd96e2abb3d026dcf9"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "67f4b7ace688fdd56d03fafd96e2abb3d026dcf9",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=64"
+  },
+  "mergeCommit": "86c9e2bc41c5ed43f1a6e21f99e59ba256086a1d",
+  "comment": null,
+  "durationMs": 396190,
+  "tokens": {
+    "input": 252513,
+    "cached": 199170,
+    "output": 10974
+  },
+  "finishedAt": "2026-12-23T12:47:21.297Z",
+  "stateBytes": 208210
+}

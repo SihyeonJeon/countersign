@@ -1,0 +1,306 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#63",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "b279ae329ab17d6717548949166765b73f8cb389",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "e442d74ef5cc0e7b1431ecf6eff4feb8ff5addff9d94187dd37a596a5d417dfd",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 105,
+      "assertions": 105,
+      "durationMs": 1494
+    },
+    "head": {
+      "ok": true,
+      "tests": 105,
+      "assertions": 105,
+      "durationMs": 1484
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 105,
+        "assertions": 105,
+        "durationMs": 1593
+      },
+      {
+        "ok": true,
+        "tests": 105,
+        "assertions": 105,
+        "durationMs": 1494
+      }
+    ],
+    "testNames": [
+      "public:math.boolean(`1`)",
+      "public:math.boolean(`0`)",
+      "public:math.boolean(`-0`)",
+      "public:math.boolean(`+5`)",
+      "public:math.boolean(`-3`)",
+      "public:math.boolean(`007`)",
+      "public:math.boolean(`2.5`)",
+      "public:math.boolean(`.5`)",
+      "public:math.boolean(`5.`)",
+      "public:math.boolean(`0.0`)",
+      "public:math.boolean(`4e2`)",
+      "public:math.boolean(`0e5`)",
+      "public:math.boolean(`Infinity`)",
+      "public:math.boolean(`-Infinity`)",
+      "public:math.boolean(`1e400`)",
+      "public:math.boolean(`5e-324`)",
+      "public:math.boolean(`1e-400`)",
+      "public:math.boolean(`0x1F`)",
+      "public:math.boolean(`0x0`)",
+      "public:math.boolean(`0b101`)",
+      "public:math.boolean(`0o17`)",
+      "public:math.boolean(`0x`)",
+      "public:math.boolean(`-0x10`)",
+      "public:math.boolean(`0b2`)",
+      "public:math.boolean(`0o8`)",
+      "public:math.boolean(``)",
+      "public:math.boolean(` `)",
+      "public:math.boolean(`\\n\\t`)",
+      "public:math.boolean(`\\u3000`)",
+      "public:math.boolean(` 0 `)",
+      "public:math.boolean(` 4e2 `)",
+      "public:math.boolean(`2\\n`)",
+      "public:math.boolean(`\\u00a07`)",
+      "public:math.boolean(`\\ufeff0`)",
+      "public:math.boolean(`\\u200b1`)",
+      "public:math.boolean(`0\\0`)",
+      "public:math.boolean(`NaN`)",
+      "public:math.boolean(` NaN `)",
+      "public:math.boolean(`-NaN`)",
+      "public:math.boolean(`infinity`)",
+      "public:math.boolean(`23a`)",
+      "public:math.boolean(`5 cm`)",
+      "public:math.boolean(`1 2`)",
+      "public:math.boolean(`1,5`)",
+      "public:math.boolean(`1_000`)",
+      "public:math.boolean(`10n`)",
+      "public:math.boolean(`--5`)",
+      "public:math.boolean(`- 5`)",
+      "public:math.boolean(`.`)",
+      "public:math.boolean(`-`)",
+      "public:math.boolean(`1e`)",
+      "public:math.boolean(`1.2.3`)",
+      "public:math.boolean(`1/2`)",
+      "public:math.boolean(`2+3i`)",
+      "public:math.boolean(`[1]`)",
+      "public:math.boolean(`\\u0661`)",
+      "public:math.boolean(`true`)",
+      "public:math.boolean(`false`)",
+      "public:math.boolean(`TRUE`)",
+      "public:math.boolean(`False`)",
+      "public:math.boolean(` true `)",
+      "public:math.boolean(`false\\n`)",
+      "public:math.boolean(`yes`)",
+      "public:math.boolean(`null`)",
+      "public:math.boolean([`1`, `0`, `true`, `false`, ` `])",
+      "public:math.boolean([[`2`, [`0`]], []])",
+      "public:math.boolean([1, `0`, null, true, 2n])",
+      "public:math.boolean([`1`, `abc`, ``])",
+      "public:math.boolean([``])",
+      "public:math.boolean(math.matrix([`1`, `0`]))",
+      "public:math.boolean(math.matrix([[`1`, `NaN`]]))",
+      "public:math.boolean(math.sparse([[`1`, `0`], [`0`, `7`]])).toArray()",
+      "public:math.evaluate(`boolean(\"12\")`)",
+      "public:math.evaluate(`boolean(\"0\")`)",
+      "public:math.evaluate(`boolean(\"\")`)",
+      "public:math.evaluate(`boolean(\"NaN\")`)",
+      "public:math.evaluate(`boolean(s)`, { s: ` ` })",
+      "public:math.map([`1`, `0`], math.boolean)",
+      "public:math.map([`1`, `x`], math.boolean)",
+      "public:math.chain(`0`).boolean().done()",
+      "public:math.chain(`abc`).boolean().done()",
+      "public:math.boolean.signatures.string(`7`)",
+      "public:math.boolean.signatures.string(Object(``))",
+      "public:math.boolean.signatures.string(Object(`7`))",
+      "public:math.boolean.signatures.string(Object(`x`))",
+      "public:math.boolean.signatures.string({ toLowerCase: () => ``, valueOf: () => 5n })",
+      "public:math.boolean.signatures.string({ toLowerCase: () => ``, valueOf: () => NaN })",
+      "public:math.boolean.signatures.string({ toLowerCase: () => ``, valueOf: () => Symbol(`n`) })",
+      "public:math.boolean()",
+      "public:math.boolean(NaN)",
+      "public:math.boolean(0)",
+      "public:math.boolean(Infinity)",
+      "public:math.boolean(null)",
+      "public:math.boolean(true)",
+      "public:math.boolean(0n)",
+      "public:math.boolean(math.bignumber(`NaN`))",
+      "public:math.boolean(`1`, `2`)",
+      "public:math.boolean(Object(`1`))",
+      "direct:boolean(`7`)",
+      "direct:boolean(`0`)",
+      "direct:boolean(` `)",
+      "direct:boolean(``)",
+      "direct:boolean(`NaN`)",
+      "direct:boolean(`7a`)",
+      "direct:boolean([`1`, `0`])"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ftype%2Fboolean.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-63-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ftype%2Fboolean.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-63-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-63-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-63-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/type/boolean.js",
+        "line": 73,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/boolean.js",
+        "line": 73,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/type/boolean.js",
+        "line": 73,
+        "original": "x !== '' && !isNaN(num)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.boolean(`0x`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"0x\" to a boolean",
+            "after": "false"
+          },
+          {
+            "input": "math.boolean(`-0x10`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"-0x10\" to a boolean",
+            "after": "false"
+          },
+          {
+            "input": "math.boolean(`0b2`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"0b2\" to a boolean",
+            "after": "false"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/boolean.js",
+        "line": 73,
+        "original": "x !== '' && !isNaN(num)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.boolean([`1`, `abc`, ``])",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"abc\" to a boolean",
+            "after": "throws Error: Cannot convert \"1\" to a boolean"
+          },
+          {
+            "input": "math.boolean(math.matrix([[`1`, `NaN`]]))",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"NaN\" to a boolean",
+            "after": "throws Error: Cannot convert \"1\" to a boolean"
+          },
+          {
+            "input": "math.map([`1`, `x`], math.boolean)",
+            "level": "public",
+            "before": "throws TypeError: Function map cannot apply callback arguments to function boolean: Cannot convert \"x\" to a boolean",
+            "after": "throws TypeError: Function map cannot apply callback arguments to function boolean: Cannot convert \"1\" to a boolean"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/boolean.js",
+        "line": 73,
+        "original": "x !== '' && !Number.isNaN(num)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.boolean(`0x`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"0x\" to a boolean",
+            "after": "false"
+          },
+          {
+            "input": "math.boolean(`-0x10`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"-0x10\" to a boolean",
+            "after": "false"
+          },
+          {
+            "input": "math.boolean(`0b2`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"0b2\" to a boolean",
+            "after": "false"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/boolean.js",
+        "line": 73,
+        "original": "x !== '' && !Number.isNaN(num)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.boolean([`1`, `abc`, ``])",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"abc\" to a boolean",
+            "after": "throws Error: Cannot convert \"1\" to a boolean"
+          },
+          {
+            "input": "math.boolean(math.matrix([[`1`, `NaN`]]))",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"NaN\" to a boolean",
+            "after": "throws Error: Cannot convert \"1\" to a boolean"
+          },
+          {
+            "input": "math.map([`1`, `x`], math.boolean)",
+            "level": "public",
+            "before": "throws TypeError: Function map cannot apply callback arguments to function boolean: Cannot convert \"x\" to a boolean",
+            "after": "throws TypeError: Function map cannot apply callback arguments to function boolean: Cannot convert \"1\" to a boolean"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 23,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/23",
+    "commit": "b279ae329ab17d6717548949166765b73f8cb389",
+    "title": "fix(sonar): resolve javascript:S7773 in src/type/boolean.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-63'",
+  "claim": "The change claims to resolve the Sonar issue `javascript:S7773` in `src/type/boolean.js`. It names `isNaN`, which it replaces with `Number.isNaN` in the `x !== '' && !isNaN(num)` check, and `createBoolean`, the factory that contains the check."
+}

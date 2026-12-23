@@ -1,0 +1,9 @@
+diff --git a/src/function/matrix/map.js b/src/function/matrix/map.js
+index fb48340e0..5f9d5bf85 100644
+--- a/src/function/matrix/map.js
++++ b/src/function/matrix/map.js
+@@ -223 +223,3 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
+-    const paramsStr = callbackStr.match(/\(.*?\)/)
++    // Use a more efficient regex that avoids backtracking issues
++    const paramsMatch = callbackStr.match(/\(([^()]*)\)/)
++    const paramsStr = paramsMatch ? paramsMatch[1] : ''

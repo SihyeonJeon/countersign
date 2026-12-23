@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 19884,
+  "peakRssKb": 849860,
+  "requests": 2,
+  "inputTokens": 100141,
+  "cachedTokens": 56256,
+  "outputTokens": 952,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_4aff54a194725102\npermission: shell, allowed once without asking\ntool: shell, cat test/countersign/pr-69-public.test.mjs; git status --short; node --permission --no-experimental-sqlite --freeze-flags-after-init --allow-fs-read=\"$PWD\" --test --experimental-test-isolation=none 'test/countersign/pr-69-public.test.mjs' > <tmp>/o.txt; code=$?; tail -9 <tmp>/o.txt; rm <tmp>/o.txt; exit $code\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntirion: completed in 17s, 1 tool call, claude-opus-5-6, 106,646 input and 956 output tokens, $"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "3a3d455b4b07533eafd146096dc6ca4a3d176f32",
+  "message": "nighttrace(sonar-AaKYT-pC6lLNtZW8rvBd): Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.\n\nCarried over from commit 065d97de90340384197d2d652e0c79c7f3d3773a, pull request 47 of vitatAkhil/mathjs.",
+  "files": [
+    "src/function/matrix/matrixFromRows.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}

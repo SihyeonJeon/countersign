@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 170132,
+  "peakRssKb": 742984,
+  "requests": 6,
+  "inputTokens": 207480,
+  "cachedTokens": 170583,
+  "outputTokens": 10451,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_fb9a3b6627f28a35\ntool: shell, cat src/type/boolean.js; cat src/defaultInstance.js; ls test; ls test/countersign; cat test/unit-tests/type/boolean.test.js; node --version\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: grep, createBoolean\\b|typed\\.find\\(.*boolean|\\bboolean\\(\ntool: shell, cat src/core/function/typed.js; cat src/utils/collection.js | head -60; git status --short | head\npermission: shell, allowed once without asking\ntool: shell, cat > <tmp>/probe63.mjs <<'EOF' import { inspect } from 'node:util' const ro"
+}

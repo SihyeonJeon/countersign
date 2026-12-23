@@ -1,0 +1,686 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#66",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "f715472cfb06da47a4cf10be3e05d93c7b826928",
+  "failures": [
+    {
+      "input": "formatRe(`5.`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'5e+0'",
+      "after": "throws SyntaxError: Invalid number 5.",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "formatRe(`-50.`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'-5e+1'",
+      "after": "throws SyntaxError: Invalid number -50.",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "formatRe(`0.`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'0e+0'",
+      "after": "throws SyntaxError: Invalid number 0.",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "formatRe(`5.e3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'5e+3'",
+      "after": "throws SyntaxError: Invalid number 5.e3",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "formatRe(`5.`, 3)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'5.00e+0'",
+      "after": "throws SyntaxError: Invalid number 5.",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "formatRe(`.5`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .5",
+      "after": "'5e-1'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "formatRe(`-.05`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number -.05",
+      "after": "'-5e-2'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "formatRe(`.0`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .0",
+      "after": "'0e-1'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "formatRe(`.5e3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .5e3",
+      "after": "'5e+2'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "formatRe(`.5`, 3)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .5",
+      "after": "'5.00e-1'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.format(math.complex({ re: 0, im: `5.` }), exponential)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'5e+0i'",
+      "after": "throws SyntaxError: Invalid number 5.",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.format(math.complex({ re: 0, im: `.5` }), exponential)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .5",
+      "after": "'5e-1i'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.format(math.reviver(``, { mathjs: `Complex`, re: `5.`, im: 2 }), exponential)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'5e+0 + 2e+0i'",
+      "after": "throws SyntaxError: Invalid number 5.",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.format(math.reviver(``, { mathjs: `Complex`, re: `.5`, im: 2 }), exponential)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .5",
+      "after": "'5e-1 + 2e+0i'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "roundWith(`1.e-12`, `2.4999999999999`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'3'",
+      "after": "throws SyntaxError: Invalid number 1.e-12",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "roundWith(`1.e-12`, `2.4499999999999`, 1)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'2.5'",
+      "after": "throws SyntaxError: Invalid number 1.e-12",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "roundWith(`1.`, `2.5`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'3'",
+      "after": "throws SyntaxError: Invalid number 1.",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "roundWith(`.1e-11`, `2.4999999999999`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .1e-11",
+      "after": "'3'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "roundWith(`.1e-11`, `2.4499999999999`, 1)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .1e-11",
+      "after": "'2.5'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "roundWith(`.01`, `2.5`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .01",
+      "after": "'3'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "splitNumber(`5.`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "{ sign: '', coefficients: [ 5 ], exponent: 0 }",
+      "after": "throws SyntaxError: Invalid number 5.",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "splitNumber(`-120.`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "{ sign: '-', coefficients: [ 1, 2 ], exponent: 2 }",
+      "after": "throws SyntaxError: Invalid number -120.",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "splitNumber(`00.`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "{ sign: '', coefficients: [ 0 ], exponent: 0 }",
+      "after": "throws SyntaxError: Invalid number 00.",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "splitNumber(`-0.`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "{ sign: '-', coefficients: [ 0 ], exponent: 0 }",
+      "after": "throws SyntaxError: Invalid number -0.",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "splitNumber(`5.E-3`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "{ sign: '', coefficients: [ 5 ], exponent: -3 }",
+      "after": "throws SyntaxError: Invalid number 5.E-3",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "splitNumber(`5.e400`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "{ sign: '', coefficients: [ 5 ], exponent: 400 }",
+      "after": "throws SyntaxError: Invalid number 5.e400",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "splitNumber(`.5`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .5",
+      "after": "{ sign: '', coefficients: [ 5 ], exponent: -1 }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "splitNumber(`-.050`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number -.050",
+      "after": "{ sign: '-', coefficients: [ 5 ], exponent: -2 }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "splitNumber(`.00`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .00",
+      "after": "{ sign: '', coefficients: [ 0 ], exponent: -2 }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "splitNumber(`.5E-3`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .5E-3",
+      "after": "{ sign: '', coefficients: [ 5 ], exponent: -4 }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "splitNumber(`.5e400`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .5e400",
+      "after": "{ sign: '', coefficients: [ 5 ], exponent: 399 }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "splitNumber([`5.`])",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "{ sign: '', coefficients: [ 5 ], exponent: 0 }",
+      "after": "throws SyntaxError: Invalid number 5.",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "splitNumber([`.5`])",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws SyntaxError: Invalid number .5",
+      "after": "{ sign: '', coefficients: [ 5 ], exponent: -1 }",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "e707916f3dd01f4b350e098a06cc573649684b648ec6187869feeee847217ace",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 118,
+      "assertions": 118,
+      "durationMs": 2359
+    },
+    "head": {
+      "ok": false,
+      "tests": 118,
+      "assertions": 85,
+      "durationMs": 2215
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 118,
+        "assertions": 118,
+        "durationMs": 2461
+      },
+      {
+        "ok": true,
+        "tests": 118,
+        "assertions": 118,
+        "durationMs": 2359
+      }
+    ],
+    "testNames": [
+      "public:math.format(0)",
+      "public:math.format(-0)",
+      "public:math.format(7)",
+      "public:math.format(-0.5)",
+      "public:math.format(1234.5678, 6)",
+      "public:math.format(1e21)",
+      "public:math.format(-2.5e-7)",
+      "public:math.format(Number.MAX_VALUE)",
+      "public:math.format(Number.MIN_VALUE)",
+      "public:math.format(7, exponential)",
+      "public:math.format(0.5, exponential)",
+      "public:math.format(-1.5e21, exponential)",
+      "public:math.format(50, engineering)",
+      "public:math.format(-0.05, engineering)",
+      "public:math.format(1.5e-7, engineering)",
+      "public:math.format(0.5, fixed)",
+      "public:math.format(1e21, fixed)",
+      "public:math.format(2.5e-7, fixed)",
+      "public:math.round(0.5)",
+      "public:math.round(-2.345, 2)",
+      "public:math.round(1e21)",
+      "public:math.round(1e-7, 3)",
+      "public:math.format([0.5, 7], exponential)",
+      "public:math.format(math.complex(0.5, -7), exponential)",
+      "public:math.format(math.unit(`5. cm`), exponential)",
+      "public:math.format(math.unit(`.5 cm`), exponential)",
+      "public:math.format(new math.Range(`.5`, `5.`), exponential)",
+      "public:math.format(math.complex(`5. + .5i`), exponential)",
+      "public:math.print(`$x`, { x: 0.5 }, exponential)",
+      "public:math.evaluate(`format(5., 3)`)",
+      "public:math.evaluate(`round(.5)`)",
+      "public:math.parse(`.5`).toString()",
+      "public:formatRe(`5`)",
+      "public:formatRe(`-0.50`)",
+      "public:formatRe(`5.5E3`)",
+      "public:formatRe(`1e-400`)",
+      "public:formatRe(`5.`)",
+      "public:formatRe(`-50.`)",
+      "public:formatRe(`0.`)",
+      "public:formatRe(`5.e3`)",
+      "public:formatRe(`5.`, 3)",
+      "public:formatRe(`.5`)",
+      "public:formatRe(`-.05`)",
+      "public:formatRe(`.0`)",
+      "public:formatRe(`.5e3`)",
+      "public:formatRe(`.5`, 3)",
+      "public:formatRe(``)",
+      "public:formatRe(` 5`)",
+      "public:formatRe(`+5`)",
+      "public:formatRe(`0x1f`)",
+      "public:formatRe(`5.e400`)",
+      "public:formatRe(`five`)",
+      "public:math.format(math.complex({ re: `5.`, im: 0 }))",
+      "public:math.format(math.complex({ re: `.5`, im: 0 }), fixed)",
+      "public:math.format(math.complex({ re: 0, im: `5.` }), exponential)",
+      "public:math.format(math.complex({ re: 0, im: `.5` }), exponential)",
+      "public:math.format(math.reviver(``, { mathjs: `Complex`, re: `5.`, im: 2 }), exponential)",
+      "public:math.format(math.reviver(``, { mathjs: `Complex`, re: `.5`, im: 2 }), exponential)",
+      "public:formatRe(math.bignumber(`.5`))",
+      "public:formatRe(math.fraction(1, 2))",
+      "public:formatRe(math.fraction(1, 3))",
+      "public:roundWith(1e-12, `2.4999999999999`)",
+      "public:roundWith(0.01, `2.4999`)",
+      "public:roundWith(math.bignumber(`1e-5`), `2.4999999`)",
+      "public:roundWith(`1e-12`, `2.4999999999999`)",
+      "public:roundWith(`0.01`, `2.44999`, 1)",
+      "public:roundWith(`+1e-12`, `2.5`)",
+      "public:roundWith(null, `2.5`)",
+      "public:roundWith(`1.e-12`, `2.4999999999999`)",
+      "public:roundWith(`1.e-12`, `2.4499999999999`, 1)",
+      "public:roundWith(`1.`, `2.5`)",
+      "public:roundWith(`.1e-11`, `2.4999999999999`)",
+      "public:roundWith(`.1e-11`, `2.4499999999999`, 1)",
+      "public:roundWith(`.01`, `2.5`)",
+      "direct:splitNumber(-12.5)",
+      "direct:splitNumber(1e-7)",
+      "direct:splitNumber(`0050`)",
+      "direct:splitNumber(`00.050`)",
+      "direct:splitNumber(`-0`)",
+      "direct:splitNumber(`0.00`)",
+      "direct:splitNumber(`0e5`)",
+      "direct:splitNumber(`1.5E+400`)",
+      "direct:splitNumber(`5.`)",
+      "direct:splitNumber(`-120.`)",
+      "direct:splitNumber(`00.`)",
+      "direct:splitNumber(`-0.`)",
+      "direct:splitNumber(`5.E-3`)",
+      "direct:splitNumber(`5.e400`)",
+      "direct:splitNumber(`.5`)",
+      "direct:splitNumber(`-.050`)",
+      "direct:splitNumber(`.00`)",
+      "direct:splitNumber(`.5E-3`)",
+      "direct:splitNumber(`.5e400`)",
+      "direct:splitNumber(`.`)",
+      "direct:splitNumber(`-`)",
+      "direct:splitNumber(`.e3`)",
+      "direct:splitNumber(`e3`)",
+      "direct:splitNumber(`5..`)",
+      "direct:splitNumber(`..5`)",
+      "direct:splitNumber(`1.2.3`)",
+      "direct:splitNumber(`--5`)",
+      "direct:splitNumber(`+5.`)",
+      "direct:splitNumber(`5e`)",
+      "direct:splitNumber(`5e1.5`)",
+      "direct:splitNumber(`5,5`)",
+      "direct:splitNumber(`٥`)",
+      "direct:splitNumber(`5.\\n`)",
+      "direct:splitNumber(NaN)",
+      "direct:splitNumber(-Infinity)",
+      "direct:splitNumber(-50n)",
+      "direct:splitNumber([`5.`])",
+      "direct:splitNumber([`.5`])",
+      "direct:splitNumber([1, 2])",
+      "direct:splitNumber(undefined)",
+      "direct:splitNumber({})",
+      "direct:splitNumber(Symbol(`5`))",
+      "direct:toExponential(null)",
+      "direct:toExponential(true)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Futils%2Fnumber.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-66-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Futils%2Fnumber.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-66-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-66-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-66-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 360,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/number.js",
+        "line": 360,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 360,
+        "original": "/^(-?)(\\d+\\.?\\d*)(e([+-]?\\d+))?$/",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "formatRe(`.5`)",
+            "level": "public",
+            "before": "throws SyntaxError: Invalid number .5",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'indexOf')"
+          },
+          {
+            "input": "formatRe(`-.05`)",
+            "level": "public",
+            "before": "throws SyntaxError: Invalid number -.05",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'indexOf')"
+          },
+          {
+            "input": "formatRe(`.0`)",
+            "level": "public",
+            "before": "throws SyntaxError: Invalid number .0",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'indexOf')"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 45,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/45",
+    "commit": "d61a0b00b6e4c046aa4803f5cff8541b7187f0c0",
+    "title": "nighttrace(sonar-AaKYT-sk6lLNtZW8rvCZ): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-66'",
+  "claim": "The change claims to fix a MAJOR SonarQube code smell by simplifying a regular expression to reduce its runtime, because the expression has super-linear performance due to backtracking. It names one function, `splitNumber` in `src/utils/number.js`, and says it is carried over from commit d61a0b00b6e4c046aa4803f5cff8541b7187f0c0, pull request 45 of vitatAkhil/mathjs.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 7,
+        "public": 7,
+        "examples": [
+          {
+            "input": "formatRe(`.5`)",
+            "level": "public",
+            "before": "throws SyntaxError: Invalid number .5",
+            "after": "'5e-1'"
+          },
+          {
+            "input": "formatRe(`.0`)",
+            "level": "public",
+            "before": "throws SyntaxError: Invalid number .0",
+            "after": "'0e-1'"
+          }
+        ]
+      },
+      {
+        "results": 6,
+        "public": 6,
+        "examples": [
+          {
+            "input": "formatRe(`5.`)",
+            "level": "public",
+            "before": "'5e+0'",
+            "after": "throws SyntaxError: Invalid number 5."
+          },
+          {
+            "input": "formatRe(`0.`)",
+            "level": "public",
+            "before": "'0e+0'",
+            "after": "throws SyntaxError: Invalid number 0."
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 2,
+        "examples": [
+          {
+            "input": "roundWith(`1.e-12`, `2.4999999999999`)",
+            "level": "public",
+            "before": "'3'",
+            "after": "throws SyntaxError: Invalid number 1.e-12"
+          },
+          {
+            "input": "roundWith(`1.e-12`, `2.4499999999999`, 1)",
+            "level": "public",
+            "before": "'2.5'",
+            "after": "throws SyntaxError: Invalid number 1.e-12"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 2,
+        "examples": [
+          {
+            "input": "roundWith(`.1e-11`, `2.4999999999999`)",
+            "level": "public",
+            "before": "throws SyntaxError: Invalid number .1e-11",
+            "after": "'3'"
+          },
+          {
+            "input": "roundWith(`.1e-11`, `2.4499999999999`, 1)",
+            "level": "public",
+            "before": "throws SyntaxError: Invalid number .1e-11",
+            "after": "'2.5'"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "formatRe(`-50.`)",
+            "level": "public",
+            "before": "'-5e+1'",
+            "after": "throws SyntaxError: Invalid number -50."
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "formatRe(`5.e3`)",
+            "level": "public",
+            "before": "'5e+3'",
+            "after": "throws SyntaxError: Invalid number 5.e3"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "formatRe(`-.05`)",
+            "level": "public",
+            "before": "throws SyntaxError: Invalid number -.05",
+            "after": "'-5e-2'"
+          }
+        ]
+      },
+      {
+        "results": 4,
+        "public": 0,
+        "examples": [
+          {
+            "input": "splitNumber(`.5`)",
+            "level": "direct",
+            "before": "throws SyntaxError: Invalid number .5",
+            "after": "{ sign: '', coefficients: [ 5 ], exponent: -1 }"
+          },
+          {
+            "input": "splitNumber(`.00`)",
+            "level": "direct",
+            "before": "throws SyntaxError: Invalid number .00",
+            "after": "{ sign: '', coefficients: [ 0 ], exponent: -2 }"
+          }
+        ]
+      },
+      {
+        "results": 3,
+        "public": 0,
+        "examples": [
+          {
+            "input": "splitNumber(`5.`)",
+            "level": "direct",
+            "before": "{ sign: '', coefficients: [ 5 ], exponent: 0 }",
+            "after": "throws SyntaxError: Invalid number 5."
+          },
+          {
+            "input": "splitNumber([`5.`])",
+            "level": "direct",
+            "before": "{ sign: '', coefficients: [ 5 ], exponent: 0 }",
+            "after": "throws SyntaxError: Invalid number 5."
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 0,
+        "examples": [
+          {
+            "input": "splitNumber(`-120.`)",
+            "level": "direct",
+            "before": "{ sign: '-', coefficients: [ 1, 2 ], exponent: 2 }",
+            "after": "throws SyntaxError: Invalid number -120."
+          },
+          {
+            "input": "splitNumber(`-0.`)",
+            "level": "direct",
+            "before": "{ sign: '-', coefficients: [ 0 ], exponent: 0 }",
+            "after": "throws SyntaxError: Invalid number -0."
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "splitNumber(`5.E-3`)",
+            "level": "direct",
+            "before": "{ sign: '', coefficients: [ 5 ], exponent: -3 }",
+            "after": "throws SyntaxError: Invalid number 5.E-3"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "splitNumber(`5.e400`)",
+            "level": "direct",
+            "before": "{ sign: '', coefficients: [ 5 ], exponent: 400 }",
+            "after": "throws SyntaxError: Invalid number 5.e400"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 2,
+    "otherResults": 2
+  }
+}

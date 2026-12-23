@@ -1,0 +1,158 @@
+✖ math.map([1], [2], (...[a, b, i = Number(5)]) => [a, b, i])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 1, 2, 5 ] ]'
+  - '[ [ 1, 2, [ 0 ] ] ]'
+               ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], (...[a, b, i = (5)]) => [a, b, i])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 1, 2, 5 ] ]'
+  - '[ [ 1, 2, [ 0 ] ] ]'
+               ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], (a = [...[5]], b = Number(5), i = 9) => [a, b, i])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 1, 2, 9 ] ]'
+  - '[ [ 1, 2, [ 0 ] ] ]'
+               ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], (a, b = [...Array(2)], i = 9) => [a, b, i])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 1, 2, 9 ] ]'
+  - '[ [ 1, 2, [ 0 ] ] ]'
+               ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], ({ ...a }, b = Number(5), i = 9) => [a, b, i])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ {}, 2, 9 ] ]'
+  - '[ [ {}, 2, [ 0 ] ] ]'
+                ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], (a, b, i = `...()`) => i)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ '...()' ]"
+  - '[ [ 0 ] ]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], (...args /* all (five) */) => args)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 1, 2 ] ]'
+  - '[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]'
+             ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], ( ⏎ ...args ⏎ ) => args)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]'
+  - '[ [ 1, 2 ] ]'
+             ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], (a, ⏎ ...rest) => rest)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 2, [ 0 ], [ 1 ], [ 2 ] ] ]'
+  - '[ [ 2 ] ]'
+          ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], ( ⏎ a, ⏎ b, ⏎ i, ⏎ ...rest ⏎ ) => [i, rest])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ [ 0 ], [ [Array], [Array] ] ] ]'
+  - '[ [ [ 0 ], [] ] ]'
+                 ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], ( ⏎ ...args ⏎ ) => Array.from(args))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]'
+  - '[ [ 1, 2 ] ]'
+             ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], ( ⏎ a, ⏎ b, ⏎ i = 9 ⏎ ) => Array.of(...[a, b, i]))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 1, 2, 9 ] ]'
+  - '[ [ 1, 2, [ 0 ] ] ]'
+               ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], Function(`...args`, `return args`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]'
+  - '[ [ 1, 2 ] ]'
+             ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], Function(`return (\r...args) => args`)())
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]'
+  - '[ [ 1, 2 ] ]'
+             ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map([1], [2], Function(`return (\u2028...args) => args`)())
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]'
+  - '[ [ 1, 2 ] ]'
+             ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map(math.matrix([1]), [2], (a, b, i = [...Array(2)]) => i).toArray()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ undefined, undefined ] ]'
+  - '[ [ 0 ] ]'
+         ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.map(math.sparse([[1]]), math.sparse([[2]]), (a, b = [...Array(2)]) => a + b).toJSON().values
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '[]' !== '[ 3 ]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)
+✖ math.evaluate(`map([1], [2], f)`, { f: (...[a, b, i = Number(5)]) => i }).toArray()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 5 ]'
+  - '[ [ 0 ] ]'
+       ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-65-public.test.mjs:198:27)

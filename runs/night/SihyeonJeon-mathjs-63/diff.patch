@@ -1,0 +1,7 @@
+diff --git a/src/type/boolean.js b/src/type/boolean.js
+index 83c40f464..dd6d17fa5 100644
+--- a/src/type/boolean.js
++++ b/src/type/boolean.js
+@@ -73 +73 @@ export const createBoolean = /* #__PURE__ */ factory(name, dependencies, ({ type
+-      if (x !== '' && !isNaN(num)) {
++      if (x !== '' && !Number.isNaN(num)) {
