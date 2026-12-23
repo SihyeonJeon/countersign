@@ -1,0 +1,258 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#36",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "0477f357453cb08c9ebf0f74cd95939f4b3be8f0",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "689039c86b59e34657ae790ce50fb62598ee20e0045c4a286331a17dd2ce5f94",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 117,
+      "assertions": 117,
+      "durationMs": 3507
+    },
+    "head": {
+      "ok": true,
+      "tests": 117,
+      "assertions": 117,
+      "durationMs": 3651
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 117,
+        "assertions": 117,
+        "durationMs": 3598
+      },
+      {
+        "ok": true,
+        "tests": 117,
+        "assertions": 117,
+        "durationMs": 3507
+      }
+    ],
+    "testNames": [
+      "public:range(`1:4`)",
+      "public:range(`0:2:5`)",
+      "public:range(`5:-2:0`)",
+      "public:range(`4:1`)",
+      "public:range(`2:2`)",
+      "public:range(`-2:0`)",
+      "public:range(`-0:1`)",
+      "public:range(`0:0.1:0.4`)",
+      "public:range(`9007199254740993:9007199254740994`)",
+      "public:range(` 1 : 3 `)",
+      "public:range(`\\t1:3\\n`)",
+      "public:range(`\\u00a01:\\ufeff3`)",
+      "public:range(`+1:+3`)",
+      "public:range(`.5:2.`)",
+      "public:range(`007:9`)",
+      "public:range(`1e0:3E0`)",
+      "public:range(`0x1:0b11`)",
+      "public:range(`0o1:3`)",
+      "public:range(`:`)",
+      "public:range(`:3`)",
+      "public:range(` :2`)",
+      "public:range(`1:`)",
+      "public:range(`:1:2`)",
+      "public:range(`1:3:`)",
+      "public:range(`::`)",
+      "public:range(`1::3`)",
+      "public:range(`1:0:3`)",
+      "public:range(`1:-0:3`)",
+      "public:range(`Infinity:3`)",
+      "public:range(`3:-Infinity`)",
+      "public:range(`-Infinity:-Infinity`)",
+      "public:range(`1:Infinity:3`)",
+      "public:range(`1e400:3`)",
+      "public:range(`1:1e-400:3`)",
+      "public:range(``)",
+      "public:range(` `)",
+      "public:range(`1`)",
+      "public:range(`1:2:3:4`)",
+      "public:range(`::::`)",
+      "public:range(`a`)",
+      "public:range(`a:3`)",
+      "public:range(`1:a`)",
+      "public:range(`1:a:3`)",
+      "public:range(`1:2:a`)",
+      "public:range(`a:b:c`)",
+      "public:range(`1:2:3:a`)",
+      "public:range(`NaN`)",
+      "public:range(`NaN:3`)",
+      "public:range(`1:NaN:3`)",
+      "public:range(`1:-NaN`)",
+      "public:range(`undefined:3`)",
+      "public:range(`null:3`)",
+      "public:range(`true:3`)",
+      "public:range(`1:infinity`)",
+      "public:range(`1:end`)",
+      "public:range(`1,5:3`)",
+      "public:range(`1_0:12`)",
+      "public:range(`1n:3`)",
+      "public:range(`1 2:3`)",
+      "public:range(`--1:3`)",
+      "public:range(`-0x1:3`)",
+      "public:range(`0x:3`)",
+      "public:range(`1e:3`)",
+      "public:range(`1/2:3`)",
+      "public:range(`1cm:3cm`)",
+      "public:range(`[1:3]`)",
+      "public:range(`1..3`)",
+      "public:range(`\\uff11:3`)",
+      "public:range(`\\u200b1:3`)",
+      "public:range(`1:3\\0`)",
+      "public:range(`1:3`, true)",
+      "public:range(`1:3`, false)",
+      "public:range(`3:-1:1`, true)",
+      "public:range(`:`, true)",
+      "public:range(`1:a`, true)",
+      "public:range(`1`, false)",
+      "public:range(true, true)",
+      "public:big.range(`1:3`)",
+      "public:big.range(`1:3`).map(x => big.typeOf(x))",
+      "public:big.range(`1:3`, true)",
+      "public:big.range(`0:0.1:0.4`)",
+      "public:big.range(`0.12345678901234567:1`)",
+      "public:big.range(`:2`)",
+      "public:big.range(`Infinity:3`)",
+      "public:big.range(`1::3`)",
+      "public:big.range(`1`)",
+      "public:big.range(`NaN:3`)",
+      "public:big.range(`1:a`)",
+      "public:fractions.range(`0.5:3`)",
+      "public:fractions.range(`1/2:3`)",
+      "public:bigints.range(`1:3`)",
+      "public:bigints.range(`1n:3`)",
+      "public:math.range(`1:4`)",
+      "public:math.range(`4:1`)",
+      "public:math.range(`1:a`)",
+      "public:arrays.evaluate(`range(\"1:3\")`)",
+      "public:arrays.evaluate(`range(\"1:3\", false)`)",
+      "public:arrays.evaluate(`range(\":2\")`)",
+      "public:arrays.evaluate(`[5, 6, 7][range(\"1:2\")]`)",
+      "public:arrays.evaluate(`range(\"\")`)",
+      "public:arrays.evaluate(`range(\"1:a\")`)",
+      "public:arrays.evaluate(`range(\"0:step:4\")`, { step: 2 })",
+      "public:big.evaluate(`range(\"1:3\")`)",
+      "public:big.evaluate(`range(\"1:a\")`)",
+      "public:arrays.chain(`1:3`).range().done()",
+      "public:arrays.map([`1:3`, `0:2:4`], range)",
+      "public:arrays.map([`1:3`, `1:a`], range)",
+      "public:range.signatures.string(Object(`1:3`))",
+      "public:range.signatures.string(Object(`1:a`))",
+      "direct:withoutBignumber(`1:3`)",
+      "direct:withoutBignumber(`1:0:3`)",
+      "direct:withoutBignumber(`1`)",
+      "direct:withoutBignumber(`1:a`)",
+      "direct:withoutMatrix(`1:3`)",
+      "direct:withoutMatrix(`1:0:3`)",
+      "direct:withoutMatrix(`1`)",
+      "direct:withoutMatrix(`1:a`)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fmatrix%2Frange.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-36-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fmatrix%2Frange.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-36-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-36-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-36-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/matrix/range.js",
+        "line": 224,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/matrix/range.js",
+        "line": 224,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/matrix/range.js",
+        "line": 224,
+        "original": "isNaN(num)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "range(`a:3`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"a:3\" is no valid range",
+            "after": "[]"
+          },
+          {
+            "input": "range(`1:a`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"1:a\" is no valid range",
+            "after": "[]"
+          },
+          {
+            "input": "range(`1:a:3`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"1:a:3\" is no valid range",
+            "after": "[]"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/matrix/range.js",
+        "line": 224,
+        "original": "Number.isNaN(num)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "range(`a:3`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"a:3\" is no valid range",
+            "after": "[]"
+          },
+          {
+            "input": "range(`1:a`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"1:a\" is no valid range",
+            "after": "[]"
+          },
+          {
+            "input": "range(`1:a:3`)",
+            "level": "public",
+            "before": "throws SyntaxError: String \"1:a:3\" is no valid range",
+            "after": "[]"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 14,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/14",
+    "commit": "0477f357453cb08c9ebf0f74cd95939f4b3be8f0",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/matrix/range.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-36'",
+  "claim": "The change claims to resolve the Sonar issue `javascript:S7773` in `src/function/matrix/range.js`. It names `isNaN` and `Number.isNaN`, replacing the first with the second in `return isNaN(num)`, within `createRange`."
+}

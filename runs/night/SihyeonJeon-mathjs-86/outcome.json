@@ -1,0 +1,26 @@
+{
+  "action": "labelled only",
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 61,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/61",
+    "commit": "40926064042e134a6ce8a4beda4683b1c5500c87",
+    "title": "nighttrace(sonar-AaKYT-zi6lLNtZW8rvIZ): Fix SonarQube BUG (MAJOR): Add \"lang\" and/or \"xml:lang\" attributes to the \"<html>\" or \"<body>\" element",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": null,
+  "durationMs": 10916,
+  "tokens": {
+    "input": 0,
+    "cached": 0,
+    "output": 0
+  },
+  "finishedAt": "2026-12-23T14:29:52.973Z",
+  "stateBytes": 7096
+}

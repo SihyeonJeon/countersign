@@ -1,0 +1,24 @@
+diff --git a/package-lock.json b/package-lock.json
+index 003f2c80d..337d58405 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -15 +15 @@
+-        "fraction.js": "5.2.1",
++        "fraction.js": "^5.3.4",
+@@ -6391,3 +6391,3 @@
+-      "version": "5.2.1",
+-      "resolved": "https://registry.npmjs.org/fraction.js/-/fraction.js-5.2.1.tgz",
+-      "integrity": "sha512-Ah6t/7YCYjrPUFUFsOsRLMXAdnYM+aQwmojD2Ayb/Ezr82SwES0vuyQ8qZ3QO8n9j7W14VJuVZZet8U3bhSdQQ==",
++      "version": "5.3.4",
++      "resolved": "https://registry.npmjs.org/fraction.js/-/fraction.js-5.3.4.tgz",
++      "integrity": "sha512-1X1NTtiJphryn/uLQz3whtY6jK3fTqoE3ohKs0tT+Ujr1W59oopxmoEh7Lu5p6vBaPbgoM0bzveAW4Qi5RyWDQ==",
+@@ -6396 +6396 @@
+-        "node": ">= 12"
++        "node": "*"
+diff --git a/package.json b/package.json
+index f2452b430..bbd25211e 100644
+--- a/package.json
++++ b/package.json
+@@ -31 +31 @@
+-    "fraction.js": "5.2.1",
++    "fraction.js": "^5.3.4",

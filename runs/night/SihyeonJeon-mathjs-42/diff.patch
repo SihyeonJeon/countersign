@@ -1,0 +1,7 @@
+diff --git a/src/function/probability/lgamma.js b/src/function/probability/lgamma.js
+index b1780baef..469a36d38 100644
+--- a/src/function/probability/lgamma.js
++++ b/src/function/probability/lgamma.js
+@@ -76 +76 @@ export const createLgamma = /* #__PURE__ */ factory(name, dependencies, ({ Compl
+-      return new Complex(NaN, NaN)
++      return new Complex(Number.NaN, Number.NaN)

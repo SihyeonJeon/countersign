@@ -1,0 +1,26 @@
+{
+  "action": "labelled only",
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 1,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/1",
+    "commit": "a9b879e7825abba95a04e30db5c740a628124f2a",
+    "title": "nighttrace(pkg-webpack): Update webpack from 5.105.0 to 5.114.1",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": null,
+  "durationMs": 10585,
+  "tokens": {
+    "input": 0,
+    "cached": 0,
+    "output": 0
+  },
+  "finishedAt": "2026-12-23T08:29:51.668Z",
+  "stateBytes": 35314
+}

@@ -1,0 +1,7 @@
+diff --git a/bin/cli.js b/bin/cli.js
+index 2fb3610ec..4f5313075 100755
+--- a/bin/cli.js
++++ b/bin/cli.js
+@@ -107 +107 @@ function completer (text) {
+-  const m = /[a-zA-Z_0-9]+$/.exec(text)
++  const m = /[a-zA-Z0-9_]+$/.exec(text)

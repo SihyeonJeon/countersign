@@ -1,0 +1,26 @@
+{
+  "action": "labelled only",
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 53,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/53",
+    "commit": "e7d9aef569e0f55f1f846d9dc142bdc198a5f7f4",
+    "title": "nighttrace(pkg-glob): Update glob from 14.0.6 to 14.0.9",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": null,
+  "durationMs": 10557,
+  "tokens": {
+    "input": 0,
+    "cached": 0,
+    "output": 0
+  },
+  "finishedAt": "2026-12-23T14:01:29.191Z",
+  "stateBytes": 8466
+}

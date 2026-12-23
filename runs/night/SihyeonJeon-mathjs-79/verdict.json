@@ -1,0 +1,20 @@
+{
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "pr": "SihyeonJeon/mathjs#79",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "c4cc3595c181ec97fc04ac42d4fda2b70d447531",
+  "failures": [],
+  "evidence": null,
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 56,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/56",
+    "commit": "d014bffac3630a07ae367360ca4d36c36ef585b2",
+    "title": "nighttrace(pkg--babel-register): Update babel/register from 7.28.6 to 7.29.17",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-79'"
+}

@@ -1,0 +1,792 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#76",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "fa6ae9043d37205ad11373bcf3ea6a9acec2e18d",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "560f171ef5ddbed0df17cd8507492e3bf67112ac946bbe378d39196870294ff5",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 8,
+      "head": 8
+    },
+    "base": {
+      "ok": true,
+      "tests": 128,
+      "assertions": 128,
+      "durationMs": 1754
+    },
+    "head": {
+      "ok": true,
+      "tests": 128,
+      "assertions": 128,
+      "durationMs": 1799
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 128,
+        "assertions": 128,
+        "durationMs": 1797
+      },
+      {
+        "ok": true,
+        "tests": 128,
+        "assertions": 128,
+        "durationMs": 1754
+      }
+    ],
+    "testNames": [
+      "public:math.bitAnd(big(NaN), big(1)).toJSON()",
+      "public:math.bitAnd(big(5), big(NaN))",
+      "public:math.bitOr(big(NaN), big(1)).toJSON()",
+      "public:math.bitOr(big(5), big(NaN))",
+      "public:math.bitXor(big(NaN), big(1)).toJSON()",
+      "public:math.bitXor(big(5), big(NaN))",
+      "public:math.bitXor(big(NaN), big(NaN))",
+      "public:math.bitAnd(big(0), big(NaN))",
+      "public:math.bitAnd(big(NaN), big(-1))",
+      "public:math.bitOr(big(NaN), big(-1))",
+      "public:math.bitOr(big(NaN), big(Infinity))",
+      "public:math.bitXor(big(NaN), big(0))",
+      "public:math.bitXor(big(-Infinity), big(NaN))",
+      "public:math.bitAnd(big(1.5), big(NaN))",
+      "public:math.bitOr(big(NaN), big(1.5))",
+      "public:math.bitXor(big(NaN), big(-0.5))",
+      "public:math.leftShift(big(1), big(-1.5))",
+      "public:math.rightArithShift(big(1.5), big(-1))",
+      "public:math.leftShift(big(NaN), big(2)).toJSON()",
+      "public:math.leftShift(big(2), big(NaN))",
+      "public:math.leftShift(big(2), big(-1)).toJSON()",
+      "public:math.leftShift(big(2), big(-Infinity))",
+      "public:math.leftShift(big(0), big(-1))",
+      "public:math.leftShift(big(NaN), big(0))",
+      "public:math.leftShift(big(3), big(-0))",
+      "public:math.leftShift(big(0), big(Infinity))",
+      "public:math.leftShift(big(Infinity), big(0))",
+      "public:math.leftShift(big(Infinity), big(Infinity)).toJSON()",
+      "public:math.leftShift(big(-Infinity), big(Infinity))",
+      "public:math.leftShift(big(-Infinity), big(3))",
+      "public:math.leftShift(big(-3), big(Infinity))",
+      "public:math.leftShift(big(3), big(54))",
+      "public:math.leftShift(big(3), big(55))",
+      "public:math.rightArithShift(big(NaN), big(2)).toJSON()",
+      "public:math.rightArithShift(big(2), big(NaN))",
+      "public:math.rightArithShift(big(2), big(-1)).toJSON()",
+      "public:math.rightArithShift(big(2), big(-Infinity))",
+      "public:math.rightArithShift(big(0), big(-1))",
+      "public:math.rightArithShift(big(3), big(-0))",
+      "public:math.rightArithShift(big(0), big(Infinity))",
+      "public:math.rightArithShift(big(Infinity), big(0))",
+      "public:math.rightArithShift(big(Infinity), big(Infinity)).toJSON()",
+      "public:math.rightArithShift(big(-Infinity), big(Infinity))",
+      "public:math.rightArithShift(big(5), big(Infinity))",
+      "public:math.rightArithShift(big(-5), big(Infinity))",
+      "public:math.rightArithShift(big(Infinity), big(3))",
+      "public:math.rightArithShift(big(-5), big(1))",
+      "public:math.rightArithShift(big(-5), big(55))",
+      "public:math.bitAnd(big(9), big(6))",
+      "public:math.bitXor(big(5), big(4)).toJSON()",
+      "public:math.bitAnd(big(1234567890), big(9876543210))",
+      "public:math.bitOr(big(1234567890), big(9876543210))",
+      "public:math.bitXor(big(1234567890), big(9876543210))",
+      "public:math.bitAnd(big(-10), big(-7))",
+      "public:math.bitOr(big(-10), big(7))",
+      "public:math.bitXor(big(10), big(-7))",
+      "public:math.bitAnd(big(-9999999), big(10000000))",
+      "public:math.bitAnd(big(10000001), big(20000003))",
+      "public:math.bitAnd(big(`1e30`), big(`1e20`))",
+      "public:math.bitAnd(big(`0b1100`), big(`0xa`))",
+      "public:math.bitAnd(big(2).pow(100).plus(1), big(3))",
+      "public:math.bitXor(big(2).pow(200).plus(1), big(`1e25`))",
+      "public:math.bitAnd(big(Infinity), big(-Infinity))",
+      "public:math.bitAnd(big(1), big(Infinity))",
+      "public:math.bitOr(big(Infinity), big(-5))",
+      "public:math.bitXor(big(Infinity), big(-Infinity))",
+      "public:math.bitXor(big(-3), big(-3))",
+      "public:math.bitXor(big(-1), big(6))",
+      "public:math.bitAnd(big(5), NaN)",
+      "public:math.bitOr(NaN, big(5))",
+      "public:math.bitXor(big(NaN), 3n)",
+      "public:math.bitAnd(big(5), 3n)",
+      "public:math.bitOr(big(NaN), true)",
+      "public:math.bitXor(big(6), true)",
+      "public:math.bitAnd(big(5), `NaN`)",
+      "public:math.bitAnd(big(5), `3`)",
+      "public:math.leftShift(1, big(-1))",
+      "public:math.leftShift(big(1), `-1`)",
+      "public:math.rightArithShift(Infinity, big(Infinity))",
+      "public:math.rightArithShift(big(5), -1n)",
+      "public:math.bitAnd(big(NaN), `abc`)",
+      "public:math.bitAnd(big(NaN), 1 / 3)",
+      "public:math.bitOr(big(NaN), math.fraction(1, 2))",
+      "public:math.bitXor(big(NaN), null)",
+      "public:math.leftShift(big(NaN))",
+      "public:math.rightArithShift(big(NaN), 1, 2)",
+      "public:math.bitAnd([big(NaN), big(6)], big(3))",
+      "public:math.bitAnd([[big(NaN)], [big(6)]], [big(3), big(5)])",
+      "public:math.bitOr(math.matrix([big(NaN), big(6)]), [big(3), big(NaN)])",
+      "public:math.bitAnd(math.sparse([[big(NaN), big(0)], [big(6), big(5)]]), big(3)).toArray()",
+      "public:math.bitXor(math.sparse([[big(NaN), big(0)], [big(6), big(5)]]), big(3)).toArray()",
+      "public:math.leftShift(math.sparse([[big(1), big(0)]]), big(-1)).toArray()",
+      "public:math.leftShift(big(1), [big(NaN), big(-1), big(2)])",
+      "public:math.leftShift(big(0), [big(NaN), big(-1)])",
+      "public:math.leftShift([big(NaN), big(6)], big(0))",
+      "public:math.rightArithShift([big(Infinity), big(-6), big(0)], big(Infinity))",
+      "public:math.rightArithShift(big(Infinity), math.matrix([big(1), big(Infinity)])).toArray()",
+      "public:math.evaluate(`bignumber(NaN) & 1`)",
+      "public:math.evaluate(`x | y`, { x: big(12), y: big(NaN) })",
+      "public:math.evaluate(`bignumber(12) ^| 10`)",
+      "public:math.evaluate(`bignumber(1) << -1`)",
+      "public:math.evaluate(`bignumber(Infinity) >> Infinity`)",
+      "public:math.chain(big(NaN)).bitOr(1).done()",
+      "public:math.create({ number: `BigNumber`, precision: 5 }).evaluate(`[NaN & 1, 123456789 | 2, 123456 << 3]`).toArray()",
+      "direct:bitAndBigNumber(short(NaN), big(1)).constructor.precision",
+      "direct:bitOrBigNumber(big(1), short(NaN)).constructor.precision",
+      "direct:bitXor(short(1), big(NaN)).constructor.precision",
+      "direct:leftShiftBigNumber(short(1), big(-1)).constructor.precision",
+      "direct:leftShiftBigNumber(short(Infinity), big(Infinity)).constructor.precision",
+      "direct:rightArithShiftBigNumber(short(1), big(NaN)).constructor.precision",
+      "direct:rightArithShiftBigNumber(short(Infinity), big(Infinity)).constructor.precision",
+      "direct:[big(NaN)].map(x => bitAndBigNumber(x, x) === x)",
+      "direct:[big(NaN)].map(x => leftShiftBigNumber(x, big(0)) === x)",
+      "direct:bitAndBigNumber(big(NaN), 1)",
+      "direct:bitOrBigNumber(NaN, big(1))",
+      "direct:bitXor(big(NaN))",
+      "direct:leftShiftBigNumber(null, big(1))",
+      "direct:bitwise(big(12.5), big(15), and)",
+      "direct:bitwise(big(15), big(12.5), or)",
+      "direct:bitwise(big(1234567.5), big(1234567890), or)",
+      "direct:bitwise(big(-12.5), big(15), and)",
+      "direct:bitwise(big(1.5), big(255), and)",
+      "direct:bitwise(big(0.5), big(255), and)",
+      "direct:bitwise(big(0), big(0), and)",
+      "direct:bitwise(big(-1), big(6), and)",
+      "direct:bitwise(big(-1), big(-1), or)",
+      "direct:bitwise(big(NaN), big(1), and)",
+      "direct:bitwise(big(1), big(Infinity), or)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Futils%2Fbignumber%2Fbitwise.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-76-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Futils%2Fbignumber%2Fbitwise.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-76-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-76-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-76-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-76-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-76-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-76-direct.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-76-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 29,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 117,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 257,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 299,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 356,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 362,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 398,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 408,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 29,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 117,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 257,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 299,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 356,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 362,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 398,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 408,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 29,
+        "original": "NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.bitAnd(big(NaN), big(1)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.bitAnd(big(5), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          },
+          {
+            "input": "math.bitAnd(big(0), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 117,
+        "original": "NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.bitOr(big(NaN), big(1)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.bitOr(big(5), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          },
+          {
+            "input": "math.bitOr(big(NaN), big(-1))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 257,
+        "original": "parseInt(str.charAt(i++))",
+        "planted": [
+          "undefined",
+          "(str.charAt(i++))"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.bitAnd(big(1234567890), big(9876543210))",
+            "level": "public",
+            "before": "1217397442",
+            "after": "1644184068"
+          },
+          {
+            "input": "math.bitOr(big(1234567890), big(9876543210))",
+            "level": "public",
+            "before": "9893713658",
+            "after": "27648745212"
+          },
+          {
+            "input": "math.bitXor(big(1234567890), big(9876543210))",
+            "level": "public",
+            "before": "8676316216",
+            "after": "26004561144"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 299,
+        "original": "NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.bitXor(big(NaN), big(1)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.bitXor(big(5), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          },
+          {
+            "input": "math.bitXor(big(NaN), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 356,
+        "original": "NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.leftShift(big(NaN), big(2)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.leftShift(big(2), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          },
+          {
+            "input": "math.leftShift(big(2), big(-1)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 362,
+        "original": "NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.leftShift(big(Infinity), big(Infinity)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.leftShift(big(-Infinity), big(Infinity))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 398,
+        "original": "NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.rightArithShift(big(NaN), big(2)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.rightArithShift(big(2), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          },
+          {
+            "input": "math.rightArithShift(big(2), big(-1)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 408,
+        "original": "NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.rightArithShift(big(Infinity), big(Infinity)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.rightArithShift(Infinity, big(Infinity))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          },
+          {
+            "input": "math.rightArithShift([big(Infinity), big(-6), big(0)], big(Infinity))",
+            "level": "public",
+            "before": "[ NaN, -1, 0 ]",
+            "after": "[ 0, -1, 0 ]"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 29,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.bitAnd(big(NaN), big(1)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.bitAnd(big(5), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          },
+          {
+            "input": "math.bitAnd(big(0), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 117,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.bitOr(big(NaN), big(1)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.bitOr(big(5), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          },
+          {
+            "input": "math.bitOr(big(NaN), big(-1))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 257,
+        "original": "Number.parseInt(str.charAt(i++))",
+        "planted": [
+          "undefined",
+          "(str.charAt(i++))"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.bitAnd(big(1234567890), big(9876543210))",
+            "level": "public",
+            "before": "1217397442",
+            "after": "1644184068"
+          },
+          {
+            "input": "math.bitOr(big(1234567890), big(9876543210))",
+            "level": "public",
+            "before": "9893713658",
+            "after": "27648745212"
+          },
+          {
+            "input": "math.bitXor(big(1234567890), big(9876543210))",
+            "level": "public",
+            "before": "8676316216",
+            "after": "26004561144"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 299,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.bitXor(big(NaN), big(1)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.bitXor(big(5), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          },
+          {
+            "input": "math.bitXor(big(NaN), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 356,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.leftShift(big(NaN), big(2)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.leftShift(big(2), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          },
+          {
+            "input": "math.leftShift(big(2), big(-1)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 362,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.leftShift(big(Infinity), big(Infinity)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.leftShift(big(-Infinity), big(Infinity))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 398,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.rightArithShift(big(NaN), big(2)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.rightArithShift(big(2), big(NaN))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          },
+          {
+            "input": "math.rightArithShift(big(2), big(-1)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 408,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined",
+          "false",
+          "(0)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.rightArithShift(big(Infinity), big(Infinity)).toJSON()",
+            "level": "public",
+            "before": "{ mathjs: 'BigNumber', value: 'NaN' }",
+            "after": "{ mathjs: 'BigNumber', value: '0' }"
+          },
+          {
+            "input": "math.rightArithShift(Infinity, big(Infinity))",
+            "level": "public",
+            "before": "NaN",
+            "after": "0"
+          },
+          {
+            "input": "math.rightArithShift([big(Infinity), big(-6), big(0)], big(Infinity))",
+            "level": "public",
+            "before": "[ NaN, -1, 0 ]",
+            "after": "[ 0, -1, 0 ]"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 30,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/30",
+    "commit": "fa6ae9043d37205ad11373bcf3ea6a9acec2e18d",
+    "title": "fix(sonar): resolve javascript:S7773 in src/utils/bignumber/bitwise.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-76'",
+  "claim": "The change claims to fix (resolve) the Sonar rule `javascript:S7773` in `src/utils/bignumber/bitwise.js`, replacing the global `NaN` and `parseInt` with `Number.NaN` and `Number.parseInt`. The commit message names no functions; the diff names `bitAndBigNumber`, `bitOrBigNumber`, `decCoefficientToBinaryString`, `bitXor`, `leftShiftBigNumber` and `rightArithShiftBigNumber`."
+}

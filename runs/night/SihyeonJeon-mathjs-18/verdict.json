@@ -1,0 +1,380 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#18",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "075f9515ecf8b65c045d3ad89dabd1b78a6bfb0e",
+  "failures": [
+    {
+      "input": "constant(Object(2n))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Unexpected type of argument in function unnamed (expected: number or Complex or BigNumber or bigint or Fraction or string or Array or Matrix or boolean, actual: any, index: 0)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "constant(math.chain(2n))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Unexpected type of argument in function unnamed (expected: number or Complex or BigNumber or bigint or Fraction or string or Array or Matrix or boolean, actual: Chain, index: 0)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "constant({ valueOf: () => 4n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Unexpected type of argument in function unnamed (expected: number or Complex or BigNumber or bigint or Fraction or string or Array or Matrix or boolean, actual: Object, index: 0)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "constant({ [Symbol.toPrimitive]: () => 4n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Unexpected type of argument in function unnamed (expected: number or Complex or BigNumber or bigint or Fraction or string or Array or Matrix or boolean, actual: Object, index: 0)",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "bfcdfe899c0898116fb473969f0c4323193c09b5da577338415c99c24f243e94",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 2,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 139,
+      "assertions": 139,
+      "durationMs": 2303
+    },
+    "head": {
+      "ok": false,
+      "tests": 139,
+      "assertions": 135,
+      "durationMs": 2312
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 139,
+        "assertions": 139,
+        "durationMs": 2339
+      },
+      {
+        "ok": true,
+        "tests": 139,
+        "assertions": 139,
+        "durationMs": 2303
+      }
+    ],
+    "testNames": [
+      "public:constant(true)",
+      "public:constant(false)",
+      "public:constant(null)",
+      "public:constant(undefined)",
+      "public:constant(Symbol('s'))",
+      "public:constant(true, { exactFractions: false })",
+      "public:constant(true, { fractionsLimit: 1 })",
+      "public:constant(math.bignumber('0.1'))",
+      "public:constant(math.bignumber(-3)).toString()",
+      "public:constant(math.bignumber(NaN))",
+      "public:constant(math.bignumber(Infinity))",
+      "public:constant(math.bignumber('1e500'))",
+      "public:constant(math.fraction(4))",
+      "public:constant(math.fraction(-1, 3)).toString()",
+      "public:constant(math.fraction(1, 3), { exactFractions: false }).toString()",
+      "public:constant(math.complex(2, 0))",
+      "public:constant(math.complex(0.5, 0)).toString()",
+      "public:constant(math.complex(0.5, 0), { exactFractions: false })",
+      "public:constant(math.complex(2, 3))",
+      "public:constant(math.complex(0, 1))",
+      "public:constant(math.complex(NaN, 0))",
+      "public:constant(math.complex(Infinity, 0))",
+      "public:constant(math.unit('5 cm')).toString()",
+      "public:constant(math.unit(5))",
+      "public:constant([])",
+      "public:constant([5])",
+      "public:constant([0.5])",
+      "public:constant([[5]]).toString()",
+      "public:constant(['7'])",
+      "public:constant(['x'])",
+      "public:constant([2n])",
+      "public:constant([null])",
+      "public:constant([true])",
+      "public:constant([NaN])",
+      "public:constant([1, 2])",
+      "public:constant([Symbol('s')])",
+      "public:constant(math.matrix([5]))",
+      "public:constant(math.matrix([]))",
+      "public:constant(math.sparse([[5]])).toString()",
+      "public:constant(new math.Range(1, 3))",
+      "public:constant(new math.ResultSet([1]))",
+      "public:constant({})",
+      "public:constant(new Map())",
+      "public:constant(/a/)",
+      "public:constant(Math.max)",
+      "public:constant(new Date(0))",
+      "public:constant(new Date(NaN))",
+      "public:constant(Object(2.5))",
+      "public:constant(Object(''))",
+      "public:constant(Object('x'))",
+      "public:constant(Object(true))",
+      "public:constant(math.parse('3'))",
+      "public:constant(math.parse('x'))",
+      "public:constant(math.chain(2))",
+      "public:constant(math.chain('x'))",
+      "public:constant(Object.create(null))",
+      "public:constant({ valueOf () { throw new RangeError('no value') } })",
+      "public:constant(Object(2n))",
+      "public:constant(math.chain(2n))",
+      "public:constant({ valueOf: () => 4n })",
+      "public:constant({ [Symbol.toPrimitive]: () => 4n })",
+      "public:simplified(`true + 1`)",
+      "public:simplified(`null + 1`)",
+      "public:simplified(`undefined + 1`).toString()",
+      "public:simplified(`x * (true)`).toString()",
+      "public:simplified(`-true`).toString()",
+      "public:simplified(`not true`)",
+      "public:simplified(`f(false, undefined)`).toString()",
+      "public:simplified(`f(null)`)",
+      "public:simplified(`[true, x]`).toString()",
+      "public:simplified(`[true, undefined]`).toString()",
+      "public:simplified(`{a: true, b: undefined}`).toString()",
+      "public:simplified(`[4, 5][true]`)",
+      "public:simplified(`[4, 5][undefined]`)",
+      "public:math.simplify('true + x').toString()",
+      "public:math.simplify('f(null)')",
+      "public:math.simplify('f(undefined)').toString()",
+      "public:math.simplify('hex(255) + x').toString()",
+      "public:math.rationalize('true + x').toString()",
+      "public:math.derivative('true * x', 'x').toString()",
+      "public:math.evaluate('simplifyConstant(parse(\"true + 1\"))')",
+      "public:simplified(`hex(255)`)",
+      "public:simplified(`bin(-3)`)",
+      "public:simplified(`format(0.5, 3)`).toString()",
+      "public:simplified(`format(0.5, 3)`, { exactFractions: false })",
+      "public:simplified(`format(1/3, 3) + x`).toString()",
+      "public:simplified(`format(-123456, 2)`).toString()",
+      "public:simplified(`format(NaN, 3)`)",
+      "public:simplified(`format(-Infinity, 3)`).toString()",
+      "public:simplified(`format(true, 3)`)",
+      "public:simplified(`format(\"12\", 3)`)",
+      "public:simplified(`format([1, 2], 3)`)",
+      "public:reread(`42`)",
+      "public:reread(`+5`)",
+      "public:reread(`-2.5`).toString()",
+      "public:reread(`.5`).toString()",
+      "public:reread(`5.`)",
+      "public:reread(`2.5e-3`).toString()",
+      "public:reread(` \\n\\t7 `)",
+      "public:reread(`\\u00a0\\ufeff7`)",
+      "public:reread(`-0`)",
+      "public:reread(`-0`, { exactFractions: false })",
+      "public:reread(`9007199254740993`)",
+      "public:reread(`1e400`)",
+      "public:reread(`1e-400`)",
+      "public:reread(`-Infinity`).toString()",
+      "public:reread(`12 apples`)",
+      "public:reread(`1,5`)",
+      "public:reread(`1_000`)",
+      "public:reread(`1.2.3`).toString()",
+      "public:reread(`3e`)",
+      "public:reread(`12n`)",
+      "public:reread(`0x1f`)",
+      "public:reread(``)",
+      "public:reread(` `)",
+      "public:reread(`NaN`)",
+      "public:reread(`infinity`)",
+      "public:reread(`abc`)",
+      "public:reread(`- 1`)",
+      "public:reread(`\\u0663`)",
+      "public:reread(`0.25`, { exactFractions: false })",
+      "public:reread(`0.25`, { fractionsLimit: 5 }).toString()",
+      "public:reread(`0.25`, { fractionsLimit: 4 })",
+      "public:reread(`0.25`, { fractionsLimit: '4' }).toString()",
+      "public:withConfig({ number: 'bigint' }, () => reread(`2.5`)).toString()",
+      "public:withConfig({ number: 'bigint' }, () => reread(`12n`))",
+      "public:withConfig({ number: 'bigint' }, () => reread(`0x1f`))",
+      "public:withConfig({ number: 'bigint', numberFallback: 'BigNumber' }, () => reread(`2.5`))",
+      "public:withConfig({ number: 'BigNumber' }, () => reread(`2.5`))",
+      "public:withConfig({ number: 'Fraction' }, () => reread(`2.5`)).toString()",
+      "public:withConfig({ number: 'BigNumber' }, () => constant(true))",
+      "direct:constant(true)",
+      "direct:keepsNode(true)",
+      "direct:keepsNode(undefined)",
+      "direct:constant([])",
+      "direct:constant([5])",
+      "direct:reread(`0.25`)",
+      "direct:reread(`-0`)",
+      "direct:reread(`abc`)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Falgebra%2FsimplifyConstant.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-18-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Falgebra%2FsimplifyConstant.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-18-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-18-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-18-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/algebra/simplifyConstant.js",
+        "line": 178,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/function/algebra/simplifyConstant.js",
+        "line": 365,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/algebra/simplifyConstant.js",
+        "line": 178,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/algebra/simplifyConstant.js",
+        "line": 365,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/algebra/simplifyConstant.js",
+        "line": 178,
+        "original": "parseFloat(s)",
+        "planted": [
+          "undefined",
+          "(s)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.simplify('hex(255) + x').toString()",
+            "level": "public",
+            "before": "'x'",
+            "after": "'x + hex(255)'"
+          },
+          {
+            "input": "simplified(`hex(255)`)",
+            "level": "public",
+            "before": "ConstantNode { value: 0 }",
+            "after": "FunctionNode { fn: SymbolNode { name: 'hex' }, args: [ ConstantNode { value: 255 } ], optional: false }"
+          },
+          {
+            "input": "simplified(`bin(-3)`)",
+            "level": "public",
+            "before": "ConstantNode { value: 0 }",
+            "after": "FunctionNode { fn: SymbolNode { name: 'bin' }, args: [ OperatorNode { implicit: false, isPercentage: false, op: '-', fn: 'unaryMinus', args: [Array] } ], optional: false }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/algebra/simplifyConstant.js",
+        "line": 365,
+        "original": "!isNaN(node.value)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "constant(Symbol('s'))",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a Symbol value to a number",
+            "after": "throws TypeError: Cannot convert a Symbol value to a string"
+          },
+          {
+            "input": "constant(math.complex(NaN, 0))",
+            "level": "public",
+            "before": "ConstantNode { value: Complex { re: NaN, im: 0 } }",
+            "after": "ConstantNode { value: NaN }"
+          },
+          {
+            "input": "constant(['x'])",
+            "level": "public",
+            "before": "ConstantNode { value: [ 'x' ] }",
+            "after": "ArrayNode { items: [ ConstantNode { value: 'x' } ] }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/algebra/simplifyConstant.js",
+        "line": 365,
+        "original": "!isNaN(node.value)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "constant(true)",
+            "level": "public",
+            "before": "ConstantNode { value: 1 }",
+            "after": "ConstantNode { value: true }"
+          },
+          {
+            "input": "constant(false)",
+            "level": "public",
+            "before": "ConstantNode { value: 0 }",
+            "after": "ConstantNode { value: false }"
+          },
+          {
+            "input": "constant(null)",
+            "level": "public",
+            "before": "throws TypeError: Unexpected type of argument in function unnamed (expected: number or Complex or BigNumber or bigint or Fraction or string or Array or Matrix or boolean, actual: identifier | null, index: 0)",
+            "after": "ConstantNode { value: null }"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 8,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/8",
+    "commit": "075f9515ecf8b65c045d3ad89dabd1b78a6bfb0e",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/algebra/simplifyConstant.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-18'",
+  "claim": "The change claims to resolve the Sonar issue `javascript:S7773` in `src/function/algebra/simplifyConstant.js`. It names `createSimplifyConstant`, replacing `parseFloat(s)` with `Number.parseFloat(s)` and `isNaN(node.value)` with `Number.isNaN(Number(node.value))`, the latter guarding a call to `_toNumber`.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 4,
+        "public": 4,
+        "examples": [
+          {
+            "input": "constant(math.chain(2n))",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws TypeError: Unexpected type of argument in function unnamed (expected: number or Complex or BigNumber or bigint or Fraction or string or Array or Matrix or boolean, actual: Chain, index: 0)"
+          },
+          {
+            "input": "constant(Object(2n))",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws TypeError: Unexpected type of argument in function unnamed (expected: number or Complex or BigNumber or bigint or Fraction or string or Array or Matrix or boolean, actual: any, index: 0)"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 0,
+    "otherResults": 0
+  }
+}

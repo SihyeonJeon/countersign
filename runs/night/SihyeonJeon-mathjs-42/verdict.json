@@ -1,0 +1,213 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#42",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "0b4af905c4efe419a5e2c903dbea384b3c62f7d7",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "c08b8f5f9dc0ad8f9dbc43c2c0b9e9ebd2b9f9d878b7f9f1bebee6447fdd254e",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 72,
+      "assertions": 72,
+      "durationMs": 1590
+    },
+    "head": {
+      "ok": true,
+      "tests": 72,
+      "assertions": 72,
+      "durationMs": 1774
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 72,
+        "assertions": 72,
+        "durationMs": 1592
+      },
+      {
+        "ok": true,
+        "tests": 72,
+        "assertions": 72,
+        "durationMs": 1590
+      }
+    ],
+    "testNames": [
+      "public:lgamma(complex(NaN, NaN))",
+      "public:lgamma(complex(NaN, 1))",
+      "public:lgamma(complex(1, NaN))",
+      "public:lgamma(complex(NaN, 0))",
+      "public:lgamma(complex(0, NaN))",
+      "public:lgamma(complex(Infinity, NaN))",
+      "public:lgamma(complex(NaN, -Infinity))",
+      "public:lgamma(complex(NaN))",
+      "public:lgamma(complex({ re: NaN, im: 1 }))",
+      "public:lgamma(complex({ r: NaN, phi: 1 }))",
+      "public:lgamma(complex({ r: 1, phi: Infinity }))",
+      "public:lgamma(complex({ abs: 1, arg: NaN }))",
+      "public:lgamma(complex(math.bignumber(NaN), math.bignumber(1)))",
+      "public:lgamma(complex(`NaN`))",
+      "public:lgamma(new math.Complex(NaN, 2))",
+      "public:lgamma(math.Complex.NAN)",
+      "public:lgamma(math.Complex.fromJSON({ re: NaN, im: 3 }))",
+      "public:lgamma(lgamma(complex(NaN, 1)))",
+      "public:lgamma(math.divide(complex(0, 0), 0))",
+      "public:lgamma(math.divide(complex(1, 1), 0))",
+      "public:lgamma(math.subtract(complex(Infinity, 1), complex(Infinity, 1)))",
+      "public:lgamma(Object.assign(complex(1, 1), { re: undefined }))",
+      "public:lgamma(Object.assign(complex(1, 1), { im: undefined }))",
+      "public:lgamma(Object.assign(complex(1, 1), { re: `x` }))",
+      "public:lgamma(Object.assign(complex(1, 1), { re: `2` }))",
+      "public:lgamma(Object.assign(complex(1, 1), { re: null }))",
+      "public:lgamma(Object.assign(complex(1, 1), { re: 1n }))",
+      "public:lgamma(Object.assign(complex(1, 1), { re: Symbol(`a`) }))",
+      "public:lgamma(complex(Infinity, 1))",
+      "public:lgamma(complex(-Infinity, 1))",
+      "public:lgamma(complex(1, Infinity))",
+      "public:lgamma(complex(-Infinity, 0))",
+      "public:lgamma(complex(-1.5, 0))",
+      "public:lgamma(complex(0, 0))",
+      "public:lgamma(complex(5, 0))",
+      "public:lgamma(complex(7, 1))",
+      "public:lgamma(complex(-1, -1))",
+      "public:lgamma(complex(1, 1))",
+      "public:lgamma(complex(1, -1))",
+      "public:lgamma(NaN)",
+      "public:lgamma(math.bignumber(NaN))",
+      "public:lgamma(`NaN`)",
+      "public:lgamma(`NaN + i`)",
+      "public:lgamma({ re: NaN, im: 1 })",
+      "public:lgamma([complex(NaN, 1)])",
+      "public:lgamma(complex(NaN, 1), 1)",
+      "public:math.evaluate(`lgamma(complex(1, NaN))`)",
+      "public:math.evaluate(`lgamma(z)`, { z: complex(NaN, 1) })",
+      "public:math.evaluate(`lgamma(NaN + i)`)",
+      "public:math.evaluate(`lgamma(NaN)`)",
+      "public:math.chain(complex(NaN, 1)).lgamma().done()",
+      "public:math.map([complex(NaN, 1), complex(5, 0)], lgamma)",
+      "public:math.map(math.matrix([complex(NaN, 1)]), lgamma)",
+      "public:lgamma(complex(NaN, 1)) instanceof math.Complex",
+      "public:lgamma(math.Complex.NAN) === math.Complex.NAN",
+      "public:{ const z = complex(NaN, 1); lgamma(z); return z }",
+      "public:Object.getOwnPropertyDescriptors(lgamma(complex(NaN, 1)))",
+      "public:JSON.stringify(lgamma(complex(NaN, 1)))",
+      "public:lgamma(complex(NaN, 1)).toString()",
+      "public:math.format(lgamma(complex(NaN, 1)))",
+      "public:math.isNaN(lgamma(complex(NaN, 1)))",
+      "public:math.add(lgamma(complex(NaN, 1)), 1)",
+      "direct:lgammaComplex({ re: NaN, im: 1, isNaN: () => true })",
+      "direct:lgammaComplex({ re: 2, im: 0, isNaN: () => true })",
+      "direct:lgammaComplex({ re: 2, im: 0, isNaN: () => `yes` })",
+      "direct:lgammaComplex({ re: 2, im: 0, isNaN: () => 0 })",
+      "direct:lgammaComplex({ re: NaN, im: 0, isNaN: () => false })",
+      "direct:lgammaComplex({ re: NaN, im: 1 })",
+      "direct:lgammaComplex(NaN)",
+      "direct:lgammaComplex(undefined)",
+      "direct:lgammaComplex({ isNaN: () => true }, null)",
+      "direct:lgammaComplex({ isNaN: () => true }, Refusing)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fprobability%2Flgamma.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-42-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fprobability%2Flgamma.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-42-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-42-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-42-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/probability/lgamma.js",
+        "line": 76,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/probability/lgamma.js",
+        "line": 76,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/probability/lgamma.js",
+        "line": 76,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "lgamma(complex(NaN, NaN))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "Complex { re: 0, im: 0 }"
+          },
+          {
+            "input": "lgamma(complex(NaN, 1))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "Complex { re: 0, im: 0 }"
+          },
+          {
+            "input": "lgamma(complex(1, NaN))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "Complex { re: 0, im: 0 }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/probability/lgamma.js",
+        "line": 76,
+        "original": "new Complex(Number.NaN, Number.NaN)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "lgamma(complex(NaN, NaN))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "undefined"
+          },
+          {
+            "input": "lgamma(complex(NaN, 1))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "undefined"
+          },
+          {
+            "input": "lgamma(complex(1, NaN))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "undefined"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 16,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/16",
+    "commit": "0b4af905c4efe419a5e2c903dbea384b3c62f7d7",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/probability/lgamma.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-42'",
+  "claim": "The change claims to fix the Sonar rule `javascript:S7773` in `src/function/probability/lgamma.js`, by using `Number.NaN` in place of `NaN` in the `Complex` value returned there. The only function it names is `createLgamma`, which appears in the diff's context line; the commit message names the file but no function."
+}

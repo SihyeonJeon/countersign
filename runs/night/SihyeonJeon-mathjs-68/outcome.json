@@ -1,0 +1,26 @@
+{
+  "action": "commented",
+  "verdict": "changed",
+  "reason": "23 results differ on head",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 47,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/47",
+    "commit": "065d97de90340384197d2d652e0c79c7f3d3773a",
+    "title": "nighttrace(sonar-AaKYT-pC6lLNtZW8rvBd): Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": "https://github.com/SihyeonJeon/mathjs/pull/68#issuecomment-7993568798",
+  "durationMs": 197235,
+  "tokens": {
+    "input": 200510,
+    "cached": 163628,
+    "output": 10016
+  },
+  "finishedAt": "2026-12-23T13:02:25.701Z",
+  "stateBytes": 147866
+}

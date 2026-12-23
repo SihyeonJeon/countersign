@@ -1,0 +1,26 @@
+{
+  "action": "commented",
+  "verdict": "changed",
+  "reason": "18 results differ on head",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 44,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/44",
+    "commit": "c8ef6ce1025ac4c7bccd0672ebb4e624a72d03b6",
+    "title": "nighttrace(sonar-AaKYT-oq6lLNtZW8rvBY): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": "https://github.com/SihyeonJeon/mathjs/pull/65#issuecomment-7993244036",
+  "durationMs": 249169,
+  "tokens": {
+    "input": 433142,
+    "cached": 376540,
+    "output": 15934
+  },
+  "finishedAt": "2026-12-23T12:51:30.641Z",
+  "stateBytes": 158095
+}

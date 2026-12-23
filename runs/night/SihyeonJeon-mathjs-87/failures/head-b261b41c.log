@@ -1,0 +1,178 @@
+✖ approxEqual(new Number(NaN), NaN)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= NaN (epsilon: 0.0001)'
+  - 'undefined'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), new Number(NaN))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= NaN (epsilon: 0.0001)'
+  - 'undefined'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= 3 (epsilon: 0.0001)'
+  - "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), 0)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= 0'
+  - "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '0'\n"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), -0)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= 0'
+  - "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '0'\n"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), Infinity)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= Infinity (epsilon: 0.0001)'
+  - 'throws AssertionError: Expected values to be strictly equal:\n' +
+  -   '\n' +
+  -   "'NaN' !== 'Infinity'\n"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), new Number(3))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= 3 (epsilon: 0.0001)'
+  - "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), new Number(0))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= 0 (epsilon: 0.0001)'
+  - "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '0'\n"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new (class Reading extends Number {})(NaN), NaN)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= NaN (epsilon: 0.0001)'
+  - 'undefined'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(Object.assign(new Number(5), { valueOf: () => NaN }), 5)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= 5 (epsilon: 0.0001)'
+  - 'undefined'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(Object.assign(new Number(5), { valueOf: () => 5n }), 5)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Cannot mix BigInt and other types, use explicit conversions'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), NaN, 0.5)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= NaN (epsilon: 0.5)'
+  - 'undefined'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), 3, 0.5)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= 3 (epsilon: 0.5)'
+  - "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), 0, Infinity)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= 0'
+  - "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '0'\n"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), math.bignumber(NaN))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= NaN (epsilon: 0.0001)'
+  - 'undefined'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), math.bignumber(3))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= 3 (epsilon: 0.0001)'
+  - "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), math.complex(NaN, 0))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= NaN (epsilon: 0.0001)'
+  - 'undefined'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxEqual(new Number(NaN), math.complex(3, 0))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= 3 (epsilon: 0.0001)'
+  - "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxDeepEqual(new Number(NaN), NaN)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= NaN (epsilon: 0.0001)'
+  - 'undefined'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxDeepEqual([new Number(NaN)], [NaN])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= NaN (epsilon: 0.0001)'
+  - 'undefined'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxDeepEqual([new Number(NaN)], [3])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= 3 (epsilon: 0.0001)'
+  - "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)
+✖ approxDeepEqual({ a: new Number(NaN) }, { a: NaN })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws AssertionError: NaN ~= NaN (epsilon: 0.0001)'
+  - 'undefined'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-87-direct.test.mjs:130:57)

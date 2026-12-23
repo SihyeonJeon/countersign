@@ -1,0 +1,604 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#80",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "1d8269000f3f4e83b96d2fa33ad9b2b9a54156e6",
+  "failures": [
+    {
+      "input": "math.map([7, 8], (\\na,\\n...rest\\n) => rest)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [], [] ]",
+      "after": "[ [ [ 0 ], [ 7, 8 ] ], [ [ 1 ], [ 7, 8 ] ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], function (a,\\n...rest) { return rest.length })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 0, 0 ]",
+      "after": "[ 2, 2 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], (a, ...rest\\n) => rest.length)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 0, 0 ]",
+      "after": "[ 2, 2 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], (\\na, ...rest) => rest.length)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 0, 0 ]",
+      "after": "[ 2, 2 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], {\\npick (\\na,\\n...rest\\n) { return rest.length }\\n}.pick)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 0, 0 ]",
+      "after": "[ 2, 2 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], (\\na,\\n...[index]\\n) => index[0])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot read properties of undefined (reading '0')",
+      "after": "[ 0, 1 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], (\\na,\\nb = 5,\\n...rest\\n) => [b, rest.length])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 5, 0 ], [ 5, 0 ] ]",
+      "after": "[ [ [ 0 ], 1 ], [ [ 1 ], 1 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], (\\na,\\n...rest\\n) => String(rest.length))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ '0', '0' ]",
+      "after": "[ '2', '2' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], (\\na,\\n...rest\\n) => [Number(a), Math.max(...rest[0])])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: rest[0] is not iterable (cannot read property undefined)",
+      "after": "[ [ 7, 0 ], [ 8, 1 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], (\\na,\\nindex = `none`\\n) => [Math.max(...[a]), index])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 7, [ 0 ] ], [ 8, [ 1 ] ] ]",
+      "after": "[ [ 7, 'none' ], [ 8, 'none' ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], (\\na,\\nindex = [...`no`]\\n) => index)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 'n', 'o' ], [ 'n', 'o' ] ]",
+      "after": "[ [ 0 ], [ 1 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], (\\na, // and so on...\\nindex = `none`\\n) => index)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 'none', 'none' ]",
+      "after": "[ [ 0 ], [ 1 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], (\\n{ ...a },\\nindex = `none`\\n) => index)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 'none', 'none' ]",
+      "after": "[ [ 0 ], [ 1 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], function /* (\\n...x) */ (a, index = `none`) { return index })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 'none', 'none' ]",
+      "after": "[ [ 0 ], [ 1 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], Function(`a`, `...rest`, `return rest.length`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 0, 0 ]",
+      "after": "[ 2, 2 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], Function(`a, index = 5`, `return [Math.max(...[a]), index]`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 7, [ 0 ] ], [ 8, [ 1 ] ] ]",
+      "after": "[ [ 7, 5 ], [ 8, 5 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], Function(`return (a,\\r...rest) => rest.length`)())",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 0, 0 ]",
+      "after": "[ 2, 2 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], Function(`return (a,\\r\\n...rest) => rest.length`)())",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 0, 0 ]",
+      "after": "[ 2, 2 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], Function(`return (a,\\u2028...rest) => rest.length`)())",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 0, 0 ]",
+      "after": "[ 2, 2 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], Function(`return (a,\\u2029...rest) => rest.length`)())",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 0, 0 ]",
+      "after": "[ 2, 2 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([7, 8], Object.defineProperty((\\n...all\\n) => all.length, `length`, { value: 1 }))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 1, 1 ]",
+      "after": "[ 3, 3 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([[7, 8], [9]], (\\na,\\n...rest\\n) => rest[0])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ undefined, undefined ], [ undefined ] ]",
+      "after": "[ [ [ 0, 0 ], [ 0, 1 ] ], [ [ 1, 0 ] ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map(math.matrix([7, 8]), (\\na,\\n...rest\\n) => rest.length).toArray()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 0, 0 ]",
+      "after": "[ 2, 2 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.matrix([[7, 8]]).map((\\na,\\n...rest\\n) => rest.length).toArray()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 0, 0 ] ]",
+      "after": "[ [ 2, 2 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "{\\nconst seen = []\\nmath.forEach([7, 8], (\\na,\\n...rest\\n) => { seen.push([a, rest.length]) })\\nreturn seen\\n}",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 7, 0 ], [ 8, 0 ] ]",
+      "after": "[ [ 7, 2 ], [ 8, 2 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "{\\nconst seen = []\\nmath.forEach(math.matrix([[7, 8]]), (\\na,\\n...rest\\n) => { seen.push([a, rest.length]) })\\nreturn seen\\n}",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 7, 0 ], [ 8, 0 ] ]",
+      "after": "[ [ 7, 2 ], [ 8, 2 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.filter([7, 8], (\\na,\\n...rest\\n) => Array.isArray(rest[0]))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ 7, 8 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.filter(math.matrix([7, 8]), (\\na,\\n...rest\\n) => Array.isArray(rest[0])).toArray()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ 7, 8 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.chain([7, 8]).map((\\na,\\n...rest\\n) => rest.length).done()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 0, 0 ]",
+      "after": "[ 2, 2 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`map([7, 8], f)`, {\\nf: (\\na,\\n...rest\\n) => rest.length\\n}).toArray()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 0, 0 ]",
+      "after": "[ 2, 2 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`filter([7, 8], f)`, {\\nf: (\\na,\\n...rest\\n) => Array.isArray(rest[0])\\n}).toArray()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ 7, 8 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "{\\nconst own = math.create({})\\nown.import({\\nf: (\\na,\\n...rest\\n) => rest.length\\n})\\nreturn own.evaluate(`map([7, 8], f)`).toArray()\\n}",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 0, 0 ]",
+      "after": "[ 2, 2 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "optimizeCallback((\\na\\n) => Math.max(...[a]), [7], `map`).isUnary",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "false",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "optimizeCallback(function (\\na\\n) { return Math.max(...[a]) }, [7], `map`).isUnary",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "false",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "optimizeCallback(a => Math.max(\\n...[a]\\n), [7], `map`).isUnary",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "true",
+      "after": "false",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "optimizeCallback(({\\nre,\\n...others\\n}) => re, [7], `map`).isUnary",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "true",
+      "after": "false",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "optimizeCallback(([\\nfirst,\\n...others\\n]) => first, [7], `map`).isUnary",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "true",
+      "after": "false",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "optimizeCallback(class {\\nconstructor (\\na,\\n...rest\\n) { this.rest = rest }\\n}, [7], `map`).isUnary",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "true",
+      "after": "false",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "optimizeCallback((\\na,\\n...rest\\n) => a, [7], `map`, false)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "{ isUnary: true, fn: [Function (anonymous)] }",
+      "after": "{ isUnary: false, fn: [Function (anonymous)] }",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "a1a3acc695a508ab7245077c322331dcaefb16a4f821b719cdf4a0562f8bf3e4",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 102,
+      "assertions": 102,
+      "durationMs": 1668
+    },
+    "head": {
+      "ok": false,
+      "tests": 102,
+      "assertions": 63,
+      "durationMs": 1602
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 102,
+        "assertions": 102,
+        "durationMs": 1631
+      },
+      {
+        "ok": true,
+        "tests": 102,
+        "assertions": 102,
+        "durationMs": 1668
+      }
+    ],
+    "testNames": [
+      "public:math.map([7, 8], (a, ...rest) => rest)",
+      "public:math.map([7, 8], function (a, ...rest) { return rest.length })",
+      "public:math.map([7, 8], (a, ...[index]) => index[0])",
+      "public:math.map([7, 8], (a, b = 5, ...rest) => rest.length)",
+      "public:math.map([7, 8], (\\na,\\n...rest\\n) => rest)",
+      "public:math.map([7, 8], function (a,\\n...rest) { return rest.length })",
+      "public:math.map([7, 8], (a, ...rest\\n) => rest.length)",
+      "public:math.map([7, 8], (\\na, ...rest) => rest.length)",
+      "public:math.map([7, 8], {\\npick (\\na,\\n...rest\\n) { return rest.length }\\n}.pick)",
+      "public:math.map([7, 8], (\\na,\\n...[index]\\n) => index[0])",
+      "public:math.map([7, 8], (\\na,\\nb = 5,\\n...rest\\n) => [b, rest.length])",
+      "public:math.map([7, 8], (\\na,\\n...rest\\n) => String(rest.length))",
+      "public:math.map([7, 8], (\\na,\\n...rest\\n) => [].concat(...rest))",
+      "public:math.map([7, 8], (\\na,\\n...rest\\n) => [Number(a), Math.max(...rest[0])])",
+      "public:math.map([7, 8], (a, index = `none`) => index)",
+      "public:math.map([7, 8], (a, index = `none`) => [Math.max(...[a]), index])",
+      "public:math.map([7, 8], (\\na,\\nindex = `none`\\n) => index)",
+      "public:math.map([7, 8], (\\na,\\nindex = `none`\\n) => [Math.max(...[a]), index])",
+      "public:math.map([7, 8], (\\na,\\nindex = `none`\\n) => [Math.abs(a), Math.max(...[a]), index])",
+      "public:math.map([7, 8], (\\na,\\nindex = `none`\\n) => [Math.max(\\n...[a]\\n), index])",
+      "public:math.map([7, 8], (a, index = [...`no`]) => index)",
+      "public:math.map([7, 8], (\\na,\\nindex = [...`no`]\\n) => index)",
+      "public:math.map([7, 8], (a, b = Math.abs(-1), ...rest) => [b, rest.length])",
+      "public:math.map([7, 8], (\\na,\\nb = Math.abs(-1),\\n...rest\\n) => [b, rest.length])",
+      "public:math.map([7, 8], (\\na,\\nb = Math.max(...[1, 2]),\\nc = `none`\\n) => [b, c])",
+      "public:math.map([7, 8], (a, b = `)`, ...rest) => [b, rest.length])",
+      "public:math.map([7, 8], (a /* the value :) */, ...rest) => rest.length)",
+      "public:math.map([7, 8], (\\na, // the value (a number)\\n...rest\\n) => rest.length)",
+      "public:math.map([7, 8], (a, index = `none` /* ... */) => index)",
+      "public:math.map([7, 8], (\\na, // and so on...\\nindex = `none`\\n) => index)",
+      "public:math.map([7, 8], ({ ...a }, index = `none`) => index)",
+      "public:math.map([7, 8], (\\n{ ...a },\\nindex = `none`\\n) => index)",
+      "public:math.map([7, 8], function /* (x) */ (a, ...rest) { return rest.length })",
+      "public:math.map([7, 8], function /* (...x) */ (a, index = `none`) { return index })",
+      "public:math.map([7, 8], { [`f(x)`] (a, ...rest) { return rest.length } }[`f(x)`])",
+      "public:math.map([7, 8], function /* (\\n...x) */ (a, index = `none`) { return index })",
+      "public:math.map([7, 8], Function(`a`, `...rest`, `return rest.length`))",
+      "public:math.map([7, 8], Function(`a, index = 5`, `return index`))",
+      "public:math.map([7, 8], Function(`a, index = 5`, `return [Math.max(...[a]), index]`))",
+      "public:math.map([7, 8], Function(`return (a,\\r...rest) => rest.length`)())",
+      "public:math.map([7, 8], Function(`return (a,\\r\\n...rest) => rest.length`)())",
+      "public:math.map([7, 8], Function(`return (a,\\u2028...rest) => rest.length`)())",
+      "public:math.map([7, 8], Function(`return (a,\\u2029...rest) => rest.length`)())",
+      "public:math.map([7, 8], Function(`return (a,\\t...rest) => rest.length`)())",
+      "public:math.map([65, 66], String.fromCharCode)",
+      "public:math.map([1, 2], Array)",
+      "public:math.map([7, 8], ((a, ...rest) => rest.length).bind(null))",
+      "public:math.map([7, 8], new Proxy((a, ...rest) => rest.length, {}))",
+      "public:math.map([7, 8], class { constructor (a) { this.a = a } })",
+      "public:math.map([7, 8], Object.assign((a, ...rest) => rest.length, { toString: () => `a => a` }))",
+      "public:math.map([7, 8], Object.assign((a, index = 5) => index, { toString: () => `(\\n...` }))",
+      "public:math.map([7, 8], Object.assign(a => a, { toString: () => undefined }))",
+      "public:math.map([7, 8], Object.defineProperty((...all) => all.length, `length`, { value: 1 }))",
+      "public:math.map([7, 8], Object.defineProperty((\\n...all\\n) => all.length, `length`, { value: 1 }))",
+      "public:math.map([7, 8], (\\n...all\\n) => all.length)",
+      "public:math.map([7, 8], (\\na,\\nindex,\\n...rest\\n) => rest.length)",
+      "public:math.map([7, 8], function (\\na\\n) { return arguments.length })",
+      "public:math.map([7, 8], math.typed({\\nnumber: (\\na,\\n...rest\\n) => rest.length\\n}))",
+      "public:math.map([[7, 8], [9]], (\\na,\\n...rest\\n) => rest[0])",
+      "public:math.map([], (\\na,\\n...rest\\n) => rest.length)",
+      "public:math.map(math.matrix([7, 8]), (\\na,\\n...rest\\n) => rest.length).toArray()",
+      "public:math.matrix([[7, 8]]).map((\\na,\\n...rest\\n) => rest.length).toArray()",
+      "public:math.matrix([7, 8]).map((a, ...rest) => rest.length, false, true).toArray()",
+      "public:math.map(math.sparse([[7, 0]]), (\\na,\\n...rest\\n) => rest.length).toArray()",
+      "public:math.map([7, 8], [1, 2], (\\na,\\n...rest\\n) => rest.length)",
+      "public:{\\nconst seen = []\\nmath.forEach([7, 8], (\\na,\\n...rest\\n) => { seen.push([a, rest.length]) })\\nreturn seen\\n}",
+      "public:{\\nconst seen = []\\nmath.forEach([7, 8], async (a, ...rest) => { seen.push([a, rest.length]) })\\nreturn seen\\n}",
+      "public:{\\nconst seen = []\\nmath.forEach(math.matrix([[7, 8]]), (\\na,\\n...rest\\n) => { seen.push([a, rest.length]) })\\nreturn seen\\n}",
+      "public:math.filter([7, 8], (\\na,\\n...rest\\n) => Array.isArray(rest[0]))",
+      "public:math.filter([7, 8], (a, ...rest) => Array.isArray(rest[0]))",
+      "public:math.filter([7, 8], (\\na,\\n...[index]\\n) => index > 0)",
+      "public:math.filter(math.matrix([7, 8]), (\\na,\\n...rest\\n) => Array.isArray(rest[0])).toArray()",
+      "public:math.chain([7, 8]).map((\\na,\\n...rest\\n) => rest.length).done()",
+      "public:math.evaluate(`map([7, 8], f)`, {\\nf: (\\na,\\n...rest\\n) => rest.length\\n}).toArray()",
+      "public:math.evaluate(`map([7, 8], f)`, { f: (a, ...rest) => rest[0][0] }).toArray()",
+      "public:math.evaluate(`filter([7, 8], f)`, {\\nf: (\\na,\\n...rest\\n) => Array.isArray(rest[0])\\n}).toArray()",
+      "public:{\\nconst own = math.create({})\\nown.import({\\nf: (\\na,\\n...rest\\n) => rest.length\\n})\\nreturn own.evaluate(`map([7, 8], f)`).toArray()\\n}",
+      "direct:optimizeCallback((a) => a, [7], `map`).isUnary",
+      "direct:optimizeCallback((a) => Math.max(...[a]), [7], `map`).isUnary",
+      "direct:optimizeCallback((\\na\\n) => a, [7], `map`).isUnary",
+      "direct:optimizeCallback((\\na\\n) => Math.max(...[a]), [7], `map`).isUnary",
+      "direct:optimizeCallback(function (\\na\\n) { return Math.max(...[a]) }, [7], `map`).isUnary",
+      "direct:optimizeCallback(a => a, [7], `map`).isUnary",
+      "direct:optimizeCallback(a => Math.abs(a), [7], `map`).isUnary",
+      "direct:optimizeCallback(a => Math.max(...[a]), [7], `map`).isUnary",
+      "direct:optimizeCallback(a => Math.max(\\n...[a]\\n), [7], `map`).isUnary",
+      "direct:optimizeCallback(a => Math.max(\\na, Math.min(...[a])\\n), [7], `map`).isUnary",
+      "direct:optimizeCallback(a => [...[a]], [7], `map`).isUnary",
+      "direct:optimizeCallback(({ re, ...others }) => re, [7], `map`).isUnary",
+      "direct:optimizeCallback(({\\nre,\\n...others\\n}) => re, [7], `map`).isUnary",
+      "direct:optimizeCallback(([\\nfirst,\\n...others\\n]) => first, [7], `map`).isUnary",
+      "direct:optimizeCallback(class { constructor (a) { this.a = a } }, [7], `map`).isUnary",
+      "direct:optimizeCallback(class {\\nconstructor (\\na,\\n...rest\\n) { this.rest = rest }\\n}, [7], `map`).isUnary",
+      "direct:optimizeCallback(Object.assign(a => a, { toString: () => `` }), [7], `map`).isUnary",
+      "direct:optimizeCallback(Object.assign(a => a, { toString: () => `(...a` }), [7], `map`).isUnary",
+      "direct:optimizeCallback(Object.assign(a => a, { toString: () => `)(...a)` }), [7], `map`).isUnary",
+      "direct:optimizeCallback(Object.assign(a => a, { toString: () => `(\\n(...a)` }), [7], `map`).isUnary",
+      "direct:optimizeCallback(Object.assign(a => a, { toString: () => `()(...a)` }), [7], `map`).isUnary",
+      "direct:optimizeCallback(Object.assign(a => a, { toString: () => 5 }), [7], `map`).isUnary",
+      "direct:optimizeCallback((a, ...rest) => a, [7], `map`, true).isUnary",
+      "direct:optimizeCallback((\\na,\\n...rest\\n) => a, [7], `map`, false)",
+      "direct:optimizeCallback((a, ...rest) => a)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Futils%2FoptimizeCallback.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-80-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Futils%2FoptimizeCallback.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-80-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-80-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-80-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/utils/optimizeCallback.js",
+        "line": 111,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/optimizeCallback.js",
+        "line": 111,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/utils/optimizeCallback.js",
+        "line": 111,
+        "original": "/\\(.*?\\)/",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.map([7, 8], (a, ...rest) => rest)",
+            "level": "public",
+            "before": "[ [ [ 0 ], [ 7, 8 ] ], [ [ 1 ], [ 7, 8 ] ] ]",
+            "after": "[ [], [] ]"
+          },
+          {
+            "input": "math.map([7, 8], function (a, ...rest) { return rest.length })",
+            "level": "public",
+            "before": "[ 2, 2 ]",
+            "after": "[ 0, 0 ]"
+          },
+          {
+            "input": "math.map([7, 8], (a, b = 5, ...rest) => rest.length)",
+            "level": "public",
+            "before": "[ 1, 1 ]",
+            "after": "[ 0, 0 ]"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 57,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/57",
+    "commit": "2c8911cea0df162b30b55fc6c524e1d15ca5230a",
+    "title": "nighttrace(sonar-AaKYT-sg6lLNtZW8rvCW): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-80'",
+  "claim": "The change claims to fix a major SonarQube code smell by simplifying a regular expression to reduce its runtime, because the existing one has super-linear performance due to backtracking. The function it names is `_findIfCallbackIsUnary`, in `src/utils/optimizeCallback.js`.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 30,
+        "public": 30,
+        "examples": [
+          {
+            "input": "math.map([7, 8], Function(`a`, `...rest`, `return rest.length`))",
+            "level": "public",
+            "before": "[ 0, 0 ]",
+            "after": "[ 2, 2 ]"
+          },
+          {
+            "input": "math.map([7, 8], Function(`a, index = 5`, `return [Math.max(...[a]), index]`))",
+            "level": "public",
+            "before": "[ [ 7, [ 0 ] ], [ 8, [ 1 ] ] ]",
+            "after": "[ [ 7, 5 ], [ 8, 5 ] ]"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.map([7, 8], (\\na,\\n...[index]\\n) => index[0])",
+            "level": "public",
+            "before": "throws TypeError: Cannot read properties of undefined (reading '0')",
+            "after": "[ 0, 1 ]"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.map([7, 8], (\\na,\\n...rest\\n) => [Number(a), Math.max(...rest[0])])",
+            "level": "public",
+            "before": "throws TypeError: rest[0] is not iterable (cannot read property undefined)",
+            "after": "[ [ 7, 0 ], [ 8, 1 ] ]"
+          }
+        ]
+      },
+      {
+        "results": 6,
+        "public": 0,
+        "examples": [
+          {
+            "input": "optimizeCallback((\\na\\n) => Math.max(...[a]), [7], `map`).isUnary",
+            "level": "direct",
+            "before": "false",
+            "after": "true"
+          },
+          {
+            "input": "optimizeCallback(a => Math.max(\\n...[a]\\n), [7], `map`).isUnary",
+            "level": "direct",
+            "before": "true",
+            "after": "false"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "optimizeCallback((\\na,\\n...rest\\n) => a, [7], `map`, false)",
+            "level": "direct",
+            "before": "{ isUnary: true, fn: [Function (anonymous)] }",
+            "after": "{ isUnary: false, fn: [Function (anonymous)] }"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 0,
+    "otherResults": 0
+  }
+}

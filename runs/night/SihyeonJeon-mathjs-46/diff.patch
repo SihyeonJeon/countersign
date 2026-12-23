@@ -1,0 +1,10 @@
+diff --git a/src/function/special/erf.js b/src/function/special/erf.js
+index 4797f529a..e8e1865a1 100644
+--- a/src/function/special/erf.js
++++ b/src/function/special/erf.js
+@@ -99 +99 @@ export const createErf = /* #__PURE__ */ factory(name, dependencies, ({ typed })
+-    const ysq = parseInt(y * 16) / 16
++    const ysq = Number.parseInt(y * 16) / 16
+@@ -125 +125 @@ export const createErf = /* #__PURE__ */ factory(name, dependencies, ({ typed })
+-    ysq = parseInt(y * 16) / 16
++    ysq = Number.parseInt(y * 16) / 16

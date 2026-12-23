@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 14,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/14",
+    "commit": "0477f357453cb08c9ebf0f74cd95939f4b3be8f0",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/matrix/range.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "9abb3fc09cfb927269ebf89f553abdbde21ed861"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "9abb3fc09cfb927269ebf89f553abdbde21ed861",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=36"
+  },
+  "mergeCommit": "834acb28c6151c9358ee56b463610cb04defe4d8",
+  "comment": null,
+  "durationMs": 364755,
+  "tokens": {
+    "input": 453823,
+    "cached": 390367,
+    "output": 13606
+  },
+  "finishedAt": "2026-12-23T10:01:45.277Z",
+  "stateBytes": 179447
+}

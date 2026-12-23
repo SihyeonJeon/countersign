@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "cb60c1ed7318e3ee21e4fe6dcdebd26bc13db65f",
+  "message": "nighttrace(sonar-AaKYT-mc6lLNtZW8rvBL): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.\n\nCarried over from commit f73a5e711f8fb763fe39de9859533c186f787357, pull request 2 of vitatAkhil/mathjs.",
+  "files": [
+    "src/function/arithmetic/invmod.js"
+  ],
+  "lines": 4,
+  "faults": 4
+}

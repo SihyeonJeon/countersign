@@ -1,0 +1,235 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#51",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "246ac8ea9da707fec24d27bada1365912940a9f4",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "93365631de40ef256d1f55397f45b9253a8e8de5d383a94cb5d21a30cd05beb3",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 94,
+      "assertions": 94,
+      "durationMs": 2027
+    },
+    "head": {
+      "ok": true,
+      "tests": 94,
+      "assertions": 94,
+      "durationMs": 1668
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 94,
+        "assertions": 94,
+        "durationMs": 1978
+      },
+      {
+        "ok": true,
+        "tests": 94,
+        "assertions": 94,
+        "durationMs": 2027
+      }
+    ],
+    "testNames": [
+      "public:hasNumericValue(`2`)",
+      "public:hasNumericValue(`0`)",
+      "public:hasNumericValue(`-0`)",
+      "public:hasNumericValue(`+2.3`)",
+      "public:hasNumericValue(`007`)",
+      "public:hasNumericValue(`.5`)",
+      "public:hasNumericValue(`5.`)",
+      "public:hasNumericValue(`.`)",
+      "public:hasNumericValue(`-`)",
+      "public:hasNumericValue(`--2`)",
+      "public:hasNumericValue(`- 2`)",
+      "public:hasNumericValue(`123e-1`)",
+      "public:hasNumericValue(`1E+3`)",
+      "public:hasNumericValue(`1e`)",
+      "public:hasNumericValue(`e3`)",
+      "public:hasNumericValue(`1e2.5`)",
+      "public:hasNumericValue(`1e999`)",
+      "public:hasNumericValue(`-1e999`)",
+      "public:hasNumericValue(`1e-999`)",
+      "public:hasNumericValue(`9007199254740993`)",
+      "public:hasNumericValue(`NaN`)",
+      "public:hasNumericValue(` NaN `)",
+      "public:hasNumericValue(`-NaN`)",
+      "public:hasNumericValue(`Infinity`)",
+      "public:hasNumericValue(`-Infinity`)",
+      "public:hasNumericValue(` +Infinity\\n`)",
+      "public:hasNumericValue(`infinity`)",
+      "public:hasNumericValue(`Inf`)",
+      "public:hasNumericValue(`0x11`)",
+      "public:hasNumericValue(`0XfF`)",
+      "public:hasNumericValue(`0b11`)",
+      "public:hasNumericValue(`0o17`)",
+      "public:hasNumericValue(`0x`)",
+      "public:hasNumericValue(`0xg`)",
+      "public:hasNumericValue(`0b12`)",
+      "public:hasNumericValue(`0o8`)",
+      "public:hasNumericValue(`-0x11`)",
+      "public:hasNumericValue(`0x1.8`)",
+      "public:hasNumericValue(`0xffi8`)",
+      "public:hasNumericValue(``)",
+      "public:hasNumericValue(` `)",
+      "public:hasNumericValue(`\\t\\r\\n`)",
+      "public:hasNumericValue(`\\u00a0\\ufeff\\u2028`)",
+      "public:hasNumericValue(`\\u200b`)",
+      "public:hasNumericValue(`\\0`)",
+      "public:hasNumericValue(` 2`)",
+      "public:hasNumericValue(`2\\n`)",
+      "public:hasNumericValue(`\\u00a02\\ufeff`)",
+      "public:hasNumericValue(`2\\u200b`)",
+      "public:hasNumericValue(`1 2`)",
+      "public:hasNumericValue(`foo`)",
+      "public:hasNumericValue(`100a`)",
+      "public:hasNumericValue(`true`)",
+      "public:hasNumericValue(`null`)",
+      "public:hasNumericValue(`1,5`)",
+      "public:hasNumericValue(`1_000`)",
+      "public:hasNumericValue(`1.2.3`)",
+      "public:hasNumericValue(`42n`)",
+      "public:hasNumericValue(`1/3`)",
+      "public:hasNumericValue(`50%`)",
+      "public:hasNumericValue(`2+4`)",
+      "public:hasNumericValue(`2i`)",
+      "public:hasNumericValue(`5 cm`)",
+      "public:hasNumericValue(`[2]`)",
+      "public:hasNumericValue(`\\u0662`)",
+      "public:hasNumericValue(`\\u22122`)",
+      "public:math.map([`2`, `foo`, ``, `NaN`], hasNumericValue)",
+      "public:math.map(math.matrix([`2`, `foo`]), hasNumericValue).toArray()",
+      "public:math.filter([`2`, `foo`, `0x11`, ` `], hasNumericValue)",
+      "public:math.chain(`2`).hasNumericValue().done()",
+      "public:math.evaluate(`hasNumericValue(\"2\")`)",
+      "public:math.evaluate(`hasNumericValue(\"foo\")`)",
+      "public:math.evaluate(`hasNumericValue(text)`, { text: ` 2\\n` })",
+      "public:math.evaluate(`filter([\"2\", \"foo\", \"\"], hasNumericValue)`).toArray()",
+      "public:hasNumericValue.signatures.string(`2`)",
+      "public:hasNumericValue.signatures.string(new String(`2`))",
+      "public:hasNumericValue.signatures.string(new String(`foo`))",
+      "public:hasNumericValue.signatures.string({ trim: () => `x` })",
+      "public:hasNumericValue.signatures.string({ trim: () => `x`, valueOf: () => 2n })",
+      "public:hasNumericValue.signatures.string({ trim: () => `x`, valueOf: () => Symbol(`2`) })",
+      "public:hasNumericValue.signatures.string(2)",
+      "public:hasNumericValue.signatures.string(null)",
+      "public:hasNumericValue(NaN)",
+      "public:hasNumericValue(false)",
+      "public:hasNumericValue(null)",
+      "public:hasNumericValue([`2`, `foo`, 2])",
+      "public:hasNumericValue(new String(`2`))",
+      "public:hasNumericValue()",
+      "public:hasNumericValue(`1`, `2`)",
+      "direct:createHasNumericValue({ typed, isNumeric })(`2`)",
+      "direct:createHasNumericValue({ typed, isNumeric })(`foo`)",
+      "direct:createHasNumericValue({ typed, isNumeric })(`NaN`)",
+      "direct:createHasNumericValue({ typed, isNumeric })(` `)",
+      "direct:createHasNumericValue({ typed, isNumeric })(2)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Futils%2FhasNumericValue.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-51-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Futils%2FhasNumericValue.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-51-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-51-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-51-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/utils/hasNumericValue.js",
+        "line": 42,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/utils/hasNumericValue.js",
+        "line": 42,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/utils/hasNumericValue.js",
+        "line": 42,
+        "original": "!isNaN(Number(x))",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "hasNumericValue(`2`)",
+            "level": "public",
+            "before": "true",
+            "after": "undefined"
+          },
+          {
+            "input": "hasNumericValue(`0`)",
+            "level": "public",
+            "before": "true",
+            "after": "undefined"
+          },
+          {
+            "input": "hasNumericValue(`-0`)",
+            "level": "public",
+            "before": "true",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/utils/hasNumericValue.js",
+        "line": 42,
+        "original": "Number.isNaN(Number(x))",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "hasNumericValue(`.`)",
+            "level": "public",
+            "before": "false",
+            "after": "true"
+          },
+          {
+            "input": "hasNumericValue(`-`)",
+            "level": "public",
+            "before": "false",
+            "after": "true"
+          },
+          {
+            "input": "hasNumericValue(`--2`)",
+            "level": "public",
+            "before": "false",
+            "after": "true"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 19,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/19",
+    "commit": "246ac8ea9da707fec24d27bada1365912940a9f4",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/utils/hasNumericValue.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-51'",
+  "claim": "The change claims to resolve the Sonar issue `javascript:S7773` in `src/function/utils/hasNumericValue.js`. It names `createHasNumericValue`, where `isNaN(Number(x))` is replaced with `Number.isNaN(Number(x))`."
+}

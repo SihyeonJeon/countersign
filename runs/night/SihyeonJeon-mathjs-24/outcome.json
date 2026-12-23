@@ -1,0 +1,26 @@
+{
+  "action": "commented",
+  "verdict": "changed",
+  "reason": "4 results differ on head",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 10,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/10",
+    "commit": "5766b38cf231dddafe8c462249017eea5b07a370",
+    "title": "fix(sonar): resolve javascript:S3403 in src/function/arithmetic/mod.js",
+    "how": "as it was"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": "https://github.com/SihyeonJeon/mathjs/pull/24#issuecomment-7986948031",
+  "durationMs": 269345,
+  "tokens": {
+    "input": 508261,
+    "cached": 442194,
+    "output": 17957
+  },
+  "finishedAt": "2026-12-23T09:18:20.997Z",
+  "stateBytes": 177721
+}

@@ -1,0 +1,7 @@
+diff --git a/src/utils/bignumber/bitwise.js b/src/utils/bignumber/bitwise.js
+index 5afcc464f..bdfdd0817 100644
+--- a/src/utils/bignumber/bitwise.js
++++ b/src/utils/bignumber/bitwise.js
+@@ -257 +257 @@ function decCoefficientToBinaryString (x) {
+-    arr[0] += parseInt(str.charAt(i++)) // convert to int
++    arr[0] += Number.parseInt(str.charAt(i++)) // convert to int

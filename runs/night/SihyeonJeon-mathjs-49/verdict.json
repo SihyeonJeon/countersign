@@ -1,0 +1,477 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#49",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "fd2009acb1a786d336bf41cbf113b1c0e8c51c61",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "ae0edfb78be0a988fdc210b1b1625d1f155e2e736769f3984755685f41622dab",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 3,
+      "head": 3
+    },
+    "base": {
+      "ok": true,
+      "tests": 132,
+      "assertions": 132,
+      "durationMs": 4953
+    },
+    "head": {
+      "ok": true,
+      "tests": 132,
+      "assertions": 132,
+      "durationMs": 5007
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 132,
+        "assertions": 132,
+        "durationMs": 5077
+      },
+      {
+        "ok": true,
+        "tests": 132,
+        "assertions": 132,
+        "durationMs": 4953
+      }
+    ],
+    "testNames": [
+      "public:rat(`x^0`)",
+      "public:rat(`x^1`)",
+      "public:rat(`x^2`)",
+      "public:rat(`x^3.0`)",
+      "public:rat(`x^(1+1)`)",
+      "public:rat(`x^0b11`)",
+      "public:rat(`x^2.0000000000000000001`)",
+      "public:rat(`x^2.5`)",
+      "public:rat(`x^(7/3)`)",
+      "public:rat(`x^1e-7`)",
+      "public:rat(`x^-1`)",
+      "public:rat(`x^-2`)",
+      "public:rat(`x^NaN`)",
+      "public:rat(`x^Infinity`)",
+      "public:rat(`x^true`)",
+      "public:rat(`x^\"2\"`)",
+      "public:rat(`x^\"a\"`)",
+      "public:rat(`x^[2]`)",
+      "public:rat(`x^y`)",
+      "public:rat(`2^x`)",
+      "public:rat(`(x+1)^0`)",
+      "public:rat(`(x+1)^1`)",
+      "public:rat(`(x+1)^2`)",
+      "public:rat(`(x+1)^3`)",
+      "public:rat(`(x+1)^2.5`)",
+      "public:rat(`(x+1)^-2`)",
+      "public:rat(`(2x)^3`)",
+      "public:rat(`(-x)^2`)",
+      "public:rat(`(-x)^3`)",
+      "public:rat(`((x+1)^2)^2`)",
+      "public:rat(`(x*y)^2`)",
+      "public:rat(`(x+1)^2/(x-1)^3`)",
+      "public:rat(`5`)",
+      "public:rat(`x-x`)",
+      "public:rat(`-x^2+3x-4`)",
+      "public:rat(`2.5x+0.5`)",
+      "public:rat(`1e-7x+1`)",
+      "public:rat(`1e21x+3`)",
+      "public:rat(`x/3`)",
+      "public:rat(`x+9007199254740993`)",
+      "public:rat(`x+NaN`)",
+      "public:rat(`x-Infinity`)",
+      "public:rat(`x+true`)",
+      "public:rat(`x+\"3\"`)",
+      "public:rat(`(x+1)/(x^2-1)`)",
+      "public:rat(math.parse(`(x+1)^2`))",
+      "public:math.rationalize(`(x+1)^2`).toString()",
+      "public:math.rationalize(`3x^2`, true).coefficients",
+      "public:math.evaluate(`rationalize(\"(x+1)^2\")`).toString()",
+      "public:rat(`x^n`, { n: 2 })",
+      "public:rat(`x^n`, { n: 2.5 })",
+      "public:rat(`(x+a)^n`, { a: 1n, n: 2n })",
+      "public:as(`BigNumber`, `(x+1)^3`)",
+      "public:as(`BigNumber`, `x^2.5`)",
+      "public:as(`BigNumber`, `x+0.1+0.2`)",
+      "public:as(`bigint`, `(x+1)^3`)",
+      "public:as(`bigint`, `x^2.5`)",
+      "public:as(`bigint`, `x^(7/3)`)",
+      "public:as(`bigint`, `x+2/3`)",
+      "public:as(`Fraction`, `(x+1)^3`)",
+      "public:as(`Fraction`, `x^(7/3)`)",
+      "public:as(`Fraction`, `x+1/3`)",
+      "public:xPow(-2)",
+      "public:xPlus(-2)",
+      "public:xPow(3n)",
+      "public:xPow(math.bignumber(`2.00000000000000000000001`))",
+      "public:sumPow(math.fraction(3))",
+      "public:xPow(math.complex(0, 2))",
+      "public:xPlus(math.complex(0, 2))",
+      "public:xPlus(math.unit(`5cm`))",
+      "public:xPow(` 3 `)",
+      "public:xPow(`0x10`)",
+      "public:sumPow(`0x10`)",
+      "public:xPlus(`0x10`)",
+      "public:xPlus(`3abc`)",
+      "public:xPow(Symbol(`x`))",
+      "public:xPlus(Object.create(null))",
+      "direct:xPow(1)",
+      "direct:xPow(0)",
+      "direct:xPow(-0)",
+      "direct:xPow(-2)",
+      "direct:xPow(2.5)",
+      "direct:xPow(-1n)",
+      "direct:xPow(math.bignumber(2.5))",
+      "direct:xPow(math.fraction(5, 2))",
+      "direct:xPow(math.fraction(7, 3))",
+      "direct:xPow(math.fraction(1, 3))",
+      "direct:xPow(math.unit(`5cm`))",
+      "direct:xPow(`3abc`)",
+      "direct:xPow(`\\n\\t3`)",
+      "direct:xPow(`2,5`)",
+      "direct:xPow(`2.5`)",
+      "direct:xPow(`0b11`)",
+      "direct:xPow(`abc`)",
+      "direct:xPow(``)",
+      "direct:xPow(true)",
+      "direct:xPow(null)",
+      "direct:xPow(undefined)",
+      "direct:xPow([3, 5])",
+      "direct:xPow([])",
+      "direct:xPow({ valueOf: () => 3 })",
+      "direct:xPow({ toString: () => `3` })",
+      "direct:xPow({ toString () { throw new RangeError(`no text`) } })",
+      "direct:xPow(Object.create(null))",
+      "direct:xPow(Symbol(`x`))",
+      "direct:sumPow(1)",
+      "direct:sumPow(-2)",
+      "direct:sumPow(2)",
+      "direct:sumPow(3)",
+      "direct:sumPow(3n)",
+      "direct:sumPow(math.bignumber(3))",
+      "direct:sumPow(math.fraction(7, 3))",
+      "direct:sumPow(`3abc`)",
+      "direct:sumPow(`0x10`)",
+      "direct:sumPow([2, 5])",
+      "direct:sumPow(true)",
+      "direct:rat(new math.ConstantNode(`3abc`))",
+      "direct:xPlus(-0)",
+      "direct:xPlus(10n ** 21n)",
+      "direct:xPlus(math.bignumber(`0.3333333333333333333333`))",
+      "direct:xPlus(math.fraction(7, 3))",
+      "direct:xPlus(math.fraction(-7, 3))",
+      "direct:xPlus(`3abc`)",
+      "direct:xPlus(`.5`)",
+      "direct:xPlus(`1_000`)",
+      "direct:xPlus(`-Infinity`)",
+      "direct:xPlus(``)",
+      "direct:xPlus(true)",
+      "direct:xPlus(null)",
+      "direct:xPlus([2, 5])",
+      "direct:xPlus({})",
+      "direct:xPlus(Symbol(`x`))"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Falgebra%2Frationalize.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-49-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Falgebra%2Frationalize.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-49-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-49-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-49-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 249,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 399,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 592,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 249,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 399,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 592,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 249,
+        "original": "node.args[1].type !== 'ConstantNode' || !isInteger(parseFloat(node.args[1].value))",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "rat(`(-x)^3`)",
+            "level": "public",
+            "before": "throws Error: Invalid ^ placing",
+            "after": "throws Error: There is a non-integer exponent"
+          },
+          {
+            "input": "xPow(`0x10`)",
+            "level": "public",
+            "before": "throws Error: Non-integer exponent is not allowed",
+            "after": "throws Error: There is a non-integer exponent"
+          },
+          {
+            "input": "sumPow(`0x10`)",
+            "level": "public",
+            "before": "throws Error: Invalid + placing",
+            "after": "throws Error: There is a non-integer exponent"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 249,
+        "original": "node.args[1].type !== 'ConstantNode' || !isInteger(parseFloat(node.args[1].value))",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "rat(`x^2.5`)",
+            "level": "public",
+            "before": "throws Error: There is a non-integer exponent",
+            "after": "throws Error: Non-integer exponent is not allowed"
+          },
+          {
+            "input": "rat(`x^(7/3)`)",
+            "level": "public",
+            "before": "throws Error: There is a non-integer exponent",
+            "after": "throws Error: Non-integer exponent is not allowed"
+          },
+          {
+            "input": "rat(`x^1e-7`)",
+            "level": "public",
+            "before": "throws Error: There is a non-integer exponent",
+            "after": "throws Error: Non-integer exponent is not allowed"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 399,
+        "original": "parseFloat(node.args[1].value)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "rat(`(-x)^3`)",
+            "level": "public",
+            "before": "throws Error: Invalid ^ placing",
+            "after": "throws Error: Invalid - placing"
+          },
+          {
+            "input": "rat(`(x*y)^2`)",
+            "level": "public",
+            "before": "[ 'y ^ 2 * x ^ 2', [] ]",
+            "after": "[ '(x * y) ^ 2', [] ]"
+          },
+          {
+            "input": "sumPow(2)",
+            "level": "direct",
+            "before": "'(x + y) * (x + y)'",
+            "after": "'(x + y) ^ 2'"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 592,
+        "original": "parseFloat(node.value)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "rat(`x^-1`)",
+            "level": "public",
+            "before": "[ '1 / x', [ 1 ] ]",
+            "after": "[ 'undefined / x', [ undefined ] ]"
+          },
+          {
+            "input": "rat(`(x+1)^1`)",
+            "level": "public",
+            "before": "[ 'x + 1', [ 1, 1 ] ]",
+            "after": "[ 'x + NaN', [ NaN, 1 ] ]"
+          },
+          {
+            "input": "rat(`2.5x+0.5`)",
+            "level": "public",
+            "before": "[ '2.5 * x + 0.5', [ 0.5, 2.5 ] ]",
+            "after": "[ 'NaN * x + NaN', [ NaN, NaN ] ]"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 249,
+        "original": "node.args[1].type !== 'ConstantNode' || !isInteger(Number.parseFloat(node.args[1].value))",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "rat(`(-x)^3`)",
+            "level": "public",
+            "before": "throws Error: Invalid ^ placing",
+            "after": "throws Error: There is a non-integer exponent"
+          },
+          {
+            "input": "xPow(`0x10`)",
+            "level": "public",
+            "before": "throws Error: Non-integer exponent is not allowed",
+            "after": "throws Error: There is a non-integer exponent"
+          },
+          {
+            "input": "sumPow(`0x10`)",
+            "level": "public",
+            "before": "throws Error: Invalid + placing",
+            "after": "throws Error: There is a non-integer exponent"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 249,
+        "original": "node.args[1].type !== 'ConstantNode' || !isInteger(Number.parseFloat(node.args[1].value))",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "rat(`x^2.5`)",
+            "level": "public",
+            "before": "throws Error: There is a non-integer exponent",
+            "after": "throws Error: Non-integer exponent is not allowed"
+          },
+          {
+            "input": "rat(`x^(7/3)`)",
+            "level": "public",
+            "before": "throws Error: There is a non-integer exponent",
+            "after": "throws Error: Non-integer exponent is not allowed"
+          },
+          {
+            "input": "rat(`x^1e-7`)",
+            "level": "public",
+            "before": "throws Error: There is a non-integer exponent",
+            "after": "throws Error: Non-integer exponent is not allowed"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 399,
+        "original": "Number.parseFloat(node.args[1].value)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "rat(`(-x)^3`)",
+            "level": "public",
+            "before": "throws Error: Invalid ^ placing",
+            "after": "throws Error: Invalid - placing"
+          },
+          {
+            "input": "rat(`(x*y)^2`)",
+            "level": "public",
+            "before": "[ 'y ^ 2 * x ^ 2', [] ]",
+            "after": "[ '(x * y) ^ 2', [] ]"
+          },
+          {
+            "input": "sumPow(2)",
+            "level": "direct",
+            "before": "'(x + y) * (x + y)'",
+            "after": "'(x + y) ^ 2'"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/algebra/rationalize.js",
+        "line": 592,
+        "original": "Number.parseFloat(node.value)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "rat(`x^-1`)",
+            "level": "public",
+            "before": "[ '1 / x', [ 1 ] ]",
+            "after": "[ 'undefined / x', [ undefined ] ]"
+          },
+          {
+            "input": "rat(`(x+1)^1`)",
+            "level": "public",
+            "before": "[ 'x + 1', [ 1, 1 ] ]",
+            "after": "[ 'x + NaN', [ NaN, 1 ] ]"
+          },
+          {
+            "input": "rat(`2.5x+0.5`)",
+            "level": "public",
+            "before": "[ '2.5 * x + 0.5', [ 0.5, 2.5 ] ]",
+            "after": "[ 'NaN * x + NaN', [ NaN, NaN ] ]"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 33,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/33",
+    "commit": "29633724619cc5a5ac4780564f27688dfc500001",
+    "title": "nighttrace(sonar-AaKYT-pU6lLNtZW8rvBg): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-49'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.parseFloat` over `parseFloat`\", in `src/function/algebra/rationalize.js`, carried over from commit 29633724619cc5a5ac4780564f27688dfc500001, pull request 33 of vitatAkhil/mathjs. The functions it names are `parseFloat` and `Number.parseFloat`, along with `createRationalize`, `factory` and `isInteger` in the diff."
+}

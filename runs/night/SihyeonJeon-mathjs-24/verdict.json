@@ -1,0 +1,314 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#24",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "5766b38cf231dddafe8c462249017eea5b07a370",
+  "failures": [
+    {
+      "input": "mod(dense([6, 0]), dense([-3, -3]))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "DenseMatrix { _data: [ -3, -3 ], _size: [ 2 ], _datatype: 'bigint' }",
+      "after": "DenseMatrix { _data: [ 0, 0 ], _size: [ 2 ], _datatype: 'bigint' }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "mod(dense([-6]), dense([-3]))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "DenseMatrix { _data: [ -3 ], _size: [ 1 ], _datatype: 'bigint' }",
+      "after": "DenseMatrix { _data: [ -0 ], _size: [ 1 ], _datatype: 'bigint' }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "mod(dense([`-5`, `6`, `6`]), dense([`3`, `-3`, `3`]))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "DenseMatrix { _data: [ '-23', '0-3', 0 ], _size: [ 3 ], _datatype: 'bigint' }",
+      "after": "DenseMatrix { _data: [ '-23', 0, 0 ], _size: [ 3 ], _datatype: 'bigint' }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "mod(dense([bignumber(5), bignumber(6)]), dense([bignumber(-3), bignumber(-3)]))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "DenseMatrix { _data: [ '2-3', '0-3' ], _size: [ 2 ], _datatype: 'bigint' }",
+      "after": "DenseMatrix { _data: [ '2-3', 0 ], _size: [ 2 ], _datatype: 'bigint' }",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "fce3aa0161884847278be65b0f6fdeb75615c07bd9516be23ab240731cb7a346",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 116,
+      "assertions": 116,
+      "durationMs": 1967
+    },
+    "head": {
+      "ok": false,
+      "tests": 116,
+      "assertions": 112,
+      "durationMs": 1944
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 116,
+        "assertions": 116,
+        "durationMs": 2001
+      },
+      {
+        "ok": true,
+        "tests": 116,
+        "assertions": 116,
+        "durationMs": 1967
+      }
+    ],
+    "testNames": [
+      "public:mod(5n, 3n)",
+      "public:mod(-5n, 3n)",
+      "public:mod(5n, -3n)",
+      "public:mod(-5n, -3n)",
+      "public:mod(6n, 3n)",
+      "public:mod(-6n, 3n)",
+      "public:mod(6n, -3n)",
+      "public:mod(-6n, -3n)",
+      "public:mod(0n, 3n)",
+      "public:mod(0n, -3n)",
+      "public:mod(5n, 0n)",
+      "public:mod(-5n, 0n)",
+      "public:mod(0n, 0n)",
+      "public:mod(2n, 5n)",
+      "public:mod(-1n, 3n)",
+      "public:mod(1n, -3n)",
+      "public:mod(-2n, -5n)",
+      "public:mod(-5n, 5n)",
+      "public:mod(5n, -5n)",
+      "public:mod(-5n, 1n)",
+      "public:mod(5n, -1n)",
+      "public:mod(-(2n ** 64n), 2n ** 64n - 1n)",
+      "public:mod(2n ** 64n, 1n - 2n ** 64n)",
+      "public:mod(-1n, 10n ** 30n)",
+      "public:mod(-(10n ** 30n), 10n ** 15n)",
+      "public:mod(5, 3n)",
+      "public:mod(-5, 3n)",
+      "public:mod(5n, -3)",
+      "public:mod(-5n, -3)",
+      "public:mod(6, -3n)",
+      "public:mod(-6n, 3)",
+      "public:mod(-0, -3n)",
+      "public:mod(-5n, -0)",
+      "public:mod(-5, 0n)",
+      "public:mod(-1e300, 7n)",
+      "public:mod(1n, -(2 ** 70))",
+      "public:mod(-5.5, 3n)",
+      "public:mod(5n, -2.5)",
+      "public:mod(-5.5, 0n)",
+      "public:mod(NaN, 3n)",
+      "public:mod(-5n, Infinity)",
+      "public:mod(true, -3n)",
+      "public:mod(false, -3n)",
+      "public:mod(-5n, true)",
+      "public:mod(-5n, false)",
+      "public:mod(`-5`, 3n)",
+      "public:mod(5n, `-3`)",
+      "public:mod(-9007199254740993n, `2`)",
+      "public:mod(`0x10`, -3n)",
+      "public:mod(``, -3n)",
+      "public:mod(`-5.5`, 3n)",
+      "public:mod(5n, `abc`)",
+      "public:mod(5n, bignumber(-3))",
+      "public:mod(fraction(-5, 2), 3n)",
+      "public:mod(5n, complex(3, 0))",
+      "public:mod(5n, null)",
+      "public:mod(5n)",
+      "public:mod([5n, -5n, 6n, 0n], -3n)",
+      "public:mod(-5n, [3n, -3n, 5n, 0n])",
+      "public:mod([[5n], [-5n]], [3n, -3n])",
+      "public:mod([5n, -5, true, `4`], -3n)",
+      "public:mod([], 3n)",
+      "public:mod([5n, 6n], [3n, 4n, 5n])",
+      "public:mod(matrix([5n, 6n]), -3n)",
+      "public:mod(dense([5n, 6n, -5n]), dense([-3n, -3n, 3n]))",
+      "public:mod(-5n, dense([3n, -5n]))",
+      "public:mod(dense([5n, 6n]), -3)",
+      "public:mod(sparse([[0n, 5n], [6n, -5n]]), -3n).toArray()",
+      "public:mod(sparseBigint([[0n, 5n], [6n, -5n]]), -3n).toArray()",
+      "public:mod(5n, sparse([[0n, -3n], [3n, -5n]])).toArray()",
+      "public:mod(sparse([[0n, 5n], [6n, 5n]]), sparse([[-3n, -3n], [-3n, 0n]])).toArray()",
+      "public:mod(sparseBigint([[0n, 5n], [6n, 5n]]), sparseBigint([[-3n, -3n], [-3n, 0n]])).toArray()",
+      "public:mod([[0n, 5n], [6n, 5n]], sparse([[-3n, -3n], [-3n, 0n]])).toArray()",
+      "public:mod(sparse([[0n, 5n], [6n, 5n]]), [[-3n, -3n], [-3n, -5n]]).toArray()",
+      "public:mod(dense([5, -5, 2, -2]), dense([3, -3, 5, -5]))",
+      "public:mod(dense([5, -5]), dense([-3, 3]))",
+      "public:mod(dense([6, 0]), dense([3, 3]))",
+      "public:mod(dense([6, 0]), dense([-3, -3]))",
+      "public:mod(dense([-6]), dense([3]))",
+      "public:mod(dense([-6]), dense([-3]))",
+      "public:mod(dense([5, 0]), dense([0, 0]))",
+      "public:mod(dense([5.5, -5.5]), dense([-2.5, 2.5]))",
+      "public:mod(dense([NaN, 5, -5]), dense([-3, -Infinity, Infinity]))",
+      "public:mod(dense([`-5`, `6`, `6`]), dense([`3`, `-3`, `3`]))",
+      "public:mod(dense([bignumber(5), bignumber(6)]), dense([bignumber(-3), bignumber(-3)]))",
+      "public:mod(dense([true, false]), dense([true, true]))",
+      "public:mod(dense([6]), -3n)",
+      "public:mod(dense([5n]).resize([2]), dense([-3n]).resize([2]))",
+      "public:mod(sparseBigint([[6, 5]]), sparseBigint([[-3, -3]])).toArray()",
+      "public:invmod(3n, 7n)",
+      "public:invmod(3n, -7n)",
+      "public:invmod(-3n, 7n)",
+      "public:invmod(-3n, -7n)",
+      "public:invmod(7n, -7n)",
+      "public:invmod(1n, -1n)",
+      "public:invmod(2n, 4n)",
+      "public:invmod(3n, 0n)",
+      "public:invmod(3, -7n)",
+      "public:evaluate(`bigint(5) % bigint(-3)`)",
+      "public:evaluate(`a mod b`, { a: -5n, b: 3n })",
+      "public:evaluate(`mod([a, 6], b)`, { a: 5n, b: -3n })",
+      "public:create({ number: `bigint` }).evaluate(`5 % -3`)",
+      "public:create({ number: `bigint` }).evaluate(`-6 % 3`)",
+      "public:simplify(`a % b`, { a: 5n, b: -3n }).toString()",
+      "public:chain(-5n).mod(3n).done()",
+      "public:map([5n, 6n], [-3n, -3n], mod)",
+      "direct:mod(5n, 3n)",
+      "direct:mod(-5n, 3n)",
+      "direct:mod(5n, -3n)",
+      "direct:mod(-5n, -3n)",
+      "direct:mod(6n, -3n)",
+      "direct:mod(5n, 0n)",
+      "direct:mod(-5, 3n)",
+      "direct:mod(5n, -3)",
+      "direct:mod(true, -3n)",
+      "direct:mod(5n, `-3`)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Farithmetic%2Fmod.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-24-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Farithmetic%2Fmod.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-24-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-24-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-24-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/mod.js",
+        "line": 132,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/arithmetic/mod.js",
+        "line": 132,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/mod.js",
+        "line": 132,
+        "original": "m !== 0n && (m < 0n) !== (y < 0n)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "mod(5n, 3n)",
+            "level": "public",
+            "before": "2n",
+            "after": "5n"
+          },
+          {
+            "input": "mod(-5n, -3n)",
+            "level": "public",
+            "before": "-2n",
+            "after": "-5n"
+          },
+          {
+            "input": "mod(6n, 3n)",
+            "level": "public",
+            "before": "0n",
+            "after": "3n"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/mod.js",
+        "line": 132,
+        "original": "m !== 0n && (m < 0n) !== (y < 0n)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "mod(-5n, 3n)",
+            "level": "public",
+            "before": "1n",
+            "after": "-2n"
+          },
+          {
+            "input": "mod(5n, -3n)",
+            "level": "public",
+            "before": "-1n",
+            "after": "2n"
+          },
+          {
+            "input": "mod(-1n, 3n)",
+            "level": "public",
+            "before": "2n",
+            "after": "-1n"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 10,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/10",
+    "commit": "5766b38cf231dddafe8c462249017eea5b07a370",
+    "title": "fix(sonar): resolve javascript:S3403 in src/function/arithmetic/mod.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-24'",
+  "claim": "The change claims to fix the Sonar issue `javascript:S3403` in `src/function/arithmetic/mod.js`. The only function it names is `createMod`, where the condition for returning `m + y` instead of `m` is now written as explicit opposite-sign comparisons of `m` and `y`.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 4,
+        "public": 4,
+        "examples": [
+          {
+            "input": "mod(dense([6, 0]), dense([-3, -3]))",
+            "level": "public",
+            "before": "DenseMatrix { _data: [ -3, -3 ], _size: [ 2 ], _datatype: 'bigint' }",
+            "after": "DenseMatrix { _data: [ 0, 0 ], _size: [ 2 ], _datatype: 'bigint' }"
+          },
+          {
+            "input": "mod(dense([-6]), dense([-3]))",
+            "level": "public",
+            "before": "DenseMatrix { _data: [ -3 ], _size: [ 1 ], _datatype: 'bigint' }",
+            "after": "DenseMatrix { _data: [ -0 ], _size: [ 1 ], _datatype: 'bigint' }"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 0,
+    "otherResults": 0
+  }
+}

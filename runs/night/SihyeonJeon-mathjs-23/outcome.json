@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 9,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/9",
+    "commit": "1cb9895b091e80169726ff551a1c1ce384163201",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/arithmetic/invmod.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "02dad317f9388c213b5b59b99942fc8f2e138643"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "02dad317f9388c213b5b59b99942fc8f2e138643",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=23"
+  },
+  "mergeCommit": "6de17122d77b4f9c94fa677765b9a1dd4e2467c7",
+  "comment": null,
+  "durationMs": 356521,
+  "tokens": {
+    "input": 284861,
+    "cached": 235768,
+    "output": 13425
+  },
+  "finishedAt": "2026-12-23T09:13:51.255Z",
+  "stateBytes": 200083
+}

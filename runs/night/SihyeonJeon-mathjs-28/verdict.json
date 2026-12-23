@@ -1,0 +1,294 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#28",
+  "base": "f69c3147e1213701329da3b901d20b51560e633a",
+  "head": "5b76a9e9b7fa2bdb11fd9a877c9a107b92b2bf02",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "b620070101177d2e7a05c4ae804fade5bac1bcb968caefd3f4cdd78150740428",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 93,
+      "assertions": 93,
+      "durationMs": 4650
+    },
+    "head": {
+      "ok": true,
+      "tests": 93,
+      "assertions": 93,
+      "durationMs": 4577
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 93,
+        "assertions": 93,
+        "durationMs": 4546
+      },
+      {
+        "ok": true,
+        "tests": 93,
+        "assertions": 93,
+        "durationMs": 4650
+      }
+    ],
+    "testNames": [
+      "public:math.fraction(0)",
+      "public:math.fraction(-0)",
+      "public:math.fraction(42)",
+      "public:math.fraction(-7)",
+      "public:math.fraction(0.125)",
+      "public:math.fraction(-0.3)",
+      "public:math.fraction(1 / 3)",
+      "public:math.fraction(Math.PI)",
+      "public:math.fraction(Number.MIN_VALUE)",
+      "public:math.fraction(-Number.MIN_VALUE)",
+      "public:math.fraction(Number.MAX_SAFE_INTEGER)",
+      "public:math.fraction(1e21)",
+      "public:math.number(math.fraction(Number.MAX_VALUE))",
+      "public:math.number(math.fraction(-Number.MAX_VALUE))",
+      "public:math.fraction(NaN)",
+      "public:math.fraction(Infinity)",
+      "public:math.fraction(-Infinity)",
+      "public:math.fraction(1e309)",
+      "public:math.fraction(true)",
+      "public:math.fraction(false)",
+      "public:math.fraction(`NaN`)",
+      "public:math.fraction(`0.5`)",
+      "public:math.fraction(null)",
+      "public:math.fraction(5n)",
+      "public:math.fraction(math.bignumber(NaN))",
+      "public:math.fraction(math.bignumber(Infinity))",
+      "public:math.fraction(NaN, 1)",
+      "public:math.fraction(Infinity, 1)",
+      "public:math.fraction({ n: NaN, d: 1 })",
+      "public:math.fraction(Object(5))",
+      "public:math.fraction(undefined)",
+      "public:math.fraction([])",
+      "public:math.fraction([[0.5], [true]])",
+      "public:math.fraction([1, NaN])",
+      "public:math.fraction([[Infinity], [NaN]])",
+      "public:math.fraction(math.matrix([0.5, 2])).toArray()",
+      "public:math.fraction(math.matrix([1, -Infinity]))",
+      "public:math.fraction(math.sparse([[0, 0.5]])).toArray()",
+      "public:math.fraction(math.sparse([[0, NaN]]))",
+      "public:math.map([0.5, 2], math.fraction)",
+      "public:math.map([0.5, NaN], math.fraction)",
+      "public:math.fraction(math.unit(0.5, `cm`)).value",
+      "public:math.fraction(math.unit(NaN, `cm`))",
+      "public:math.fraction(math.unit(-Infinity, `cm`))",
+      "public:math.fraction(math.unit(1e308, `km`))",
+      "public:math.numeric(0.5, `Fraction`)",
+      "public:math.numeric(NaN, `Fraction`)",
+      "public:math.numeric(-Infinity, `Fraction`)",
+      "public:math.evaluate(`fraction(0.125)`)",
+      "public:math.evaluate(`fraction(0/0)`)",
+      "public:math.evaluate(`fraction(1/0)`)",
+      "public:math.chain(0.5).fraction().done()",
+      "public:math.chain(NaN).fraction().done()",
+      "public:predictable.pow(-8, 1 / 3)",
+      "public:predictable.pow(-1, 2 / 3)",
+      "public:predictable.pow(-8, 0.5)",
+      "public:predictable.pow(-8, NaN)",
+      "public:predictable.pow(-8, Infinity)",
+      "public:predictable.pow(-8, -Infinity)",
+      "public:predictable.pow(-0.5, Infinity)",
+      "public:predictable.pow(-0.5, -Infinity)",
+      "public:predictable.dotPow([-8, -1], 1 / 3)",
+      "public:math.simplifyConstant(`0.5 + 0.25`).toString()",
+      "public:math.simplifyConstant(`x + 0/0`).toString()",
+      "public:math.simplifyConstant(`1/0`).toString()",
+      "public:math.simplifyConstant(`sqrt(2) x`).toString()",
+      "public:signature(0.5)",
+      "public:signature(NaN)",
+      "public:signature()",
+      "public:signature(null)",
+      "public:signature(true)",
+      "public:signature(`5`)",
+      "public:signature(`abc`)",
+      "public:signature(``)",
+      "public:signature(5n)",
+      "public:signature([5])",
+      "public:signature({})",
+      "public:signature(Object(5))",
+      "public:signature(new Date(NaN))",
+      "public:signature(math.bignumber(5))",
+      "public:signature(math.fraction(1, 2))",
+      "public:signature(math.complex(1, 2))",
+      "public:signature(Symbol(`x`))",
+      "public:signature(Object.create(null))",
+      "public:countValueOf(signature)",
+      "direct:fromNumber(0.1, Recorder)",
+      "direct:fromNumber(-0, Recorder)",
+      "direct:fromNumber(Number.MIN_VALUE, Recorder)",
+      "direct:fromNumber(-Number.MAX_VALUE, Recorder)",
+      "direct:fromNumber(5, null)",
+      "direct:fromNumber(NaN, null)",
+      "direct:fromNumber(Infinity, null)",
+      "direct:fromNumber(`5`, null)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ftype%2Ffraction%2Ffunction%2Ffraction.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-28-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ftype%2Ffraction%2Ffunction%2Ffraction.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-28-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-28-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-28-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/type/fraction/function/fraction.js",
+        "line": 55,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/fraction/function/fraction.js",
+        "line": 55,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/type/fraction/function/fraction.js",
+        "line": 55,
+        "original": "!Number.isFinite(x) || isNaN(x)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.fraction([1, NaN])",
+            "level": "public",
+            "before": "throws Error: NaN cannot be represented as a fraction",
+            "after": "throws Error: 1 cannot be represented as a fraction"
+          },
+          {
+            "input": "math.fraction(math.matrix([1, -Infinity]))",
+            "level": "public",
+            "before": "throws Error: -Infinity cannot be represented as a fraction",
+            "after": "throws Error: 1 cannot be represented as a fraction"
+          },
+          {
+            "input": "math.fraction(math.sparse([[0, NaN]]))",
+            "level": "public",
+            "before": "throws Error: NaN cannot be represented as a fraction",
+            "after": "throws Error: 0 cannot be represented as a fraction"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/fraction/function/fraction.js",
+        "line": 55,
+        "original": "!Number.isFinite(x) || isNaN(x)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.fraction(NaN)",
+            "level": "public",
+            "before": "throws Error: NaN cannot be represented as a fraction",
+            "after": "throws Error: Invalid argument"
+          },
+          {
+            "input": "math.fraction(Infinity)",
+            "level": "public",
+            "before": "throws Error: Infinity cannot be represented as a fraction",
+            "after": "throws RangeError: The number Infinity cannot be converted to a BigInt because it is not an integer"
+          },
+          {
+            "input": "math.fraction(-Infinity)",
+            "level": "public",
+            "before": "throws Error: -Infinity cannot be represented as a fraction",
+            "after": "throws RangeError: The number Infinity cannot be converted to a BigInt because it is not an integer"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/fraction/function/fraction.js",
+        "line": 55,
+        "original": "!Number.isFinite(x) || Number.isNaN(x)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.fraction([1, NaN])",
+            "level": "public",
+            "before": "throws Error: NaN cannot be represented as a fraction",
+            "after": "throws Error: 1 cannot be represented as a fraction"
+          },
+          {
+            "input": "math.fraction(math.matrix([1, -Infinity]))",
+            "level": "public",
+            "before": "throws Error: -Infinity cannot be represented as a fraction",
+            "after": "throws Error: 1 cannot be represented as a fraction"
+          },
+          {
+            "input": "math.fraction(math.sparse([[0, NaN]]))",
+            "level": "public",
+            "before": "throws Error: NaN cannot be represented as a fraction",
+            "after": "throws Error: 0 cannot be represented as a fraction"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/fraction/function/fraction.js",
+        "line": 55,
+        "original": "!Number.isFinite(x) || Number.isNaN(x)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.fraction(NaN)",
+            "level": "public",
+            "before": "throws Error: NaN cannot be represented as a fraction",
+            "after": "throws Error: Invalid argument"
+          },
+          {
+            "input": "math.fraction(Infinity)",
+            "level": "public",
+            "before": "throws Error: Infinity cannot be represented as a fraction",
+            "after": "throws RangeError: The number Infinity cannot be converted to a BigInt because it is not an integer"
+          },
+          {
+            "input": "math.fraction(-Infinity)",
+            "level": "public",
+            "before": "throws Error: -Infinity cannot be represented as a fraction",
+            "after": "throws RangeError: The number Infinity cannot be converted to a BigInt because it is not an integer"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 16,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/16",
+    "commit": "f73d1508f38419038ce39a5177c3201082273da2",
+    "title": "nighttrace(sonar-AaKYT-sV6lLNtZW8rvCJ): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-28'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.isNaN` over `isNaN`\", by replacing `isNaN(x)` with `Number.isNaN(x)` in a check inside `createFraction` in `src/type/fraction/function/fraction.js`. The functions it names are `Number.isNaN`, `isNaN`, `Number.isFinite` and `createFraction`, and the message says it was carried over from commit f73d1508f38419038ce39a5177c3201082273da2, pull request 16 of vitatAkhil/mathjs."
+}

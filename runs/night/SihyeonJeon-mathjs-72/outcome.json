@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 49,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/49",
+    "commit": "aeb95bf2e894df79fe9782142de8650026eeb139",
+    "title": "nighttrace(sonar-AaKYT-pw6lLNtZW8rvBm): Fix SonarQube BUG (MAJOR): Do not pass function `isBigNumber` directly to `.some(…)`.",
+    "how": "carried over"
+  },
+  "commits": [
+    "f9c96659bbc6f231d28fbc086858bd3d9e7d1b0b"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "f9c96659bbc6f231d28fbc086858bd3d9e7d1b0b",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=72"
+  },
+  "mergeCommit": "7c2015278698d2565b42a37692a47f063e5a0213",
+  "comment": null,
+  "durationMs": 433495,
+  "tokens": {
+    "input": 203170,
+    "cached": 148905,
+    "output": 13394
+  },
+  "finishedAt": "2026-12-23T13:30:45.750Z",
+  "stateBytes": 226001
+}

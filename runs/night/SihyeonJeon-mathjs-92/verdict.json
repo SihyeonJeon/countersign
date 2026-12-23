@@ -1,0 +1,300 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#92",
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "7b34240df3aced833abf2892d1eaea56944101c5",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "f8c25e8bb5ec647e060334735efedca22689770f336a1e038f814767ed54bb9c",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 123,
+      "assertions": 123,
+      "durationMs": 1902
+    },
+    "head": {
+      "ok": true,
+      "tests": 123,
+      "assertions": 123,
+      "durationMs": 1884
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 123,
+        "assertions": 123,
+        "durationMs": 1907
+      },
+      {
+        "ok": true,
+        "tests": 123,
+        "assertions": 123,
+        "durationMs": 1902
+      }
+    ],
+    "testNames": [
+      "public:cumsum([1, 2, 3], 0)",
+      "public:cumsum([[1, 2, 3], [4, 5, 6]], 0)",
+      "public:cumsum([[1, 2, 3], [4, 5, 6]], 1)",
+      "public:cumsum([[[1, 2], [3, 4]], [[5, 6], [7, 8]]], 0)",
+      "public:cumsum([[[1, 2], [3, 4]], [[5, 6], [7, 8]]], 1)",
+      "public:cumsum([[[1, 2], [3, 4]], [[5, 6], [7, 8]]], 2)",
+      "public:cumsum([[[[1, 2]], [[3, 4]]]], 1)",
+      "public:cumsum([1, 2, 3], 1)",
+      "public:cumsum([[1, 2], [3, 4]], 2)",
+      "public:cumsum([[1, 2], [3, 4]], -1)",
+      "public:cumsum([[1, 2], [3, 4]], -0)",
+      "public:cumsum([[1, 2], [3, 4]], 0.5)",
+      "public:cumsum([[1, 2], [3, 4]], 1.5)",
+      "public:cumsum([[1, 2], [3, 4]], -0.5)",
+      "public:cumsum([[1, 2], [3, 4]], NaN)",
+      "public:cumsum([[1, 2], [3, 4]], Infinity)",
+      "public:cumsum([[1, 2], [3, 4]], -Infinity)",
+      "public:cumsum([[1, 2], [3, 4]], math.bignumber(0))",
+      "public:cumsum([[1, 2], [3, 4]], math.bignumber(1))",
+      "public:cumsum([[[1, 2], [3, 4]]], math.bignumber(2))",
+      "public:cumsum([[1, 2], [3, 4]], math.bignumber(2))",
+      "public:cumsum([[1, 2], [3, 4]], math.bignumber(-1))",
+      "public:cumsum([[1, 2], [3, 4]], math.bignumber(0.5))",
+      "public:cumsum([[1, 2], [3, 4]], math.bignumber(NaN))",
+      "public:cumsum([[1, 2], [3, 4]], `1`)",
+      "public:cumsum([[1, 2], [3, 4]], ``)",
+      "public:cumsum([[1, 2], [3, 4]], `2`)",
+      "public:cumsum([[1, 2], [3, 4]], `x`)",
+      "public:cumsum([[1, 2], [3, 4]], false)",
+      "public:cumsum([[1, 2], [3, 4]], true)",
+      "public:cumsum([[1, 2], [3, 4]], 1n)",
+      "public:cumsum([[1, 2], [3, 4]], 2n)",
+      "public:cumsum([[1, 2], [3, 4]], 9007199254740993n)",
+      "public:cumsum([[1, 2], [3, 4]], math.fraction(1))",
+      "public:cumsum([[1, 2], [3, 4]], math.complex(1, 0))",
+      "public:cumsum([[1, 2], [3, 4]], null)",
+      "public:cumsum([[1, 2], [3, 4]], undefined)",
+      "public:cumsum([[1, 2], [3, 4]], [1])",
+      "public:cumsum([[1, 2], [3, 4]], 1, 1)",
+      "public:cumsum(1, [[1, 2], [3, 4]])",
+      "public:cumsum([], 0)",
+      "public:cumsum([], 1)",
+      "public:cumsum([], -1)",
+      "public:cumsum([[]], 0)",
+      "public:cumsum([[]], 1)",
+      "public:cumsum([[[]]], 0)",
+      "public:cumsum([[[]]], 1)",
+      "public:cumsum([5], 0)",
+      "public:cumsum([[5]], 1)",
+      "public:cumsum([[1, 2, 3], [4]], 0)",
+      "public:cumsum([[1], [2, 3]], 0)",
+      "public:cumsum([[1, 2, 3], [4]], 1)",
+      "public:cumsum([[1, 2], []], 1)",
+      "public:cumsum([[], [1, 2]], 0)",
+      "public:cumsum([1, [2, 3]], 0)",
+      "public:cumsum([1, [2, 3]], 1)",
+      "public:cumsum([[1, 2], 3], 0)",
+      "public:cumsum([[1, 2], 3], 1)",
+      "public:cumsum([[1, [2, 3]]], 1)",
+      "public:cumsum([1, , 3], 0)",
+      "public:cumsum([math.matrix([1, 2]), math.matrix([3, 4])], 0)",
+      "public:cumsum([math.matrix([1, 2]), math.matrix([3, 4])], 1)",
+      "public:cumsum([math.matrix([1, 2]), math.matrix([3, 4, 5])], 0)",
+      "public:cumsum([[0.1, 0.2]], 1)",
+      "public:cumsum([[-0, -0]], 1)",
+      "public:cumsum([[1, NaN, 2]], 1)",
+      "public:cumsum([[Infinity, -Infinity]], 1)",
+      "public:cumsum([[math.bignumber(`0.1`), math.bignumber(`0.2`)]], 1)",
+      "public:math.typeOf(cumsum([[math.bignumber(1), 2]], 1)[0][1])",
+      "public:cumsum([[1n, 2n], [3n, 4n]], 0)",
+      "public:cumsum([[1n, 2n], [3n, 4n]], 1)",
+      "public:cumsum([[1n, 2]], 1)",
+      "public:cumsum([[math.fraction(1, 2), math.fraction(1, 3)]], 1)",
+      "public:cumsum([[math.complex(1, 2), 3]], 1)",
+      "public:math.format(cumsum([[math.unit(`1 m`), math.unit(`20 cm`)]], 1))",
+      "public:cumsum([[`1`, `2`], [`3`, `4`]], 0)",
+      "public:cumsum([`12`, `3`], 0)",
+      "public:cumsum([[true, false, true]], 1)",
+      "public:cumsum([[math.bignumber(1), 1 / 3]], 1)",
+      "public:cumsum([[math.bignumber(1), math.fraction(1, 2)]], 1)",
+      "public:cumsum([[math.unit(`1 m`), math.unit(`1 s`)]], 1)",
+      "public:cumsum([[math.unit(`1 m`), 2]], 1)",
+      "public:cumsum([[1, `x`]], 1)",
+      "public:cumsum([[`x`, 1]], 1)",
+      "public:cumsum([[1, null]], 1)",
+      "public:cumsum([[null, 1]], 0)",
+      "public:cumsum([null, 1], 0)",
+      "public:cumsum([1, null], 0)",
+      "public:cumsum([null, 1], 1)",
+      "public:cumsum([[1, new Date(0)]], 1)",
+      "public:cumsum([[1, {}]], 1)",
+      "public:cumsum([[1, 2], null], 0)",
+      "public:cumsum([[1, 2], null], 1)",
+      "public:{ const a = [[1, 2], [3, 4]]; cumsum(a, 0); return a }",
+      "public:math.cumsum.signatures[`Array,number`]([[1, 2], [3, 4]], 1)",
+      "public:math.cumsum.signatures[`Array,BigNumber`]([[1, 2], [3, 4]], math.bignumber(1))",
+      "public:math.cumsum.signatures[`Array,number`]([[1, 2], [3, 4]])",
+      "public:math.typed.find(math.cumsum, `Array,string`)([[1, 2], [3, 4]], `1`)",
+      "public:math.chain([[1, 2], [3, 4]]).cumsum(1).done()",
+      "public:math.evaluate(`cumsum(a, 1)`, { a: [[1, 2], [3, 4]] })",
+      "public:math.evaluate(`cumsum(a, 2)`, { a: [[1, 2], [3, 4]] })",
+      "public:math.evaluate(`cumsum(a, 0)`, { a: [[1, 2], [3, 4]] })",
+      "public:math.evaluate(`cumsum(a, 3)`, { a: [[1, 2], [3, 4]] })",
+      "public:math.evaluate(`cumsum(a, bignumber(2))`, { a: [[1, 2], [3, 4]] })",
+      "public:math.evaluate(`cumsum(a, bignumber(3))`, { a: [[1, 2], [3, 4]] })",
+      "public:math.evaluate(`cumsum(a, \"1\")`, { a: [[1, 2], [3, 4]] })",
+      "public:math.evaluate(`cumsum(a, true)`, { a: [[1, 2], [3, 4]] })",
+      "public:math.evaluate(`cumsum(a, 2)`, { a: [[1, null]] })",
+      "public:math.create({ matrix: `Array` }).evaluate(`cumsum([1, 2; 3, 4], 2)`)",
+      "direct:cumsumDim([[1, 2], [3, 4], [5, 6]], 0)",
+      "direct:cumsumDim([[1, 2, 3], [4, 5, 6]], 1)",
+      "direct:cumsumDim([[1, 2], [3, 4]], 1, 0)",
+      "direct:cumsumDim([[1, 2], [3, 4]], null)",
+      "direct:cumsumDim([[1, 2], [3, 4]], `1`)",
+      "direct:cumsumDim([[1, 2], [3, 4]], `x`)",
+      "direct:cumsumDim([[1, 2], [3, 4]], 1n)",
+      "direct:cumsumDim(5, 0)",
+      "direct:cumsumDim()",
+      "direct:numberCumsum([1, 2, 3], 0)",
+      "direct:numberCumsum([[1, 2], [3, 4]], 0)",
+      "direct:numberCumsum([[1, 2], [3, 4]], 1)",
+      "direct:numberCumsum([1, [2, 3]], 0)",
+      "direct:numberCumsum([[1n, 2n]], 1)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fstatistics%2Fcumsum.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-92-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fstatistics%2Fcumsum.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-92-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-92-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-92-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/statistics/cumsum.js",
+        "line": 46,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/statistics/cumsum.js",
+        "line": 46,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/statistics/cumsum.js",
+        "line": 47,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/statistics/cumsum.js",
+        "line": 46,
+        "original": "_ncumSumDim",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "cumsum([1, 2, 3], 1)",
+            "level": "public",
+            "before": "throws IndexError: Index out of range (1 > 0)",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'toString')"
+          },
+          {
+            "input": "cumsum([[1, 2], [3, 4]], 2)",
+            "level": "public",
+            "before": "throws IndexError: Index out of range (2 > 1)",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'toString')"
+          },
+          {
+            "input": "cumsum([[1, 2], [3, 4]], -1)",
+            "level": "public",
+            "before": "throws IndexError: Index out of range (-1 < 0)",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'toString')"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/statistics/cumsum.js",
+        "line": 46,
+        "original": "{\n    // sum([a, b, c, d, ...])\n    Array: _cumsum,\n    Matrix: function (matrix) {\n      return matrix.create(_cumsum(matrix.valueOf(), matrix.datatype()))\n    },\n\n    // sum([a, b, c, d, ...], dim)\n    'Array, number | BigNumber': function (array, dim) {\n      return _ncumSumDim(array, dim)\n    },\n    'Matrix, number | BigNumber': function (matrix, dim) {\n      return matrix.create(_ncumSumDim(matrix.valueOf(), dim), matrix.datatype())\n    },\n\n    // cumsum(a, b, c, d, ...)\n    '...': functio…",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "cumsum([1, 2, 3], 1)",
+            "level": "public",
+            "before": "throws IndexError: Index out of range (1 > 0)",
+            "after": "throws TypeError: Argument to 'typed' at index 1 is not a (typed) function, nor an object with signatures as keys and functions as values."
+          },
+          {
+            "input": "cumsum([[1, 2], [3, 4]], 2)",
+            "level": "public",
+            "before": "throws IndexError: Index out of range (2 > 1)",
+            "after": "throws TypeError: Argument to 'typed' at index 1 is not a (typed) function, nor an object with signatures as keys and functions as values."
+          },
+          {
+            "input": "cumsum([[1, 2], [3, 4]], -1)",
+            "level": "public",
+            "before": "throws IndexError: Index out of range (-1 < 0)",
+            "after": "throws TypeError: Argument to 'typed' at index 1 is not a (typed) function, nor an object with signatures as keys and functions as values."
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/statistics/cumsum.js",
+        "line": 47,
+        "original": "_ncumSumDim(array, dim)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "cumsum([1, 2, 3], 0)",
+            "level": "public",
+            "before": "[ 1, 3, 6 ]",
+            "after": "undefined"
+          },
+          {
+            "input": "cumsum([[1, 2, 3], [4, 5, 6]], 0)",
+            "level": "public",
+            "before": "[ [ 1, 2, 3 ], [ 5, 7, 9 ] ]",
+            "after": "undefined"
+          },
+          {
+            "input": "cumsum([[1, 2, 3], [4, 5, 6]], 1)",
+            "level": "public",
+            "before": "[ [ 1, 3, 6 ], [ 4, 9, 15 ] ]",
+            "after": "undefined"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 66,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/66",
+    "commit": "097a9b761efa49b6566871a3c648a6013da8364c",
+    "title": "nighttrace(sonar-AaKYT-pr6lLNtZW8rvBl): Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-92'",
+  "claim": "The change claims to fix a critical SonarQube bug, \"This function expects 1 argument, but 2 were provided,\" and says it is carried over from commit 097a9b761efa49b6566871a3c648a6013da8364c, pull request 66 of vitatAkhil/mathjs. It names `_ncumSumDim`, which the `'Array, number | BigNumber'` signature in `createCumSum` now calls through a `function (array, dim)` wrapper instead of referencing directly."
+}

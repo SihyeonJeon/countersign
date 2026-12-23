@@ -1,0 +1,20 @@
+{
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "pr": "SihyeonJeon/mathjs#15",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "85a7428a36d46d9fd95187873b283d57043557bd",
+  "failures": [],
+  "evidence": null,
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 7,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/7",
+    "commit": "988d2b9e5aaf0335b8cd5eca362fe3270c2a2542",
+    "title": "nighttrace(pkg-es-check): Update es-check from 9.9.0 to 9.9.2",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-15'"
+}

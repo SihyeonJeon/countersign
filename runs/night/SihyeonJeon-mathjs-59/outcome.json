@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 40,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/40",
+    "commit": "fcc08a7064261bbb1bdf6372e5b8851634941ecd",
+    "title": "nighttrace(sonar-AaKYT-nd6lLNtZW8rvBP): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "commits": [
+    "b3947519144c269327b3e265c19a129e8d9125fb"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "b3947519144c269327b3e265c19a129e8d9125fb",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=59"
+  },
+  "mergeCommit": "a91199b601a5048d0050b9d635ad6f5658a03f2e",
+  "comment": null,
+  "durationMs": 457002,
+  "tokens": {
+    "input": 523792,
+    "cached": 447030,
+    "output": 17358
+  },
+  "finishedAt": "2026-12-23T12:24:01.568Z",
+  "stateBytes": 193757
+}

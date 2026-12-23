@@ -1,0 +1,330 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#43",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "dc273774ef53b3a611c1a325e471296a090d0e81",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "705fec8a891a3692ad2883f30f2726757d6012915590a43954492c1d486691e0",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 2,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 117,
+      "assertions": 117,
+      "durationMs": 2170
+    },
+    "head": {
+      "ok": true,
+      "tests": 117,
+      "assertions": 117,
+      "durationMs": 2111
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 117,
+        "assertions": 117,
+        "durationMs": 2077
+      },
+      {
+        "ok": true,
+        "tests": 117,
+        "assertions": 117,
+        "durationMs": 2170
+      }
+    ],
+    "testNames": [
+      "public:number(`0b1.1`)",
+      "public:number(`0b101.011`)",
+      "public:number(`0o17.17`)",
+      "public:number(`0xff.ff`)",
+      "public:number(`0xFf.aB`)",
+      "public:number(`0x0.0`)",
+      "public:number(`0x00ff.80`)",
+      "public:number(`0b.1`)",
+      "public:number(`0x.8`)",
+      "public:number(`0x.`)",
+      "public:number(`0b1.`)",
+      "public:number(`0o7.`)",
+      "public:number(`0xff.`)",
+      "public:number(`0b2.1`)",
+      "public:number(`0b12.1`)",
+      "public:number(`0b1f.1`)",
+      "public:number(`0b12.`)",
+      "public:number(`0o8.1`)",
+      "public:number(`0o78.1`)",
+      "public:number(`0b1.2`)",
+      "public:number(`0b1.12`)",
+      "public:number(`0b1.21`)",
+      "public:number(`0o7.8`)",
+      "public:number(`0o7.a`)",
+      "public:number(`-0x1.8`)",
+      "public:number(` 0x1.8\\n`)",
+      "public:number(`abc0x1.8xyz`)",
+      "public:number(`10x1.8`)",
+      "public:number(`0x1.g`)",
+      "public:number(`0xg.8`)",
+      "public:number(`0x1.8.8`)",
+      "public:number(`0x1..8`)",
+      "public:number(`0x1.8i8`)",
+      "public:number(`0x1.8p3`)",
+      "public:number(`0x1.8e3`)",
+      "public:number(`0b1.1e3`)",
+      "public:number(`0b1.1 0b1.2`)",
+      "public:number(`0x.8 0x1.8`)",
+      "public:number(`0b0x1.8`)",
+      "public:number(`0x0b1.8`)",
+      "public:number(`0x1_0.8`)",
+      "public:number(`0x1.8_8`)",
+      "public:number(`0x1.٣`)",
+      "public:number(`0x1fffffffffffff.8`)",
+      "public:number(`0x20000000000001.0`)",
+      "public:number(`0x20000000000003.`)",
+      "public:number(`0x1.0000000000001`)",
+      "public:number(`0x1.00000000000008`)",
+      "public:number(`0x1.00000000000018`)",
+      "public:number(`0x${'f'.repeat(255)}.8`)",
+      "public:number(`0x1${'0'.repeat(256)}.8`)",
+      "public:number(`0b1${'0'.repeat(1024)}.1`)",
+      "public:number(`0x0.${'0'.repeat(254)}1`)",
+      "public:number(`0x0.${'0'.repeat(255)}1`)",
+      "public:number(`0X1.8`)",
+      "public:number(`0x1,8`)",
+      "public:number(`0xff`)",
+      "public:number(`0xffi8`)",
+      "public:number(`1.8`)",
+      "public:number([`0b1.1`, [`0x1.8`, `2.5`]])",
+      "public:number([`0x1.8`, `0b1.2`])",
+      "public:number(math.matrix([`0x1.8`, `0o7.4`]))",
+      "public:math.map([`0x1.8`, `0b1.1`], number)",
+      "public:math.chain(`0x1.8`).number().done()",
+      "public:number(format(10.5, { notation: `hex` }))",
+      "public:number(format(-10.5, { notation: `hex` }))",
+      "public:number(format(8.125, { notation: `oct` }))",
+      "public:number(format(0.1, { notation: `bin` }))",
+      "public:numeric(`0x1.8`)",
+      "public:numeric(`0b1.2`, `number`)",
+      "public:math.unaryPlus(`0x1.8`)",
+      "public:math.unaryPlus(`0x.8`)",
+      "public:math.prod(`0o7.4`)",
+      "public:math.median(`0x1.8`)",
+      "public:math.cumsum([`0x1.8`, 1])",
+      "public:bigints.unaryPlus(`0x1.8`)",
+      "public:bigints.unaryPlus(`0x1.`)",
+      "public:evaluate(`0b1.1`)",
+      "public:evaluate(`0o7.4`)",
+      "public:evaluate(`-0x1.8`)",
+      "public:evaluate(`0x1.`)",
+      "public:evaluate(`0x.8`)",
+      "public:evaluate(`0b12.1`)",
+      "public:evaluate(`0b2.1`)",
+      "public:evaluate(`0b1.2`)",
+      "public:evaluate(`0x1.8.8`)",
+      "public:evaluate(`0x1.8i8`)",
+      "public:evaluate(`0x1.8e3`)",
+      "public:evaluate(`0x1.8pi`)",
+      "public:evaluate(`0x1.8 pi`)",
+      "public:evaluate(`0x1.8 cm`).toString()",
+      "public:evaluate(`[0x1.8, 0b1.1]`).toArray()",
+      "public:evaluate(`number(\"0x1.8\")`)",
+      "public:math.parse(`0xff.8`).toString()",
+      "public:math.simplify(`0x1.8 * x`).toString()",
+      "public:math.derivative(`0x1.8 * x`, `x`).toString()",
+      "public:bigints.evaluate(`0x1.8`)",
+      "public:bigints.evaluate(`0x1.`)",
+      "public:bigints.evaluate(`0b1.2`)",
+      "public:bigints.evaluate(`0xff`)",
+      "public:bignumbers.number(`0x1.8`)",
+      "public:bignumbers.evaluate(`number(\"0b1.2\")`)",
+      "public:fractions.number(`0x1.8`)",
+      "direct:convert(new String(`0x1.8`))",
+      "direct:convert(new String(`0b1.2`))",
+      "direct:convert(24)",
+      "direct:convert(parts(` -1`, `8`))",
+      "direct:convert(parts(`-0`, ``))",
+      "direct:convert(parts(`0x1f`, `8`))",
+      "direct:convert(parts(255, `8`))",
+      "direct:convert(parts(10n, `8`))",
+      "direct:convert(parts(undefined, `8`))",
+      "direct:convert(parts(Symbol(`x`), `8`))",
+      "direct:convert(parts(`1`, [`ff`, ` 8`]))",
+      "direct:convert(parts(`1`, [8]))",
+      "direct:convert(parts(`1`, [``]))",
+      "direct:convert(parts(`1`, [Symbol(`x`)]))"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ftype%2Fnumber.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-43-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ftype%2Fnumber.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-43-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-43-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-43-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 30,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 33,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 30,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 33,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 30,
+        "original": "parseInt(parts.integerPart, parts.radix)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "number([`0x1.8`, `0b1.2`])",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0b1.2\" is not a valid number",
+            "after": "throws SyntaxError: String \"0x1.8\" is not a valid number"
+          },
+          {
+            "input": "evaluate(`0x1.8.8`)",
+            "level": "public",
+            "before": "throws SyntaxError: Unexpected part \".8\" (char 6)",
+            "after": "throws SyntaxError: String \"0x1.8\" is not a valid number"
+          },
+          {
+            "input": "convert(parts(Symbol(`x`), `8`))",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a Symbol value to a string",
+            "after": "throws SyntaxError: String \"parts\" is not a valid number"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/number.js",
+        "line": 33,
+        "original": "parseInt(parts.fractionalPart[i], parts.radix)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "number([`0x1.8`, `0b1.2`])",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0b1.2\" is not a valid number",
+            "after": "throws SyntaxError: String \"0x1.8\" is not a valid number"
+          },
+          {
+            "input": "evaluate(`0x1.8.8`)",
+            "level": "public",
+            "before": "throws SyntaxError: Unexpected part \".8\" (char 6)",
+            "after": "throws SyntaxError: String \"0x1.8\" is not a valid number"
+          },
+          {
+            "input": "convert(parts(`1`, [Symbol(`x`)]))",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a Symbol value to a string",
+            "after": "throws SyntaxError: String \"parts\" is not a valid number"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 30,
+        "original": "Number.parseInt(parts.integerPart, parts.radix)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "number([`0x1.8`, `0b1.2`])",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0b1.2\" is not a valid number",
+            "after": "throws SyntaxError: String \"0x1.8\" is not a valid number"
+          },
+          {
+            "input": "evaluate(`0x1.8.8`)",
+            "level": "public",
+            "before": "throws SyntaxError: Unexpected part \".8\" (char 6)",
+            "after": "throws SyntaxError: String \"0x1.8\" is not a valid number"
+          },
+          {
+            "input": "convert(parts(Symbol(`x`), `8`))",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a Symbol value to a string",
+            "after": "throws SyntaxError: String \"parts\" is not a valid number"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/number.js",
+        "line": 33,
+        "original": "Number.parseInt(parts.fractionalPart[i], parts.radix)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "number([`0x1.8`, `0b1.2`])",
+            "level": "public",
+            "before": "throws SyntaxError: String \"0b1.2\" is not a valid number",
+            "after": "throws SyntaxError: String \"0x1.8\" is not a valid number"
+          },
+          {
+            "input": "evaluate(`0x1.8.8`)",
+            "level": "public",
+            "before": "throws SyntaxError: Unexpected part \".8\" (char 6)",
+            "after": "throws SyntaxError: String \"0x1.8\" is not a valid number"
+          },
+          {
+            "input": "convert(parts(`1`, [Symbol(`x`)]))",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a Symbol value to a string",
+            "after": "throws SyntaxError: String \"parts\" is not a valid number"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 28,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/28",
+    "commit": "be139e921ef11be926cf118c33a6d7a298144f9f",
+    "title": "nighttrace(sonar-AaKYT-rh6lLNtZW8rvCD): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-43'",
+  "claim": "The change claims to fix a MINOR SonarQube code smell, \"Prefer `Number.parseInt` over `parseInt`\", by using `Number.parseInt` in place of `parseInt` in `makeNumberFromNonDecimalParts` in `src/type/number.js`. It says it is carried over from commit be139e921ef11be926cf118c33a6d7a298144f9f, pull request 28 of vitatAkhil/mathjs."
+}

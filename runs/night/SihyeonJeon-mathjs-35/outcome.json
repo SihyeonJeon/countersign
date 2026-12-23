@@ -1,0 +1,26 @@
+{
+  "action": "commented",
+  "verdict": "changed",
+  "reason": "26 results differ on head",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 13,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/13",
+    "commit": "e09bb8c6edd0a34957911df7420b42d76b5c9d46",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/arithmetic/sqrt.js",
+    "how": "as it was"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": "https://github.com/SihyeonJeon/mathjs/pull/35#issuecomment-7988034752",
+  "durationMs": 163975,
+  "tokens": {
+    "input": 265669,
+    "cached": 206321,
+    "output": 15417
+  },
+  "finishedAt": "2026-12-23T09:55:29.321Z",
+  "stateBytes": 172739
+}

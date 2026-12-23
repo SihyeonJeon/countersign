@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 66,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/66",
+    "commit": "097a9b761efa49b6566871a3c648a6013da8364c",
+    "title": "nighttrace(sonar-AaKYT-pr6lLNtZW8rvBl): Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided.",
+    "how": "carried over"
+  },
+  "commits": [
+    "4f59937cbcbc4e0e8e0f34bde8241714f6cb153a"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "4f59937cbcbc4e0e8e0f34bde8241714f6cb153a",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=92"
+  },
+  "mergeCommit": "d25fd9c34ebd125c46bcbc7bea9bd9d7a2b871be",
+  "comment": null,
+  "durationMs": 474402,
+  "tokens": {
+    "input": 227809,
+    "cached": 157154,
+    "output": 1691
+  },
+  "finishedAt": "2026-12-23T14:51:35.093Z",
+  "stateBytes": 247068
+}

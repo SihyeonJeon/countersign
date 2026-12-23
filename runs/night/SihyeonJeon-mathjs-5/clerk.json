@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "de0e6d1476b822d441a0b752213673db7719801a",
+  "message": "fix(sonar): resolve javascript:S7773 in src/core/function/typed.js",
+  "files": [
+    "src/core/function/typed.js"
+  ],
+  "lines": 2,
+  "faults": 4
+}

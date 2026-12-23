@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 12,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/12",
+    "commit": "f0048d2948604249501584b97fbda87be7cc0b6e",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/arithmetic/pow.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "c153911ecfc1c4fdda74e0d0cd27ffeb05a815ca"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "c153911ecfc1c4fdda74e0d0cd27ffeb05a815ca",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=30"
+  },
+  "mergeCommit": "655a6c2e1a8eb69186f72159ffb1513aa0c6fa5a",
+  "comment": null,
+  "durationMs": 390662,
+  "tokens": {
+    "input": 339365,
+    "cached": 278684,
+    "output": 15580
+  },
+  "finishedAt": "2026-12-23T09:37:51.027Z",
+  "stateBytes": 175894
+}

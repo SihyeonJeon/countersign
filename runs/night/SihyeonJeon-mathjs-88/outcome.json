@@ -1,0 +1,26 @@
+{
+  "action": "commented",
+  "verdict": "cannot tell",
+  "reason": "test/countersign/pr-88-direct.test.mjs: direct file must import a changed module",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 34,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/34",
+    "commit": "b7ab8c1c59c807fc68868658b52fd67afb2f9c50",
+    "title": "fix(sonar): resolve javascript:S7773 in tools/matrixmarket.js",
+    "how": "as it was"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": "https://github.com/SihyeonJeon/mathjs/pull/88#issuecomment-7996586412",
+  "durationMs": 272237,
+  "tokens": {
+    "input": 681600,
+    "cached": 503308,
+    "output": 27120
+  },
+  "finishedAt": "2026-12-23T14:37:43.295Z",
+  "stateBytes": 340219
+}

@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "018b04b1b4161036fb935e28c50a74577eae1a49",
+  "message": "fix(sonar): resolve javascript:S7773 in src/expression/transform/bitOr.transform.js",
+  "files": [
+    "src/expression/transform/bitOr.transform.js"
+  ],
+  "lines": 4,
+  "faults": 6
+}

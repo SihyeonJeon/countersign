@@ -1,0 +1,26 @@
+{
+  "action": "labelled only",
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 32,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/32",
+    "commit": "38ea9c65e4a3e81950457d523d6753c937d029dd",
+    "title": "fix(sonar): resolve typescript:S7773 in test/typescript-tests/testTypes.ts",
+    "how": "as it was"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": null,
+  "durationMs": 10150,
+  "tokens": {
+    "input": 0,
+    "cached": 0,
+    "output": 0
+  },
+  "finishedAt": "2026-12-23T14:11:36.101Z",
+  "stateBytes": 6996
+}

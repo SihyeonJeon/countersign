@@ -1,0 +1,7 @@
+diff --git a/src/utils/optimizeCallback.js b/src/utils/optimizeCallback.js
+index 04a693897..0dc0c9120 100644
+--- a/src/utils/optimizeCallback.js
++++ b/src/utils/optimizeCallback.js
+@@ -111 +111 @@ function _findIfCallbackIsUnary (callback) {
+-  const paramsStr = callbackStr.match(/\(.*?\)/)
++  const paramsStr = callbackStr.match(/\([^)]*\)/)

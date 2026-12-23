@@ -1,0 +1,445 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#87",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "10d80b23ed1459cd606b5be88a2e0924dc323f5d",
+  "failures": [
+    {
+      "input": "approxEqual(new Number(NaN), NaN)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "undefined",
+      "after": "throws AssertionError: NaN ~= NaN (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), new Number(NaN))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "undefined",
+      "after": "throws AssertionError: NaN ~= NaN (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), 3)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n",
+      "after": "throws AssertionError: NaN ~= 3 (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), 0)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '0'\n",
+      "after": "throws AssertionError: NaN ~= 0",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), -0)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '0'\n",
+      "after": "throws AssertionError: NaN ~= 0",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), Infinity)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== 'Infinity'\n",
+      "after": "throws AssertionError: NaN ~= Infinity (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), new Number(3))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n",
+      "after": "throws AssertionError: NaN ~= 3 (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), new Number(0))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '0'\n",
+      "after": "throws AssertionError: NaN ~= 0 (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new (class Reading extends Number {})(NaN), NaN)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "undefined",
+      "after": "throws AssertionError: NaN ~= NaN (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(Object.assign(new Number(5), { valueOf: () => NaN }), 5)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "undefined",
+      "after": "throws AssertionError: NaN ~= 5 (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(Object.assign(new Number(5), { valueOf: () => 5n }), 5)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Cannot mix BigInt and other types, use explicit conversions",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), NaN, 0.5)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "undefined",
+      "after": "throws AssertionError: NaN ~= NaN (epsilon: 0.5)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), 3, 0.5)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n",
+      "after": "throws AssertionError: NaN ~= 3 (epsilon: 0.5)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), 0, Infinity)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '0'\n",
+      "after": "throws AssertionError: NaN ~= 0",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), math.bignumber(NaN))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "undefined",
+      "after": "throws AssertionError: NaN ~= NaN (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), math.bignumber(3))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n",
+      "after": "throws AssertionError: NaN ~= 3 (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), math.complex(NaN, 0))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "undefined",
+      "after": "throws AssertionError: NaN ~= NaN (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxEqual(new Number(NaN), math.complex(3, 0))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n",
+      "after": "throws AssertionError: NaN ~= 3 (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxDeepEqual(new Number(NaN), NaN)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "undefined",
+      "after": "throws AssertionError: NaN ~= NaN (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxDeepEqual([new Number(NaN)], [NaN])",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "undefined",
+      "after": "throws AssertionError: NaN ~= NaN (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxDeepEqual([new Number(NaN)], [3])",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n",
+      "after": "throws AssertionError: NaN ~= 3 (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "approxDeepEqual({ a: new Number(NaN) }, { a: NaN })",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "undefined",
+      "after": "throws AssertionError: NaN ~= NaN (epsilon: 0.0001)",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "b261b41cf119bfb945d9259a607deea8ff0b32ace3a94fdde7f5c018131753fd",
+    "present": [
+      "direct"
+    ],
+    "omitted": [
+      "public"
+    ],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 72,
+      "assertions": 72,
+      "durationMs": 925
+    },
+    "head": {
+      "ok": false,
+      "tests": 72,
+      "assertions": 50,
+      "durationMs": 917
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 72,
+        "assertions": 72,
+        "durationMs": 1011
+      },
+      {
+        "ok": true,
+        "tests": 72,
+        "assertions": 72,
+        "durationMs": 925
+      }
+    ],
+    "testNames": [
+      "direct:approxEqual(NaN, NaN)",
+      "direct:approxEqual(NaN, 3)",
+      "direct:approxEqual(NaN, 0)",
+      "direct:approxEqual(NaN, Infinity)",
+      "direct:approxEqual(NaN, new Number(NaN))",
+      "direct:approxEqual(NaN, new Number(3))",
+      "direct:approxEqual(new Number(NaN), NaN)",
+      "direct:approxEqual(new Number(NaN), new Number(NaN))",
+      "direct:approxEqual(new Number(NaN), 3)",
+      "direct:approxEqual(new Number(NaN), 0)",
+      "direct:approxEqual(new Number(NaN), -0)",
+      "direct:approxEqual(new Number(NaN), Infinity)",
+      "direct:approxEqual(new Number(NaN), new Number(3))",
+      "direct:approxEqual(new Number(NaN), new Number(0))",
+      "direct:{ const a = new Number(NaN); return approxEqual(a, a) }",
+      "direct:approxEqual(new (class Reading extends Number {})(NaN), NaN)",
+      "direct:approxEqual(Object.assign(new Number(5), { valueOf: () => NaN }), 5)",
+      "direct:approxEqual(Object.assign(new Number(NaN), { valueOf: () => 5 }), 5)",
+      "direct:approxEqual(Object.assign(new Number(5), { valueOf: () => 5n }), 5)",
+      "direct:approxEqual(Object.create(Number.prototype), 5)",
+      "direct:approxEqual(2, 2.0001)",
+      "direct:approxEqual(2, 2.1)",
+      "direct:approxEqual(2, NaN)",
+      "direct:approxEqual(2, new Number(NaN))",
+      "direct:approxEqual(0, 0.00001)",
+      "direct:approxEqual(0, 1)",
+      "direct:approxEqual(0, NaN)",
+      "direct:approxEqual(0.00001, 0)",
+      "direct:approxEqual(1, 0)",
+      "direct:approxEqual(Infinity, 3)",
+      "direct:approxEqual(Infinity, -Infinity)",
+      "direct:approxEqual(Infinity, NaN)",
+      "direct:approxEqual(new Number(2), 2)",
+      "direct:approxEqual(new Number(2), 3)",
+      "direct:approxEqual(new Number(0), 0)",
+      "direct:approxEqual(new Number(0), 0.00001)",
+      "direct:approxEqual(new Number(Infinity), Infinity)",
+      "direct:approxEqual(NaN, NaN, 0)",
+      "direct:approxEqual(NaN, 3, Infinity)",
+      "direct:approxEqual(new Number(NaN), NaN, 0.5)",
+      "direct:approxEqual(new Number(NaN), 3, 0.5)",
+      "direct:approxEqual(new Number(NaN), 0, Infinity)",
+      "direct:approxEqual(2, 2.1, 0.1)",
+      "direct:approxEqual(NaN, `NaN`)",
+      "direct:approxEqual(`NaN`, NaN)",
+      "direct:approxEqual(NaN, undefined)",
+      "direct:approxEqual(undefined, NaN)",
+      "direct:approxEqual(new Number(NaN), null)",
+      "direct:approxEqual(math.bignumber(NaN), NaN)",
+      "direct:approxEqual(math.bignumber(NaN), 3)",
+      "direct:approxEqual(math.bignumber(NaN), new Number(NaN))",
+      "direct:approxEqual(NaN, math.bignumber(NaN))",
+      "direct:approxEqual(new Number(NaN), math.bignumber(NaN))",
+      "direct:approxEqual(new Number(NaN), math.bignumber(3))",
+      "direct:approxEqual(math.complex(NaN, NaN), math.complex(NaN, NaN))",
+      "direct:approxEqual(math.complex(1, NaN), math.complex(1, 2))",
+      "direct:approxEqual(math.complex(NaN, 0), NaN)",
+      "direct:approxEqual(NaN, math.complex(NaN, 0))",
+      "direct:approxEqual(new Number(NaN), math.complex(NaN, 0))",
+      "direct:approxEqual(new Number(NaN), math.complex(3, 0))",
+      "direct:approxDeepEqual(NaN, NaN)",
+      "direct:approxDeepEqual([1, NaN], [1, NaN])",
+      "direct:approxDeepEqual([1, NaN], [1, 2])",
+      "direct:approxDeepEqual({ a: NaN }, { a: NaN })",
+      "direct:approxDeepEqual({ a: NaN }, { a: 2 })",
+      "direct:approxDeepEqual(math.matrix([NaN]), math.matrix([NaN]))",
+      "direct:approxDeepEqual(new Number(NaN), NaN)",
+      "direct:approxDeepEqual([new Number(NaN)], [NaN])",
+      "direct:approxDeepEqual([new Number(NaN)], [3])",
+      "direct:approxDeepEqual({ a: new Number(NaN) }, { a: NaN })",
+      "direct:approxDeepEqual({ a: NaN }, { a: new Number(NaN) })",
+      "direct:approxDeepEqual(new Number(NaN), new Number(3))"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Ftools%2Fapprox.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-87-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-87-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "tools/approx.js",
+        "line": 30,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "tools/approx.js",
+        "line": 30,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "tools/approx.js",
+        "line": 30,
+        "original": "isNaN(a)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "approxEqual(Object.assign(new Number(5), { valueOf: () => 5n }), 5)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "undefined"
+          },
+          {
+            "input": "approxEqual(Object.create(Number.prototype), 5)",
+            "level": "direct",
+            "before": "throws TypeError: Number.prototype.valueOf requires that 'this' be a Number",
+            "after": "throws TypeError: Number.prototype.toString requires that 'this' be a Number"
+          },
+          {
+            "input": "approxEqual(2, 2.1)",
+            "level": "direct",
+            "before": "throws AssertionError: 2 ~= 2.1 (epsilon: 0.0001)",
+            "after": "throws AssertionError: Expected values to be strictly equal:\n\n'2' !== '2.1'\n"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "tools/approx.js",
+        "line": 30,
+        "original": "isNaN(a)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "approxEqual(NaN, 3)",
+            "level": "direct",
+            "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n",
+            "after": "throws AssertionError: NaN ~= 3 (epsilon: 0.0001)"
+          },
+          {
+            "input": "approxEqual(NaN, 0)",
+            "level": "direct",
+            "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '0'\n",
+            "after": "throws AssertionError: NaN ~= 0"
+          },
+          {
+            "input": "approxEqual(NaN, Infinity)",
+            "level": "direct",
+            "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== 'Infinity'\n",
+            "after": "throws AssertionError: NaN ~= Infinity (epsilon: 0.0001)"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 33,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/33",
+    "commit": "10d80b23ed1459cd606b5be88a2e0924dc323f5d",
+    "title": "fix(sonar): resolve javascript:S7773 in tools/approx.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-87'",
+  "claim": "The change claims to fix the Sonar finding `javascript:S7773` in `tools/approx.js` by replacing `isNaN(a)` with `Number.isNaN(a)`. The functions it names are `approxEqual(a, b, epsilon)`, `isNaN` and `Number.isNaN`.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 11,
+        "public": 0,
+        "examples": [
+          {
+            "input": "approxEqual(new Number(NaN), 3)",
+            "level": "direct",
+            "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n",
+            "after": "throws AssertionError: NaN ~= 3 (epsilon: 0.0001)"
+          },
+          {
+            "input": "approxDeepEqual([new Number(NaN)], [3])",
+            "level": "direct",
+            "before": "throws AssertionError: Expected values to be strictly equal:\n\n'NaN' !== '3'\n",
+            "after": "throws AssertionError: NaN ~= 3 (epsilon: 0.0001)"
+          }
+        ]
+      },
+      {
+        "results": 10,
+        "public": 0,
+        "examples": [
+          {
+            "input": "approxEqual(new Number(NaN), NaN)",
+            "level": "direct",
+            "before": "undefined",
+            "after": "throws AssertionError: NaN ~= NaN (epsilon: 0.0001)"
+          },
+          {
+            "input": "approxDeepEqual(new Number(NaN), NaN)",
+            "level": "direct",
+            "before": "undefined",
+            "after": "throws AssertionError: NaN ~= NaN (epsilon: 0.0001)"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "approxEqual(Object.assign(new Number(5), { valueOf: () => 5n }), 5)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws TypeError: Cannot mix BigInt and other types, use explicit conversions"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 0,
+    "otherResults": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 2,
+  "retry": 0,
+  "wallMs": 36478,
+  "peakRssKb": 908004,
+  "requests": 2,
+  "inputTokens": 120637,
+  "cachedTokens": 67937,
+  "outputTokens": 2299,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_2e275dcd7f8a2325\ntool: apply_patch, test/countersign/pr-60-direct.test.mjs\ntool: shell, node --permission --no-experimental-sqlite --freeze-flags-after-init --allow-fs-read=\"$PWD\" --test --experimental-test-isolation=none 'test/countersign/pr-60-direct.test.mjs' < /dev/null > <tmp>/o4.txt 2>&1; echo \"exit $?\"; grep -E \"✖|^ℹ|Error\" <tmp>/o4.txt node --test --experimental-test-isolation=none --experimental-test-coverage --test-coverage-include=bin/cli.js test/countersign/pr-60-direct.test.mjs < /dev/null 2>&1 | grep \"cli.js\" git status --short\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp i"
+}

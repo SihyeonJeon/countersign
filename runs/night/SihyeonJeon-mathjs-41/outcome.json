@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 15,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/15",
+    "commit": "4281f3953afa363048bed140f94a7fad2479fbd9",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/probability/gamma.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "d49f1b9da24d634ed6a17ae041f8e73a0761a98a"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "d49f1b9da24d634ed6a17ae041f8e73a0761a98a",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=41"
+  },
+  "mergeCommit": "14f40e4cc7666616e18ec75dd65288f45a14230e",
+  "comment": null,
+  "durationMs": 311760,
+  "tokens": {
+    "input": 253102,
+    "cached": 213395,
+    "output": 9046
+  },
+  "finishedAt": "2026-12-23T10:25:18.026Z",
+  "stateBytes": 148350
+}

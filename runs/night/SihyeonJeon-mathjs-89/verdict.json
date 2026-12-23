@@ -1,0 +1,20 @@
+{
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "pr": "SihyeonJeon/mathjs#89",
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "7b5b39389bb7ded853f83a794e2f12d5c0e0508c",
+  "failures": [],
+  "evidence": null,
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 62,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/62",
+    "commit": "ba26b53cd93952d8a6e6288a9118e9c2c3c8426e",
+    "title": "nighttrace(sonar-AaKYT-1l6lLNtZW8rvJE): Fix SonarQube VULNERABILITY (MINOR): This framework implicitly discloses version information by default. Make sure it is safe here.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-89'"
+}

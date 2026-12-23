@@ -1,0 +1,7 @@
+diff --git a/test/unit-tests/test.html b/test/unit-tests/test.html
+index c2352478c..d923b084b 100644
+--- a/test/unit-tests/test.html
++++ b/test/unit-tests/test.html
+@@ -2 +2 @@
+-<html>
++<html lang="en">

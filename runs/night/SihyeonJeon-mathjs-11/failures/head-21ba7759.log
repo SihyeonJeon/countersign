@@ -1,0 +1,199 @@
+✖ math.evaluate(`x | y`, { x: 5n, y: 2n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '7n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`bitOr(x, y)`, { x: 5n, y: 2n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '7n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`bigint(5) | bigint(2)`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '7n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | y`, { x: 0n, y: 2n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '2n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | y`, { x: -1n, y: 2n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '-1n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | missing`, { x: -1n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Undefined symbol missing'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | y`, { x: 2n ** 64n, y: 1n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '18446744073709551617n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | y`, { x: 10n ** 400n, y: 1n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | 2`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '7'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | 2`, { x: 2n ** 64n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Cannot implicitly convert bigint to number: value exceeds the max safe integer value (value: 18446744073709551616)'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | 1.5`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Integers expected in function bitOr'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | NaN`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Integers expected in function bitOr'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | true`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '5n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | "2"`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '7n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | "abc"`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Cannot convert "abc" to BigInt'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | bignumber(2)`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '7'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | fraction(2)`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction(x) to convert to Fraction.'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | 2i`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitOr (expected: bigint or string or boolean or number or BigNumber or Fraction or Array or DenseMatrix or SparseMatrix or Matrix, actual: Complex, index: 1)'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | null`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitOr (expected: bigint or string or boolean or number or BigNumber or Fraction or Array or DenseMatrix or SparseMatrix or Matrix, actual: identifier | null, index: 1)'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | [1, 2]`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'DenseMatrix { _data: [ 5, 7 ], _size: [ 2 ], _datatype: undefined }'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | y`, { x: 5n, y: [1n, 2n] })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 5n, 7n ]'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | sparse([[1, 0]])`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'DenseMatrix { _data: [ [ 5, 5n ] ], _size: [ 1, 2 ], _datatype: undefined }'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`x | missing`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Undefined symbol missing'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.evaluate(`bitOr(x)`, { x: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "throws TypeError: Cannot read properties of undefined (reading 'compile')"
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-11-public.test.mjs:163:57)
+✖ math.compile(`x | y`).evaluate(new Map([[`x`, 5n], [`y`, 2n]]))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '7n'
+  - 'throws TypeError: Cannot convert a BigInt value
+[full output: 17213 bytes, cut here]

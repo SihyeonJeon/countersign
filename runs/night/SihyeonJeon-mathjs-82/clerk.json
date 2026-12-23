@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "38ea9c65e4a3e81950457d523d6753c937d029dd",
+  "message": "fix(sonar): resolve typescript:S7773 in test/typescript-tests/testTypes.ts",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

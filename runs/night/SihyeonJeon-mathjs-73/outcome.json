@@ -1,0 +1,26 @@
+{
+  "action": "labelled only",
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 50,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/50",
+    "commit": "6f777bf950860d0341c73e2e5dd4dd8ac59ac134",
+    "title": "nighttrace(sonar-AaKYT-1p6lLNtZW8rvJF): Fix SonarQube BUG (MAJOR): This number literal will lose precision at runtime.",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": null,
+  "durationMs": 10610,
+  "tokens": {
+    "input": 0,
+    "cached": 0,
+    "output": 0
+  },
+  "finishedAt": "2026-12-23T13:30:56.529Z",
+  "stateBytes": 8160
+}

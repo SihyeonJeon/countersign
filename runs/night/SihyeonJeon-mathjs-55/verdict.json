@@ -1,0 +1,125 @@
+{
+  "verdict": "cannot tell",
+  "reason": "test/countersign/pr-55-direct.test.mjs: direct file must import a changed module",
+  "pr": "SihyeonJeon/mathjs#55",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "932e9cd7614f1e9b076202f6a155ceae56dc3e60",
+  "failures": [],
+  "evidence": {
+    "ok": false,
+    "reason": "test/countersign/pr-55-direct.test.mjs: direct file must import a changed module",
+    "feedback": "test/countersign/pr-55-direct.test.mjs: direct file must import a changed module",
+    "present": [
+      "direct"
+    ],
+    "omitted": [
+      "public"
+    ],
+    "lines": {
+      "base": 7,
+      "head": 7
+    },
+    "baseRuns": [],
+    "testNames": [],
+    "commands": [],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 90,
+        "executed": false
+      },
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 91,
+        "executed": false
+      },
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 92,
+        "executed": false
+      },
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 101,
+        "executed": false
+      },
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 102,
+        "executed": false
+      },
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 133,
+        "executed": false
+      },
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 134,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 90,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 91,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 92,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 101,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 102,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 133,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 134,
+        "executed": false
+      }
+    ],
+    "faults": []
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 38,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/38",
+    "commit": "21c123a3490dec7d1d0fe382011c00b1604dfe04",
+    "title": "nighttrace(sonar-AaKYT-2v6lLNtZW8rvJk): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-55'",
+  "claim": "The change claims to fix a MINOR SonarQube CODE_SMELL, \"Prefer `Number.parseInt` over `parseInt`\", in `tools/matrixmarket.js`, and says it was carried over from commit 21c123a3490dec7d1d0fe382011c00b1604dfe04, pull request 38 of vitatAkhil/mathjs. The functions it names are `parseInt` and `Number.parseInt`, with `_importFromStream` named as the function containing the changed lines."
+}

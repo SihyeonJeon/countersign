@@ -1,0 +1,21 @@
+diff --git a/package-lock.json b/package-lock.json
+index 003f2c80d..120b2af54 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -73 +73 @@
+-        "prettier": "3.10.1",
++        "prettier": "^3.10.3",
+@@ -10290,3 +10290,3 @@
+-      "version": "3.10.1",
+-      "resolved": "https://registry.npmjs.org/prettier/-/prettier-3.10.1.tgz",
+-      "integrity": "sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==",
++      "version": "3.10.3",
++      "resolved": "https://registry.npmjs.org/prettier/-/prettier-3.10.3.tgz",
++      "integrity": "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==",
+diff --git a/package.json b/package.json
+index f2452b430..45cabcf33 100644
+--- a/package.json
++++ b/package.json
+@@ -86 +86 @@
+-    "prettier": "3.10.1",
++    "prettier": "^3.10.3",

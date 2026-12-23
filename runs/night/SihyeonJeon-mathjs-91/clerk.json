@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "d3cbbd9a78b6eec4b4b2fdc788288b705acc07ed",
+  "message": "nighttrace(sonar-AaKYT-2d6lLNtZW8rvJZ): Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.\n\nCarried over from commit e40a52d9b3d03b4a32c316ed026bcfc7d4af54d2, pull request 65 of vitatAkhil/mathjs.",
+  "files": [
+    "tools/docgenerator.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}

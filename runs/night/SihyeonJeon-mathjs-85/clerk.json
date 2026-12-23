@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "272180c9a221a690a0a98e30c1334719442de54b",
+  "message": "nighttrace(sonar-AaKYT-q_6lLNtZW8rvB4): Fix SonarQube BUG (MAJOR): Correct one of the identical sub-expressions on both sides of operator \"&&\"\n\nCarried over from commit e713d48c0c38d12c109a32f9d3e355d05acda043, pull request 60 of vitatAkhil/mathjs.",
+  "files": [
+    "src/expression/node/FunctionNode.js"
+  ],
+  "lines": 2,
+  "faults": 4
+}

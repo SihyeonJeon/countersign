@@ -1,0 +1,7 @@
+diff --git a/tools/approx.js b/tools/approx.js
+index 7deaf2775..0db01c43b 100644
+--- a/tools/approx.js
++++ b/tools/approx.js
+@@ -30 +30 @@ export function approxEqual (a, b, epsilon) {
+-    } else if (isNaN(a)) {
++    } else if (Number.isNaN(a)) {

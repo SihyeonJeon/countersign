@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 203804,
+  "peakRssKb": 755160,
+  "requests": 7,
+  "inputTokens": 324196,
+  "cachedTokens": 269814,
+  "outputTokens": 15484,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_6c4855de40c86304\ntool: read_slice, src/function/arithmetic/pow.js\ntool: grep, createPow\\b|\\bpow\\(|'pow'\ntool: shell, cat src/defaultInstance.js test/unit-tests/function/arithmetic/pow.test.js; ls test test/countersign; node -v; git status --short | head; grep -n '\"type\"\\|\"lint\"' package.json; cat src/function/arithmetic/dotPow.js src/function/arithmetic/nthRoots.js | head -80; cat .prettierrc.cjs\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: shell, sed -n 1275,1310p src/type/unit/Unit.js; grep -n \"export function "
+}

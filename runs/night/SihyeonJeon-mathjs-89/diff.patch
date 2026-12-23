@@ -1,0 +1,13 @@
+diff --git a/examples/advanced/web_server/server.js b/examples/advanced/web_server/server.js
+index 24dba89a4..960194d50 100644
+--- a/examples/advanced/web_server/server.js
++++ b/examples/advanced/web_server/server.js
+@@ -32,0 +33,4 @@ const app = express()
++
++// Disable X-Powered-By header to prevent version disclosure
++app.disable('x-powered-by')
++
+@@ -80 +84 @@ app.listen(PORT, function () {
+-})
++})
+\ No newline at end of file

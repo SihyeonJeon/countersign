@@ -1,0 +1,1047 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#37",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "d0cf1a56527b82dfb2ab045023afd80e491f4826",
+  "failures": [
+    {
+      "input": "evaluate(`undefined | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: undefined })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`\"abc\" | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`\"NaN\" | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"NaN\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`\"true\" | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"true\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`\"5n\" | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"5n\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`\"5 cm\" | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"5 cm\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 1.5`, { a: bignumber(NaN) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Integers expected in function bitOr",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | b`, { a: 5n, b: 3n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | b`, { a: 0n, b: 3n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "3n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | b`, { a: -1n, b: 3n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "-1n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | b`, { a: 2n ** 70n, b: 3n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "1180591620717411303427n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 1.5`, { a: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws Error: Integers expected in function bitOr",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | true`, { a: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "5n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | \"3\"`, { a: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | b`, { a: 5n, b: bignumber(3) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | b`, { a: 5n, b: [1n, 2n] })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "[ 5n, 7n ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`bigint(5) | bigint(3)`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`i | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`2 + 3i | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: complex(NaN, NaN) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`sqrt(-4) | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`5 cm | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`cm | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`5 cm | 3 cm`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: Unit, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`{} | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`{ b: 1 } | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`sin | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: (x) => x })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: new math.Range(0, 3) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: math.index(1) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: evaluate(`1\\n2`) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: math.parse(`x`) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: math.chain(NaN) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: new Date(NaN) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: Object(NaN) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: { valueOf: () => { throw new RangeError(`no value`) } } })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws RangeError: no value",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: new Map() })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: /x/ })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: new Float64Array([5, 6]) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | 3`, { a: Symbol(`s`) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a Symbol value to a number",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`\"abc\" | \"x\"`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`\"abc\" | missing`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Undefined symbol missing",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`\"abc\" | [1, 2]`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`\"abc\" | []`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "DenseMatrix { _data: [], _size: [ 0 ], _datatype: undefined }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`undefined | missing`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Undefined symbol missing",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`undefined | [1, 2]`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`undefined | []`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "DenseMatrix { _data: [], _size: [ 0 ], _datatype: undefined }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`5 cm | missing`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Undefined symbol missing",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`i | [1, 2]`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | missing`, { a: bignumber(NaN) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Undefined symbol missing",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | [1, 2]`, { a: bignumber(NaN) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "DenseMatrix { _data: [ NaN, NaN ], _size: [ 2 ], _datatype: undefined }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`a | missing`, { a: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws Error: Undefined symbol missing",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "{ const s = { a: `abc` }; evaluate(`a | (b = 3)`, s); return s }",
+      "level": "public",
+      "kind": "assertion",
+      "before": "{ a: 'abc' }",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "{ const s = { a: undefined }; evaluate(`a | (b = 3)`, s); return s }",
+      "level": "public",
+      "kind": "assertion",
+      "before": "{ a: undefined }",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "{ const s = { a: bignumber(NaN) }; evaluate(`a | (b = 3)`, s); return s.b }",
+      "level": "public",
+      "kind": "assertion",
+      "before": "undefined",
+      "after": "3",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "{ const s = { a: 5n }; try { evaluate(`a | (b = 3)`, s) } catch {} return s }",
+      "level": "public",
+      "kind": "assertion",
+      "before": "{ a: 5n }",
+      "after": "{ a: 5n, b: 3 }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`bitOr(\"abc\", 3)`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`bitOr(a, b)`, { a: 5n, b: 3n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`bitOr(\"abc\")`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Cannot read properties of undefined (reading 'compile')",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`f(x) = x | 1; f(\"abc\")`).entries",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ NaN ]",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`f(x) = x | 1; f(bigint(4))`).entries",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "[ 5 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`map([\"4\", \"abc\"], f(x) = x | 1)`).toArray()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 5, NaN ]",
+      "after": "throws TypeError: Function map cannot apply callback arguments to function f: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`\"abc\" | 1 | 2`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`1 | (\"abc\" | 2)`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: Integers expected in function bitOr",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "evaluate(`[5, 6, 7][a | 1]`, { a: `abc` })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws IndexError: Invalid index (NaN)",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "{ const p = math.parser(); p.set(`a`, undefined); return p.evaluate(`a | 1`) }",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.parse(`a | 1`).compile().evaluate(new Map([[`a`, `abc`]]))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.create({ number: 'bigint' }).evaluate(`5 | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.create({ number: 'bigint' }).evaluate(`-1 | 3`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "-1n",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "9c018e2bc8e8d2e6157a39196dcb5f398c3ee96e5e835f060cc0a407e7d74bcf",
+    "present": [
+      "public"
+    ],
+    "omitted": [
+      "direct"
+    ],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 144,
+      "assertions": 144,
+      "durationMs": 2214
+    },
+    "head": {
+      "ok": false,
+      "tests": 144,
+      "assertions": 73,
+      "durationMs": 1935
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 144,
+        "assertions": 144,
+        "durationMs": 2143
+      },
+      {
+        "ok": true,
+        "tests": 144,
+        "assertions": 144,
+        "durationMs": 2214
+      }
+    ],
+    "testNames": [
+      "public:evaluate(`NaN | 3`)",
+      "public:evaluate(`0 / 0 | 3`)",
+      "public:evaluate(`5 | 3`)",
+      "public:evaluate(`0 | 3`)",
+      "public:evaluate(`-1 | 3`)",
+      "public:evaluate(`1.5 | 3`)",
+      "public:evaluate(`Infinity | 3`)",
+      "public:evaluate(`2^31 | 3`)",
+      "public:evaluate(`true | 6`)",
+      "public:evaluate(`false | 6`)",
+      "public:evaluate(`null | 3`)",
+      "public:evaluate(`undefined | 3`)",
+      "public:evaluate(`a | 3`, { a: undefined })",
+      "public:evaluate(`a | 3`, {})",
+      "public:evaluate(`\"5\" | 3`)",
+      "public:evaluate(`\"-1\" | 3`)",
+      "public:evaluate(`\"0x10\" | 3`)",
+      "public:evaluate(`\"\" | 3`)",
+      "public:evaluate(`a | 3`, { a: ` 5\\n` })",
+      "public:evaluate(`\"1.5\" | 3`)",
+      "public:evaluate(`\"Infinity\" | 3`)",
+      "public:evaluate(`\"abc\" | 3`)",
+      "public:evaluate(`\"NaN\" | 3`)",
+      "public:evaluate(`\"true\" | 3`)",
+      "public:evaluate(`\"5n\" | 3`)",
+      "public:evaluate(`\"5 cm\" | 3`)",
+      "public:evaluate(`a | 3`, { a: bignumber(NaN) })",
+      "public:evaluate(`a | b`, { a: bignumber(NaN), b: bignumber(3) })",
+      "public:evaluate(`a | 1.5`, { a: bignumber(NaN) })",
+      "public:evaluate(`a | 3`, { a: bignumber(5) })",
+      "public:evaluate(`a | 3`, { a: bignumber(-1) })",
+      "public:evaluate(`a | 3`, { a: bignumber(1.5) })",
+      "public:evaluate(`a | 3`, { a: bignumber(Infinity) })",
+      "public:evaluate(`a | 3`, { a: bignumber(-Infinity) })",
+      "public:evaluate(`a | 3`, { a: bignumber(`1e400`) })",
+      "public:evaluate(`a | b`, { a: 5n, b: 3n })",
+      "public:evaluate(`a | b`, { a: 0n, b: 3n })",
+      "public:evaluate(`a | b`, { a: -1n, b: 3n })",
+      "public:evaluate(`a | b`, { a: 2n ** 70n, b: 3n })",
+      "public:evaluate(`a | 3`, { a: 5n })",
+      "public:evaluate(`a | 1.5`, { a: 5n })",
+      "public:evaluate(`a | true`, { a: 5n })",
+      "public:evaluate(`a | \"3\"`, { a: 5n })",
+      "public:evaluate(`a | b`, { a: 5n, b: bignumber(3) })",
+      "public:evaluate(`a | b`, { a: 5n, b: [1n, 2n] })",
+      "public:evaluate(`bigint(5) | bigint(3)`)",
+      "public:evaluate(`3 | a`, { a: 5n })",
+      "public:evaluate(`a | 3`, { a: fraction(3) })",
+      "public:evaluate(`a | 3`, { a: fraction(1, 2) })",
+      "public:evaluate(`a | b`, { a: fraction(5), b: fraction(3) })",
+      "public:evaluate(`i | 3`)",
+      "public:evaluate(`2 + 3i | 3`)",
+      "public:evaluate(`a | 3`, { a: complex(2, 0) })",
+      "public:evaluate(`a | 3`, { a: complex(NaN, NaN) })",
+      "public:evaluate(`sqrt(-4) | 3`)",
+      "public:evaluate(`5 cm | 3`)",
+      "public:evaluate(`cm | 3`)",
+      "public:evaluate(`5 cm | 3 cm`)",
+      "public:evaluate(`a | 3`, { a: unit(5) })",
+      "public:evaluate(`a | 3`, { a: [] })",
+      "public:evaluate(`a | 3`, { a: [1, 4] })",
+      "public:evaluate(`a | 3`, { a: [1, NaN] })",
+      "public:evaluate(`a | 3`, { a: [`abc`] })",
+      "public:evaluate(`a | b`, { a: [5n], b: 3n })",
+      "public:evaluate(`[1, 4] | 3`)",
+      "public:evaluate(`[NaN] | 3`)",
+      "public:evaluate(`1:3 | 4`)",
+      "public:evaluate(`sparse([1, 0]) | 4`)",
+      "public:evaluate(`{} | 3`)",
+      "public:evaluate(`{ b: 1 } | 3`)",
+      "public:evaluate(`sin | 3`)",
+      "public:evaluate(`a | 3`, { a: (x) => x })",
+      "public:evaluate(`a | 3`, { a: new math.Range(0, 3) })",
+      "public:evaluate(`a | 3`, { a: math.index(1) })",
+      "public:evaluate(`a | 3`, { a: evaluate(`1\\n2`) })",
+      "public:evaluate(`a | 3`, { a: math.parse(`1`) })",
+      "public:evaluate(`a | 3`, { a: math.parse(`x`) })",
+      "public:evaluate(`a | 3`, { a: math.chain(5) })",
+      "public:evaluate(`a | 3`, { a: math.chain(NaN) })",
+      "public:evaluate(`a | 3`, { a: new Date(5) })",
+      "public:evaluate(`a | 3`, { a: new Date(NaN) })",
+      "public:evaluate(`a | 3`, { a: Object(5) })",
+      "public:evaluate(`a | 3`, { a: Object(NaN) })",
+      "public:evaluate(`a | 3`, { a: { valueOf: () => 5 } })",
+      "public:evaluate(`a | 3`, { a: { valueOf: () => { throw new RangeError(`no value`) } } })",
+      "public:evaluate(`a | 3`, { a: new Map() })",
+      "public:evaluate(`a | 3`, { a: /x/ })",
+      "public:evaluate(`a | 3`, { a: new Float64Array([5]) })",
+      "public:evaluate(`a | 3`, { a: new Float64Array([5, 6]) })",
+      "public:evaluate(`a | 3`, { a: Symbol(`s`) })",
+      "public:evaluate(`NaN | \"x\"`)",
+      "public:evaluate(`NaN | missing`)",
+      "public:evaluate(`NaN | [1, 2]`)",
+      "public:evaluate(`\"abc\" | \"x\"`)",
+      "public:evaluate(`\"abc\" | missing`)",
+      "public:evaluate(`\"abc\" | [1, 2]`)",
+      "public:evaluate(`\"abc\" | []`)",
+      "public:evaluate(`undefined | missing`)",
+      "public:evaluate(`undefined | [1, 2]`)",
+      "public:evaluate(`undefined | []`)",
+      "public:evaluate(`5 cm | missing`)",
+      "public:evaluate(`i | [1, 2]`)",
+      "public:evaluate(`a | missing`, { a: bignumber(NaN) })",
+      "public:evaluate(`a | [1, 2]`, { a: bignumber(NaN) })",
+      "public:evaluate(`a | missing`, { a: 5n })",
+      "public:evaluate(`5 | missing`)",
+      "public:evaluate(`5 | \"x\"`)",
+      "public:evaluate(`null | missing`)",
+      "public:{ const s = { a: NaN }; evaluate(`a | (b = 3)`, s); return s }",
+      "public:{ const s = { a: `abc` }; evaluate(`a | (b = 3)`, s); return s }",
+      "public:{ const s = { a: undefined }; evaluate(`a | (b = 3)`, s); return s }",
+      "public:{ const s = { a: bignumber(NaN) }; evaluate(`a | (b = 3)`, s); return s.b }",
+      "public:{ const s = { a: 5n }; try { evaluate(`a | (b = 3)`, s) } catch {} return s }",
+      "public:{ const s = { a: 5 }; evaluate(`a | (b = 3)`, s); return s }",
+      "public:evaluate(`3 | NaN`)",
+      "public:evaluate(`3 | \"abc\"`)",
+      "public:evaluate(`3 | undefined`)",
+      "public:evaluate(`-1 | NaN`)",
+      "public:evaluate(`bitOr(5, 3)`)",
+      "public:evaluate(`bitOr(\"abc\", 3)`)",
+      "public:evaluate(`bitOr(a, b)`, { a: 5n, b: 3n })",
+      "public:evaluate(`bitOr()`)",
+      "public:evaluate(`bitOr(NaN)`)",
+      "public:evaluate(`bitOr(\"abc\")`)",
+      "public:evaluate(`bitOr(5)`)",
+      "public:evaluate(`bitOr(5, 3, 8)`)",
+      "public:evaluate(`f(x) = x | 1; f(\"abc\")`).entries",
+      "public:evaluate(`f(x) = x | 1; f(bigint(4))`).entries",
+      "public:evaluate(`map([4, NaN], f(x) = x | 1)`).toArray()",
+      "public:evaluate(`map([\"4\", \"abc\"], f(x) = x | 1)`).toArray()",
+      "public:evaluate(`\"abc\" | 1 | 2`)",
+      "public:evaluate(`1 | (\"abc\" | 2)`)",
+      "public:evaluate(`[5, 6, 7][a | 1]`, { a: `abc` })",
+      "public:{ const p = math.parser(); p.set(`a`, undefined); return p.evaluate(`a | 1`) }",
+      "public:math.parse(`a | 1`).compile().evaluate(new Map([[`a`, `abc`]]))",
+      "public:math.create({ number: 'BigNumber' }).evaluate(`5 | 3`)",
+      "public:math.create({ number: 'BigNumber' }).evaluate(`NaN | 3`)",
+      "public:math.create({ number: 'bigint' }).evaluate(`5 | 3`)",
+      "public:math.create({ number: 'bigint' }).evaluate(`-1 | 3`)",
+      "public:math.create({ number: 'bigint' }).evaluate(`NaN | 3`)",
+      "public:math.create({ number: 'Fraction' }).evaluate(`5 | 3`)",
+      "public:math.bitOr(NaN, 3)",
+      "public:math.bitOr(`abc`, 3)",
+      "public:math.bitOr(5n, 3n)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fexpression%2Ftransform%2FbitOr.transform.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-37-public.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-37-public.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/expression/transform/bitOr.transform.js",
+        "line": 14,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/expression/transform/bitOr.transform.js",
+        "line": 14,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/expression/transform/bitOr.transform.js",
+        "line": 14,
+        "original": "isNaN(condition1)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "evaluate(`5 | 3`)",
+            "level": "public",
+            "before": "7",
+            "after": "NaN"
+          },
+          {
+            "input": "evaluate(`0 | 3`)",
+            "level": "public",
+            "before": "3",
+            "after": "NaN"
+          },
+          {
+            "input": "evaluate(`-1 | 3`)",
+            "level": "public",
+            "before": "-1",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/expression/transform/bitOr.transform.js",
+        "line": 14,
+        "original": "isNaN(condition1)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "evaluate(`a | b`, { a: 5n, b: 3n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "7n"
+          },
+          {
+            "input": "evaluate(`a | b`, { a: 0n, b: 3n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "3n"
+          },
+          {
+            "input": "evaluate(`a | b`, { a: -1n, b: 3n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "-1n"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 21,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/21",
+    "commit": "b81e184bc8ea6eaf7fbef2ba2941314c099b0f15",
+    "title": "nighttrace(sonar-AaKYT-q26lLNtZW8rvBy): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-37'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.isNaN` over `isNaN`\", by using `Number.isNaN` instead of `isNaN` for the `condition1` check in `createBitOrTransform` (`src/expression/transform/bitOr.transform.js`). The message says it is carried over from commit b81e184bc8ea6eaf7fbef2ba2941314c099b0f15, pull request 21 of vitatAkhil/mathjs.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 26,
+        "public": 26,
+        "examples": [
+          {
+            "input": "evaluate(`i | 3`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)"
+          },
+          {
+            "input": "evaluate(`cm | 3`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)"
+          }
+        ]
+      },
+      {
+        "results": 10,
+        "public": 10,
+        "examples": [
+          {
+            "input": "evaluate(`\"abc\" | 3`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "throws Error: Cannot convert \"abc\" to a number"
+          },
+          {
+            "input": "evaluate(`\"abc\" | \"x\"`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "throws Error: Cannot convert \"abc\" to a number"
+          }
+        ]
+      },
+      {
+        "results": 10,
+        "public": 10,
+        "examples": [
+          {
+            "input": "evaluate(`bigint(5) | bigint(3)`)",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "7n"
+          },
+          {
+            "input": "evaluate(`a | b`, { a: 5n, b: 3n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "7n"
+          }
+        ]
+      },
+      {
+        "results": 4,
+        "public": 4,
+        "examples": [
+          {
+            "input": "evaluate(`\"abc\" | missing`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "throws Error: Undefined symbol missing"
+          },
+          {
+            "input": "evaluate(`5 cm | missing`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "throws Error: Undefined symbol missing"
+          }
+        ]
+      },
+      {
+        "results": 3,
+        "public": 3,
+        "examples": [
+          {
+            "input": "evaluate(`\"abc\" | []`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "DenseMatrix { _data: [], _size: [ 0 ], _datatype: undefined }"
+          },
+          {
+            "input": "evaluate(`undefined | []`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "DenseMatrix { _data: [], _size: [ 0 ], _datatype: undefined }"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 2,
+        "examples": [
+          {
+            "input": "evaluate(`a | 3`, { a: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "7"
+          },
+          {
+            "input": "evaluate(`a | b`, { a: 5n, b: bignumber(3) })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "7"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 2,
+        "examples": [
+          {
+            "input": "evaluate(`a | b`, { a: 5n, b: [1n, 2n] })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "[ 5n, 7n ]"
+          },
+          {
+            "input": "evaluate(`f(x) = x | 1; f(bigint(4))`).entries",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "[ 5 ]"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "evaluate(`a | 1.5`, { a: bignumber(NaN) })",
+            "level": "public",
+            "before": "NaN",
+            "after": "throws Error: Integers expected in function bitOr"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "evaluate(`a | 1.5`, { a: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws Error: Integers expected in function bitOr"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "evaluate(`a | 3`, { a: { valueOf: () => { throw new RangeError(`no value`) } } })",
+            "level": "public",
+            "before": "throws RangeError: no value",
+            "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "evaluate(`a | 3`, { a: Symbol(`s`) })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a Symbol value to a number",
+            "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "evaluate(`a | missing`, { a: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws Error: Undefined symbol missing"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 9,
+    "otherResults": 9
+  }
+}

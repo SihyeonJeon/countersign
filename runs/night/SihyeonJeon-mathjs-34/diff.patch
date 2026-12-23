@@ -1,0 +1,7 @@
+diff --git a/src/expression/transform/bitAnd.transform.js b/src/expression/transform/bitAnd.transform.js
+index d5165cff4..4b60bda47 100644
+--- a/src/expression/transform/bitAnd.transform.js
++++ b/src/expression/transform/bitAnd.transform.js
+@@ -16 +16 @@ export const createBitAndTransform = /* #__PURE__ */ factory(name, dependencies,
+-      if (isNaN(condition1)) {
++      if (Number.isNaN(condition1)) {

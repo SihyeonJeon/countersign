@@ -1,0 +1,32 @@
+✖ mod(dense([6, 0]), dense([-3, -3]))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "DenseMatrix { _data: [ 0, 0 ], _size: [ 2 ], _datatype: 'bigint' }"
+  - "DenseMatrix { _data: [ -3, -3 ], _size: [ 2 ], _datatype: 'bigint' }"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-24-public.test.mjs:185:57)
+✖ mod(dense([-6]), dense([-3]))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "DenseMatrix { _data: [ -0 ], _size: [ 1 ], _datatype: 'bigint' }"
+  - "DenseMatrix { _data: [ -3 ], _size: [ 1 ], _datatype: 'bigint' }"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-24-public.test.mjs:185:57)
+✖ mod(dense([`-5`, `6`, `6`]), dense([`3`, `-3`, `3`]))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "DenseMatrix { _data: [ '-23', 0, 0 ], _size: [ 3 ], _datatype: 'bigint' }"
+  - "DenseMatrix { _data: [ '-23', '0-3', 0 ], _size: [ 3 ], _datatype: 'bigint' }"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-24-public.test.mjs:185:57)
+✖ mod(dense([bignumber(5), bignumber(6)]), dense([bignumber(-3), bignumber(-3)]))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "DenseMatrix { _data: [ '2-3', 0 ], _size: [ 2 ], _datatype: 'bigint' }"
+  - "DenseMatrix { _data: [ '2-3', '0-3' ], _size: [ 2 ], _datatype: 'bigint' }"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-24-public.test.mjs:185:57)

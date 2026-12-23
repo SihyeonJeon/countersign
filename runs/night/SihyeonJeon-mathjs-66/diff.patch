@@ -1,0 +1,7 @@
+diff --git a/src/utils/number.js b/src/utils/number.js
+index 78dd910a4..e3e51836a 100644
+--- a/src/utils/number.js
++++ b/src/utils/number.js
+@@ -360 +360 @@ export function splitNumber (value) {
+-  const match = String(value).toLowerCase().match(/^(-?)(\d+\.?\d*)(e([+-]?\d+))?$/)
++  const match = String(value).toLowerCase().match(/^(-?)(\d*\.?\d+)(e([+-]?\d+))?$/)

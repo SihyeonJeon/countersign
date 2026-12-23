@@ -1,0 +1,14 @@
+{
+  "role": "claim",
+  "attempt": 0,
+  "retry": 0,
+  "wallMs": 6532,
+  "peakRssKb": 590328,
+  "requests": 1,
+  "inputTokens": 15184,
+  "cachedTokens": 8870,
+  "outputTokens": 108,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_1bbaeb6bc2b1c34f\nwarning: Ask mode can't keep your workspace read-only here: this machine has no working sandbox. Full access refuses commands that may change your files. Other access levels ask you or refuse the command if nobody can answer.\ntirion: completed in 5s, no tool calls, claude-opus-5-6, 19,251 input and 112 output tokens, $0.05, session sess_1bbaeb6bc2b1c34f\n"
+}

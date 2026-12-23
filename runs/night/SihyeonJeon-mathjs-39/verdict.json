@@ -1,0 +1,447 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#39",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "710bd2b4ad06fd0b2b77c45efd07fbb3ddfcf357",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "84daf6b8efd34051b048cde144bf055131b7d2cb18a07b0e512138e8df7dcf2d",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 4,
+      "head": 4
+    },
+    "base": {
+      "ok": true,
+      "tests": 90,
+      "assertions": 90,
+      "durationMs": 1896
+    },
+    "head": {
+      "ok": true,
+      "tests": 90,
+      "assertions": 90,
+      "durationMs": 1936
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 90,
+        "assertions": 90,
+        "durationMs": 1835
+      },
+      {
+        "ok": true,
+        "tests": 90,
+        "assertions": 90,
+        "durationMs": 1896
+      }
+    ],
+    "testNames": [
+      "public:zeta(1)",
+      "public:zeta(1 + 1e-13)",
+      "public:zeta(1 - 1e-13)",
+      "public:zeta(1 + 1e-11)",
+      "public:zeta(1 - 1e-11)",
+      "public:loose.zeta(1.0001)",
+      "public:loose.zeta(1.01)",
+      "public:zeta(Infinity)",
+      "public:zeta(-Infinity)",
+      "public:zeta(NaN)",
+      "public:zeta(1e308)",
+      "public:zeta(-1e308)",
+      "public:zeta(-200)",
+      "public:zeta(0)",
+      "public:zeta(-0)",
+      "public:zeta(2)",
+      "public:zeta(0.5)",
+      "public:zeta(-9.5)",
+      "public:zeta(bignumber(1))",
+      "public:math.typeOf(zeta(bignumber(1)))",
+      "public:zeta(bignumber(`1.0000000000001`))",
+      "public:zeta(bignumber(`1.00000000001`))",
+      "public:loose.zeta(loose.bignumber(`1.0001`))",
+      "public:zeta(bignumber(Infinity))",
+      "public:math.typeOf(zeta(bignumber(Infinity)))",
+      "public:zeta(bignumber(-Infinity))",
+      "public:math.typeOf(zeta(bignumber(-Infinity)))",
+      "public:zeta(bignumber(NaN))",
+      "public:zeta(bignumber(0))",
+      "public:zeta(bignumber(2))",
+      "public:zeta(complex(1, 0))",
+      "public:zeta(complex(1, 5))",
+      "public:zeta(complex(1, -5))",
+      "public:zeta(complex(1, Infinity))",
+      "public:zeta(complex(1, -Infinity))",
+      "public:zeta(complex(1, NaN))",
+      "public:zeta(complex(1 + 1e-13, 0))",
+      "public:zeta(complex(Infinity, 0))",
+      "public:zeta(complex(Infinity, 1))",
+      "public:zeta(complex(Infinity, Infinity))",
+      "public:zeta(complex(-Infinity, 0))",
+      "public:zeta(complex(-Infinity, 1))",
+      "public:zeta(complex(-Infinity, -Infinity))",
+      "public:zeta(complex(-Infinity, NaN))",
+      "public:zeta(complex(0, Infinity))",
+      "public:zeta(complex(NaN, Infinity))",
+      "public:zeta(complex(0, 0))",
+      "public:zeta(complex(0, 1))",
+      "public:zeta(complex(3, 2))",
+      "public:zeta(complex(-20, 1))",
+      "public:zeta(`1`)",
+      "public:zeta(`-Infinity`)",
+      "public:zeta(`Infinity`)",
+      "public:zeta(``)",
+      "public:zeta(true)",
+      "public:zeta(false)",
+      "public:zeta(1n)",
+      "public:zeta(2n)",
+      "public:zeta(`NaN`)",
+      "public:zeta(fraction(1))",
+      "public:zeta(null)",
+      "public:zeta()",
+      "public:zeta(1, 2)",
+      "public:zeta([1])",
+      "public:math.map([1, 0, -Infinity, Infinity], zeta)",
+      "public:math.evaluate(`zeta(1)`)",
+      "public:math.evaluate(`zeta(1 + 2i)`)",
+      "public:math.typeOf(bigs.evaluate(`zeta(1)`))",
+      "public:math.simplify(`zeta(1) + x`).toString()",
+      "public:math.chain(1).zeta().done()",
+      "public:math.format(zeta(complex(1, 2)))",
+      "public:JSON.stringify(zeta(complex(1, 2)))",
+      "public:JSON.stringify(zeta(bignumber(1)))",
+      "direct:zeta('BigNumber', 1)",
+      "direct:zeta('BigNumber', -Infinity)",
+      "direct:zeta('BigNumber', Infinity)",
+      "direct:zeta('Complex', { re: 1, im: 0 })",
+      "direct:zeta('Complex', { re: 0, im: Infinity })",
+      "direct:zeta('Complex', { re: -Infinity, im: 0 })",
+      "direct:zeta('Complex', { re: Infinity, im: 0 })",
+      "direct:zeta('Complex', { re: NaN, im: 0 })",
+      "direct:zeta('Complex', { re: 0, im: NaN })",
+      "direct:zeta('Complex', { re: Infinity, im: NaN })",
+      "direct:zeta('Complex', { re: 2, im: -Infinity })",
+      "direct:zeta('Complex', { re: Infinity, im: -Infinity })",
+      "direct:zetaWithoutClasses('number', 1)",
+      "direct:zetaWithoutClasses('number', -Infinity)",
+      "direct:zetaWithoutClasses('BigNumber', 1)",
+      "direct:zetaWithoutClasses('Complex', { re: 1, im: 0 })",
+      "direct:zetaWithoutClasses('Complex', { re: 0, im: Infinity })"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fspecial%2Fzeta.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-39-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fspecial%2Fzeta.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-39-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-39-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-39-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/special/zeta.js",
+        "line": 58,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/function/special/zeta.js",
+        "line": 61,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/function/special/zeta.js",
+        "line": 76,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/function/special/zeta.js",
+        "line": 82,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/zeta.js",
+        "line": 58,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/zeta.js",
+        "line": 61,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/zeta.js",
+        "line": 76,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/zeta.js",
+        "line": 82,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/special/zeta.js",
+        "line": 58,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "zeta(1)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "zeta(1 + 1e-13)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "zeta(1 - 1e-13)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/special/zeta.js",
+        "line": 61,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "zeta(-Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "zeta(`-Infinity`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "math.map([1, 0, -Infinity, Infinity], zeta)",
+            "level": "public",
+            "before": "[ NaN, -0.5, NaN, 1 ]",
+            "after": "[ NaN, -0.5, undefined, 1 ]"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/special/zeta.js",
+        "line": 76,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "zeta(complex(1, 0))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "Complex { re: 0, im: 0 }"
+          },
+          {
+            "input": "zeta(complex(1, 5))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "Complex { re: 0, im: 0 }"
+          },
+          {
+            "input": "zeta(complex(1, -5))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "Complex { re: 0, im: 0 }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/special/zeta.js",
+        "line": 82,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "zeta(complex(Infinity, Infinity))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "Complex { re: 0, im: 0 }"
+          },
+          {
+            "input": "zeta(complex(-Infinity, 0))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "Complex { re: 0, im: 0 }"
+          },
+          {
+            "input": "zeta(complex(-Infinity, 1))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "Complex { re: 0, im: 0 }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/zeta.js",
+        "line": 58,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "zeta(1)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "zeta(1 + 1e-13)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "zeta(1 - 1e-13)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/zeta.js",
+        "line": 61,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "zeta(-Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "zeta(`-Infinity`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "math.map([1, 0, -Infinity, Infinity], zeta)",
+            "level": "public",
+            "before": "[ NaN, -0.5, NaN, 1 ]",
+            "after": "[ NaN, -0.5, undefined, 1 ]"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/zeta.js",
+        "line": 76,
+        "original": "new Complex(Number.NaN, Number.NaN)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "zeta(complex(1, 0))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "undefined"
+          },
+          {
+            "input": "zeta(complex(1, 5))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "undefined"
+          },
+          {
+            "input": "zeta(complex(1, -5))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/zeta.js",
+        "line": 82,
+        "original": "new Complex(Number.NaN, Number.NaN)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "zeta(complex(Infinity, Infinity))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "undefined"
+          },
+          {
+            "input": "zeta(complex(-Infinity, 0))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "undefined"
+          },
+          {
+            "input": "zeta(complex(-Infinity, 1))",
+            "level": "public",
+            "before": "Complex { re: NaN, im: NaN }",
+            "after": "undefined"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 26,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/26",
+    "commit": "3ecd456a15be75cd8f52587f263b0939aac7ca50",
+    "title": "nighttrace(sonar-AaKYT-qH6lLNtZW8rvBq): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-39'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.NaN` over `NaN`\", by using `Number.NaN` in place of `NaN` in `src/function/special/zeta.js`, and says it is carried over from commit 3ecd456a15be75cd8f52587f263b0939aac7ca50, pull request 26 of vitatAkhil/mathjs. The commit message names no functions; the diff names `createZeta`, along with `createValue`, `isNegative` and the `Complex` constructor in the affected lines."
+}

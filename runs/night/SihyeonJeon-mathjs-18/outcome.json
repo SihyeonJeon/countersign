@@ -1,0 +1,26 @@
+{
+  "action": "commented",
+  "verdict": "changed",
+  "reason": "4 results differ on head",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 8,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/8",
+    "commit": "075f9515ecf8b65c045d3ad89dabd1b78a6bfb0e",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/algebra/simplifyConstant.js",
+    "how": "as it was"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": "https://github.com/SihyeonJeon/mathjs/pull/18#issuecomment-7986450972",
+  "durationMs": 265728,
+  "tokens": {
+    "input": 387150,
+    "cached": 312965,
+    "output": 16235
+  },
+  "finishedAt": "2026-12-23T09:01:39.281Z",
+  "stateBytes": 215709
+}

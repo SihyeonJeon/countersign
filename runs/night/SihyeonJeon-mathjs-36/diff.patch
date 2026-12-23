@@ -1,0 +1,7 @@
+diff --git a/src/function/matrix/range.js b/src/function/matrix/range.js
+index d919eeb76..6445a7334 100644
+--- a/src/function/matrix/range.js
++++ b/src/function/matrix/range.js
+@@ -224 +224 @@ export const createRange = /* #__PURE__ */ factory(name, dependencies, ({ typed,
+-      return isNaN(num)
++      return Number.isNaN(num)

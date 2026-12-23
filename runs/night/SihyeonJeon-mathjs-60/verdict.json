@@ -1,0 +1,227 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#60",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "0652498cdaefc4ced25100de1712b6f627c2706a",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "339557413ab3511fc2f5810081360d46456e2b0bcaf7012a2e9701f33a65f8e4",
+    "present": [
+      "direct"
+    ],
+    "omitted": [
+      "public"
+    ],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 85,
+      "assertions": 85,
+      "durationMs": 7583
+    },
+    "head": {
+      "ok": true,
+      "tests": 85,
+      "assertions": 85,
+      "durationMs": 6943
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 85,
+        "assertions": 85,
+        "durationMs": 7380
+      },
+      {
+        "ok": true,
+        "tests": 85,
+        "assertions": 85,
+        "durationMs": 7583
+      }
+    ],
+    "testNames": [
+      "direct:complete(`qui`)",
+      "direct:complete(`exit`)",
+      "direct:complete(`SQ`)",
+      "direct:complete(`Qui`)",
+      "direct:complete(`atan2`)",
+      "direct:complete(`SQRT1_`)",
+      "direct:complete(`SQRT1_2`)",
+      "direct:complete(`_`)",
+      "direct:complete(`_qui`)",
+      "direct:complete(`qui_`)",
+      "direct:complete(`0`)",
+      "direct:complete(`9`)",
+      "direct:complete(`2qui`)",
+      "direct:complete(`_9zZ_0aA`)",
+      "direct:complete(`expr`)",
+      "direct:complete(`kilome`)",
+      "direct:complete(`nosuchname`)",
+      "direct:complete(`+az`)",
+      "direct:complete(`+za`)",
+      "direct:complete(`+AZ`)",
+      "direct:complete(`+ZA`)",
+      "direct:complete(`2 + sqr`)",
+      "direct:complete(`sqrt(cle`)",
+      "direct:complete(`x=qui`)",
+      "direct:complete(`x.qui`)",
+      "direct:complete(`exit quit clea`)",
+      "direct:complete(`1.25`)",
+      "direct:complete(`2e-3`)",
+      "direct:complete(`  qui`)",
+      "direct:complete(`\\tqui`)",
+      "direct:complete(`exi\\nqui`)",
+      "direct:complete(``)",
+      "direct:complete(` `)",
+      "direct:complete(`qui `)",
+      "direct:complete(`qui\\n`)",
+      "direct:complete(`qui\\r\\n`)",
+      "direct:complete(`sqrt(`)",
+      "direct:complete(`5!`)",
+      "direct:complete(`+`)",
+      "direct:complete(`exi/qui`)",
+      "direct:complete(`exi:qui`)",
+      "direct:complete(`exi@qui`)",
+      "direct:complete(`exi[qui`)",
+      "direct:complete(`exi^qui`)",
+      "direct:complete('exi`qui')",
+      "direct:complete(`exi{qui`)",
+      "direct:complete(`exi-qui`)",
+      "direct:complete(`exi\\\\qui`)",
+      "direct:complete(`exi$qui`)",
+      "direct:complete(`qui/`)",
+      "direct:complete(`qui:`)",
+      "direct:complete(`qui@`)",
+      "direct:complete(`qui[`)",
+      "direct:complete(`qui^`)",
+      "direct:complete('qui`')",
+      "direct:complete(`qui{`)",
+      "direct:complete(`qui-`)",
+      "direct:complete(`qui\\\\`)",
+      "direct:complete(`qui$`)",
+      "direct:complete(`équi`)",
+      "direct:complete(`quié`)",
+      "direct:complete(`α`)",
+      "direct:complete(`µ`)",
+      "direct:complete(`\\u212A`)",
+      "direct:complete(`\\u017F`)",
+      "direct:complete(`２`)",
+      "direct:complete(`😀qui`)",
+      "direct:complete(`𝛼`)",
+      "direct:complete(`qui\\0`)",
+      "direct:complete()",
+      "direct:complete(undefined)",
+      "direct:complete(null)",
+      "direct:complete(true)",
+      "direct:complete(12)",
+      "direct:complete(-1.5)",
+      "direct:complete(12n)",
+      "direct:complete([`exi`, `qui`])",
+      "direct:complete([])",
+      "direct:complete({})",
+      "direct:complete({ toString: () => `x + qui` })",
+      "direct:complete({ toString () { throw new RangeError(`no text`) } })",
+      "direct:complete(Object.create(null))",
+      "direct:complete(Symbol(`qui`))",
+      "direct:[complete(`qui`), complete(`qui`)]",
+      "direct:complete(`+` + `z9_Z`.repeat(5000))[1].length"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fbin%2Fcli.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-60-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-60-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "bin/cli.js",
+        "line": 107,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "bin/cli.js",
+        "line": 107,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "bin/cli.js",
+        "line": 107,
+        "original": "/[a-zA-Z_0-9]+$/",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "complete({ toString () { throw new RangeError(`no text`) } })",
+            "level": "direct",
+            "before": "throws RangeError: no text",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'exec')"
+          },
+          {
+            "input": "complete(Object.create(null))",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert object to primitive value",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'exec')"
+          },
+          {
+            "input": "complete(Symbol(`qui`))",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a Symbol value to a string",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'exec')"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "bin/cli.js",
+        "line": 107,
+        "original": "/[a-zA-Z0-9_]+$/",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "complete({ toString () { throw new RangeError(`no text`) } })",
+            "level": "direct",
+            "before": "throws RangeError: no text",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'exec')"
+          },
+          {
+            "input": "complete(Object.create(null))",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert object to primitive value",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'exec')"
+          },
+          {
+            "input": "complete(Symbol(`qui`))",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a Symbol value to a string",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'exec')"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 41,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/41",
+    "commit": "d58f027d8daf535c2a070e1000f70ac2b5cdf645",
+    "title": "nighttrace(sonar-AaKYT-216lLNtZW8rvJo): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-60'",
+  "claim": "The change claims to fix a SonarQube MAJOR code smell by simplifying a regular expression to reduce its runtime, which it says is super-linear due to backtracking. The function it names is `completer(text)` in `bin/cli.js`, and the message says it was carried over from commit d58f027d8daf535c2a070e1000f70ac2b5cdf645, pull request 41 of vitatAkhil/mathjs."
+}

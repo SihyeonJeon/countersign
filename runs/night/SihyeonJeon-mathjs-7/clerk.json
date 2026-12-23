@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "ad6c0db76ec7925351947e00149222ef7e4b83ee",
+  "message": "nighttrace(pkg-webpack): Update webpack from 5.105.0 to 5.114.1\n\nCarried over from commit a9b879e7825abba95a04e30db5c740a628124f2a, pull request 1 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

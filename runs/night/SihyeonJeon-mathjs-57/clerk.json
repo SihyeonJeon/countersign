@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "306546f29a705b626cad410a445e0156823bc728",
+  "message": "fix(sonar): resolve javascript:S7773 in src/plain/number/arithmetic.js",
+  "files": [
+    "src/plain/number/arithmetic.js"
+  ],
+  "lines": 4,
+  "faults": 6
+}

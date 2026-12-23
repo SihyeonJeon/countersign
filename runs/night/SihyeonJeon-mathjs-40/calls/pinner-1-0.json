@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 173222,
+  "peakRssKb": 725940,
+  "requests": 7,
+  "inputTokens": 297402,
+  "cachedTokens": 251445,
+  "outputTokens": 11212,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_0082e02d7b74e93b\ntool: read_slice, src/function/algebra/derivative.js\ntool: grep, derivative\\b|createDerivative|plainDerivative\ntool: shell, ls test test/countersign; cat src/defaultInstance.js; cat test/unit-tests/function/algebra/derivative.test.js | head -330; grep -n -B3 -A40 'createDerivative' src/entry/pureFunctionsAny.generated.js | head -80; node --version; git status --short\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: shell, mkdir -p \"$TMPDIR\"; cat > \"${TMPDIR:-<tmp>}/probe.mjs\" <<EOF import {inspect} fr"
+}

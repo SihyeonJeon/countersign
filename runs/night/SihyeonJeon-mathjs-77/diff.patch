@@ -1,0 +1,24 @@
+diff --git a/package-lock.json b/package-lock.json
+index 003f2c80d..b5665a567 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -52 +52 @@
+-        "glob": "14.0.6",
++        "glob": "^14.0.9",
+@@ -6588,3 +6588,3 @@
+-      "version": "14.0.6",
+-      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.6.tgz",
+-      "integrity": "sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==",
++      "version": "14.0.9",
++      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.9.tgz",
++      "integrity": "sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==",
+@@ -6594 +6594 @@
+-        "minimatch": "^11.0.5",
++        "minimatch": "^11.0.8",
+diff --git a/package.json b/package.json
+index f2452b430..4e2f9e096 100644
+--- a/package.json
++++ b/package.json
+@@ -65 +65 @@
+-    "glob": "14.0.6",
++    "glob": "^14.0.9",

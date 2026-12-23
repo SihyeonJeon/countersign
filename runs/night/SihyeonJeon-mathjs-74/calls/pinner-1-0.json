@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 149017,
+  "peakRssKb": 713144,
+  "requests": 6,
+  "inputTokens": 208699,
+  "cachedTokens": 172251,
+  "outputTokens": 8199,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_e8c9ba4d6f213984\ntool: read_slice, src/function/probability/lgamma.js\ntool: grep, lgamma|createLgamma\ntool: shell, cat test/unit-tests/function/probability/lgamma.test.js src/defaultInstance.js src/plain/number/probability.js; ls test test/countersign; node --version; git status --short\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: shell, cat test/countersign/pr-4-public.test.mjs test/countersign/pr-3-direct.test.mjs; cat src/type/complex/Complex.js | head -60; grep -n \"isNaN\\|NaN\" node_modules/complex.js/dist/com"
+}

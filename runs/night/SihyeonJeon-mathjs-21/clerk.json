@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "e558daa1dedcdae2060286fa79e1351f11fe61f6",
+  "message": "nighttrace(pkg-gulp-babel): Update gulp-babel from 8.0.0 to 8.1.0\n\nCarried over from commit eea5a195590333cc2339b441c24576ec4ed0f212, pull request 11 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

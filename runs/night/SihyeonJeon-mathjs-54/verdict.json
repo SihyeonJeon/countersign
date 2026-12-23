@@ -1,0 +1,280 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#54",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "580b4b0c16f314d86b04f8790a367edbd55c52b5",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "c297acd36150c62dd80e00d0bd0dda14fff3f01ef09712d154438dc826122fd4",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 139,
+      "assertions": 139,
+      "durationMs": 1655
+    },
+    "head": {
+      "ok": true,
+      "tests": 139,
+      "assertions": 139,
+      "durationMs": 1686
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 139,
+        "assertions": 139,
+        "durationMs": 1668
+      },
+      {
+        "ok": true,
+        "tests": 139,
+        "assertions": 139,
+        "durationMs": 1655
+      }
+    ],
+    "testNames": [
+      "public:math.format(0)",
+      "public:math.format(-0)",
+      "public:math.format(7)",
+      "public:math.format(-12.5)",
+      "public:math.format(0.001)",
+      "public:math.format(0.000999)",
+      "public:math.format(0.000001)",
+      "public:math.format(99999)",
+      "public:math.format(100000)",
+      "public:math.format(0.1 + 0.2)",
+      "public:math.format(999999999999999900000)",
+      "public:math.format(1e21)",
+      "public:math.format(-1.25e21)",
+      "public:math.format(Number.MAX_VALUE)",
+      "public:math.format(9.99e-7)",
+      "public:math.format(-1e-7)",
+      "public:math.format(1.5e-10)",
+      "public:math.format(Number.MIN_VALUE)",
+      "public:math.format(Infinity)",
+      "public:math.format(-Infinity, { notation: `fixed` })",
+      "public:math.format(NaN, { notation: `engineering` })",
+      "public:math.format(1.5e21, { notation: `fixed` })",
+      "public:math.format(-1.5e-7, { notation: `fixed` })",
+      "public:math.format(1.5e-7, { notation: `fixed`, precision: 7 })",
+      "public:math.format(1.5e-7, { notation: `fixed`, precision: 2 })",
+      "public:math.format(1e21, { notation: `fixed`, precision: 2 })",
+      "public:math.format(0, { notation: `fixed`, precision: 2 })",
+      "public:math.format(9.999, { notation: `fixed`, precision: 2 })",
+      "public:math.format(0, { notation: `exponential` })",
+      "public:math.format(1234, { notation: `exponential` })",
+      "public:math.format(1e21, { notation: `exponential`, precision: 3 })",
+      "public:math.format(9.99e-7, { notation: `exponential`, precision: 2 })",
+      "public:math.format(9.99e99, { notation: `exponential`, precision: 2 })",
+      "public:math.format(0, { notation: `engineering` })",
+      "public:math.format(12345, { notation: `engineering` })",
+      "public:math.format(1e21, { notation: `engineering` })",
+      "public:math.format(1e22, { notation: `engineering` })",
+      "public:math.format(1e23, { notation: `engineering` })",
+      "public:math.format(1e-7, { notation: `engineering` })",
+      "public:math.format(1e-8, { notation: `engineering` })",
+      "public:math.format(1e-9, { notation: `engineering` })",
+      "public:math.format(9.996e-7, { notation: `engineering`, precision: 3 })",
+      "public:math.format(1.2345e-7, 3)",
+      "public:math.format(9.996e21, 3)",
+      "public:math.format(99999, 2)",
+      "public:math.format(1.5e-7, math.bignumber(1))",
+      "public:math.format(1.5e-7, { lowerExp: -7 })",
+      "public:math.format(1.5e-7, { lowerExp: -6 })",
+      "public:math.format(1e21, { upperExp: 22 })",
+      "public:math.format(1e21, { upperExp: 21 })",
+      "public:math.format([1e-7, [1e21, 5]])",
+      "public:math.format({ a: 1e-7 })",
+      "public:math.format(math.complex(1e-7, -2e21))",
+      "public:math.format(math.complex(1.55e21, 1.55e21), 2)",
+      "public:math.format(math.unit(1.5e-7, `kg`), { notation: `fixed` })",
+      "public:math.unit(2e40, `m`).toString()",
+      "public:math.format(new math.Range(1e-7, 1e21, 1e20))",
+      "public:math.matrix([1e-7, 1e21]).toString()",
+      "public:math.sparse([[1e-7, 0]]).format()",
+      "public:math.string(1e21)",
+      "public:math.print(`$x`, { x: 1.55e-7 }, 2)",
+      "public:math.chain(1e-7).toString()",
+      "public:math.inv([[1, 2, 3]])",
+      "public:math.parse(`0.0000001 + x`).toString()",
+      "public:math.parse(`1E21`).toTex()",
+      "public:math.evaluate(`format(1e-7, 1)`)",
+      "public:math.evaluate(`round(1.26e-7, 8)`)",
+      "public:math.round(0)",
+      "public:math.round(2.5)",
+      "public:math.round(-2.5)",
+      "public:math.round(1e-7)",
+      "public:math.round(-1e-7)",
+      "public:math.round(1.5e21)",
+      "public:math.round(Number.MAX_VALUE)",
+      "public:math.round(Infinity)",
+      "public:math.round(NaN)",
+      "public:math.round(1.5e-7, 7)",
+      "public:math.round(1.26e-14, 15)",
+      "public:math.round(1.5, 16)",
+      "public:math.round([1e-7, 1.26e-7], 8)",
+      "public:math.round(math.unit(1.26e-7, `m`), 8, math.unit(`m`)).toNumber(`m`)",
+      "public:math.round(2.499999999999)",
+      "public:math.round(2.4999999999999)",
+      "public:math.round(math.bignumber(`2.4999999999999`)).toString()",
+      "public:math.round(math.bignumber(`2.4999999999999`), math.bignumber(12)).toString()",
+      "public:roundWith(1e-7, 2.49999999)",
+      "public:roundWith(1e-7, 2.4999999)",
+      "public:roundWith(0.001, 2.4996)",
+      "public:roundWith(0.001, 2.4996, 3)",
+      "public:roundWith(1, 2.4996)",
+      "public:roundWith(`1E-7`, 2.49999999)",
+      "public:roundWith(math.bignumber(`1e-7`), 2.49999999)",
+      "public:roundWith(0, 2.5)",
+      "public:roundWith(-1e-7, 2.5)",
+      "public:roundWith(NaN, 2.5)",
+      "public:roundWith(`1e-`, 2.5)",
+      "public:roundWith(null, 2.5)",
+      "direct:splitNumber(0)",
+      "direct:splitNumber(-120.5)",
+      "direct:splitNumber(1.5e21)",
+      "direct:splitNumber(-1.5e-7)",
+      "direct:splitNumber(Infinity)",
+      "direct:splitNumber(`2e3`)",
+      "direct:splitNumber(`2E+3`)",
+      "direct:splitNumber(`2e-003`)",
+      "direct:splitNumber(`2e0`)",
+      "direct:splitNumber(`2e-0`)",
+      "direct:splitNumber(`0e5`)",
+      "direct:splitNumber(`-0.0e-5`)",
+      "direct:splitNumber(`0012.50e2`)",
+      "direct:splitNumber(`5.e1`)",
+      "direct:splitNumber(`1e400`)",
+      "direct:splitNumber(`1e-400`)",
+      "direct:splitNumber(`1e9007199254740993`)",
+      "direct:splitNumber(`1e` + `9`.repeat(400))",
+      "direct:splitNumber(`1e-` + `9`.repeat(400))",
+      "direct:splitNumber(``)",
+      "direct:splitNumber(`2e`)",
+      "direct:splitNumber(`2e1.5`)",
+      "direct:splitNumber(`2e3\\n`)",
+      "direct:splitNumber(`+2`)",
+      "direct:splitNumber(`.5`)",
+      "direct:splitNumber(`0x10`)",
+      "direct:splitNumber(1200n)",
+      "direct:splitNumber([`2e3`])",
+      "direct:splitNumber({ toString: () => `2e-3` })",
+      "direct:splitNumber(true)",
+      "direct:splitNumber(undefined)",
+      "direct:splitNumber(Symbol(`2`))",
+      "direct:toExponential(`1500E-10`)",
+      "direct:toExponential(`1.55e21`, 2)",
+      "direct:toExponential(`1e-400`)",
+      "direct:toExponential(`1e400`)",
+      "direct:toExponential(` 2 `)",
+      "direct:toExponential(null)",
+      "direct:toFixed(`2E3`, 1)",
+      "direct:toEngineering(`2E4`)",
+      "direct:toPrecision(`2E3`, 1)",
+      "direct:toPrecision(1.5e-7, 4)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Futils%2Fnumber.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-54-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Futils%2Fnumber.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-54-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-54-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-54-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 367,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/number.js",
+        "line": 367,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 367,
+        "original": "parseFloat(match[4] || '0')",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.format(-12.5)",
+            "level": "public",
+            "before": "'-12.5'",
+            "after": "'-1.25'"
+          },
+          {
+            "input": "math.format(0.001)",
+            "level": "public",
+            "before": "'0.001'",
+            "after": "'1'"
+          },
+          {
+            "input": "math.format(0.000999)",
+            "level": "public",
+            "before": "'9.99e-4'",
+            "after": "'9.99'"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/utils/number.js",
+        "line": 367,
+        "original": "Number.parseFloat(match[4] || '0')",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.format(-12.5)",
+            "level": "public",
+            "before": "'-12.5'",
+            "after": "'-1.25'"
+          },
+          {
+            "input": "math.format(0.001)",
+            "level": "public",
+            "before": "'0.001'",
+            "after": "'1'"
+          },
+          {
+            "input": "math.format(0.000999)",
+            "level": "public",
+            "before": "'9.99e-4'",
+            "after": "'9.99'"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 37,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/37",
+    "commit": "168c39391b85ce1449ace4cd9607d912b85a8107",
+    "title": "nighttrace(sonar-AaKYT-sk6lLNtZW8rvCa): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-54'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.parseFloat` over `parseFloat`\", by using `Number.parseFloat` in place of `parseFloat` for the exponent in `splitNumber` in `src/utils/number.js`. The message says it is carried over from commit 168c39391b85ce1449ace4cd9607d912b85a8107, pull request 37 of vitatAkhil/mathjs."
+}

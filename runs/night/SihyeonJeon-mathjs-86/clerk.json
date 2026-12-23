@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "26081be43597c02c051e5ab877c04f25987ec738",
+  "message": "nighttrace(sonar-AaKYT-zi6lLNtZW8rvIZ): Fix SonarQube BUG (MAJOR): Add \"lang\" and/or \"xml:lang\" attributes to the \"<html>\" or \"<body>\" element\n\nCarried over from commit 40926064042e134a6ce8a4beda4683b1c5500c87, pull request 61 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

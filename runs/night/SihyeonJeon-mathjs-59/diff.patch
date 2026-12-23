@@ -1,0 +1,7 @@
+diff --git a/src/function/arithmetic/pow.js b/src/function/arithmetic/pow.js
+index f7dfba37d..fc8932e4d 100644
+--- a/src/function/arithmetic/pow.js
++++ b/src/function/arithmetic/pow.js
+@@ -140 +140 @@ export const createPow = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
+-      return NaN
++      return Number.NaN

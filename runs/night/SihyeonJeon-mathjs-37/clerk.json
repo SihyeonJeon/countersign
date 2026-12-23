@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "d0cf1a56527b82dfb2ab045023afd80e491f4826",
+  "message": "nighttrace(sonar-AaKYT-q26lLNtZW8rvBy): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.\n\nCarried over from commit b81e184bc8ea6eaf7fbef2ba2941314c099b0f15, pull request 21 of vitatAkhil/mathjs.",
+  "files": [
+    "src/expression/transform/bitOr.transform.js"
+  ],
+  "lines": 2,
+  "faults": 4
+}

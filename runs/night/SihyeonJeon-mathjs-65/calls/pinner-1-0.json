@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 222187,
+  "peakRssKb": 806388,
+  "requests": 9,
+  "inputTokens": 417765,
+  "cachedTokens": 367670,
+  "outputTokens": 15808,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_455d79de289f2939\ntool: read_slice, src/function/matrix/map.js\ntool: grep, createMap\\b|createMapTransform|matrix/map\\.js|_getTypeOf|isTypedFunction\\b\ntool: grep, map\ntool: shell, git status --short; git log --oneline -3; node --version; cat src/defaultInstance.js src/utils/optimizeCallback.js src/expression/transform/map.transform.js; ls test test/countersign\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: shell, cat src/expression/transform/utils/transformCallback.js src/expression/transform/utils/compileInlineExpre"
+}

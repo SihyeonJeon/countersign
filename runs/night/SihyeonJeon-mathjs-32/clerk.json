@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "f69c3147e1213701329da3b901d20b51560e633a",
+  "head": "795518e43cb3caac1a220fb80e6816666a37cd0f",
+  "message": "nighttrace(sonar-AaKYT-0O6lLNtZW8rvIo): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.\n\nCarried over from commit b7fb7c86fb168c8727932723954e4265c9c1e105, pull request 18 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

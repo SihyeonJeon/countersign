@@ -1,0 +1,327 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#46",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "0703b34fbd87ea0a44f3ecdb65ed2b5da8726b04",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "c43f8d784dba883bc6275ea79f0ffbb9a042621468db893568b53e4b635d21e4",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 2,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 114,
+      "assertions": 114,
+      "durationMs": 1688
+    },
+    "head": {
+      "ok": true,
+      "tests": 114,
+      "assertions": 114,
+      "durationMs": 1624
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 114,
+        "assertions": 114,
+        "durationMs": 1630
+      },
+      {
+        "ok": true,
+        "tests": 114,
+        "assertions": 114,
+        "durationMs": 1688
+      }
+    ],
+    "testNames": [
+      "public:erf(0.4687500000000001)",
+      "public:erf(0.49)",
+      "public:erf(0.4999999999999999)",
+      "public:erf(0.5)",
+      "public:erf(0.625)",
+      "public:erf(0.9999999999999999)",
+      "public:erf(1)",
+      "public:erf(1.03)",
+      "public:erf(1.0625)",
+      "public:erf(Math.PI)",
+      "public:erf(3.9999999999999996)",
+      "public:erf(4)",
+      "public:erf(-0.4687500000000001)",
+      "public:erf(-1.03)",
+      "public:erf(-4)",
+      "public:erf(4.000000000000001)",
+      "public:erf(4.03)",
+      "public:erf(4.0625)",
+      "public:erf(5)",
+      "public:erf(5.3)",
+      "public:erf(5.9)",
+      "public:erf(5.95)",
+      "public:erf(6.25)",
+      "public:erf(1000.03)",
+      "public:erf(1e15 + 0.3)",
+      "public:erf(9007199254740991)",
+      "public:erf(-4.000000000000001)",
+      "public:erf(-5.3)",
+      "public:erf(-9007199254740991)",
+      "public:erf(NaN)",
+      "public:erf(0)",
+      "public:erf(-0)",
+      "public:erf(5e-324)",
+      "public:erf(0.46875)",
+      "public:erf(-0.46875)",
+      "public:erf(9007199254740992)",
+      "public:erf(1e21)",
+      "public:erf(Infinity)",
+      "public:erf(-Infinity)",
+      "public:erf(true)",
+      "public:erf(false)",
+      "public:erf(2n)",
+      "public:erf(-5n)",
+      "public:erf(9007199254740991n)",
+      "public:erf(9007199254740992n)",
+      "public:erf(-9007199254740992n)",
+      "public:erf(`2`)",
+      "public:erf(`-5.3`)",
+      "public:erf(` 2\\n`)",
+      "public:erf(`2e0`)",
+      "public:erf(`0x2`)",
+      "public:erf(``)",
+      "public:erf(`Infinity`)",
+      "public:erf(`NaN`)",
+      "public:erf(`2px`)",
+      "public:erf([])",
+      "public:erf([0.2, 1, 5, NaN])",
+      "public:erf([[1, -2], [4.5, [3]]])",
+      "public:erf([true, `2`, 3n])",
+      "public:erf([1, `two`])",
+      "public:erf([1, null])",
+      "public:erf(math.matrix([1, 5]))",
+      "public:erf(math.sparse([[1, 0], [0, 5]])).toArray()",
+      "public:erf(math.range(0, 6, 2)).toArray()",
+      "public:erf(new Float64Array([1, 5]))",
+      "public:erf()",
+      "public:erf(1, 3)",
+      "public:erf(null)",
+      "public:erf(undefined)",
+      "public:erf({})",
+      "public:erf(new Number(2))",
+      "public:erf(Symbol(`2`))",
+      "public:erf(math.bignumber(2))",
+      "public:erf(math.fraction(5, 2))",
+      "public:erf(math.complex(2, 0))",
+      "public:erf(math.unit(2, `cm`))",
+      "public:math.evaluate(`erf(2.5)`)",
+      "public:math.evaluate(`erf(-x)`, { x: 5 })",
+      "public:math.evaluate(`erf([1, 5])`).toArray()",
+      "public:math.evaluate(`erf(sqrt(-4))`)",
+      "public:math.simplify(`erf(2) + x`).toString()",
+      "public:math.chain(5).erf().done()",
+      "public:math.map([1, 5], erf)",
+      "public:erf.signatures.number(`2`)",
+      "public:erf.signatures.number(` -5.3 `)",
+      "public:erf.signatures.number(`2px`)",
+      "public:erf.signatures.number(``)",
+      "public:erf.signatures.number()",
+      "public:erf.signatures.number(null)",
+      "public:erf.signatures.number(true)",
+      "public:erf.signatures.number(2n)",
+      "public:erf.signatures.number(Symbol(`2`))",
+      "public:erf.signatures.number([])",
+      "public:erf.signatures.number([`-5`])",
+      "public:erf.signatures.number([1, 2])",
+      "public:erf.signatures.number({})",
+      "public:erf.signatures.number({ valueOf: () => 2 })",
+      "public:erf.signatures.number({ toString: () => `5.3` })",
+      "public:erf.signatures.number(Object.create(null))",
+      "public:erf.signatures.number(new Date(2))",
+      "public:erf.signatures.number(math.bignumber(`5.3`))",
+      "public:erf.signatures.number(math.fraction(5, 2))",
+      "public:erf.signatures.number(math.complex(2, 3))",
+      "direct:plainErf(1.03)",
+      "direct:plainErf(-5.3)",
+      "direct:plainErf(NaN)",
+      "direct:plainErf(true)",
+      "direct:plainErf(2n)",
+      "direct:plainErf(`2`)",
+      "direct:plainErf(`x`)",
+      "direct:plainErf([1, 5])",
+      "direct:looseErf([1, `5.3`, null])",
+      "direct:looseErf([`2px`, undefined])",
+      "direct:looseErf([1, 2n])"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fspecial%2Ferf.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-46-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fspecial%2Ferf.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-46-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-46-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-46-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/special/erf.js",
+        "line": 99,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/function/special/erf.js",
+        "line": 125,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/erf.js",
+        "line": 99,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/erf.js",
+        "line": 125,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/special/erf.js",
+        "line": 99,
+        "original": "parseInt(y * 16)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "erf(0.4687500000000001)",
+            "level": "public",
+            "before": "0.49261347321793814",
+            "after": "NaN"
+          },
+          {
+            "input": "erf(0.49)",
+            "level": "public",
+            "before": "0.5116682611885233",
+            "after": "NaN"
+          },
+          {
+            "input": "erf(0.4999999999999999)",
+            "level": "public",
+            "before": "0.5204998778130465",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/special/erf.js",
+        "line": 125,
+        "original": "parseInt(y * 16)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "erf(4.000000000000001)",
+            "level": "public",
+            "before": "0.9999999845827421",
+            "after": "NaN"
+          },
+          {
+            "input": "erf(4.03)",
+            "level": "public",
+            "before": "0.9999999879685986",
+            "after": "NaN"
+          },
+          {
+            "input": "erf(4.0625)",
+            "level": "public",
+            "before": "0.9999999908210709",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/erf.js",
+        "line": 99,
+        "original": "Number.parseInt(y * 16)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "erf(0.4687500000000001)",
+            "level": "public",
+            "before": "0.49261347321793814",
+            "after": "NaN"
+          },
+          {
+            "input": "erf(0.49)",
+            "level": "public",
+            "before": "0.5116682611885233",
+            "after": "NaN"
+          },
+          {
+            "input": "erf(0.4999999999999999)",
+            "level": "public",
+            "before": "0.5204998778130465",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/erf.js",
+        "line": 125,
+        "original": "Number.parseInt(y * 16)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "erf(4.000000000000001)",
+            "level": "public",
+            "before": "0.9999999845827421",
+            "after": "NaN"
+          },
+          {
+            "input": "erf(4.03)",
+            "level": "public",
+            "before": "0.9999999879685986",
+            "after": "NaN"
+          },
+          {
+            "input": "erf(4.0625)",
+            "level": "public",
+            "before": "0.9999999908210709",
+            "after": "NaN"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 17,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/17",
+    "commit": "0703b34fbd87ea0a44f3ecdb65ed2b5da8726b04",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/special/erf.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-46'",
+  "claim": "The change claims to fix (resolve) the Sonar issue `javascript:S7773` in `src/function/special/erf.js`, replacing `parseInt` with `Number.parseInt` in the two `ysq` computations. The functions it names are `createErf`, `parseInt` and `Number.parseInt`."
+}

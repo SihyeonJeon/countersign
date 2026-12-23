@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 2,
+  "retry": 0,
+  "wallMs": 69235,
+  "peakRssKb": 853888,
+  "requests": 3,
+  "inputTokens": 181984,
+  "cachedTokens": 126114,
+  "outputTokens": 5896,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_c061f5b36f47d3a5\npermission: shell, allowed once without asking\ntool: shell, grep -n \"import\" test/countersign/*-direct.test.mjs | cut -c1-220; echo ---; cat > <tmp>/pr91-static.mjs <<E import { collectDocs } from '$PWD/tools/docgenerator.js' console.log(typeof collectDocs) E node <tmp>/pr91-static.mjs 2>&1 | head -8; rm <tmp>/pr91-static.mjs; echo ---; git log --oneline -5 -- test/countersign; git status --short; sed -n 1,30p test/countersign/pr-91-direct.test.mjs\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: grep, "
+}

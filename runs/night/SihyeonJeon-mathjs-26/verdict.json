@@ -1,0 +1,20 @@
+{
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "pr": "SihyeonJeon/mathjs#26",
+  "base": "f69c3147e1213701329da3b901d20b51560e633a",
+  "head": "1dca16dc5abd8438ff25abd6c77b13d19e3aa46b",
+  "failures": [],
+  "evidence": null,
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 14,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/14",
+    "commit": "7dcad6cee5cf4fee824634652a570f1fafb84cf4",
+    "title": "nighttrace(pkg-ndarray): Update ndarray from 1.0.19 to 1.1.1",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-26'"
+}

@@ -1,0 +1,217 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#38",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "bc1fa0787382ac9c22707d1eed2de0cd9e81c139",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "88cf7c987aa28a2d4a9ac9bf12b8f3149354a244e42860b3853087afcd9d0023",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 76,
+      "assertions": 76,
+      "durationMs": 1674
+    },
+    "head": {
+      "ok": true,
+      "tests": 76,
+      "assertions": 76,
+      "durationMs": 1674
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 76,
+        "assertions": 76,
+        "durationMs": 1703
+      },
+      {
+        "ok": true,
+        "tests": 76,
+        "assertions": 76,
+        "durationMs": 1674
+      }
+    ],
+    "testNames": [
+      "public:math.evaluate(raw`\"\\u0041\"`)",
+      "public:math.evaluate(raw`\"\\u221B\"`)",
+      "public:math.evaluate(raw`\"\\u221b\"`)",
+      "public:math.evaluate(raw`\"\\uAbCd\"`)",
+      "public:math.evaluate(raw`\"\\u00e9\"`)",
+      "public:math.evaluate(raw`\"\\u0100\"`)",
+      "public:math.evaluate(raw`\"\\u1000\"`)",
+      "public:math.evaluate(raw`\"\\u0000\"`)",
+      "public:math.evaluate(raw`\"\\uffff\"`).charCodeAt(0)",
+      "public:math.evaluate(raw`\"\\u0010\"`)",
+      "public:math.evaluate(raw`\"\\u0b11\"`)",
+      "public:math.evaluate(raw`\"\\u1e10\"`)",
+      "public:math.evaluate(raw`\"a\\u0022b\"`)",
+      "public:math.evaluate(raw`'a\\u0027b'`)",
+      "public:math.evaluate(raw`\"\\u005cn\"`)",
+      "public:math.evaluate(raw`\"\\u005cu0041\"`)",
+      "public:math.evaluate(raw`\"a\\u000ab\"`)",
+      "public:math.evaluate(raw`\"\\u0023 1\"`)",
+      "public:math.evaluate(raw`\"\\ud83d\\ude00\"`)",
+      "public:math.evaluate(raw`\"\\ud83d\"`)",
+      "public:math.evaluate(raw`\"\\ude00\"`)",
+      "public:math.evaluate(raw`\"\\ude00\\ud83d\"`)",
+      "public:math.evaluate(raw`\"\\u00412\"`)",
+      "public:math.evaluate(raw`\"x\\u0041y\\u0042z\"`)",
+      "public:math.evaluate(raw`\"\\t\\u0041\\\\\\u0042\"`)",
+      "public:math.evaluate(raw`'\\u0041'`)",
+      "public:math.evaluate(raw`\" \\u0020 \"`)",
+      "public:math.evaluate(raw`\"\\\\u0041\"`)",
+      "public:math.evaluate(raw`\"\\u\"`)",
+      "public:math.evaluate(raw`\"\\u041\"`)",
+      "public:math.evaluate(raw`\"\\u041`)",
+      "public:math.evaluate(raw`\"\\u`)",
+      "public:math.evaluate(raw`\"\\u004G\"`)",
+      "public:math.evaluate(raw`\"\\uG041\"`)",
+      "public:math.evaluate(raw`\"\\u0x41\"`)",
+      "public:math.evaluate(raw`\"\\u 041\"`)",
+      "public:math.evaluate(raw`\"\\u-041\"`)",
+      "public:math.evaluate(raw`\"\\u00.1\"`)",
+      "public:math.evaluate(raw`\"\\u{41}\"`)",
+      "public:math.evaluate(raw`\"\\u００４１\"`)",
+      "public:math.evaluate(raw`\"\\u041` + `\\n\"`)",
+      "public:math.evaluate(raw`\"\\U0041\"`)",
+      "public:math.evaluate(raw`\"\\u0041\\x41\"`)",
+      "public:math.evaluate(raw`\"\\u0041\\u00\"`)",
+      "public:math.evaluate(raw`\"\\u0041`)",
+      "public:math.evaluate(raw`\"\\u0041'`)",
+      "public:math.evaluate(raw`\\u0041`)",
+      "public:math.evaluate(raw`{\"\\u0061\": 1}`)",
+      "public:math.evaluate(raw`{'\\u0061b': \"\\u0062\"}`)",
+      "public:math.evaluate(raw`{\"a\": 1, \"\\u0061\": 2}`)",
+      "public:math.evaluate(raw`{\"\\u0022\": 1}`)",
+      "public:math.evaluate(raw`{\"\\u00\": 1}`)",
+      "public:math.evaluate(raw`{\"\\u0063onstructor\": 1}`)",
+      "public:math.evaluate(raw`{a: 3}[\"\\u0061\"]`)",
+      "public:math.evaluate(raw`{a: 3}[\"\\u0063onstructor\"]`)",
+      "public:math.evaluate(raw`\"\\u0031\" + 1`)",
+      "public:math.evaluate(raw`\"\\u0041\" + 1`)",
+      "public:math.evaluate(raw`size(\"\\ud83d\\ude00\")`)",
+      "public:math.evaluate(raw`concat(\"\\u0041\", '\\u0042')`)",
+      "public:math.evaluate(raw`[\"\\u0041\", \"\\u0042\"]`).toArray()",
+      "public:math.evaluate(raw`\"\\u0041bc\"[1]`)",
+      "public:math.parse(raw`\"\\u0041\"`).value",
+      "public:math.parse(raw`\"\\u0041\\u0022\"`).toString()",
+      "public:math.parse(raw`\"\\u0041\"`, { nodes: {} }).value",
+      "public:math.parse([raw`\"\\u0041\"`, raw`\"\\u0042\"`]).map(node => node.value)",
+      "public:math.compile(raw`\"\\u0041\"`).evaluate()",
+      "public:math.evaluate([raw`\"\\u0041\"`, raw`\"\\u0042\"`])",
+      "public:math.evaluate(math.matrix([raw`\"\\u0041\"`])).toArray()",
+      "public:math.evaluate([raw`\"\\u0041\"`, raw`\"\\u00\"`])",
+      "public:math.parser().evaluate(raw`s = \"\\u0041\"`)",
+      "public:math.evaluate(raw`evaluate(\"\\u0031 + 1\")`)",
+      "public:math.simplify(raw`\"\\u0041\"`).toString()",
+      "direct:parse(raw`{\"\\u0061\": \"\\u0062\"}`).properties",
+      "direct:parse(raw`{\"\\u0063onstructor\": \"\\u0062\"}`).properties.constructor",
+      "direct:Object.keys(parse(raw`{\"\\u005f_proto__\": \"\\u0062\"}`).properties)",
+      "direct:Object.getPrototypeOf(parse(raw`{\"\\u005f_proto__\": \"\\u0062\"}`).properties)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fexpression%2Fparse.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-38-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fexpression%2Fparse.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-38-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-38-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-38-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/expression/parse.js",
+        "line": 1567,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/expression/parse.js",
+        "line": 1567,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/expression/parse.js",
+        "line": 1567,
+        "original": "parseInt(unicode, 16)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.evaluate(raw`\"\\u0041\"`)",
+            "level": "public",
+            "before": "'A'",
+            "after": "'\\x00'"
+          },
+          {
+            "input": "math.evaluate(raw`\"\\u221B\"`)",
+            "level": "public",
+            "before": "'∛'",
+            "after": "'\\x00'"
+          },
+          {
+            "input": "math.evaluate(raw`\"\\u221b\"`)",
+            "level": "public",
+            "before": "'∛'",
+            "after": "'\\x00'"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/expression/parse.js",
+        "line": 1567,
+        "original": "Number.parseInt(unicode, 16)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.evaluate(raw`\"\\u0041\"`)",
+            "level": "public",
+            "before": "'A'",
+            "after": "'\\x00'"
+          },
+          {
+            "input": "math.evaluate(raw`\"\\u221B\"`)",
+            "level": "public",
+            "before": "'∛'",
+            "after": "'\\x00'"
+          },
+          {
+            "input": "math.evaluate(raw`\"\\u221b\"`)",
+            "level": "public",
+            "before": "'∛'",
+            "after": "'\\x00'"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 25,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/25",
+    "commit": "20c11f84a5b32429477a776de7ab067a64b8b85a",
+    "title": "nighttrace(sonar-AaKYT-rI6lLNtZW8rvB5): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-38'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.parseInt` over `parseInt`\", by using `Number.parseInt(unicode, 16)` in place of `parseInt(unicode, 16)` inside `String.fromCharCode(...)` in `src/expression/parse.js`, where `createParse` is the enclosing factory export. It says it is carried over from commit 20c11f84a5b32429477a776de7ab067a64b8b85a, pull request 25 of vitatAkhil/mathjs."
+}

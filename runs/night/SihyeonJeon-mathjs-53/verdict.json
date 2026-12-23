@@ -1,0 +1,332 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#53",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "c80317c45abd4677c6cee389695873745f84bdef",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "391066640638df5ab6c6f3e1c84d7be1e38edf40bdefb10d9f7868308f3eee38",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 2,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 119,
+      "assertions": 119,
+      "durationMs": 1762
+    },
+    "head": {
+      "ok": true,
+      "tests": 119,
+      "assertions": 119,
+      "durationMs": 1834
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 119,
+        "assertions": 119,
+        "durationMs": 1744
+      },
+      {
+        "ok": true,
+        "tests": 119,
+        "assertions": 119,
+        "durationMs": 1762
+      }
+    ],
+    "testNames": [
+      "public:math.erf(0.46875000000000006)",
+      "public:math.erf(0.47)",
+      "public:math.erf(0.5)",
+      "public:math.erf(0.9999999999999999)",
+      "public:math.erf(1)",
+      "public:math.erf(1.0000000000000002)",
+      "public:math.erf(1.0625)",
+      "public:math.erf(1.1)",
+      "public:math.erf(2.5)",
+      "public:math.erf(Math.PI)",
+      "public:math.erf(3.9999999999999996)",
+      "public:math.erf(4)",
+      "public:math.erf(-0.5)",
+      "public:math.erf(-1.1)",
+      "public:math.erf(-4)",
+      "public:math.erf(4.000000000000001)",
+      "public:math.erf(4.0625)",
+      "public:math.erf(4.1)",
+      "public:math.erf(5)",
+      "public:math.erf(5.8)",
+      "public:math.erf(5.9)",
+      "public:math.erf(6)",
+      "public:math.erf(27.3)",
+      "public:math.erf(1e10 + 0.3)",
+      "public:math.erf(2 ** 53 - 1)",
+      "public:math.erf(-4.000000000000001)",
+      "public:math.erf(-4.1)",
+      "public:math.erf(-5)",
+      "public:math.erf(-1e10)",
+      "public:math.erf(1 - 2 ** 53)",
+      "public:math.erf(0)",
+      "public:math.erf(-0)",
+      "public:math.erf(5e-324)",
+      "public:math.erf(0.2)",
+      "public:math.erf(0.46875)",
+      "public:math.erf(-0.46875)",
+      "public:math.erf(2 ** 53)",
+      "public:math.erf(-(2 ** 53))",
+      "public:math.erf(Infinity)",
+      "public:math.erf(-Infinity)",
+      "public:math.erf(NaN)",
+      "public:math.erf(`2`)",
+      "public:math.erf(`-4.5`)",
+      "public:math.erf(` 2.5\\n`)",
+      "public:math.erf(`5e0`)",
+      "public:math.erf(`50e-1`)",
+      "public:math.erf(`0x2`)",
+      "public:math.erf(``)",
+      "public:math.erf(`Infinity`)",
+      "public:math.erf(`NaN`)",
+      "public:math.erf(`2px`)",
+      "public:math.erf(`2,5`)",
+      "public:math.erf(true)",
+      "public:math.erf(false)",
+      "public:math.erf(1n)",
+      "public:math.erf(-2n)",
+      "public:math.erf(5n)",
+      "public:math.erf(2n ** 53n - 1n)",
+      "public:math.erf(2n ** 53n)",
+      "public:math.erf(-(2n ** 53n))",
+      "public:math.erf(math.bignumber(2))",
+      "public:math.erf(math.fraction(5, 2))",
+      "public:math.erf(math.complex(2, 0))",
+      "public:math.erf(math.unit(2, `cm`))",
+      "public:math.erf(null)",
+      "public:math.erf(undefined)",
+      "public:math.erf({})",
+      "public:math.erf(Object(2))",
+      "public:math.erf(new Date(2))",
+      "public:math.erf(new Float64Array([1, 5]))",
+      "public:math.erf(Symbol(`2`))",
+      "public:math.erf()",
+      "public:math.erf(2, 5)",
+      "public:math.erf([])",
+      "public:math.erf([0.2, 2, 5, Infinity])",
+      "public:math.erf([[1.1, -1.1], [4.1, -4.1]])",
+      "public:math.erf([1, [2, [5]]])",
+      "public:math.erf([true, `2.5`, 5n, NaN])",
+      "public:math.erf([2, null])",
+      "public:math.erf([2, `x`])",
+      "public:math.erf([2, math.bignumber(5)])",
+      "public:math.erf(math.matrix([1.1, 4.1]))",
+      "public:math.erf(math.matrix([[2, 5]], `dense`, `number`))",
+      "public:math.erf(math.range(3, 6))",
+      "public:math.erf(math.sparse([[1.1, 0], [0, 4.1]])).toArray()",
+      "public:math.evaluate(`erf(2.5)`)",
+      "public:math.evaluate(`erf(-x)`, { x: 4.1 })",
+      "public:math.evaluate(`erf(\"2\")`)",
+      "public:math.evaluate(`erf([1.1; 4.1])`)",
+      "public:math.evaluate(`erf(2 cm)`)",
+      "public:math.simplify(`erf(2) + x`).toString()",
+      "public:math.chain(2.5).erf().done()",
+      "public:math.map([1.1, 4.1], math.erf)",
+      "public:[1.1, 4.1].map(math.erf)",
+      "public:math.create({ number: `BigNumber` }).evaluate(`erf(2)`)",
+      "public:math.create({ number: `bigint` }).evaluate(`erf(2)`)",
+      "public:math.create({ number: `Fraction` }).evaluate(`erf(2)`)",
+      "direct:erf(2.5)",
+      "direct:erf(-4.1)",
+      "direct:erf(`2.5`)",
+      "direct:erf(`-4.1`)",
+      "direct:erf(`0x5`)",
+      "direct:erf(true)",
+      "direct:erf([2.5])",
+      "direct:erf([`4.1`])",
+      "direct:erf(Object(2.5))",
+      "direct:erf(new Date(5))",
+      "direct:erf({ valueOf: () => `4.1` })",
+      "direct:erf(NaN)",
+      "direct:erf(undefined)",
+      "direct:erf({})",
+      "direct:erf([1, 5])",
+      "direct:erf(`2px`)",
+      "direct:erf(null)",
+      "direct:erf(``)",
+      "direct:erf([])",
+      "direct:erf(2n)",
+      "direct:erf(Symbol(`2`))",
+      "direct:erf(Object.create(null))"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fspecial%2Ferf.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-53-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fspecial%2Ferf.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-53-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-53-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-53-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/special/erf.js",
+        "line": 99,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/function/special/erf.js",
+        "line": 125,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/erf.js",
+        "line": 99,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/erf.js",
+        "line": 125,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/special/erf.js",
+        "line": 99,
+        "original": "parseInt(y * 16)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.erf(0.46875000000000006)",
+            "level": "public",
+            "before": "0.4926134732179379",
+            "after": "NaN"
+          },
+          {
+            "input": "math.erf(0.47)",
+            "level": "public",
+            "before": "0.4937450508860821",
+            "after": "NaN"
+          },
+          {
+            "input": "math.erf(0.5)",
+            "level": "public",
+            "before": "0.5204998778130465",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/special/erf.js",
+        "line": 125,
+        "original": "parseInt(y * 16)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.erf(4.000000000000001)",
+            "level": "public",
+            "before": "0.9999999845827421",
+            "after": "NaN"
+          },
+          {
+            "input": "math.erf(4.0625)",
+            "level": "public",
+            "before": "0.9999999908210709",
+            "after": "NaN"
+          },
+          {
+            "input": "math.erf(4.1)",
+            "level": "public",
+            "before": "0.9999999932999724",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/erf.js",
+        "line": 99,
+        "original": "Number.parseInt(y * 16)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.erf(0.46875000000000006)",
+            "level": "public",
+            "before": "0.4926134732179379",
+            "after": "NaN"
+          },
+          {
+            "input": "math.erf(0.47)",
+            "level": "public",
+            "before": "0.4937450508860821",
+            "after": "NaN"
+          },
+          {
+            "input": "math.erf(0.5)",
+            "level": "public",
+            "before": "0.5204998778130465",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/special/erf.js",
+        "line": 125,
+        "original": "Number.parseInt(y * 16)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.erf(4.000000000000001)",
+            "level": "public",
+            "before": "0.9999999845827421",
+            "after": "NaN"
+          },
+          {
+            "input": "math.erf(4.0625)",
+            "level": "public",
+            "before": "0.9999999908210709",
+            "after": "NaN"
+          },
+          {
+            "input": "math.erf(4.1)",
+            "level": "public",
+            "before": "0.9999999932999724",
+            "after": "NaN"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 36,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/36",
+    "commit": "9cd41def2cda7401b434fb861a83b02bb24f6fe3",
+    "title": "nighttrace(sonar-AaKYT-qG6lLNtZW8rvBo): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-53'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.parseInt` over `parseInt`\", by replacing `parseInt` with `Number.parseInt` in two `ysq` computations in `src/function/special/erf.js`, and says it is carried over from commit 9cd41def2cda7401b434fb861a83b02bb24f6fe3, pull request 36 of vitatAkhil/mathjs. The functions it names are `parseInt`, `Number.parseInt` and `createErf`."
+}

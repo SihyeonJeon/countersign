@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 3,
+  "retry": 0,
+  "wallMs": 28808,
+  "peakRssKb": 752324,
+  "requests": 2,
+  "inputTokens": 127639,
+  "cachedTokens": 71600,
+  "outputTokens": 2120,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_c061f5b36f47d3a5\npermission: shell, allowed once without asking\ntool: shell, T=test/countersign/pr-91-direct.test.mjs ls -d node_modules/{glob,mkdirp,del,fancy-log} 2>&1 echo \"--- static import, with hooks registered by an earlier static import\" node --permission --no-experimental-sqlite --allow-fs-read=\"$PWD\" --input-type=module -e \" import 'data:text/javascript,import{registerHooks}from\\\"node:module\\\";registerHooks({resolve(s,c,n){return [\\\"glob\\\",\\\"mkdirp\\\",\\\"del\\\",\\\"fancy-log\\\"].includes(s)?{url:\\\"data:text/javascript,export const glob=1,mkdirp=1,deleteSync=1;export default 1\\\",shortCircuit:true}:n(s,c)}})' import { collectDocs } from './tools/docgenerator.js' console.log(typeof collectDocs)\" 2>&1 | grep -E 'Error|function' echo \"--- tests\" node --permission --no-experimental-sqlite --freeze-flags-after-init --allow-fs-read=\"$PWD\" --test --experimental-t …[cut]\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you c"
+}

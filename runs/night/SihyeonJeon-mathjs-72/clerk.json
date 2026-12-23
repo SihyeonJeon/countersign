@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "fa0e648784a30b24b995232961cdd3775dd66f90",
+  "message": "nighttrace(sonar-AaKYT-pw6lLNtZW8rvBm): Fix SonarQube BUG (MAJOR): Do not pass function `isBigNumber` directly to `.some(…)`.\n\nCarried over from commit aeb95bf2e894df79fe9782142de8650026eeb139, pull request 49 of vitatAkhil/mathjs.",
+  "files": [
+    "src/function/numeric/solveODE.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}

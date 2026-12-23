@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 170699,
+  "peakRssKb": 733452,
+  "requests": 6,
+  "inputTokens": 215053,
+  "cachedTokens": 178721,
+  "outputTokens": 11420,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_e165e6801a9bbcea\ntool: shell, cat tools/approx.js; ls test test/countersign; cat src/defaultInstance.js; git log --oneline | head -3; node --version\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: grep, tools/approx\ntool: grep, approx(Equal|DeepEqual)\\(.*(NaN|null|undefined|'|\\btrue|\\bfalse|Date|\\{)\ntool: write_file, test/countersign/pr-87-direct.test.mjs\npermission: shell, allowed once without asking\ntool: shell, node --permission --no-experimental-sqlite --freeze-flags-after-init --allow-fs-read=\"$PWD\" --test --te"
+}

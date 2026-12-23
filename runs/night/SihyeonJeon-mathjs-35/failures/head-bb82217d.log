@@ -1,0 +1,209 @@
+✖ number(`NaN`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number(`abc`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number(`2i`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number(`4 m`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number(undefined)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: 0 }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number([`abc`])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number([4, 9])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number({})
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number({ re: 4, im: 0 })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number({ re: 0, im: 2 })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number({ valueOf: () => NaN })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number(Object(NaN))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number(new Date(NaN))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number(() => 4)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number(math.bignumber(NaN))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number(math.complex(0, 2))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number(math.complex(NaN, 0))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number(math.unit(`4 m`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ number(math.matrix([4]))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ bigNumber({ isNegative: () => true, toNumber: () => `abc` })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: NaN }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ bigNumber({ isNegative: () => true, toNumber: () => undefined })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Complex { re: 0, im: 0 }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ math.map([4, NaN, `abc`], math.sqrt.signatures.number)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 2, NaN, Complex { re: 0, im: NaN } ]'
+  - '[ 2, NaN, NaN ]'
+               ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-public.test.mjs:206:57)
+✖ sqrt({}).number(`abc`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "{ rootOf: [ 'abc', 0 ] }"
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-direct.test.mjs:54:57)
+✖ sqrt({}).number(undefined)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{ rootOf: [ undefined, 0 ] }'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-direct.test.mjs:54:57)
+✖ sqrt(unreadable).number(`abc`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: config was read'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-direct.test.mjs:54:57)
+✖ sqrt(unreadable).number({})
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: config was read'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-35-direct.test.mjs:54:57)

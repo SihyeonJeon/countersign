@@ -1,0 +1,13 @@
+diff --git a/src/function/algebra/rationalize.js b/src/function/algebra/rationalize.js
+index 4c901ee08..5dc776144 100644
+--- a/src/function/algebra/rationalize.js
++++ b/src/function/algebra/rationalize.js
+@@ -249 +249 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
+-          if (node.args[1].type !== 'ConstantNode' || !isInteger(parseFloat(node.args[1].value))) {
++          if (node.args[1].type !== 'ConstantNode' || !isInteger(Number.parseFloat(node.args[1].value))) {
+@@ -399 +399 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
+-          val = parseFloat(node.args[1].value)
++          val = Number.parseFloat(node.args[1].value)
+@@ -592 +592 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
+-        const valor = parseFloat(node.value)
++        const valor = Number.parseFloat(node.value)

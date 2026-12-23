@@ -1,0 +1,196 @@
+✖ authors(`    Co-authored-by: Bob  <b@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'Bob <b@b.c>' ]"
+  - "[ 'Bob  <b@b.c>' ]"
+            ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`    Co-authored-by:  <b@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ ' <b@b.c>' ]"
+  - '[]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`    Co-authored-by: B<b <b@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'B<b <b@b.c>' ]"
+  - '[]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author: Ann  <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'Ann <a@b.c>' ]"
+  - "[ 'Ann  <a@b.c>' ]"
+            ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author: Ann    <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'Ann <a@b.c>' ]"
+  - "[ 'Ann    <a@b.c>' ]"
+            ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author: Ann \t<a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'Ann <a@b.c>' ]"
+  - "[ 'Ann  <a@b.c>' ]"
+            ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author: Ann\u00a0 <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'Ann <a@b.c>' ]"
+  - "[ 'Ann  <a@b.c>' ]"
+           ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author:  <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ ' <a@b.c>' ]"
+  - '[]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author:   <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ ' <a@b.c>' ]"
+  - "[ '  <a@b.c>' ]"
+         ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author:     <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ ' <a@b.c>' ]"
+  - "[ '  <a@b.c>' ]"
+         ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author:\t\t\t<a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ ' <a@b.c>' ]"
+  - "[ '\\t <a@b.c>' ]"
+        ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author: I<3math <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'I<3math <a@b.c>' ]"
+  - '[]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author: Ann<nick> <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'Ann<nick> <a@b.c>' ]"
+  - '[]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author: Ann <> <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'Ann <> <a@b.c>' ]"
+  - '[]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author: <Ann> <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ '<Ann> <a@b.c>' ]"
+  - '[]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author:  <Ann> <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ '<Ann> <a@b.c>' ]"
+  - '[]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author:   <Ann> <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ '<Ann> <a@b.c>' ]"
+  - "[ '  <Ann>' ]"
+        ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author: <Ann Lee <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ '<Ann Lee <a@b.c>' ]"
+  - '[]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author: Some<one <24110399@iitgn.ac.in>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'Yash Goyal <yashgoyal17305@gmail.com>' ]"
+  - '[]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author:  <24110399@iitgn.ac.in>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'Yash Goyal <yashgoyal17305@gmail.com>' ]"
+  - '[]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author: Ann  <a@b.c>\nAuthor: Ann <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'Ann <a@b.c>' ]"
+  - "[ 'Ann  <a@b.c>' ]"
+            ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author:  <a@b.c>\nAuthor: Ann <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ ' <a@b.c>' ]"
+  - "[ 'Ann <a@b.c>' ]"
+        ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)
+✖ authors(`Author: A<nn <a@b.c>\nAuthor: Ann <a@b.c>`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'A<nn <a@b.c>' ]"
+  - "[ 'Ann <a@b.c>' ]"
+         ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-83-direct.test.mjs:197:63)

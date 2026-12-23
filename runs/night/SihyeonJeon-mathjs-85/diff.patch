@@ -1,0 +1,7 @@
+diff --git a/src/expression/node/FunctionNode.js b/src/expression/node/FunctionNode.js
+index 0557e4d91..eadc5f651 100644
+--- a/src/expression/node/FunctionNode.js
++++ b/src/expression/node/FunctionNode.js
+@@ -75 +75 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
+-          if (isNode(property[match[2]] && property[match[2]])) {
++          if (isNode(property[match[2]])) {

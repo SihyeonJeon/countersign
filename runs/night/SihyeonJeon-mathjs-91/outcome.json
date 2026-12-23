@@ -1,0 +1,26 @@
+{
+  "action": "commented",
+  "verdict": "cannot tell",
+  "reason": "test/countersign/pr-91-direct.test.mjs: direct file must import a changed module",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 65,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/65",
+    "commit": "e40a52d9b3d03b4a32c316ed026bcfc7d4af54d2",
+    "title": "nighttrace(sonar-AaKYT-2d6lLNtZW8rvJZ): Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": "https://github.com/SihyeonJeon/mathjs/pull/91#issuecomment-7996744632",
+  "durationMs": 277190,
+  "tokens": {
+    "input": 562505,
+    "cached": 393843,
+    "output": 23831
+  },
+  "finishedAt": "2026-12-23T14:42:40.573Z",
+  "stateBytes": 362984
+}

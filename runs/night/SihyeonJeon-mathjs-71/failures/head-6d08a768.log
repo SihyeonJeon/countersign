@@ -1,0 +1,128 @@
+✖ math.gamma(big(`1.7976931348623159e308`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: still multiplying, stopped by the test'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ math.gamma(big(`1e400`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: still multiplying, stopped by the test'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ math.gamma(big(`1e9000000000000000`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: still multiplying, stopped by the test'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ digits1.gamma(digits1.bignumber(`1.7e308`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: still multiplying, stopped by the test'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ digits500.gamma(digits500.bignumber(`1e400`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: still multiplying, stopped by the test'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ configured(1e9).gamma(big(`1e400`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: still multiplying, stopped by the test'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ configured(0).gamma(big(`1e400`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: [DecimalError] Invalid argument: precision: 0'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ configured(-2).gamma(big(`1e400`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: [DecimalError] Invalid argument: precision: -2'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ configured(2.5).gamma(big(`1e400`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: [DecimalError] Invalid argument: precision: 2.5'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ configured(`5`).gamma(big(`1e400`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: 5Infinity'
+  - 'throws Error: [DecimalError] Invalid argument: precision: 50'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ configured(null).gamma(big(`1e400`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: [DecimalError] Invalid argument: precision: 0'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ math.factorial(big(`1e400`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: still multiplying, stopped by the test'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ math.factorial(math.matrix([big(`1e400`)]))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: still multiplying, stopped by the test'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ math.permutations(big(`1e400`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: still multiplying, stopped by the test'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ bigs.zeta(big(`-1e400`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: still multiplying, stopped by the test'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)
+✖ bigs.evaluate(`gamma(1e400)`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: [DecimalError] Invalid argument: precision: Infinity'
+  - 'throws Error: still multiplying, stopped by the test'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-71-public.test.mjs:186:57)

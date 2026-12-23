@@ -1,0 +1,26 @@
+{
+  "action": "labelled only",
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 63,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/63",
+    "commit": "106f7899a8863414ac85a3a61fa5c2bf89ad048c",
+    "title": "nighttrace(pkg-eslint-plugin-n): Update eslint-plugin-n from 16.6.2 to 17.24.0",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": null,
+  "durationMs": 9997,
+  "tokens": {
+    "input": 0,
+    "cached": 0,
+    "output": 0
+  },
+  "finishedAt": "2026-12-23T14:38:03.319Z",
+  "stateBytes": 21362
+}

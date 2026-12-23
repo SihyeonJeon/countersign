@@ -1,0 +1,7 @@
+diff --git a/src/function/numeric/solveODE.js b/src/function/numeric/solveODE.js
+index 76b61f4c6..ee86ff430 100644
+--- a/src/function/numeric/solveODE.js
++++ b/src/function/numeric/solveODE.js
+@@ -128 +128 @@ export const createSolveODE = /* #__PURE__ */ factory(name, dependencies, (
+-      const hasBigNumbers = [t0, tf, ...y0, maxStep, minStep].some(isBigNumber)
++      const hasBigNumbers = [t0, tf, ...y0, maxStep, minStep].some(x => isBigNumber(x))

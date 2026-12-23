@@ -1,0 +1,22 @@
+diff --git a/src/type/number.js b/src/type/number.js
+index 41b0864c3..6d46b32d4 100644
+--- a/src/type/number.js
++++ b/src/type/number.js
+@@ -30 +30 @@ function makeNumberFromNonDecimalParts (parts) {
+-  const n = parseInt(parts.integerPart, parts.radix)
++  const n = Number.parseInt(parts.integerPart, parts.radix)
+@@ -33 +33 @@ function makeNumberFromNonDecimalParts (parts) {
+-    const digitValue = parseInt(parts.fractionalPart[i], parts.radix)
++    const digitValue = Number.parseInt(parts.fractionalPart[i], parts.radix)
+@@ -37 +37 @@ function makeNumberFromNonDecimalParts (parts) {
+-  if (isNaN(result)) {
++  if (Number.isNaN(result)) {
+@@ -79 +79 @@ export const createNumber = /* #__PURE__ */ factory(name, dependencies, ({ typed
+-      if (x === 'NaN') return NaN
++      if (x === 'NaN') return Number.NaN
+@@ -93 +93 @@ export const createNumber = /* #__PURE__ */ factory(name, dependencies, ({ typed
+-      if (isNaN(num)) {
++      if (Number.isNaN(num)) {
+@@ -146 +146 @@ export const createNumber = /* #__PURE__ */ factory(name, dependencies, ({ typed
+-    return parseFloat(json.value)
++    return Number.parseFloat(json.value)

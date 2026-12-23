@@ -1,0 +1,9 @@
+{
+  "id": "b3787bf84929b96352dfb504",
+  "version": "countersign-shift-v3",
+  "state": "../../../.countersign",
+  "root": "../../..",
+  "tests": {},
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "932e9cd7614f1e9b076202f6a155ceae56dc3e60"
+}

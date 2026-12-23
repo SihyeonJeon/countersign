@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "f69c3147e1213701329da3b901d20b51560e633a",
+  "head": "5a4e9b0fecef7e461fd93a18b6f03b332a762174",
+  "message": "nighttrace(pkg-karma-spec-reporter): Update karma-spec-reporter from 0.0.36 to 0.0.37\n\nCarried over from commit d364a599a1b436d0b7b9f5e71df48f96cbf4a9a6, pull request 13 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

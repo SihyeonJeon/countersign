@@ -1,0 +1,7 @@
+diff --git a/src/type/fraction/function/fraction.js b/src/type/fraction/function/fraction.js
+index 472aa6a08..072021f2d 100644
+--- a/src/type/fraction/function/fraction.js
++++ b/src/type/fraction/function/fraction.js
+@@ -55 +55 @@ export const createFraction = /* #__PURE__ */ factory(name, dependencies, ({ typ
+-      if (!Number.isFinite(x) || isNaN(x)) {
++      if (!Number.isFinite(x) || Number.isNaN(x)) {

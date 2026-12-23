@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 172838,
+  "peakRssKb": 754944,
+  "requests": 7,
+  "inputTokens": 244254,
+  "cachedTokens": 203073,
+  "outputTokens": 10421,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_563dc3ee322f46dd\ntool: read_slice, src/utils/bigint.js\ntool: grep, promoteLogarithm\ntool: shell, cat src/function/arithmetic/log.js src/function/arithmetic/log2.js src/function/arithmetic/log10.js src/function/arithmetic/log1p.js src/defaultInstance.js; ls test test/countersign; git status --short; node -v; cat .prettierrc.cjs; ls test/unit-tests/utils | head -40\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: shell, cat test/countersign/pr-3-direct.test.mjs | head -60; head -60 test/countersign/pr-3-public.test.mjs"
+}

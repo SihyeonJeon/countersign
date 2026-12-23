@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 206717,
+  "peakRssKb": 2546136,
+  "requests": 9,
+  "inputTokens": 438665,
+  "cachedTokens": 381497,
+  "outputTokens": 13519,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_8c2b7cd4d1aa807d\ntool: read_slice, src/function/matrix/range.js\ntool: grep, createRange\\b|[^a-zA-Z.]range\\(|'range'\ntool: shell, cat test/unit-tests/function/matrix/range.test.js src/defaultInstance.js; ls test test/countersign; node --version; git status --short; grep -n '\"type\"\\|\"node\"' package.json\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: shell, cat src/expression/transform/range.transform.js src/utils/noop.js; sed -n 80,125p src/expression/node/RangeNode.js; sed -n 150,420p src/core/function/typed.js; gre"
+}

@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 3,
+  "retry": 0,
+  "wallMs": 60299,
+  "peakRssKb": 969344,
+  "requests": 2,
+  "inputTokens": 132932,
+  "cachedTokens": 71553,
+  "outputTokens": 5047,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_2e275dcd7f8a2325\ntool: shell, sed -n 1,62p test/countersign/pr-60-direct.test.mjs; tail -8 test/countersign/pr-60-direct.test.mjs; git status --short\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: apply_patch, test/countersign/pr-60-direct.test.mjs\ntool: shell, node --permission --no-experimental-sqlite --freeze-flags-after-init --allow-fs-read=\"$PWD\" --test --experimental-test-isolation=none 'test/countersign/pr-60-direct.test.mjs' < /dev/null > <tmp>/o5.txt 2>&1; echo \"exit $?\"; grep -vE \"^✔\" <tmp>/o5.txt | head -4"
+}

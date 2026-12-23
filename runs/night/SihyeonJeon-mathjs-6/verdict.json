@@ -1,0 +1,230 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#6",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "f541b739eafc0ca3e146f6087c8d3f9acddaab16",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "de8d3d49b513dd4feec1b58b5a990ba622ebe1afea7ebedc5bba69f739a0e235",
+    "present": [
+      "public"
+    ],
+    "omitted": [
+      "direct"
+    ],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 88,
+      "assertions": 88,
+      "durationMs": 1313
+    },
+    "head": {
+      "ok": true,
+      "tests": 88,
+      "assertions": 88,
+      "durationMs": 1446
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 88,
+        "assertions": 88,
+        "durationMs": 1457
+      },
+      {
+        "ok": true,
+        "tests": 88,
+        "assertions": 88,
+        "durationMs": 1313
+      }
+    ],
+    "testNames": [
+      "public:math.evaluate(String.raw`\"\\u0041\"`)",
+      "public:math.evaluate(String.raw`'\\u0041'`)",
+      "public:math.evaluate(String.raw`\"\\u221B\"`)",
+      "public:math.evaluate(String.raw`\"\\u221b\"`)",
+      "public:math.evaluate(String.raw`\"\\uAbCd\"`)",
+      "public:math.evaluate(String.raw`\"\\u0000\"`)",
+      "public:math.evaluate(String.raw`\"\\u0009\"`)",
+      "public:math.evaluate(String.raw`\"\\u0010\"`)",
+      "public:math.evaluate(String.raw`\"\\u007f\"`)",
+      "public:math.evaluate(String.raw`\"\\u00e9\"`)",
+      "public:math.evaluate(String.raw`\"\\u0100\"`)",
+      "public:math.evaluate(String.raw`\"\\u1000\"`)",
+      "public:math.evaluate(String.raw`\"\\u2028\"`)",
+      "public:math.evaluate(String.raw`\"\\uFEFF\"`)",
+      "public:math.evaluate(String.raw`\"\\uffff\"`)",
+      "public:math.evaluate(String.raw`\"\\u0077\"`)",
+      "public:math.evaluate(String.raw`\"\\u0b11\"`)",
+      "public:math.evaluate(String.raw`\"\\u1e10\"`)",
+      "public:math.evaluate(String.raw`\"\\ud83d\\ude00\"`)",
+      "public:math.evaluate(String.raw`\"\\ud83d\"`)",
+      "public:math.evaluate(String.raw`\"\\ude00\"`)",
+      "public:math.evaluate(String.raw`\"\\ude00\\ud83d\"`)",
+      "public:math.evaluate(String.raw`\"\\u0022\"`)",
+      "public:math.evaluate(String.raw`'\\u0027'`)",
+      "public:math.evaluate(String.raw`\"\\u005c\"`)",
+      "public:math.evaluate(String.raw`\"\\u005cn\"`)",
+      "public:math.evaluate(String.raw`\"\\u005cu0041\"`)",
+      "public:math.evaluate(String.raw`\"\\u000a\"`)",
+      "public:math.evaluate(String.raw`\"a\\u0041b\"`)",
+      "public:math.evaluate(String.raw`\"\\u00411\"`)",
+      "public:math.evaluate(String.raw`\"\\u0041\\u0042\"`)",
+      "public:math.evaluate(String.raw`\"\\n\\u0041\\t\"`)",
+      "public:math.evaluate(String.raw`\"\\\\u0041\"`)",
+      "public:math.evaluate(String.raw`\"\\\\\\u0041\"`)",
+      "public:math.evaluate(String.raw`\"\\u0041`)",
+      "public:math.evaluate(String.raw`\"\\u0041'`)",
+      "public:math.evaluate(String.raw`\"\\u0041\\u00\"`)",
+      "public:math.evaluate(String.raw`\"\\u`)",
+      "public:math.evaluate(String.raw`\"\\u\"`)",
+      "public:math.evaluate(String.raw`\"\\u041\"`)",
+      "public:math.evaluate(String.raw`\"\\u041`)",
+      "public:math.evaluate(String.raw`\"\\u004G\"`)",
+      "public:math.evaluate(String.raw`\"\\uG041\"`)",
+      "public:math.evaluate(String.raw`\"\\u0x41\"`)",
+      "public:math.evaluate(String.raw`\"\\u 041\"`)",
+      "public:math.evaluate(String.raw`\"\\u+041\"`)",
+      "public:math.evaluate(String.raw`\"\\u-041\"`)",
+      "public:math.evaluate(String.raw`\"\\u4.10\"`)",
+      "public:math.evaluate(String.raw`\"\\u{41}\"`)",
+      "public:math.evaluate(String.raw`\"\\u００４１\"`)",
+      "public:math.evaluate(`\"\\\\u041\\n\"`)",
+      "public:math.evaluate(String.raw`\"\\U0041\"`)",
+      "public:math.evaluate(String.raw`\\u0041`)",
+      "public:math.evaluate(String.raw`{\"\\u0041\": 1}`)",
+      "public:math.evaluate(String.raw`{'\\u0041': 1}`)",
+      "public:math.evaluate(String.raw`{\"\\u0041\": 1, \"A\": 2}`)",
+      "public:math.evaluate(String.raw`{\"\\u004\": 1}`)",
+      "public:math.evaluate(String.raw`{\"\\u005f_proto__\": 1}`)",
+      "public:math.evaluate(String.raw`a[\"\\u0062\"]`, { a: { b: 3 } })",
+      "public:math.evaluate(String.raw`a[\"\\u0062\"] = 4`, { a: { b: 3 } })",
+      "public:math.evaluate(String.raw`a[\"\\u0063onstructor\"]`, { a: {} })",
+      "public:math.evaluate(String.raw`\"\\u0041bc\"[1]`)",
+      "public:math.evaluate(String.raw`\"\\ud83d\\ude00\"[1]`)",
+      "public:math.evaluate(String.raw`\"\\u0034\" + 1`)",
+      "public:math.evaluate(String.raw`\"\\u0041\" + 1`)",
+      "public:math.evaluate(String.raw`concat(\"\\u0041\", \"b\")`)",
+      "public:math.evaluate(String.raw`\"\\u0041\" == \"A\"`)",
+      "public:math.evaluate(String.raw`equalText(\"\\u0041\", \"A\")`)",
+      "public:math.evaluate(String.raw`[\"\\u0041\", \"\\u0042\"]`).toArray()",
+      "public:math.evaluate(String.raw`f(x) = concat(x, \"\\u0041\"); f(\"b\")`).entries",
+      "public:math.evaluate(String.raw`unit(\"5 \\u0063m\")`).toString()",
+      "public:math.parse(String.raw`\"\\u0041\"`).value",
+      "public:math.parse(String.raw`\"\\u0041\"`).toString()",
+      "public:math.parse(String.raw`\"\\u0022\"`).toString()",
+      "public:math.parse(String.raw`\"\\u0000\"`).toString()",
+      "public:math.parse(String.raw`\"\\u0041\"`).toTex()",
+      "public:math.parse(String.raw`\"\\u003c\"`).toHTML()",
+      "public:math.parse(String.raw`\"\\u0041\"`, { nodes: {} }).value",
+      "public:math.parse([String.raw`\"\\u0041\"`, String.raw`\"\\u0042\"`]).map(node => node.value)",
+      "public:math.parse([String.raw`\"\\u0041\"`, String.raw`\"\\u004\"`])",
+      "public:math.parse(math.matrix([String.raw`\"\\u0041\"`])).toArray()[0].value",
+      "public:math.compile(String.raw`\"\\u0041\"`).evaluate()",
+      "public:math.compile(String.raw`\"\\u004\"`)",
+      "public:math.evaluate([String.raw`\"\\u0041\"`, String.raw`'\\u0042'`])",
+      "public:math.parser().evaluate(String.raw`\"\\u0041\"`)",
+      "public:math.chain(String.raw`\"\\u0041\"`).evaluate().done()",
+      "public:math.simplify(String.raw`\"\\u0041\"`).toString()",
+      "public:math.simplify(String.raw`size(\"\\u0041\")`).toString()"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fexpression%2Fparse.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-6-public.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-6-public.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/expression/parse.js",
+        "line": 1567,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/expression/parse.js",
+        "line": 1567,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/expression/parse.js",
+        "line": 1567,
+        "original": "parseInt(unicode, 16)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.evaluate(String.raw`\"\\u0041\"`)",
+            "level": "public",
+            "before": "'A'",
+            "after": "'\\x00'"
+          },
+          {
+            "input": "math.evaluate(String.raw`'\\u0041'`)",
+            "level": "public",
+            "before": "'A'",
+            "after": "'\\x00'"
+          },
+          {
+            "input": "math.evaluate(String.raw`\"\\u221B\"`)",
+            "level": "public",
+            "before": "'∛'",
+            "after": "'\\x00'"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/expression/parse.js",
+        "line": 1567,
+        "original": "Number.parseInt(unicode, 16)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.evaluate(String.raw`\"\\u0041\"`)",
+            "level": "public",
+            "before": "'A'",
+            "after": "'\\x00'"
+          },
+          {
+            "input": "math.evaluate(String.raw`'\\u0041'`)",
+            "level": "public",
+            "before": "'A'",
+            "after": "'\\x00'"
+          },
+          {
+            "input": "math.evaluate(String.raw`\"\\u221B\"`)",
+            "level": "public",
+            "before": "'∛'",
+            "after": "'\\x00'"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 3,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/3",
+    "commit": "f541b739eafc0ca3e146f6087c8d3f9acddaab16",
+    "title": "fix(sonar): resolve javascript:S7773 in src/expression/parse.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-6'",
+  "claim": "The change claims to fix the Sonar rule `javascript:S7773` in `src/expression/parse.js`. It names `parseInt`, replaced by `Number.parseInt` in the call `String.fromCharCode(Number.parseInt(unicode, 16))`, with `createParse` as the enclosing export."
+}

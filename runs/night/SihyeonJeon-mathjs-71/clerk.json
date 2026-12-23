@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "40ebc6b3850ee7d64f24ec7b7edad2e4fe375279",
+  "message": "nighttrace(sonar-AaKYT-nk6lLNtZW8rvBR): Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.\n\nCarried over from commit 66508900bc24d802c167c2864d452208ab9775c3, pull request 48 of vitatAkhil/mathjs.",
+  "files": [
+    "src/function/probability/gamma.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}

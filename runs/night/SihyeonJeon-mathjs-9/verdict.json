@@ -1,0 +1,20 @@
+{
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "pr": "SihyeonJeon/mathjs#9",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "da349b4dc7a038a2f91af534028fc0e5c101d774",
+  "failures": [],
+  "evidence": null,
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 3,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/3",
+    "commit": "5e380d626bc9ba7619e158130083dd71f2cdc80a",
+    "title": "nighttrace(pkg--babel-plugin-transform-object-assign): Update babel/plugin-transform-object-assign from 7.27.1 to 7.29.7",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-9'"
+}

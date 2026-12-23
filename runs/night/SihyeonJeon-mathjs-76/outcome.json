@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 30,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/30",
+    "commit": "fa6ae9043d37205ad11373bcf3ea6a9acec2e18d",
+    "title": "fix(sonar): resolve javascript:S7773 in src/utils/bignumber/bitwise.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "f35149011ae10d10b4043e80ecafb3865f9e7459"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "f35149011ae10d10b4043e80ecafb3865f9e7459",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=76"
+  },
+  "mergeCommit": "8f2c8efc9f6ebdb313afcd1bdaecd9b30293823f",
+  "comment": null,
+  "durationMs": 998434,
+  "tokens": {
+    "input": 164041,
+    "cached": 88366,
+    "output": 1348
+  },
+  "finishedAt": "2026-12-23T14:01:18.386Z",
+  "stateBytes": 513528
+}

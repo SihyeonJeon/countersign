@@ -1,0 +1,10 @@
+diff --git a/src/type/number.js b/src/type/number.js
+index 41b0864c3..d861ea573 100644
+--- a/src/type/number.js
++++ b/src/type/number.js
+@@ -30 +30 @@ function makeNumberFromNonDecimalParts (parts) {
+-  const n = parseInt(parts.integerPart, parts.radix)
++  const n = Number.parseInt(parts.integerPart, parts.radix)
+@@ -33 +33 @@ function makeNumberFromNonDecimalParts (parts) {
+-    const digitValue = parseInt(parts.fractionalPart[i], parts.radix)
++    const digitValue = Number.parseInt(parts.fractionalPart[i], parts.radix)

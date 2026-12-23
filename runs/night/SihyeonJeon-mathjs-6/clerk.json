@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "f541b739eafc0ca3e146f6087c8d3f9acddaab16",
+  "message": "fix(sonar): resolve javascript:S7773 in src/expression/parse.js",
+  "files": [
+    "src/expression/parse.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}

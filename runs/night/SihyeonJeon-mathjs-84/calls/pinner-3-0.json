@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 3,
+  "retry": 0,
+  "wallMs": 35230,
+  "peakRssKb": 866636,
+  "requests": 2,
+  "inputTokens": 140041,
+  "cachedTokens": 77247,
+  "outputTokens": 2884,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_5d102ac994b01383\npermission: shell, allowed once without asking\ntool: shell, T=test/countersign/pr-84-direct.test.mjs echo \"== static import after a statically imported hook module\" cat > <tmp>/w/static.mjs <<E import 'data:text/javascript,import { registerHooks } from \"node:module\"; console.log(\"hook registered\"); registerHooks({ resolve: (s, c, n) => n(s === \"../lib/esm/index.js\" ? \"../src/defaultInstance.js\" : s, c) })' import { marketImport } from 'file://$PWD/tools/matrixmarket.js' console.log(typeof marketImport) E node <tmp>/w/static.mjs 2>&1 | grep -E \"hook registered|Error|^function\" echo \"== base, restricted\" node --permission --no-experimental-sqlite --freeze-flags-after-init --allow-fs-read=\"$PWD\" --test --experimental-test-isolation=none --test-reporter=tap $T > <tmp>/w/tap; echo \"exit $?\"; grep -E '^# (tests|pass|fail)' <tmp>/w/tap echo \"== copy wi …[cut]\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you c"
+}

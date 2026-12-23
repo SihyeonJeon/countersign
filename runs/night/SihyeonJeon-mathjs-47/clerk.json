@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "79f02e43f3566020e0f426d4c178c64f013005a6",
+  "message": "fix(sonar): resolve javascript:S7773 in src/function/special/zeta.js",
+  "files": [
+    "src/function/special/zeta.js"
+  ],
+  "lines": 8,
+  "faults": 8
+}

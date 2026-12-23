@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 18,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/18",
+    "commit": "79f02e43f3566020e0f426d4c178c64f013005a6",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/special/zeta.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "5ed1e538832210492c143ac4b74b666579026867"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "5ed1e538832210492c143ac4b74b666579026867",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=47"
+  },
+  "mergeCommit": "69b9cfc3073797f1361b64957e802f486904a4e5",
+  "comment": null,
+  "durationMs": 436692,
+  "tokens": {
+    "input": 299516,
+    "cached": 250925,
+    "output": 13417
+  },
+  "finishedAt": "2026-12-23T11:00:00.926Z",
+  "stateBytes": 220995
+}

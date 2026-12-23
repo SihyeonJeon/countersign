@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 188283,
+  "peakRssKb": 761600,
+  "requests": 7,
+  "inputTokens": 288200,
+  "cachedTokens": 236623,
+  "outputTokens": 11014,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_8c41ca8ed951353f\ntool: shell, cat src/function/arithmetic/invmod.js src/function/arithmetic/xgcd.js test/unit-tests/function/arithmetic/invmod.test.js src/defaultInstance.js; ls test/countersign; grep -rln invmod src test types | head -30; node --version; git status --short\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: shell, cat src/function/utils/isZero.js src/function/relational/equalScalar.js src/function/arithmetic/mod.js src/function/utils/isInteger.js; cat src/entry/mainAny.js | head -30; grep -n '\"type\"\\|\""
+}

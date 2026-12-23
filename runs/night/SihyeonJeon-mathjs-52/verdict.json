@@ -1,0 +1,292 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#52",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "131ed5b51688a85f4973c40f1d92e21d681121e8",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "6a2fae2f150ede4b362fb52c2f6c31c5922e002955acdd973f64713cec925061",
+    "present": [
+      "public"
+    ],
+    "omitted": [
+      "direct"
+    ],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 90,
+      "assertions": 90,
+      "durationMs": 1208
+    },
+    "head": {
+      "ok": true,
+      "tests": 90,
+      "assertions": 90,
+      "durationMs": 1216
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 90,
+        "assertions": 90,
+        "durationMs": 1203
+      },
+      {
+        "ok": true,
+        "tests": 90,
+        "assertions": 90,
+        "durationMs": 1208
+      }
+    ],
+    "testNames": [
+      "public:math.replacer(`x`, NaN)",
+      "public:math.replacer(`x`, Infinity)",
+      "public:math.replacer(`x`, -Infinity)",
+      "public:math.replacer(``, NaN)",
+      "public:math.replacer(undefined, Number.MAX_VALUE * 2)",
+      "public:math.replacer(`x`, 0)",
+      "public:math.replacer(`x`, -0)",
+      "public:math.replacer(`x`, 2.3)",
+      "public:math.replacer(`x`, -7)",
+      "public:math.replacer(`x`, Number.MAX_VALUE)",
+      "public:math.replacer(`x`, -Number.MAX_VALUE)",
+      "public:math.replacer(`x`, Number.MIN_VALUE)",
+      "public:math.replacer(`x`, 0n)",
+      "public:math.replacer(`x`, -12345678901234567890n)",
+      "public:math.replacer(`x`, `NaN`)",
+      "public:math.replacer(`x`, `Infinity`)",
+      "public:math.replacer(`x`, `abc`)",
+      "public:math.replacer(`x`, `2`)",
+      "public:math.replacer(`x`, ``)",
+      "public:math.replacer(`x`, undefined)",
+      "public:math.replacer(`x`, null)",
+      "public:math.replacer(`x`, true)",
+      "public:math.replacer(`x`, Symbol(`s`))",
+      "public:math.replacer()",
+      "public:math.replacer(NaN)",
+      "public:math.replacer(`x`, Object(NaN))",
+      "public:math.replacer(`x`, new Date(NaN))",
+      "public:math.replacer(`x`, [NaN])",
+      "public:math.replacer(`x`, {})",
+      "public:math.replacer(`x`, { valueOf: () => NaN })",
+      "public:math.replacer(`x`, Object.create(null))",
+      "public:math.replacer(`x`, Math.sqrt)",
+      "public:math.replacer(`x`, math.bignumber(NaN))",
+      "public:math.replacer(`x`, math.complex(NaN, 1))",
+      "public:math.replacer(`x`, math.fraction(1, 3))",
+      "public:JSON.stringify(NaN, math.replacer)",
+      "public:JSON.stringify(-Infinity, math.replacer)",
+      "public:JSON.stringify(-0, math.replacer)",
+      "public:JSON.stringify(1e21, math.replacer)",
+      "public:JSON.stringify(5n, math.replacer)",
+      "public:JSON.stringify(`NaN`, math.replacer)",
+      "public:JSON.stringify(undefined, math.replacer)",
+      "public:JSON.stringify(Symbol(`s`), math.replacer)",
+      "public:JSON.stringify([2, Infinity, NaN, 3n, `NaN`, null, undefined], math.replacer)",
+      "public:JSON.stringify(new Array(1), math.replacer)",
+      "public:JSON.stringify({ a: NaN, b: { c: [Infinity] }, d: undefined }, math.replacer)",
+      "public:JSON.stringify({ mathjs: `number`, value: NaN }, math.replacer)",
+      "public:JSON.stringify({ toJSON: () => NaN }, math.replacer)",
+      "public:JSON.stringify([Object(NaN), Object(2)], math.replacer)",
+      "public:JSON.stringify(Object(1n), math.replacer)",
+      "public:JSON.stringify(new Date(NaN), math.replacer)",
+      "public:JSON.stringify(new Float64Array([1, NaN]), math.replacer)",
+      "public:JSON.stringify([NaN], math.replacer, 1)",
+      "public:JSON.stringify(math.complex(NaN, -Infinity), math.replacer)",
+      "public:JSON.stringify(math.complex(2, 3), math.replacer)",
+      "public:JSON.stringify(math.bignumber(NaN), math.replacer)",
+      "public:JSON.stringify(math.bignumber(`1e500`), math.replacer)",
+      "public:JSON.stringify(math.fraction(-1, 3), math.replacer)",
+      "public:JSON.stringify(math.unit(Infinity, `cm`), math.replacer)",
+      "public:JSON.stringify(math.unit(`cm`), math.replacer)",
+      "public:JSON.stringify(math.matrix([[1, NaN], [Infinity, 2n]]), math.replacer)",
+      "public:JSON.stringify(math.sparse([[0, NaN], [-Infinity, 0]]), math.replacer)",
+      "public:JSON.stringify(new math.Range(0, Infinity), math.replacer)",
+      "public:JSON.stringify(math.index(new math.Range(0, 3), 1), math.replacer)",
+      "public:JSON.stringify(math.evaluate(`0 / 0; 1 / 0\\n-1 / 0`), math.replacer)",
+      "public:JSON.stringify(math.chain(-Infinity), math.replacer)",
+      "public:JSON.stringify(new math.Help({ name: `n`, examples: [NaN] }), math.replacer)",
+      "public:JSON.stringify(parserAfter(`a = 0 / 0; b = -1 / 0; c = 3`), math.replacer)",
+      "public:JSON.stringify(math.parse(`NaN`), math.replacer)",
+      "public:JSON.stringify(math.parse(`-Infinity`), math.replacer)",
+      "public:JSON.stringify(math.parse(`[1e999, 1]`), math.replacer)",
+      "public:JSON.stringify(new math.ConstantNode(7n), math.replacer)",
+      "public:JSON.stringify(new math.ConstantNode(math.bignumber(Infinity)), math.replacer)",
+      "public:JSON.parse(JSON.stringify([NaN, Infinity, -Infinity, -0, 1.5, 3n], math.replacer), math.reviver)",
+      "public:JSON.parse(JSON.stringify(math.complex(NaN, 1), math.replacer), math.reviver)",
+      "public:JSON.parse(JSON.stringify(math.unit(Infinity, `cm`), math.replacer), math.reviver).toString()",
+      "public:JSON.parse(JSON.stringify(math.parse(`x + Infinity`), math.replacer), math.reviver).toString()",
+      "public:math.evaluate(`replacer(\"x\", 0 / 0)`)",
+      "public:math.evaluate(`replacer(\"x\", 3)`)",
+      "public:math.chain(`x`).replacer(-Infinity).done()",
+      "public:math.simplify(`2 * x + 3 * x`).toString()",
+      "public:math.simplify(`x + NaN`).toString()",
+      "public:math.simplify(`x + Infinity + x`).toString()",
+      "public:math.simplify(`Infinity * x - Infinity * x`).toString()",
+      "public:math.simplify(`3 + 4 + y`, [`c + n -> f(n, c)`]).toString()",
+      "public:math.simplify(`Infinity + NaN + y`, [`c + n -> f(n, c)`]).toString()",
+      "public:math.simplify(`Infinity + Infinity`, [`n + n -> 2 * n`]).toString()",
+      "public:math.simplify(`NaN + NaN`, [`n + n -> 2 * n`]).toString()",
+      "public:math.simplify(`x + y`, [`c + n -> f(n, c)`], { x: 3n }).toString()",
+      "public:math.simplify(`x + y`, [`c + n -> f(n, c)`], { x: math.bignumber(NaN) }).toString()"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fjson%2Freplacer.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-52-public.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-52-public.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/json/replacer.js",
+        "line": 21,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/json/replacer.js",
+        "line": 21,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/json/replacer.js",
+        "line": 21,
+        "original": "typeof value === 'number' && (!Number.isFinite(value) || isNaN(value))",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.replacer(`x`, 0)",
+            "level": "public",
+            "before": "0",
+            "after": "{ mathjs: 'number', value: '0' }"
+          },
+          {
+            "input": "math.replacer(`x`, -0)",
+            "level": "public",
+            "before": "-0",
+            "after": "{ mathjs: 'number', value: '0' }"
+          },
+          {
+            "input": "math.replacer(`x`, 2.3)",
+            "level": "public",
+            "before": "2.3",
+            "after": "{ mathjs: 'number', value: '2.3' }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/json/replacer.js",
+        "line": 21,
+        "original": "typeof value === 'number' && (!Number.isFinite(value) || isNaN(value))",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.replacer(`x`, NaN)",
+            "level": "public",
+            "before": "{ mathjs: 'number', value: 'NaN' }",
+            "after": "NaN"
+          },
+          {
+            "input": "math.replacer(`x`, Infinity)",
+            "level": "public",
+            "before": "{ mathjs: 'number', value: 'Infinity' }",
+            "after": "Infinity"
+          },
+          {
+            "input": "math.replacer(`x`, -Infinity)",
+            "level": "public",
+            "before": "{ mathjs: 'number', value: '-Infinity' }",
+            "after": "-Infinity"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/json/replacer.js",
+        "line": 21,
+        "original": "typeof value === 'number' && (!Number.isFinite(value) || Number.isNaN(value))",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.replacer(`x`, 0)",
+            "level": "public",
+            "before": "0",
+            "after": "{ mathjs: 'number', value: '0' }"
+          },
+          {
+            "input": "math.replacer(`x`, -0)",
+            "level": "public",
+            "before": "-0",
+            "after": "{ mathjs: 'number', value: '0' }"
+          },
+          {
+            "input": "math.replacer(`x`, 2.3)",
+            "level": "public",
+            "before": "2.3",
+            "after": "{ mathjs: 'number', value: '2.3' }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/json/replacer.js",
+        "line": 21,
+        "original": "typeof value === 'number' && (!Number.isFinite(value) || Number.isNaN(value))",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.replacer(`x`, NaN)",
+            "level": "public",
+            "before": "{ mathjs: 'number', value: 'NaN' }",
+            "after": "NaN"
+          },
+          {
+            "input": "math.replacer(`x`, Infinity)",
+            "level": "public",
+            "before": "{ mathjs: 'number', value: 'Infinity' }",
+            "after": "Infinity"
+          },
+          {
+            "input": "math.replacer(`x`, -Infinity)",
+            "level": "public",
+            "before": "{ mathjs: 'number', value: '-Infinity' }",
+            "after": "-Infinity"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 20,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/20",
+    "commit": "131ed5b51688a85f4973c40f1d92e21d681121e8",
+    "title": "fix(sonar): resolve javascript:S7773 in src/json/replacer.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-52'",
+  "claim": "The change claims to fix the Sonar issue `javascript:S7773` in `src/json/replacer.js`. It names `createReplacer`, where the global `isNaN(value)` call is replaced with `Number.isNaN(value)` alongside the existing `Number.isFinite(value)` check."
+}

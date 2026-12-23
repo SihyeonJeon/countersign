@@ -1,0 +1,7 @@
+diff --git a/src/function/utils/hasNumericValue.js b/src/function/utils/hasNumericValue.js
+index 0e2cabe73..70e1b3cdf 100644
+--- a/src/function/utils/hasNumericValue.js
++++ b/src/function/utils/hasNumericValue.js
+@@ -42 +42 @@ export const createHasNumericValue = /* #__PURE__ */ factory(name, dependencies,
+-      return x.trim().length > 0 && !isNaN(Number(x))
++      return x.trim().length > 0 && !Number.isNaN(Number(x))

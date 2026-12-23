@@ -1,0 +1,321 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#22",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "cc14889bf1315ff1d8f348139b38e697c4f6b888",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "01e926ea40bb416cdc6ca5eead9fb8861b1b3817144346695a6bda58c0fadd58",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 2,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 108,
+      "assertions": 108,
+      "durationMs": 2012
+    },
+    "head": {
+      "ok": true,
+      "tests": 108,
+      "assertions": 108,
+      "durationMs": 1974
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 108,
+        "assertions": 108,
+        "durationMs": 2051
+      },
+      {
+        "ok": true,
+        "tests": 108,
+        "assertions": 108,
+        "durationMs": 2012
+      }
+    ],
+    "testNames": [
+      "public:math.gamma(0)",
+      "public:math.gamma(-0)",
+      "public:math.gamma(-1)",
+      "public:math.gamma(-Number.MAX_VALUE)",
+      "public:math.gamma(1)",
+      "public:math.gamma(172)",
+      "public:math.gamma(-Number.MIN_VALUE)",
+      "public:math.gamma(-0.5)",
+      "public:math.gamma(-1.0000000000000002)",
+      "public:math.gamma(-Infinity)",
+      "public:math.gamma(Infinity)",
+      "public:math.gamma(NaN)",
+      "public:math.gamma(false)",
+      "public:math.gamma(true)",
+      "public:math.gamma(-3n)",
+      "public:math.gamma(-9007199254740992n)",
+      "public:math.gamma(`-3`)",
+      "public:math.gamma(``)",
+      "public:math.gamma(`-1e400`)",
+      "public:math.gamma(`NaN`)",
+      "public:math.gamma(math.fraction(-3))",
+      "public:math.gamma(null)",
+      "public:math.gamma([-3])",
+      "public:math.gamma(math.complex(-3, 0))",
+      "public:math.gamma(math.complex(-2, -0))",
+      "public:math.gamma(math.complex(-2.5, 0))",
+      "public:math.gamma(math.complex(-Infinity, 0))",
+      "public:math.gamma(math.complex(-2, 1))",
+      "public:math.gamma(math.complex(false))",
+      "public:math.gamma(math.complex({ re: false, im: 0 }))",
+      "public:math.gamma(math.complex({ re: true, im: 0 }))",
+      "public:math.gamma(math.complex({ re: null, im: 0 }))",
+      "public:math.gamma(math.complex({ re: `-3`, im: 0 }))",
+      "public:math.gamma(math.bignumber(-3))",
+      "public:math.gamma(math.bignumber(-Infinity))",
+      "public:math.lgamma(-1)",
+      "public:math.lgamma(-0.5)",
+      "public:math.lgamma(-Number.MIN_VALUE)",
+      "public:math.lgamma(-Number.MAX_VALUE)",
+      "public:math.lgamma(-Infinity)",
+      "public:math.lgamma(-0)",
+      "public:math.lgamma(0)",
+      "public:math.lgamma(Number.MIN_VALUE)",
+      "public:math.lgamma(0.25)",
+      "public:math.lgamma(0.5)",
+      "public:math.lgamma(1)",
+      "public:math.lgamma(Infinity)",
+      "public:math.lgamma(NaN)",
+      "public:math.lgamma(false)",
+      "public:math.lgamma(-3n)",
+      "public:math.lgamma(`-0.5`)",
+      "public:math.lgamma(`-0`)",
+      "public:math.lgamma(`-1e400`)",
+      "public:math.lgamma(`abc`)",
+      "public:math.lgamma(math.fraction(-1, 2))",
+      "public:math.lgamma(math.bignumber(-1))",
+      "public:math.lgamma(undefined)",
+      "public:math.lgamma([-1])",
+      "public:math.lgamma(math.complex(-1, 0))",
+      "public:math.lgamma(math.complex(-0.5, -0))",
+      "public:math.lgamma(math.complex(-Infinity, 0))",
+      "public:math.lgamma(math.complex(-0, 0))",
+      "public:math.lgamma(math.complex(0.5, 0))",
+      "public:math.lgamma(math.complex(NaN, 0))",
+      "public:math.lgamma(math.complex(-1, 1))",
+      "public:math.lgamma(math.complex({ re: `-3`, im: 0 }))",
+      "public:math.lgamma(math.complex({ re: false, im: 0 }))",
+      "public:math.map([0, -1, -Infinity, false, `-2`], math.gamma)",
+      "public:math.map([-1, 0, 0.5], math.lgamma)",
+      "public:math.evaluate(`gamma(-3)`)",
+      "public:math.evaluate(`gamma(n)`, { n: -Infinity })",
+      "public:math.evaluate(`lgamma(-1/2)`)",
+      "public:math.chain(-1).lgamma().done()",
+      "public:math.simplify(`gamma(-1)`).toString()",
+      "public:math.simplify(`lgamma(-1)`).toString()",
+      "public:math.create({ number: `bigint` }).evaluate(`lgamma(-3)`)",
+      "public:math.factorial(0)",
+      "public:math.factorial(-1)",
+      "public:math.factorial(NaN)",
+      "direct:gammaNumber(false)",
+      "direct:gammaNumber(true)",
+      "direct:[-1, false, 2].map(gammaNumber)",
+      "direct:gammaNumber()",
+      "direct:gammaNumber(null)",
+      "direct:gammaNumber(`-3`)",
+      "direct:gammaNumber(`-Infinity`)",
+      "direct:gammaNumber(-3n)",
+      "direct:gammaNumber([])",
+      "direct:gammaNumber({})",
+      "direct:gammaNumber(Object(-3))",
+      "direct:gammaNumber(Object(false))",
+      "direct:gammaNumber(Symbol(`x`))",
+      "direct:lgammaNumber(-3n)",
+      "direct:lgammaNumber(`-3`)",
+      "direct:lgammaNumber(`-Infinity`)",
+      "direct:lgammaNumber([-3])",
+      "direct:lgammaNumber(Object(-3))",
+      "direct:lgammaNumber({ valueOf: () => -3 })",
+      "direct:lgammaNumber()",
+      "direct:lgammaNumber(null)",
+      "direct:lgammaNumber(false)",
+      "direct:lgammaNumber(0n)",
+      "direct:lgammaNumber(`-0`)",
+      "direct:lgammaNumber(`abc`)",
+      "direct:lgammaNumber([-3, 1])",
+      "direct:lgammaNumber({})",
+      "direct:lgammaNumber(Symbol(`x`))",
+      "direct:lgammaNumber(Object.create(null))"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fplain%2Fnumber%2Fprobability.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-22-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fplain%2Fnumber%2Fprobability.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-22-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-22-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-22-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/plain/number/probability.js",
+        "line": 11,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/plain/number/probability.js",
+        "line": 92,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/plain/number/probability.js",
+        "line": 11,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/plain/number/probability.js",
+        "line": 92,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/plain/number/probability.js",
+        "line": 11,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.gamma(math.complex({ re: false, im: 0 }))",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "gammaNumber(false)",
+            "level": "direct",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "[-1, false, 2].map(gammaNumber)",
+            "level": "direct",
+            "before": "[ Infinity, NaN, 1 ]",
+            "after": "[ Infinity, undefined, 1 ]"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/plain/number/probability.js",
+        "line": 92,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.lgamma(-1)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "math.lgamma(-0.5)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "math.lgamma(-Number.MIN_VALUE)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/plain/number/probability.js",
+        "line": 11,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.gamma(math.complex({ re: false, im: 0 }))",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "gammaNumber(false)",
+            "level": "direct",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "[-1, false, 2].map(gammaNumber)",
+            "level": "direct",
+            "before": "[ Infinity, NaN, 1 ]",
+            "after": "[ Infinity, undefined, 1 ]"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/plain/number/probability.js",
+        "line": 92,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.lgamma(-1)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "math.lgamma(-0.5)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "math.lgamma(-Number.MIN_VALUE)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 12,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/12",
+    "commit": "64ad00ebbb5b2d605798c96b9888920d786a4c44",
+    "title": "nighttrace(sonar-AaKYT-sq6lLNtZW8rvCn): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-22'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.NaN` over `NaN`\", and says it is carried over from commit 64ad00ebbb5b2d605798c96b9888920d786a4c44, pull request 12 of vitatAkhil/mathjs. The functions it names are `gammaNumber` and `lgammaNumber`, in `src/plain/number/probability.js`."
+}

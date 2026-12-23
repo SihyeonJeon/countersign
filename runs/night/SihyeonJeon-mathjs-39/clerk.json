@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "710bd2b4ad06fd0b2b77c45efd07fbb3ddfcf357",
+  "message": "nighttrace(sonar-AaKYT-qH6lLNtZW8rvBq): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.\n\nCarried over from commit 3ecd456a15be75cd8f52587f263b0939aac7ca50, pull request 26 of vitatAkhil/mathjs.",
+  "files": [
+    "src/function/special/zeta.js"
+  ],
+  "lines": 8,
+  "faults": 8
+}

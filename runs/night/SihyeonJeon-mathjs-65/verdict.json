@@ -1,0 +1,379 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#65",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "04d9e1971d08beea0784755e1aeafa4acffb2793",
+  "failures": [
+    {
+      "input": "math.map([1], [2], (...[a, b, i = Number(5)]) => [a, b, i])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 1, 2, [ 0 ] ] ]",
+      "after": "[ [ 1, 2, 5 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], (...[a, b, i = (5)]) => [a, b, i])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 1, 2, [ 0 ] ] ]",
+      "after": "[ [ 1, 2, 5 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], (a = [...[5]], b = Number(5), i = 9) => [a, b, i])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 1, 2, [ 0 ] ] ]",
+      "after": "[ [ 1, 2, 9 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], (a, b = [...Array(2)], i = 9) => [a, b, i])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 1, 2, [ 0 ] ] ]",
+      "after": "[ [ 1, 2, 9 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], ({ ...a }, b = Number(5), i = 9) => [a, b, i])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ {}, 2, [ 0 ] ] ]",
+      "after": "[ [ {}, 2, 9 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], (a, b, i = `...()`) => i)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 0 ] ]",
+      "after": "[ '...()' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], (...args /* all (five) */) => args)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]",
+      "after": "[ [ 1, 2 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], ( ⏎ ...args ⏎ ) => args)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 1, 2 ] ]",
+      "after": "[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], (a, ⏎ ...rest) => rest)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 2 ] ]",
+      "after": "[ [ 2, [ 0 ], [ 1 ], [ 2 ] ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], ( ⏎ a, ⏎ b, ⏎ i, ⏎ ...rest ⏎ ) => [i, rest])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ [ 0 ], [] ] ]",
+      "after": "[ [ [ 0 ], [ [Array], [Array] ] ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], ( ⏎ ...args ⏎ ) => Array.from(args))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 1, 2 ] ]",
+      "after": "[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], ( ⏎ a, ⏎ b, ⏎ i = 9 ⏎ ) => Array.of(...[a, b, i]))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 1, 2, [ 0 ] ] ]",
+      "after": "[ [ 1, 2, 9 ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], Function(`...args`, `return args`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 1, 2 ] ]",
+      "after": "[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], Function(`return (\\r...args) => args`)())",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 1, 2 ] ]",
+      "after": "[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([1], [2], Function(`return (\\u2028...args) => args`)())",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 1, 2 ] ]",
+      "after": "[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map(math.matrix([1]), [2], (a, b, i = [...Array(2)]) => i).toArray()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 0 ] ]",
+      "after": "[ [ undefined, undefined ] ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map(math.sparse([[1]]), math.sparse([[2]]), (a, b = [...Array(2)]) => a + b).toJSON().values",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 3 ]",
+      "after": "[]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`map([1], [2], f)`, { f: (...[a, b, i = Number(5)]) => i }).toArray()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ [ 0 ] ]",
+      "after": "[ 5 ]",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "bc9581a14bd56df64899e85e1700bb930646ebf4537912ee7ca0d4a244bd8f9d",
+    "present": [
+      "public"
+    ],
+    "omitted": [
+      "direct"
+    ],
+    "lines": {
+      "base": 1,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 92,
+      "assertions": 92,
+      "durationMs": 1132
+    },
+    "head": {
+      "ok": false,
+      "tests": 92,
+      "assertions": 74,
+      "durationMs": 1122
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 92,
+        "assertions": 92,
+        "durationMs": 1174
+      },
+      {
+        "ok": true,
+        "tests": 92,
+        "assertions": 92,
+        "durationMs": 1132
+      }
+    ],
+    "testNames": [
+      "public:math.map([1], [2], (...args) => args)",
+      "public:math.map([1], [2], (a, ...rest) => rest)",
+      "public:math.map([1], [2], (a, b, ...rest) => rest)",
+      "public:math.map([1], [2], (a, b, i, ...rest) => rest)",
+      "public:math.map([1], [2], function (...args) { return args })",
+      "public:math.map([1], [2], { list (...args) { return args } }.list)",
+      "public:[...math.map([1], [2], function * (...args) { yield args.length })[0]]",
+      "public:math.map([1], [2], (...[a, b, i]) => [a, b, i])",
+      "public:math.map([1], [2], ({ x } = {}, ...rest) => rest)",
+      "public:math.map([1], [2], () => 7)",
+      "public:math.map([1], [2], a => a)",
+      "public:math.map([1], [2], (a, b) => [a, b])",
+      "public:math.map([1], [2], (a, b, i) => [a, b, i])",
+      "public:math.map([1], [2], (a, b, i, A) => [i, A])",
+      "public:math.map([1], [2], (a, b, i, A, B) => [i, A, B])",
+      "public:math.map([1], [2], (a, b, i = 9) => [a, b, i])",
+      "public:math.map([1], [2], (a, b, i, A = 9) => [i, A])",
+      "public:math.map([1], [2], (a, b, i = 9) => Math.max(...[a, b, i]))",
+      "public:math.map([1], [2], (a, b = (5), ...rest) => rest)",
+      "public:math.map([1], [2], (a, b = Number(), ...rest) => rest)",
+      "public:math.map([1], [2], (a, b = Math.abs(Number(5)), ...rest) => rest)",
+      "public:math.map([1], [2], (a, b = () => 5, ...rest) => rest)",
+      "public:math.map([1], [2], (a, b = Math.max(...[5]), ...rest) => rest)",
+      "public:math.map([1], [2], (a, b, i = Number(5), ...rest) => [i, rest])",
+      "public:math.map([1], [2], (a, b, i, A = Number(5), ...rest) => [i, A, rest])",
+      "public:math.map([1], [2], (...[a, b, i = Number(5)]) => [a, b, i])",
+      "public:math.map([1], [2], (...[a, b, i = (5)]) => [a, b, i])",
+      "public:math.map([1], [2], (a = [...[5]], b = Number(5), i = 9) => [a, b, i])",
+      "public:math.map([1], [2], (a, b = [...Array(2)], i = 9) => [a, b, i])",
+      "public:math.map([1], [2], ({ ...a }, b = Number(5), i = 9) => [a, b, i])",
+      "public:math.map([1], [2], ({ ...a }, b, i = 9) => [a, b, i])",
+      "public:math.map([1], [2], (a, b = [...[5]], i = 9) => [a, b, i])",
+      "public:math.map([1], [2], (a, b = Math.max(...[5]), i = 9) => [a, b, i])",
+      "public:math.map([1], [2], (a, b = (...c) => c, i = 9) => [a, b, i])",
+      "public:math.map([1], [2], (a, b, i = `...`) => [a, b, i])",
+      "public:math.map([1], [2], (a, b = `(`, ...rest) => rest)",
+      "public:math.map([1], [2], (a, b = `)`, ...rest) => rest)",
+      "public:math.map([1], [2], (a, b = `()`, ...rest) => rest)",
+      "public:math.map([1], [2], (a, b, i = `...()`) => i)",
+      "public:math.map([1], [2], (...args /* all (five) */) => args)",
+      "public:math.map([1], [2], (/* all (five) */ ...args) => args)",
+      "public:math.map([1], [2], (a, b /* ... */, i = 9) => i)",
+      "public:math.map([1], [2], function /* list() */ (...args) { return args })",
+      "public:math.map([1], [2], { [`list()`] (...args) { return args } }[`list()`])",
+      "public:math.map([1], [2], { [`list(`] (...args) { return args } }[`list(`])",
+      "public:math.map([1], [2], ( ⏎ ...args ⏎ ) => args)",
+      "public:math.map([1], [2], (a, ⏎ ...rest) => rest)",
+      "public:math.map([1], [2], ( ⏎ a, ⏎ b, ⏎ i, ⏎ ...rest ⏎ ) => [i, rest])",
+      "public:math.map([1], [2], ( ⏎ ...args ⏎ ) => Array.of(...args))",
+      "public:math.map([1], [2], ( ⏎ ...args ⏎ ) => Array.from(args))",
+      "public:math.map([1], [2], ( ⏎ a, ⏎ b, ⏎ i = 9 ⏎ ) => Array.of(...[a, b, i]))",
+      "public:math.map([1], [2], ( ⏎ a, ⏎ b, ⏎ i = 9 ⏎ ) => [a, b, i])",
+      "public:math.map([1], [2], ( ⏎ a, ⏎ b, ⏎ i ⏎ ) => [a, b, i])",
+      "public:math.map([1], [2], ( ⏎ a, b = Number(5), ...rest ⏎ ) => rest)",
+      "public:math.map([1], [2], (...args) => { ⏎ return args ⏎ })",
+      "public:math.map([1], [2], Function(`...args`, `return args`))",
+      "public:math.map([1], [2], Function(`...args`, `return Array.of(...args)`))",
+      "public:math.map([1], [2], Function(`a`, `b`, `i`, `return [a, b, i]`))",
+      "public:math.map([1], [2], Function(`return (\\r...args) => args`)())",
+      "public:math.map([1], [2], Function(`return (\\u2028...args) => args`)())",
+      "public:math.map([1], [2], Array.of)",
+      "public:math.map([5], [2], Math.pow)",
+      "public:math.map([1], [2], ((...args) => args).bind(null))",
+      "public:math.map([1], [2], ((a, b, i) => [a, b, i]).bind(null))",
+      "public:math.map([1], [2], new Proxy((...args) => args, {}))",
+      "public:math.map([1], [2], Object.assign((...args) => args, { toString: () => `list` }))",
+      "public:math.map([1], [2], Object.assign((a, b, i = 9) => i, { toString: () => `(...args)` }))",
+      "public:math.map([1], [2], Object.assign((...args) => args, { toString: () => 5 }))",
+      "public:math.map([1], [2], class { constructor (...args) { this.args = args } })",
+      "public:math.map([1], [2], class {})",
+      "public:math.map([1], [2], [3], (...args) => args.slice(3))",
+      "public:math.map([1], [2], [3], (a, b, c = Number(5), ...rest) => rest)",
+      "public:math.map([1, 2], [[3], [4]], (...args) => args.length)",
+      "public:math.map([1, 2], [[3], [4]], (a, b = Number(5), ...rest) => rest.length)",
+      "public:math.map([], [], (...args) => args)",
+      "public:math.map([1, 2], [1, 2, 3], (...args) => args)",
+      "public:math.map([1], math.matrix([2]), (...args) => args)",
+      "public:math.map(math.matrix([1]), [2], (...args) => args.slice(3).map(x => math.typeOf(x))).toArray()",
+      "public:math.map(math.matrix([1]), [2], (a, b = Number(5), ...rest) => rest.length).toArray()",
+      "public:math.map(math.matrix([1]), [2], (a, b, i = [...Array(2)]) => i).toArray()",
+      "public:math.map(math.sparse([[1]]), math.sparse([[2]]), (a, b) => a + b).toJSON().values",
+      "public:math.map(math.sparse([[1]]), math.sparse([[2]]), (...args) => args.length).toJSON().values",
+      "public:math.map(math.sparse([[1]]), math.sparse([[2]]), a => Math.max(...[a])).toJSON().values",
+      "public:math.map(math.sparse([[1]]), math.sparse([[2]]), (a, b = [...Array(2)]) => a + b).toJSON().values",
+      "public:math.chain([1]).map([2], (...args) => args).done()",
+      "public:math.chain([1]).map([2], (a, b = Number(5), ...rest) => rest).done()",
+      "public:math.evaluate(`map([1], [2], f)`, { f: (...args) => args.length }).toArray()",
+      "public:math.evaluate(`map([1], [2], f)`, { f: (a, b = Number(5), ...rest) => rest.length }).toArray()",
+      "public:math.evaluate(`map([1], [2], f)`, { f: (...[a, b, i = Number(5)]) => i }).toArray()",
+      "public:math.evaluate(`map([1], [2], f)`, { f: (a, b, i) => i }).toArray()",
+      "public:math.evaluate(`map([1], [2], f)`, { f: (a, b, i, A, B) => B.toArray() }).toArray()",
+      "public:math.evaluate(`map([1], [2], x + 1)`).toArray()"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fmatrix%2Fmap.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-65-public.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-65-public.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/matrix/map.js",
+        "line": 223,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/matrix/map.js",
+        "line": 224,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/matrix/map.js",
+        "line": 225,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/matrix/map.js",
+        "line": 223,
+        "original": "callbackStr.match(/\\(.*?\\)/)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.map([1], [2], (...args) => args)",
+            "level": "public",
+            "before": "[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]",
+            "after": "[ [ 1, 2 ] ]"
+          },
+          {
+            "input": "math.map([1], [2], (a, ...rest) => rest)",
+            "level": "public",
+            "before": "[ [ 2, [ 0 ], [ 1 ], [ 2 ] ] ]",
+            "after": "[ [ 2 ] ]"
+          },
+          {
+            "input": "math.map([1], [2], (a, b, ...rest) => rest)",
+            "level": "public",
+            "before": "[ [ [ 0 ], [ 1 ], [ 2 ] ] ]",
+            "after": "[ [] ]"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 44,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/44",
+    "commit": "c8ef6ce1025ac4c7bccd0672ebb4e624a72d03b6",
+    "title": "nighttrace(sonar-AaKYT-oq6lLNtZW8rvBY): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-65'",
+  "claim": "The change claims to fix a major SonarQube code smell by simplifying a regular expression that has super-linear runtime due to backtracking, replacing it with what its comment calls \"a more efficient regex that avoids backtracking issues\". The only function it names is `createMap`, in `src/function/matrix/map.js`, where the regex is used to get `paramsStr` from `callbackStr`.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 18,
+        "public": 18,
+        "examples": [
+          {
+            "input": "math.map([1], [2], Function(`...args`, `return args`))",
+            "level": "public",
+            "before": "[ [ 1, 2 ] ]",
+            "after": "[ [ 1, 2, [ 0 ], [ 1 ], [ 2 ] ] ]"
+          },
+          {
+            "input": "math.map([1], [2], (...[a, b, i = Number(5)]) => [a, b, i])",
+            "level": "public",
+            "before": "[ [ 1, 2, [ 0 ] ] ]",
+            "after": "[ [ 1, 2, 5 ] ]"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 0,
+    "otherResults": 0
+  }
+}

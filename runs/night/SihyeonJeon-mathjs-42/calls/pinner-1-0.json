@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 93112,
+  "peakRssKb": 700444,
+  "requests": 5,
+  "inputTokens": 167191,
+  "cachedTokens": 130068,
+  "outputTokens": 11009,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_baa975d58526c306\ntool: shell, cat src/function/probability/lgamma.js test/unit-tests/function/probability/lgamma.test.js; ls test test/countersign; git status --short | head; node --version\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: grep, lgamma|createLgamma\ntool: shell, cat src/defaultInstance.js src/function/probability/gamma.js package.json | head -260\ntool: shell, mkdir -p <tmp>/p; cat > <tmp>/p/probe.mjs <<'E' import { inspect } from 'node:util' const root=process.argv[2] const math=(await import(root+'/src/"
+}

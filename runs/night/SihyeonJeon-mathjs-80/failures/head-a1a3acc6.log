@@ -1,0 +1,239 @@
+✖ math.map([7, 8], (\na,\n...rest\n) => rest)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ [ 0 ], [ 7, 8 ] ], [ [ 1 ], [ 7, 8 ] ] ]'
+  - '[ [], [] ]'
+        ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], function (a,\n...rest) { return rest.length })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 2, 2 ]'
+  - '[ 0, 0 ]'
+       ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], (a, ...rest\n) => rest.length)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 2, 2 ]'
+  - '[ 0, 0 ]'
+       ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], (\na, ...rest) => rest.length)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 2, 2 ]'
+  - '[ 0, 0 ]'
+       ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], {\npick (\na,\n...rest\n) { return rest.length }\n}.pick)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 2, 2 ]'
+  - '[ 0, 0 ]'
+       ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], (\na,\n...[index]\n) => index[0])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 0, 1 ]'
+  - "throws TypeError: Cannot read properties of undefined (reading '0')"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], (\na,\nb = 5,\n...rest\n) => [b, rest.length])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ [ 0 ], 1 ], [ [ 1 ], 1 ] ]'
+  - '[ [ 5, 0 ], [ 5, 0 ] ]'
+         ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], (\na,\n...rest\n) => String(rest.length))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ '2', '2' ]"
+  - "[ '0', '0' ]"
+        ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], (\na,\n...rest\n) => [Number(a), Math.max(...rest[0])])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 7, 0 ], [ 8, 1 ] ]'
+  - 'throws TypeError: rest[0] is not iterable (cannot read property undefined)'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], (\na,\nindex = `none`\n) => [Math.max(...[a]), index])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ [ 7, 'none' ], [ 8, 'none' ] ]"
+  - '[ [ 7, [ 0 ] ], [ 8, [ 1 ] ] ]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], (\na,\nindex = [...`no`]\n) => index)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 0 ], [ 1 ] ]'
+  - "[ [ 'n', 'o' ], [ 'n', 'o' ] ]"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], (\na, // and so on...\nindex = `none`\n) => index)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 0 ], [ 1 ] ]'
+  - "[ 'none', 'none' ]"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], (\n{ ...a },\nindex = `none`\n) => index)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 0 ], [ 1 ] ]'
+  - "[ 'none', 'none' ]"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], function /* (\n...x) */ (a, index = `none`) { return index })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 0 ], [ 1 ] ]'
+  - "[ 'none', 'none' ]"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], Function(`a`, `...rest`, `return rest.length`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 2, 2 ]'
+  - '[ 0, 0 ]'
+       ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], Function(`a, index = 5`, `return [Math.max(...[a]), index]`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 7, 5 ], [ 8, 5 ] ]'
+  - '[ [ 7, [ 0 ] ], [ 8, [ 1 ] ] ]'
+            ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], Function(`return (a,\r...rest) => rest.length`)())
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 2, 2 ]'
+  - '[ 0, 0 ]'
+       ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], Function(`return (a,\r\n...rest) => rest.length`)())
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 2, 2 ]'
+  - '[ 0, 0 ]'
+       ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], Function(`return (a,\u2028...rest) => rest.length`)())
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 2, 2 ]'
+  - '[ 0, 0 ]'
+       ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], Function(`return (a,\u2029...rest) => rest.length`)())
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 2, 2 ]'
+  - '[ 0, 0 ]'
+       ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([7, 8], Object.defineProperty((\n...all\n) => all.length, `length`, { value: 1 }))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 3, 3 ]'
+  - '[ 1, 1 ]'
+       ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map([[7, 8], [9]], (\na,\n...rest\n) => rest[0])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ [ 0, 0 ], [ 0, 1 ] ], [ [ 1, 0 ] ] ]'
+  - '[ [ undefined, undefined ], [ undefined ] ]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.map(math.matrix([7, 8]), (\na,\n...rest\n) => rest.length).toArray()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 2, 2 ]'
+  - '[ 0, 0 ]'
+       ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.matrix([[7, 8]]).map((\na,\n...rest\n) => rest.length).toArray()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 2, 2 ] ]'
+  - '[ [ 0, 0 ] ]'
+         ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ {\nconst seen = []\nmath.forEach([7, 8], (\na,\n...rest\n) => { seen.push([a, rest.length]) })\nreturn seen\n}
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 7, 2 ], [ 8, 2 ] ]'
+  - '[ [ 7, 0 ], [ 8, 0 ] ]'
+            ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ {\nconst seen = []\nmath.forEach(math.matrix([[7, 8]]), (\na,\n...rest\n) => { seen.push([a, rest.length]) })\nreturn seen\n}
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ [ 7, 2 ], [ 8, 2 ] ]'
+  - '[ [ 7, 0 ], [ 8, 0 ] ]'
+            ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.filter([7, 8], (\na,\n...rest\n) => Array.isArray(rest[0]))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '[ 7, 8 ]' !== '[]'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-80-public.test.mjs:305:27)
+✖ math.filter(math.matrix([7, 8]), (\na,\n...rest\n) => Array.isArray(rest[0])).toArray()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '[ 7, 8 ]' !== '[]'
+  
+      at TestContext.<anonymous> (file://.co
+[full output: 16606 bytes, cut here]

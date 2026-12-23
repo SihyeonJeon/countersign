@@ -1,0 +1,26 @@
+{
+  "action": "commented",
+  "verdict": "cannot tell",
+  "reason": "test/countersign/pr-84-direct.test.mjs: direct file must import a changed module",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 59,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/59",
+    "commit": "fdf8854336050baccd352783b0c1c179f0acf212",
+    "title": "nighttrace(sonar-AaKYT-2v6lLNtZW8rvJa): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": "https://github.com/SihyeonJeon/mathjs/pull/84#issuecomment-7996098624",
+  "durationMs": 303489,
+  "tokens": {
+    "input": 787300,
+    "cached": 606367,
+    "output": 19446
+  },
+  "finishedAt": "2026-12-23T14:22:50.414Z",
+  "stateBytes": 328989
+}

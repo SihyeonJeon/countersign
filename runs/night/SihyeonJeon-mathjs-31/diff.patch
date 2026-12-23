@@ -1,0 +1,19 @@
+diff --git a/src/utils/number.js b/src/utils/number.js
+index 78dd910a4..a77f4add9 100644
+--- a/src/utils/number.js
++++ b/src/utils/number.js
+@@ -399 +399 @@ export function toEngineering (value, precision) {
+-  if (isNaN(value) || !Number.isFinite(value)) {
++  if (Number.isNaN(value) || !Number.isFinite(value)) {
+@@ -454 +454 @@ export function toFixed (value, precision) {
+-  if (isNaN(value) || !Number.isFinite(value)) {
++  if (Number.isNaN(value) || !Number.isFinite(value)) {
+@@ -493 +493 @@ export function toExponential (value, precision) {
+-  if (isNaN(value) || !Number.isFinite(Number(value))) {
++  if (Number.isNaN(value) || !Number.isFinite(Number(value))) {
+@@ -525 +525 @@ export function toPrecision (value, precision, options) {
+-  if (isNaN(value) || !Number.isFinite(value)) {
++  if (Number.isNaN(value) || !Number.isFinite(value)) {
+@@ -669 +669 @@ export function nearlyEqual (a, b, relTol = 1e-8, absTol = 0) {
+-  if (isNaN(a) || isNaN(b)) {
++  if (Number.isNaN(a) || Number.isNaN(b)) {

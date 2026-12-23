@@ -1,0 +1,19 @@
+{
+  "target": "0fa7a588a23880c44337facbc7029beeddbbadbd",
+  "commit": "12fd5d2aca0e7e33e33bc04bb324af9b24e8859c",
+  "ok": true,
+  "tests": 679,
+  "files": [
+    "test/countersign/pr-2-public.test.mjs",
+    "test/countersign/pr-3-direct.test.mjs",
+    "test/countersign/pr-3-public.test.mjs",
+    "test/countersign/pr-4-direct.test.mjs",
+    "test/countersign/pr-4-public.test.mjs",
+    "test/countersign/pr-5-direct.test.mjs",
+    "test/countersign/pr-5-public.test.mjs",
+    "test/countersign/pr-6-public.test.mjs",
+    "test/countersign/pr-8-direct.test.mjs",
+    "test/countersign/pr-8-public.test.mjs"
+  ],
+  "failures": []
+}

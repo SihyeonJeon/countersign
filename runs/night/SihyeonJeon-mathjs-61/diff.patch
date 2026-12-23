@@ -1,0 +1,7 @@
+diff --git a/test/node-tests/docExpectations.js b/test/node-tests/docExpectations.js
+index 30087a0af..4f34617a5 100644
+--- a/test/node-tests/docExpectations.js
++++ b/test/node-tests/docExpectations.js
+@@ -120 +120 @@ export function sizeFromComment (comment) {
+-  const match = comment.match(/size (\[[\d, ]*\])/)
++  const match = comment.match(/size (\[([0-9]+,? ?)*\])/)

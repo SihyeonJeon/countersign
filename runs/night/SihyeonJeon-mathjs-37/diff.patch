@@ -1,0 +1,7 @@
+diff --git a/src/expression/transform/bitOr.transform.js b/src/expression/transform/bitOr.transform.js
+index ae04f7de0..0aea590ef 100644
+--- a/src/expression/transform/bitOr.transform.js
++++ b/src/expression/transform/bitOr.transform.js
+@@ -14 +14 @@ export const createBitOrTransform = /* #__PURE__ */ factory(name, dependencies,
+-      if (isNaN(condition1)) {
++      if (Number.isNaN(condition1)) {

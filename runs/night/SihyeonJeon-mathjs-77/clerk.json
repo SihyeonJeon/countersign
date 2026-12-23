@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "809801ef2c370241bd238bc173b0c6f6e1ecc209",
+  "message": "nighttrace(pkg-glob): Update glob from 14.0.6 to 14.0.9\n\nCarried over from commit e7d9aef569e0f55f1f846d9dc142bdc198a5f7f4, pull request 53 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "580b4b0c16f314d86b04f8790a367edbd55c52b5",
+  "message": "nighttrace(sonar-AaKYT-sk6lLNtZW8rvCa): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.\n\nCarried over from commit 168c39391b85ce1449ace4cd9607d912b85a8107, pull request 37 of vitatAkhil/mathjs.",
+  "files": [
+    "src/utils/number.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}

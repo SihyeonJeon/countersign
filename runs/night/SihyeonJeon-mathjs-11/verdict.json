@@ -1,0 +1,770 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#11",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "018b04b1b4161036fb935e28c50a74577eae1a49",
+  "failures": [
+    {
+      "input": "math.evaluate(`x | y`, { x: 5n, y: 2n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`bitOr(x, y)`, { x: 5n, y: 2n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`bigint(5) | bigint(2)`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | y`, { x: 0n, y: 2n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | y`, { x: -1n, y: 2n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "-1n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | missing`, { x: -1n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws Error: Undefined symbol missing",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | y`, { x: 2n ** 64n, y: 1n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "18446744073709551617n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | y`, { x: 10n ** 400n, y: 1n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | 2`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | 2`, { x: 2n ** 64n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Cannot implicitly convert bigint to number: value exceeds the max safe integer value (value: 18446744073709551616)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | 1.5`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws Error: Integers expected in function bitOr",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | NaN`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws Error: Integers expected in function bitOr",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | true`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "5n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | \"2\"`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | \"abc\"`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws Error: Cannot convert \"abc\" to BigInt",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | bignumber(2)`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | fraction(2)`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction(x) to convert to Fraction.",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | 2i`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: bigint or string or boolean or number or BigNumber or Fraction or Array or DenseMatrix or SparseMatrix or Matrix, actual: Complex, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | null`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: bigint or string or boolean or number or BigNumber or Fraction or Array or DenseMatrix or SparseMatrix or Matrix, actual: identifier | null, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | [1, 2]`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "DenseMatrix { _data: [ 5, 7 ], _size: [ 2 ], _datatype: undefined }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | y`, { x: 5n, y: [1n, 2n] })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "[ 5n, 7n ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | sparse([[1, 0]])`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "DenseMatrix { _data: [ [ 5, 5n ] ], _size: [ 1, 2 ], _datatype: undefined }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | missing`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws Error: Undefined symbol missing",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`bitOr(x)`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Cannot read properties of undefined (reading 'compile')",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.compile(`x | y`).evaluate(new Map([[`x`, 5n], [`y`, 2n]]))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`f(x) = x | bigint(2); f(bigint(5))`).valueOf()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "[ 7n ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`map(x, f(v) = v | v)`, { x: [5n] })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Function map cannot apply callback arguments to function f: Cannot convert a BigInt value to a number",
+      "after": "[ 5n ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`{ f: bitOr }.f(x, x)`, { x: 5n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "5n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.create({ number: `bigint` }).evaluate(`5 | 2`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "7n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.create({ number: `bigint` }).evaluate(`-1 | 2`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "-1n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | 2`, { x: math.chain(5n) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | 2`, { x: Object(5n) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(`x | 2`, { x: { valueOf: () => 5n } })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "steps(() => 5n)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "'x: throws TypeError: Cannot convert a BigInt value to a number'",
+      "after": "'x, y: 7'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "steps(converts(5n))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "'x, to number: throws TypeError: Cannot convert a BigInt value to a number'",
+      "after": "'x, to number, y: throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "21ba775992bf6664d9612be992e5b27da63c62e9a132baf18e97967fff75f9a6",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 2,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 114,
+      "assertions": 114,
+      "durationMs": 2947
+    },
+    "head": {
+      "ok": false,
+      "tests": 114,
+      "assertions": 79,
+      "durationMs": 2859
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 114,
+        "assertions": 114,
+        "durationMs": 3031
+      },
+      {
+        "ok": true,
+        "tests": 114,
+        "assertions": 114,
+        "durationMs": 2947
+      }
+    ],
+    "testNames": [
+      "public:math.evaluate(`x | y`, { x: 5n, y: 2n })",
+      "public:math.evaluate(`bitOr(x, y)`, { x: 5n, y: 2n })",
+      "public:math.evaluate(`bigint(5) | bigint(2)`)",
+      "public:math.evaluate(`x | y`, { x: 0n, y: 2n })",
+      "public:math.evaluate(`x | y`, { x: -1n, y: 2n })",
+      "public:math.evaluate(`x | missing`, { x: -1n })",
+      "public:math.evaluate(`x | y`, { x: 2n ** 64n, y: 1n })",
+      "public:math.evaluate(`x | y`, { x: 10n ** 400n, y: 1n })",
+      "public:math.evaluate(`x | 2`, { x: 5n })",
+      "public:math.evaluate(`x | 2`, { x: 2n ** 64n })",
+      "public:math.evaluate(`x | 1.5`, { x: 5n })",
+      "public:math.evaluate(`x | NaN`, { x: 5n })",
+      "public:math.evaluate(`x | true`, { x: 5n })",
+      "public:math.evaluate(`x | \"2\"`, { x: 5n })",
+      "public:math.evaluate(`x | \"abc\"`, { x: 5n })",
+      "public:math.evaluate(`x | bignumber(2)`, { x: 5n })",
+      "public:math.evaluate(`x | fraction(2)`, { x: 5n })",
+      "public:math.evaluate(`x | 2i`, { x: 5n })",
+      "public:math.evaluate(`x | null`, { x: 5n })",
+      "public:math.evaluate(`x | [1, 2]`, { x: 5n })",
+      "public:math.evaluate(`x | y`, { x: 5n, y: [1n, 2n] })",
+      "public:math.evaluate(`x | sparse([[1, 0]])`, { x: 5n })",
+      "public:math.evaluate(`x | missing`, { x: 5n })",
+      "public:math.evaluate(`bitOr(x)`, { x: 5n })",
+      "public:math.evaluate(`5 | y`, { y: 2n })",
+      "public:math.evaluate(`NaN | y`, { y: 2n })",
+      "public:math.evaluate(`x | y`, { x: [5n], y: 2n })",
+      "public:math.compile(`x | y`).evaluate(new Map([[`x`, 5n], [`y`, 2n]]))",
+      "public:math.evaluate(`f(x) = x | bigint(2); f(bigint(5))`).valueOf()",
+      "public:math.evaluate(`map(x, f(v) = v | v)`, { x: [5n] })",
+      "public:math.evaluate(`{ f: bitOr }.f(x, x)`, { x: 5n })",
+      "public:math.create({ number: `bigint` }).evaluate(`5 | 2`)",
+      "public:math.create({ number: `bigint` }).evaluate(`-1 | 2`)",
+      "public:math.create({ number: `bigint` }).evaluate(`1.5 | 2`)",
+      "public:math.create({ number: `bigint` }).evaluate(`NaN | 2`)",
+      "public:math.create({ number: `bigint` }).evaluate(`[5] | 2`)",
+      "public:math.create({ number: `BigNumber` }).evaluate(`5 | 2`)",
+      "public:math.create({ number: `Fraction` }).evaluate(`5 | 2`)",
+      "public:math.bitOr(5n, 2n)",
+      "public:math.bitOr(NaN, 2)",
+      "public:math.evaluate(`5 | 2`)",
+      "public:math.evaluate(`x | 0`, { x: -0 })",
+      "public:math.evaluate(`-5 | 2`)",
+      "public:math.evaluate(`1.5 | 2`)",
+      "public:math.evaluate(`2^32 | 1`)",
+      "public:math.evaluate(`Infinity | 2`)",
+      "public:math.evaluate(`-Infinity | 2`)",
+      "public:math.evaluate(`NaN | 2`)",
+      "public:math.evaluate(`5 | NaN`)",
+      "public:math.evaluate(`NaN | missing`)",
+      "public:math.evaluate(`-1 | missing`)",
+      "public:math.evaluate(`5 | missing`)",
+      "public:math.evaluate(`bitOr(NaN)`)",
+      "public:math.evaluate(`bitOr(5)`)",
+      "public:math.evaluate(`bitOr()`)",
+      "public:math.evaluate(`true | missing`)",
+      "public:math.evaluate(`true | 2`)",
+      "public:math.evaluate(`false | 2`)",
+      "public:math.evaluate(`null | 2`)",
+      "public:math.evaluate(`undefined | 2`)",
+      "public:math.evaluate(`\"5\" | 2`)",
+      "public:math.evaluate(`\"-1\" | 2`)",
+      "public:math.evaluate(`\"1.5\" | 2`)",
+      "public:math.evaluate(`\"0x10\" | 2`)",
+      "public:math.evaluate(`\" 5 \" | 2`)",
+      "public:math.evaluate(`\"\" | 2`)",
+      "public:math.evaluate(`\"Infinity\" | 2`)",
+      "public:math.evaluate(`\"5n\" | 2`)",
+      "public:math.evaluate(`\"abc\" | 2`)",
+      "public:math.evaluate(`\"NaN\" | missing`)",
+      "public:math.evaluate(`\"5\" | y`, { y: 2n })",
+      "public:math.evaluate(`bignumber(5) | 2`)",
+      "public:math.evaluate(`bignumber(-1) | 2`)",
+      "public:math.evaluate(`bignumber(1.5) | 2`)",
+      "public:math.evaluate(`bignumber(NaN) | missing`)",
+      "public:math.evaluate(`bignumber(Infinity) | 2`)",
+      "public:math.evaluate(`bignumber(\"1e400\") == (bignumber(\"1e400\") | 0)`)",
+      "public:math.evaluate(`fraction(5) | 2`)",
+      "public:math.evaluate(`fraction(1, 2) | 2`)",
+      "public:math.evaluate(`complex(2, 0) | 2`)",
+      "public:math.evaluate(`2i | 2`)",
+      "public:math.evaluate(`5 cm | 2`)",
+      "public:math.evaluate(`unit(\"5\") | 2`)",
+      "public:math.evaluate(`[5, 6] | 2`)",
+      "public:math.evaluate(`[NaN] | 2`)",
+      "public:math.evaluate(`[] | 2`)",
+      "public:math.evaluate(`x | 2`, { x: [5, 6] })",
+      "public:math.evaluate(`sparse([[1, 0]]) | 2`)",
+      "public:math.evaluate(`{ a: 1 } | 2`)",
+      "public:math.evaluate(`sin | 2`)",
+      "public:math.evaluate(`parse(\"5\") | 2`)",
+      "public:math.evaluate(`parse(\"x\") | 2`)",
+      "public:math.evaluate(`x | 2`, { x: math.chain(5) })",
+      "public:math.evaluate(`x | 2`, { x: math.chain(5n) })",
+      "public:math.evaluate(`x | 2`, { x: new math.ResultSet([5]) })",
+      "public:math.evaluate(`x | 2`, { x: new Date(5) })",
+      "public:math.evaluate(`x | 2`, { x: new Date(NaN) })",
+      "public:math.evaluate(`x | 2`, { x: Object(NaN) })",
+      "public:math.evaluate(`x | 2`, { x: Object(5n) })",
+      "public:math.evaluate(`x | 2`, { x: new Uint8Array([5]) })",
+      "public:math.evaluate(`x | 2`, { x: new BigInt64Array([5n]) })",
+      "public:math.evaluate(`x | 2`, { x: Symbol(`s`) })",
+      "public:math.evaluate(`x | 2`, { x: { valueOf: () => 5 } })",
+      "public:math.evaluate(`x | 2`, { x: { valueOf: () => 5n } })",
+      "public:math.evaluate(`x | 2`, { x: { valueOf: () => ({}), toString: () => ({}) } })",
+      "direct:steps(() => 5)",
+      "direct:steps(() => NaN)",
+      "direct:steps(() => 5n)",
+      "direct:steps(() => Symbol(`s`))",
+      "direct:steps(() => [NaN])",
+      "direct:steps(converts(5))",
+      "direct:steps(converts(NaN))",
+      "direct:steps(converts(`abc`))",
+      "direct:steps(converts(5n))"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fexpression%2Ftransform%2FbitOr.transform.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-11-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fexpression%2Ftransform%2FbitOr.transform.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-11-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-11-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-11-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/expression/transform/bitOr.transform.js",
+        "line": 14,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/expression/transform/bitOr.transform.js",
+        "line": 15,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/expression/transform/bitOr.transform.js",
+        "line": 14,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/expression/transform/bitOr.transform.js",
+        "line": 15,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/expression/transform/bitOr.transform.js",
+        "line": 14,
+        "original": "isNaN(condition1)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.evaluate(`x | y`, { x: 5n, y: 2n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "NaN"
+          },
+          {
+            "input": "math.evaluate(`bitOr(x, y)`, { x: 5n, y: 2n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "NaN"
+          },
+          {
+            "input": "math.evaluate(`bigint(5) | bigint(2)`)",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/expression/transform/bitOr.transform.js",
+        "line": 14,
+        "original": "isNaN(condition1)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.evaluate(`x | y`, { x: 5n, y: 2n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "7n"
+          },
+          {
+            "input": "math.evaluate(`bitOr(x, y)`, { x: 5n, y: 2n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "7n"
+          },
+          {
+            "input": "math.evaluate(`bigint(5) | bigint(2)`)",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "7n"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/expression/transform/bitOr.transform.js",
+        "line": 15,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.evaluate(`NaN | y`, { y: 2n })",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "math.create({ number: `bigint` }).evaluate(`NaN | 2`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "math.evaluate(`NaN | 2`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 5,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/5",
+    "commit": "018b04b1b4161036fb935e28c50a74577eae1a49",
+    "title": "fix(sonar): resolve javascript:S7773 in src/expression/transform/bitOr.transform.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-11'",
+  "claim": "The change claims to resolve the Sonar rule `javascript:S7773` in `src/expression/transform/bitOr.transform.js`. It names `createBitOrTransform`, along with `isNaN`, which is replaced by `Number.isNaN(Number(condition1))`, and `NaN`, which is replaced by `Number.NaN`.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 13,
+        "public": 13,
+        "examples": [
+          {
+            "input": "math.evaluate(`bigint(5) | bigint(2)`)",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "7n"
+          },
+          {
+            "input": "math.evaluate(`x | true`, { x: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "5n"
+          }
+        ]
+      },
+      {
+        "results": 5,
+        "public": 5,
+        "examples": [
+          {
+            "input": "math.evaluate(`x | 2i`, { x: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: bigint or string or boolean or number or BigNumber or Fraction or Array or DenseMatrix or SparseMatrix or Matrix, actual: Complex, index: 1)"
+          },
+          {
+            "input": "math.evaluate(`x | null`, { x: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws TypeError: Unexpected type of argument in function bitOr (expected: bigint or string or boolean or number or BigNumber or Fraction or Array or DenseMatrix or SparseMatrix or Matrix, actual: identifier | null, index: 1)"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 2,
+        "examples": [
+          {
+            "input": "math.evaluate(`x | missing`, { x: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws Error: Undefined symbol missing"
+          },
+          {
+            "input": "math.evaluate(`x | missing`, { x: -1n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws Error: Undefined symbol missing"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 2,
+        "examples": [
+          {
+            "input": "math.evaluate(`x | 2`, { x: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "7"
+          },
+          {
+            "input": "math.evaluate(`x | bignumber(2)`, { x: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "7"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 2,
+        "examples": [
+          {
+            "input": "math.evaluate(`x | 1.5`, { x: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws Error: Integers expected in function bitOr"
+          },
+          {
+            "input": "math.evaluate(`x | NaN`, { x: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws Error: Integers expected in function bitOr"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 2,
+        "examples": [
+          {
+            "input": "math.evaluate(`x | [1, 2]`, { x: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "DenseMatrix { _data: [ 5, 7 ], _size: [ 2 ], _datatype: undefined }"
+          },
+          {
+            "input": "math.evaluate(`x | sparse([[1, 0]])`, { x: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "DenseMatrix { _data: [ [ 5, 5n ] ], _size: [ 1, 2 ], _datatype: undefined }"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 2,
+        "examples": [
+          {
+            "input": "math.evaluate(`x | y`, { x: 5n, y: [1n, 2n] })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "[ 5n, 7n ]"
+          },
+          {
+            "input": "math.evaluate(`f(x) = x | bigint(2); f(bigint(5))`).valueOf()",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "[ 7n ]"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.evaluate(`x | 2`, { x: 2n ** 64n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws TypeError: Cannot implicitly convert bigint to number: value exceeds the max safe integer value (value: 18446744073709551616)"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.evaluate(`x | \"abc\"`, { x: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws Error: Cannot convert \"abc\" to BigInt"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.evaluate(`x | fraction(2)`, { x: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction(x) to convert to Fraction."
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.evaluate(`bitOr(x)`, { x: 5n })",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'compile')"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.evaluate(`map(x, f(v) = v | v)`, { x: [5n] })",
+            "level": "public",
+            "before": "throws TypeError: Function map cannot apply callback arguments to function f: Cannot convert a BigInt value to a number",
+            "after": "[ 5n ]"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 1,
+    "otherResults": 2
+  }
+}

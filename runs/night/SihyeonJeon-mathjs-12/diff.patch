@@ -1,0 +1,9 @@
+diff --git a/src/expression/transform/print.transform.js b/src/expression/transform/print.transform.js
+index 0b4751cee..313541fcc 100644
+--- a/src/expression/transform/print.transform.js
++++ b/src/expression/transform/print.transform.js
+@@ -19,2 +19,2 @@ export const createPrintTransform = /* #__PURE__ */ factory(name, dependencies,
+-        if (!isNaN(part) && part.length > 0) {
+-          return parseInt(part) - 1
++        if (!Number.isNaN(Number(part)) && part.length > 0) {
++          return Number.parseInt(part) - 1

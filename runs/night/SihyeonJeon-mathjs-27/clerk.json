@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "f69c3147e1213701329da3b901d20b51560e633a",
+  "head": "58c0bee980d21a3887d63dc040be6f6d6fa370d4",
+  "message": "nighttrace(pkg-prettier): Update prettier from 3.10.1 to 3.10.3\n\nCarried over from commit c832d20c96719b8a6b8ebf2aa86b10f53e10feb9, pull request 15 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}
