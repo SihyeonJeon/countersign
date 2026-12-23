@@ -1,0 +1,8 @@
+The three kinds of faults (a comparison's both results, a moved limit, a number raised by one) are in this checkout now: I started a merge of that work, and it stops at one paragraph in `docs/how-it-works.md`. You have 12 minutes.
+
+1. Resolve the conflict there: both texts together, with "round or curly brackets" from yours. Keep your link to the limits page. Leave the merge uncommitted, but with no conflict marks left.
+2. `docs/limits.md` and `examples/limits/`: take out the heading "Comparisons and numbers", its content and `2-kept-comparisons.js`, if all three really end as "cannot tell" now. Correct any other sentence on the page that these faults make untrue, and the rows of examples whose verdict, count or reason changed. If an example of "kept" now ends as "cannot tell", take it out or replace it with one of the same kind that still ends as "kept" today, and tell me which.
+3. Add to "When a harmless change ends as 'cannot tell'", under "Code that never decides anything" or a heading of its own: **a limit where both sides give the same**, such as `n > 0 ? n : 0` (at 0 the result is 0 either way), and **a number that makes no difference when it's one more**, such as a tolerance or a buffer that's larger than it has to be. The Pinner is asked three times for an input that doesn't exist. One example each.
+4. If a kind of moved limit or changed number can still end as "kept" today, show it with an example. A number in a line that didn't change is one candidate. If you find none in a few minutes, say so and leave it.
+
+Nothing under `src/`. Run the type check, `test/limits.test.ts` and `test/infrastructure.test.ts`. End with what changed in the list of examples.

@@ -44,7 +44,7 @@ async function run(ctx: Context, clerk: ClerkResult, e: Evidence, key: string) {
   return result
 }
 function covered(clerk: ClerkResult, e: Evidence, side: 'base' | 'head', run: TestRun) {
-  e.missing = clerk.lines.filter(l => l.side === side && !run.covered[l.file]?.includes(l.line))
+  e.missing = clerk.lines.filter(l => l.side === side && !l.unrunnable && !run.covered[l.file]?.includes(l.line))
   if (e.missing.length) stop(e, `tests didn't execute: ${e.missing.map(location).join(', ')}`)
 }
 const told = (cases: { input: string; error: string }[]) => cases.map(f => `${f.input}: ${f.error}`).join('\n')

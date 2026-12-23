@@ -1,0 +1,1 @@
+In the tables of `docs/built-with-tirion.md`, replace every `–` standing alone in a cell with words: `not named` in the session column, `none` in the commit column, `not here` in the prompt column. The sentence that explains the dash changes with them. Nothing else, no report.

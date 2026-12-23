@@ -1,0 +1,7 @@
+SonarQube refuses the gate on your limits page: 26 % duplicated lines on new code (3 % allowed), all in `examples/limits/1-kept.js`, blocks at lines 75, 131, 144 and 157. No exclusion and no suppression; the finding is fair, because the page already holds every diff and every call, so the data files say it a second time.
+
+Make `docs/limits.md` the one source. `node examples/limits/run.ts` reads the examples from the page: before and after from the diff under each example's bold name, the calls from the row with that name (the tests, and the one that differs), and works the results, the verdict and the last column out itself, as now. It prints the rows as today. What the page can't hold (the changed text files and `settings.json`) stays in a short map in `run.ts`, or in the page if that reads better. The three data files under `examples/limits/` go. The test then compares the rows printed with the rows on the page, and checks that each diff has a row and each row a diff.
+
+The page's text, diffs and rows stay as they are, except the sentence that says where the examples stand. A misread row must fail loudly, not be skipped: calls contain `|`, backticks don't.
+
+Keep it short, and don't build repeated blocks again; this has to pass the same gate. You have 12 minutes. Nothing under `src/`. Type check, `test/limits.test.ts`, `test/infrastructure.test.ts`. Uncommitted. A few sentences at the end.

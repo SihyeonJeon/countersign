@@ -19,7 +19,7 @@ Try it for real from a fresh clone in a temporary folder with the run folders co
 # 2. Two flaws in the records' text, for later runs
 
 - A report without differing results has a table row with three dashes ("| — | No differing observations recorded | — | — |"). Say it in a sentence instead of a table.
-- `failures/*.log` is cut to a length first and cleaned of local paths afterwards, so the cut can leave half a path: `file:///home/o` followed by "[full output: 71090 bytes, cut here]". Clean first, then cut.
+- `failures/*.log` is cut to a length first and cleaned of local paths afterwards, so the cut can leave half a path: `[local path cut]` followed by "[full output: 71090 bytes, cut here]". Clean first, then cut.
 
 # 3. `runs/README.md`
 

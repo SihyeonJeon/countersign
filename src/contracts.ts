@@ -31,7 +31,8 @@ export interface Fault {
   alternatives?: string[]
   unseen?: string // for a side of a branch, a limit or a number: what no test has shown if this isn't noticed
 }
-export interface CodeLine { file: string; line: number; side: 'base' | 'head'; noFault?: string }
+// unrunnable: no test is asked to execute it, and `noFault` says why nothing can be shown about it.
+export interface CodeLine { file: string; line: number; side: 'base' | 'head'; noFault?: string; unrunnable?: boolean }
 // What the crew did with one changed file of the pull request; `why` where that needs a reason.
 export interface ChangedFile { file: string; status: 'checked' | 'no executable change' | 'excluded' | 'documentation' | 'not checkable'; why?: string }
 export interface ClerkResult {

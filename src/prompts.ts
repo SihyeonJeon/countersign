@@ -13,7 +13,7 @@ Two files, using node:test, node:assert/strict and node:util:
 - ${ctx.target.directTest}: calling the changed module directly.
 If the changed lines cannot be reached one of these ways, leave that file out and say why.
 
-At most 150 inputs in the two files together: one for each kind of input that can take another path or give another kind of result at the changed lines, plus the edges between kinds. Not ten numbers that behave alike, and no generated product of all combinations. For each ? :, &&, ||, ?? and ?. in a changed line, include inputs for each side: some where every condition or operand decides the result, and some where what stands before ?? or ?. is null or undefined and where it isn't. For a default value, include a call that leaves the value out. For each comparison and each number in a changed line, include the value exactly at the limit and the one just past the number. ${ctx.target.directTest} only holds what the public entry cannot reach or does not show.
+At most 150 inputs in the two files together: one for each kind of input that can take another path or give another kind of result at the changed lines, plus the edges between kinds. Not ten numbers that behave alike, and no generated product of all combinations. For each ? :, &&, ||, ?? and ?. in a changed line, include inputs for each side: some where every condition or operand decides the result, and some where what stands before ?? or ?. is null or undefined and where it isn't. For a default value, include a call that leaves the value out. For each comparison in a changed line, include the value exactly at the limit and the ones just below and just above it; for each other number there, an input whose result would differ if the number were one more. ${ctx.target.directTest} only holds what the public entry cannot reach or does not show.
 
 Write the inputs as rows of one or a few arrays, with a comment that says what each group is. A row is the call, as an arrow function, and its recorded text. One short loop makes a test per row and takes its name from the call's own source, so that the call is written once, as a person would type it:
 
@@ -34,7 +34,7 @@ The tests run restricted. They may read only this checkout; they may not read an
 
 Run them the same way, from the root of this checkout: node --permission ${closed.join(' ')} --allow-fs-read="$PWD" --test --experimental-test-isolation=none ${[ctx.target.publicTest, ctx.target.directTest].map(quote).join(' ')} (omit the path of a file you leave out). They have to pass here. Add only these two files.
 
-Changed lines the tests have to execute and check: ${JSON.stringify(clerk.lines)}
+Changed lines the tests have to execute and check: ${JSON.stringify(clerk.lines.filter(l => !l.unrunnable))}
 
 ${clerk.diff}
 ${feedback ? `\nRepair ${attempt - 1} of 2. The Referee measured:\n${feedback.feedback}\nExtend or correct the tests to address this feedback. Keep the expected outcomes from this base checkout; do not adapt them to head.` : ''}`

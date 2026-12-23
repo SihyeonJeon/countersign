@@ -625,6 +625,7 @@ const unclearGroup = (reason: string) => reason.startsWith('the crew failed') ? 
   : /^waited twice/.test(reason) ? "A service didn't answer"
   : /^tests did(?:n't| not) execute/.test(reason) ? "The tests didn't reach every changed line"
   : /^no check covers /.test(reason) ? "The pull request also changes a file that the tests can't check"
+  : /a line of only commas or semicolons/.test(reason) ? 'A changed line holds only commas or semicolons, which no test can check by themselves'
   : /^fault not noticed/.test(reason) ? "The tests didn't notice a planted fault"
   : /no value-changing fault possible|only throws|only hangs/.test(reason) ? 'On a changed line every possible fault throws, so nothing shows that the tests check its value'
   : /^base (?:run|test)/.test(reason) ? "The tests didn't give steady results on the old code"

@@ -135,9 +135,23 @@ test('a number that changes, or whose calculation or call does, is raised by one
   ]
   for (const [base, head, ...numbers] of cases) {
     const { faults } = analyze('a.ts', base, head, diff(base, head))
-    assert.deepEqual(faults.filter(f => f.side === 'head' && f.unseen?.startsWith('no test at or just past')).map(f => `${f.original} -> ${f.replacement}`), numbers, head)
+    assert.deepEqual(faults.filter(f => f.side === 'head' && f.unseen?.startsWith('no test notices')).map(f => `${f.original} -> ${f.replacement}`), numbers, head)
   }
-  assert.equal(analyze('a.js', '', 'return n % 7', '@@ -0,0 +1 @@\n+return n % 7\n').faults.at(-1)?.unseen, 'no test at or just past the number `7` in `n % 7`')
+})
+
+test('the reason for a number names the value that notices it', () => {
+  const above = (number: string, next: string, where: string) => `no test notices a value just above \`${number}\`, such as \`${next}\`, in \`${where}\``
+  const more = (number: string, where: string) => `no test notices when \`${number}\` is one more in \`${where}\``
+  for (const [code, ...reasons] of [
+    ['n > 5', above('5', '6', 'n > 5')], ['n <= 5', above('5', '6', 'n <= 5')], ['5 < n', above('5', '6', '5 < n')], ['5 >= n', above('5', '6', '5 >= n')], ['n > -3', above('-3', '-2', 'n > -3')], ['n <= (5n)', above('5n', '6n', 'n <= (5n)')],
+    // The faults of the comparison itself ask for enough.
+    ['n < 5'], ['n >= 5'], ['5 > n'], ['5 <= n'], ['n === 5'], ['n != 5'],
+    ['Math.min(n, 100)', more('100', 'Math.min(n, 100)')], ['n % 1000', more('1000', 'n % 1000')], ['s.slice(0, 30)', more('0', 's.slice(0, 30)'), more('30', 's.slice(0, 30)')], ['n + 7', more('7', 'n + 7')]
+  ] as [string, ...string[]][]) {
+    const { faults } = analyze('a.js', '', `return ${code}`, `@@ -0,0 +1 @@\n+return ${code}\n`)
+    assert.deepEqual(faults.filter(f => f.unseen && /^-?\d+n?$/.test(f.original)).map(f => f.unseen), reasons, code)
+  }
+  assert.equal(analyze('a.js', '', 'const max = 100', '@@ -0,0 +1 @@\n+const max = 100\n').faults.at(-1)?.unseen, more('100', 'max = 100'))
 })
 
 test('what is planted for three harmless changes of the kind that gets merged', () => {
@@ -199,6 +213,17 @@ test('a line that stayed is changed where it became a comment, and brackets and 
   assert.deepEqual(places(analyze('a.js', base.join('\n'), head.join('\n'), patch)), ['base 2'])
   assert.deepEqual(places(analyze('a.js', head.join('\n'), base.join('\n'), patch.replaceAll('+', '!').replaceAll('-', '+').replaceAll('!', '-').replace(/@@ \+(\S+) -(\S+) @@/g, '@@ -$2 +$1 @@'))), ['head 2'])
   for (const [a, b] of [['if (a) f()', 'if (a); f()'], ['f([1,,2])', 'f([1,2])'], ['return void f()', 'return f()'], ['class A extends B {}', 'class A extends C {}']]) assert.deepEqual(places(analyze('a.js', a!, b!, diff(a!, b!))), ['base 1', 'head 1'], b)
+})
+
+test('a line of only commas or semicolons is listed, without having to run; one of only brackets is not', () => {
+  const listed = (base: string[], head: string[], hunk: [number, number, number]) => { const { lines, faults } = inFile('a.js', base, head, hunk); assert.deepEqual(faults, []); return lines.map(l => [l.side, l.line, l.unrunnable, /only commas or semicolons/.test(l.noFault ?? '')]) }
+  const array = ['f([1,', '2])'], hole = ['f([1,', ',', '2])'], loop = ['while (next())', 'f()'], empty = ['while (next())', '; // none', 'f()'], open = ['{', 'f()'], bare = ['f()']
+  assert.deepEqual(listed(array, hole, [2, 0, 1]), [['head', 2, true, true]]); assert.deepEqual(listed(hole, array, [2, 1, 0]), [['base', 2, true, true]])
+  assert.deepEqual(listed(loop, empty, [2, 0, 1]), [['head', 2, true, true]]); assert.deepEqual(listed(empty, loop, [2, 1, 0]), [['base', 2, true, true]])
+  // Nothing stands against it if the other line is empty.
+  assert.deepEqual(listed(hole, ['f([1,', '', '2])'], [2, 1, 1]), [['base', 2, true, true]])
+  assert.deepEqual(listed(empty, ['while (next())', ';', 'f()'], [2, 1, 1]), [])
+  assert.deepEqual(listed([...bare, '}'], [...open, '}'], [1, 0, 1]), []); assert.deepEqual(listed(['f(a', ')'], ['f(a', ');'], [2, 1, 1]), [])
 })
 
 test('standalone additions and removals are inventoried on the side where they exist', () => {

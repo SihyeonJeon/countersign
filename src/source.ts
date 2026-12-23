@@ -1,7 +1,7 @@
 import ts from 'typescript'
 import { branchPlants } from './branches.ts'
 import type { Plant } from './branches.ts'
-import { readSource, touchedTokens, typeOnly } from './tokens.ts'
+import { onlySeparators, readSource, touchedTokens, typeOnly } from './tokens.ts'
 import type { Source } from './tokens.ts'
 import type { CodeLine, Fault } from './contracts.ts'
 
@@ -127,7 +127,10 @@ export function analyze(file: string, base: string, head: string, diff: string):
       if (offset === undefined) continue
       const end = starts[change.line] ?? text.length
       const { touched, from, to } = touchedTokens(source, change.line, offset + change.from, offset + change.to)
-      if (!touched.length) continue
+      if (!touched.length) {
+        if (onlySeparators(source, change.line)) lines.push({ file, line: change.line, side, unrunnable: true, noFault: "a line of only commas or semicolons can change a result, but it can't run by itself and no fault can be planted on it" })
+        continue
+      }
       const obligation: CodeLine = { file, line: change.line, side }
       lines.push(obligation)
       const overlaps = (n: ts.Node) => from === to

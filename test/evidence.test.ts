@@ -183,7 +183,8 @@ test('a new branch is only kept or changed when tests ran each side of it and no
     ['Number(x)', 'Number(x) || 0', [['f(1)', '1']], ["f('a')", 'NaN'], 'changed', /-> "Number\(x\)": `0` never decided a result$/],
     ['x + 0', 'x + (x > 1000)', [['f(1)', '1']], ['f(1001)', '1001'], 'changed', /"x > 1000" -> "false": `x > 1000` being true never decided a result$/],
     ['[x].filter(v => v > 5).length', '[x].filter(v => v >= 5).length', [['f(1)', '0'], ['f(6)', '1']], ['f(5)', '0'], 'changed', /"v > 5" -> "v >= 5": no test at the limit of `v > 5`$/],
-    ['Math.min(x, 100)', 'Math.min(100, x)', [['f(1)', '1']], ['f(101)', '100'], 'kept', /"100" -> "101": no test at or just past the number `100` in `Math.min\(x, 100\)`$/]
+    ['Math.min(x, 100)', 'Math.min(100, x)', [['f(1)', '1']], ['f(101)', '100'], 'kept', /"100" -> "101": no test notices when `100` is one more in `Math.min\(x, 100\)`$/],
+    ['x + 1 > 5', '1 + x > 5', [['f(1)', 'false'], ['f(4)', 'false'], ['f(9)', 'true']], ['f(5)', 'true'], 'kept', /"5" -> "6": no test notices a value just above `5`, such as `6`, in `x \+ 1 > 5`$/]
   ]
   for (const [base, head, too, other, expected, reason] of cases) {
     const { ctx, scope, add } = await fixture(t, returns(base), returns(head))
@@ -695,6 +696,22 @@ test('a surviving head fault prevents kept even after all base checks pass', asy
   assert.ok(e.base?.ok && e.head?.ok)
   assert.equal(verdict(ctx, scope, e).verdict, 'cannot tell')
   assert.match(e.feedback, /fault not noticed: head module.js:2/)
+})
+
+test('a line of only a comma or a semicolon beside a harmless edit ends as cannot tell and is named, settled at once', async t => {
+  const array = 'export function f(x) {\n const list = [1,\n 2]\n return x + 1\n}\n', loop = 'export function f(x) {\n let n = 0\n while (n++ < x)\n x += 0\n return x + 1\n}\n'
+  for (const [base, head, line] of [[array, array.replace('[1,\n', '[1,\n,\n'), 3], [loop, loop.replace('< x)\n', '< x)\n;\n'), 4]] as const) {
+    for (const [from, to, side] of [[base, head, 'head'], [head, base, 'base']] as const) {
+      const { ctx, scope, add } = await fixture(t, from, to.replace('x + 1', '1 + x'))
+      await add('public')
+      const e = await referee(ctx, scope), v = verdict(ctx, scope, e)
+      assert.equal(v.verdict, 'cannot tell', e.feedback); assert.equal(e.ok, true, 'settled without another call of the Pinner'); assert.deepEqual(e.missing, [])
+      assert.ok(e.reason?.startsWith(`${side} module.js:${line}: a line of only commas or semicolons can change a result`), e.reason)
+    }
+  }
+  const base = 'export function f() {\n return [1,\n 2].length\n}\n', { ctx, scope, add } = await fixture(t, base, base.replace('[1,\n', '[1,\n,\n'))
+  await add('public', tests('./index.js', [['f()', '2']]))
+  assert.equal(verdict(ctx, scope, await referee(ctx, scope)).verdict, 'changed')
 })
 
 test('a listed line without a supported fault cannot silently yield kept', async t => {

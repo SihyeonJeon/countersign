@@ -104,8 +104,13 @@ function askedByComparison(node: ts.Node): boolean {
   const { kind } = p.operatorToken
   return equalities.has(kind) || (p.right === at ? [K.LessThanToken, K.GreaterThanEqualsToken] : [K.GreaterThanToken, K.LessThanEqualsToken]).includes(kind)
 }
-const number: Reader = node => !isNumber(node) || isNumber(node.parent) || askedByComparison(node) ? []
-  : [{ ...span(node), replacement: raised(node), unseen: `no test at or just past the number ${short(node)} in ${short(outside(node).parent)}` }]
+// The others, `n > 5` and `n <= 5`, change only for a value above 5 and up to 6.
+const number: Reader = node => {
+  if (!isNumber(node) || isNumber(node.parent) || askedByComparison(node)) return []
+  const p = outside(node).parent, next = raised(node), beside = ts.isBinaryExpression(p) && moved.has(p.operatorToken.kind)
+  const unnoticed = beside ? `a value just above ${short(node)}, such as \`${next}\`,` : `when ${short(node)} is one more`
+  return [{ ...span(node), replacement: next, unseen: `no test notices ${unnoticed} in ${short(p)}` }]
+}
 // A number also counts as changed when the calculation, comparison or call it stands in is.
 function changedWith(node: ts.Node): ts.Node {
   if (!isNumber(node)) return node

@@ -1,0 +1,10 @@
+Two small additions to `reproduce`, because the rules for planted faults get stricter over time, and an older record may have been judged by milder ones. `reproduce` itself plants no faults: it runs the recorded tests and compares, so it agrees with an old record even where today's rules would decide otherwise. A reader has to be told.
+
+1. **Every new record keeps the commit of Countersign that made it**, in `replay.json`: from Git in the crew's own folder, with a word if that folder had changes that weren't committed. Without Git (a downloaded archive) the field stays away and nothing fails. The value is taken once per crew, not per pull request, and it's the crew's own commit, never one of the target repository.
+2. **`reproduce` adds one sentence at the end**, for a match and for a mismatch: that planted faults aren't tried again here, so today's rules might decide otherwise, and which Countersign made the record. For an older record without the field it names the commit from the shift's `events.jsonl` beside it ("published …", in `data.commit` of the crew's event), if there is one; otherwise the recorded version of the format. Nothing else in the output changes, and neither does the exit code. The path with a state folder says the same.
+
+Records in `runs/` aren't touched. The plug test's report and its checks stay as they are; look whether any of them compares the output of `reproduce`, or the files of a run, exactly.
+
+Tests: a new record with the commit; one with uncommitted changes; without Git; an old record with and without `events.jsonl`. One sentence each in `docs/how-it-works.md` and `runs/README.md` if they describe this. `README.md` stays.
+
+Another session changes `src/source.ts`, `src/branches.ts`, `src/clerk.ts`, `src/referee.ts` and `src/verdict.ts` right now; stay out of these. Run `reproduce`, `workflow`, `restart` and `report` tests, one at a time, the type check, and `node src/cli.ts reproduce` once on each of `runs/first-real/SihyeonJeon-mathjs-1` and `runs/drill/SihyeonJeon-mathjs-3`. Uncommitted, a few lines at the end with the two outputs' last lines.

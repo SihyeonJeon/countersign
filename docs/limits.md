@@ -1,6 +1,6 @@
 # When a verdict is wrong or doesn't help
 
-For a maintainer who decides whether the crew may merge at night. [What a verdict means](how-it-works.md#what-a-verdict-means) has the rules; this page has the cases they don't catch.
+For a maintainer who decides whether the crew may merge at night. [What a verdict means](how-it-works.md#what-a-verdict-means) has the rules; this page has the kinds of cases found so far that they don't catch. There can be others.
 
 | Verdict | What can go wrong | What it costs |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ If one of these cases matters in your project, read the inputs in `report.md` be
 
 ### A line of only brackets moves
 
-A line of nothing but round or curly brackets, commas or semicolons isn't checked. If it moves past a line that stays the same, no test is asked for. The other change in the pull request gets the verdict.
+A line of nothing but round or curly brackets, also with a comma or semicolon among them, isn't checked. If it moves past a line that stays the same, no test is asked for. The other change in the pull request gets the verdict.
 
 **Moved bracket**
 
@@ -47,6 +47,8 @@ A line of nothing but round or curly brackets, commas or semicolons isn't checke
 ### A text file that the code reads
 
 A `.md` or `.txt` file counts as documentation unless a source file has its name in a string. Code that puts the name together, or reads the whole folder, doesn't have it. In the first example the pull request also changes `help/weight.txt` from 20 kg to 30 kg. In the second it also adds `countries/it.txt`.
+
+A comment in a source file counts as no executable change, even if other code reads it as text: with `readFile`, or with a function's `toString()`.
 
 **Text file, name put together**
 
@@ -200,7 +202,7 @@ The tests compare what a call returns or throws. A global that's written, or a l
 
 ### Paths without a check of their own
 
-A `try` or a loop on one line isn't checked side by side. No loop is checked for having no round. A default value is only checked for the call that leaves it out, not for callers that already pass something there, as `map` does with the index.
+A `try` or a loop on one line isn't checked side by side. No loop is checked for having no round. A default value is only checked for the call that leaves it out, not for callers that already pass something there, as `map` does with the index. After `break` or `continue`, no test has to have more rounds to come. And a `catch` counts as tested when any error reaches it: here the test throws at once, and only a promise that fails later needs the `await`.
 
 **Try on one line**
 
@@ -229,11 +231,92 @@ A `try` or a loop on one line isn't checked side by side. No loop is checked for
 +export const weigh = (n, unit = ' kg') => n + unit
 ```
 
+**Continue for break**
+
+```diff
+ export function start(lines) {
+   const found = []
+   for (const line of lines) {
+-    if (line === 'end') break
++    if (line === 'end') continue
+     found.push(line)
+   }
+   return found
+ }
+```
+
+**Await taken away**
+
+```diff
+ export async function load(get) {
+   try {
+-    return await get()
++    return get()
+   } catch {
+     return 'none'
+   }
+ }
+```
+
 | Example | Accepted tests | Verdict | Input that shows the difference |
 | --- | --- | --- | --- |
 | try on one line | `read('1')` is `1`, `read('[2]')` is `[ 2 ]` | kept | `read('x')` was `throws SyntaxError: Unexpected token 'x', "x" is not valid JSON`, is `null` |
 | loop without a round | `stars(1)` is `'*'`, `stars(3)` is `'***'` | kept | `stars(0)` was `''`, is `'*'` |
 | default that a caller passes | `weigh(5)` is `'5 kg'`, `weigh(0)` is `'0 kg'` | kept | `[5, 6].map(weigh)` was `[ '5 kg', '6 kg' ]`, is `[ 5, 7 ]` |
+| continue for break | `start(['a', 'b'])` is `[ 'a', 'b' ]`, `start(['a', 'end'])` is `[ 'a' ]` | kept | `start(['a', 'end', 'b'])` was `[ 'a' ]`, is `[ 'a', 'b' ]` |
+| await taken away | `load(async () => 1)` is `1`, `load(() => { throw new Error('off') })` is `'none'` | kept | `load(async () => { throw new Error('off') })` was `'none'`, is `throws Error: off` |
+
+### A fault that's rougher than the change
+
+A planted fault replaces a whole value. Almost any test notices that, and then the line counts as checked. Whether a test notices the small difference that the change makes isn't asked.
+
+- A regular expression is made to match nothing or everything, not a little more or less.
+- A call, or a chain of calls, is replaced as a whole. A new `.filter(Boolean)` or `.trim()`, or a function that's nearly the same, changes only some inputs.
+- An entry of a table gets a fault of its own if it has its own line. If it's added to a table on one line, it gets none: the faults hit the entry before it and the whole table, and a test of the entry before it notices both.
+
+**Regular expression that accepts more**
+
+```diff
+ export function valid(name) {
+-  return /^[a-z]+$/.test(name)
++  return /^[a-z-]+$/.test(name)
+ }
+```
+
+**Call added to a chain**
+
+```diff
+ export function parts(text) {
+-  return text.split(',')
++  return text.split(',').filter(Boolean)
+ }
+```
+
+**Nearly equal function**
+
+```diff
+ export function whole(n) {
+-  return Math.trunc(n)
++  return ~~n
+ }
+```
+
+**Entry added to a table on one line**
+
+```diff
+-const names = { fr: 'France', de: 'Germany' }
++const names = { fr: 'France', de: 'Germany', it: 'Italy' }
+ export function label(code) {
+   return names[code] ?? code
+ }
+```
+
+| Example | Accepted tests | Verdict | Input that shows the difference |
+| --- | --- | --- | --- |
+| regular expression that accepts more | `valid('ann')` is `true`, `valid('7')` is `false` | kept | `valid('ann-lee')` was `false`, is `true` |
+| call added to a chain | `parts('a,b')` is `[ 'a', 'b' ]`, `parts('a')` is `[ 'a' ]` | kept | `parts('a,,b')` was `[ 'a', '', 'b' ]`, is `[ 'a', 'b' ]` |
+| nearly equal function | `whole(2.5)` is `2`, `whole(-2.5)` is `-2` | kept | `whole(2 ** 31)` was `2147483648`, is `-2147483648` |
+| entry added to a table on one line | `label('de')` is `'Germany'`, `label('xx')` is `'xx'` | kept | `label('it')` was `'it'`, is `'Italy'` |
 
 ### Limits and numbers that slip through
 
@@ -272,7 +355,7 @@ It costs a person's look, and nothing is merged wrongly. The pull request gets a
 
 ### No fault fits the line
 
-On some lines the crew can't plant a fault that changes a value: a name in a parameter list, `var`, `catch`, `else`, a `case` on its own line. Better tests can't help, so the Pinner is asked once.
+On some lines the crew can't plant a fault that changes a value: a name in a parameter list, `var`, `catch`, `else`, a `case` on its own line, an `import`, the first line of a new function. On a middle line of a chain, every fault can make the next call throw, and that doesn't count. A line of only commas or semicolons can't run by itself, so a comma or semicolon that gets a line of its own ends here too, and the reason names the line. Better tests can't help, so the Pinner is asked once.
 
 **Renamed parameter**
 
@@ -347,6 +430,49 @@ On some lines the crew can't plant a fault that changes a value: a name in a par
  }
 ```
 
+**Import renamed to node:**
+
+```diff
+-import { basename } from 'path'
++import { basename } from 'node:path'
+ export function file(name) {
+   return basename(name)
+ }
+```
+
+**Unused import taken away**
+
+```diff
+-import { inspect } from 'node:util'
+ import { basename } from 'node:path'
+ export function file(name) {
+   return basename(name)
+ }
+```
+
+**Calculation moved into a helper**
+
+```diff
+ export function area(side) {
+-  return side * side + 1
++  return square(side) + 1
+ }
++function square(n) {
++  return n * n
++}
+```
+
+**Chain over several lines**
+
+```diff
+ export function names(list) {
+-  return list.filter(Boolean).map(String)
++  return list
++    .filter(Boolean)
++    .map(String)
+ }
+```
+
 | Example | Tests | Verdict | Pinner asked | The crew's reason |
 | --- | --- | --- | --- | --- |
 | renamed parameter | `next(1)` is `2`, `next('1')` is `'11'` | cannot tell | once | base module.js:1: changed code has no supported expression or removable statement |
@@ -355,8 +481,12 @@ On some lines the crew can't plant a fault that changes a value: a name in a par
 | else after return | `sign(-1)` is `'-'`, `sign(0)` is `'+'`, `sign(1)` is `'+'` | cannot tell | once | base module.js:3: changed code has no supported expression or removable statement |
 | if chain to switch | `wheels('bike')` is `2`, `wheels('car')` is `4`, `wheels('sled')` is `0` | cannot tell | once | head module.js:7: changed code has no supported expression or removable statement |
 | if and else to ? : | `sign(-1)` is `'-'`, `sign(0)` is `'+'`, `sign(1)` is `'+'` | cannot tell | once | base module.js:2: changed code has no supported expression or removable statement |
+| import renamed to node: | `file('a/b')` is `'b'`, `file('b')` is `'b'` | cannot tell | once | base module.js:1: changed code has no supported expression or removable statement |
+| unused import taken away | `file('a/b')` is `'b'`, `file('b')` is `'b'` | cannot tell | once | base module.js:1: changed code has no supported expression or removable statement |
+| calculation moved into a helper | `area(2)` is `5`, `area(-3)` is `10` | cannot tell | once | head module.js:4: changed code has no supported expression or removable statement |
+| chain over several lines | `names([1, 0])` is `[ '1' ]`, `names([])` is `[]` | cannot tell | once | head module.js:2: no value-changing fault possible: every planted fault only throws or hangs |
 
-An `if` chain that becomes a `switch` can also end as **kept**, if each `case` has its `return` on the same line.
+Two of these can also end as **kept**: an `if` chain that becomes a `switch`, if each `case` has its `return` on the same line, and a chain over several lines, if a fault on each line gives a wrong value instead of an error, as with `.trim()` and `.toLowerCase()`.
 
 ### Code that never decides anything
 
@@ -435,7 +565,7 @@ In the first example a length of 5 gives 5 on both sides. In the second no chara
 | Example | Tests | Verdict | Pinner asked | The crew's reason |
 | --- | --- | --- | --- | --- |
 | both sides the same at the limit | `width('')` is `5`, `width('12345')` is `5`, `width('123456')` is `6`, `width('12345678')` is `8` | cannot tell | three times | fault not noticed: head module.js:3: "length > 5" -> "length >= 5": no test at the limit of `length > 5` |
-| buffer larger than it has to be | `bytes(97)` is `1`, `bytes(8364)` is `3`, `bytes(128512)` is `4` | cannot tell | three times | fault not noticed: base module.js:2: "8" -> "9": no test at or just past the number `8` in `new Uint8Array(8)` |
+| buffer larger than it has to be | `bytes(97)` is `1`, `bytes(8364)` is `3`, `bytes(128512)` is `4` | cannot tell | three times | fault not noticed: base module.js:2: "8" -> "9": no test notices when `8` is one more in `new Uint8Array(8)` |
 
 The crew's reason says "no test at the limit" even though `width('12345')` is one. It means that no test there gave another result.
 

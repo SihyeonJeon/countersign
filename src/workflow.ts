@@ -59,7 +59,7 @@ function doneText(name: string, s: Review): string | false {
   if (s.evidence?.reason && checks.includes(name)) return s.evidence.feedback.split('\n')[0]!.slice(0, 300)
   if (name === 'pinner') return `${count(Object.keys(s.tests).length, 'test file')} written`
   const side = name.startsWith('base') ? 'base' : 'head', changed = s.clerk!.lines.some(l => l.side === side)
-  if (name === 'base') return `base: ${count(s.evidence!.base!.tests, 'test')} passed twice${changed ? ', every changed line executed' : '; the change only adds lines, so none to execute here'}`
+  if (name === 'base') return `base: ${count(s.evidence!.base!.tests, 'test')} passed twice${changed ? `, every changed line${s.clerk!.lines.some(l => l.side === side && l.unrunnable) ? ' that can run by itself' : ''} executed` : '; the change only adds lines, so none to execute here'}`
   if (name === 'head') return `head: ${count(s.evidence!.head!.tests, 'test')}, ${count(s.evidence!.head!.failures.length, 'difference')}${refusedIn([s.evidence!.head!])}`
   if (name.endsWith('faults') && unchecked(s.clerk!.changed).length) return `${side}: no faults planted, since a changed file that no check covers rules out "kept"`
   if (name.endsWith('faults')) return `${side}: ${faultText(s.evidence!, side, changed)}`

@@ -1,0 +1,13 @@
+The morning report of the plug test is the first one a stranger opens, and three things in it don't work for them. Look at `plug-test/run/runs/plug-test/report.md` and `report.html`, and at the per-pull-request reports beside them.
+
+1. **Links that can't answer.** 24 links go to `github.com/practice/parcel/…`, which doesn't exist, and the gate's links to a port on 127.0.0.1 that's closed when the test has ended. In a run on the bundled practice repository, nothing in the reports, comments or pages links there: the same words stay as plain text (`#2`, the commit's short hash, `OK`). Links to files of the run stay. The report says once, near the top, that this repository, its GitHub and its SonarQube are stand-ins on the reader's own machine.
+2. **The originals.** "original not recorded" on every pull request and "intake/parcel.json is missing" five times. Say once that the practice repository has no originals, and leave the column and the lines out. For a real repository with a missing intake file everything stays as it is.
+3. **The command.** `node src/cli.ts reproduce 'runs/plug-test/practice-parcel-2'` only works from `plug-test/run/`. The report has to print one that works from the top folder of the clone, where the reader is; try exactly the printed line after a plug test, for a pull request with verdict "changed" and one with "kept". It mustn't need anything the reader hasn't got.
+
+How the report knows: a plain field in the data the plug test writes for its target or shift (such as `standIn: true`), read where it matters, not a comparison with the names "practice" or "127.0.0.1". No change for real runs: a report from the records in `runs/drill` must come out the same as before your change, byte for byte (compare it before and after in a temporary folder; `runs/` itself isn't touched).
+
+4. **Per-pull-request reports** (`src/verdict.ts`): in the table of planted faults, a line for which no fault could be planted has `—` in the middle cell. Put words there, such as "no fault planted". The row of dashes for reports without a difference is fixed already.
+
+Tests for each point, small. `docs/how-it-works.md` or `plug-test/README.md` where they describe this. `README.md` and `runs/` stay as they are; `src/source.ts`, `src/evidence.ts` and `src/prompts.ts` are being changed in another session, so stay out of them.
+
+Then `npm run plug-test` once to the end, and read its report as that stranger. The machine is busy: test files one at a time, only those that touch this. SonarQube analyses the code: no nested conditional expressions beyond what's there, functions simple. No local paths in any file. Leave it uncommitted. End with what you did, what you tried, and what you found wrong.

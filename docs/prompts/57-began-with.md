@@ -1,0 +1,1 @@
+You're right about the published commit. One wording: "its shift published its log as commit X" reads as if X held the log. Say "the branch with its shift's log began with commit X", in the code, the tests and wherever the docs quote it. Nothing else. Run `test/reproduce.test.ts`. No report.

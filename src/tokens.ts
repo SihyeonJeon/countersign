@@ -64,6 +64,13 @@ export function touchedTokens(source: Source, line: number, from: number, to: nu
   return { touched: [before, after].filter(t => t !== undefined), from: before?.start ?? from, to: after?.end ?? to }
 }
 
+const separators = new Set([K.CommaToken, K.SemicolonToken])
+// Such a line can't run by itself, but it can be a hole in an array or the body of a loop.
+export function onlySeparators(source: Source, line: number): boolean {
+  const tokens = source.tokens[line - 1] ?? []
+  return tokens.length > 0 && tokens.every(t => separators.has(t.kind))
+}
+
 // Whether a string or a piece of a template in this file holds the name of another file.
 export function namesIn(file: string, text: string, names: string[]): string[] {
   const texts: string[] = []

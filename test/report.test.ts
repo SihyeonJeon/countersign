@@ -231,6 +231,12 @@ test('a changed file that no check covers is named, and a record without the lis
   assert.doesNotMatch(old, /Besides/); assert.equal(md.replace('Besides, no check covers data.json, which this pull request also changes.\n\n', ''), old)
 })
 
+test('a line of only commas or semicolons has a group of its own', async t => {
+  const reason = "head a.js:3: a line of only commas or semicolons can change a result, but it can't run by itself and no fault can be planted on it"
+  const { md } = await report(t, { pulls: { 1: { verdict: verdict(1, 'cannot tell', { reason }), outcome: outcome('commented', 'cannot tell', { reason }) } } })
+  assert.match(section(md, "Couldn't tell"), /A changed line holds only commas or semicolons, which no test can check by themselves: 1 pull request\.[^]*a\.js:3 in the new code: a line of only commas/i)
+})
+
 describe('the real crew over the practice repository', () => {
   test('killed once: the shift writes the report at its end, and the command writes it again', async t => {
     const dir = await mkdtemp(path.join(tmpdir(), 'countersign-report-'))

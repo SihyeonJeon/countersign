@@ -15,18 +15,18 @@ This page and the prompts come from the records of the sessions. The full sessio
 
 ## Totals
 
-Counted by a script from the session data, up to `43-runs-readme`:
+Counted by a script from the session data, up to `66-join`. That session wrote these totals: it counts as a session, but its length and tool calls aren't in them.
 
 | Model | Sessions | Hours | Tool calls |
 |---|---|---|---|
 | `gpt-5.6-terra` | 3 | 0.02 | 18 |
 | `gpt-6.1-sol` | 16 | 2.16 | 445 |
-| `claude-opus-5-6` | 47 | 9.58 | 1,092 + one not recorded |
-| **All** | 66 | 11.77 | 1,555 + one not recorded |
+| `claude-opus-5-6` | 69 | 12.31 | 1,469 + two not recorded |
+| **All** | 88 | 14.50 | 1,932 + two not recorded |
 
-Sessions often ran side by side, so the hours add up to more than the clock shows: the first one started at 11:26 and the last one ended at 19:11.
+Sessions often ran side by side, so the hours add up to more than the clock shows: the first one started at 11:26 and the last one that had ended by then did so at 22:52.
 
-10 sessions were stopped by us, 5 ended with an error or at a limit, and 3 have no recorded end. All others ended normally. Six further starts were refused within two seconds, because another process still held the session; they aren't counted.
+11 sessions were stopped by us, 5 ended with an error or at a limit, 3 have no recorded end, and `66-join` was still running. All others ended normally. Six further starts were refused within two seconds, because another process still held the session; they aren't counted.
 
 ## The models
 
@@ -47,6 +47,8 @@ Tirion also works inside the crew: the Pinner, the agent that writes the tests f
 ## Every session
 
 Times are Korean time (UTC+9) on 23 December 2026. Sessions with the same name continue one conversation; "not named" means that no name was recorded. An empty "End" means that the session ended normally. The commit is the one the work went into, so several sessions can share one.
+
+The newer rules that decide "kept" are in [`branches.ts`](../src/branches.ts), written in [`44-branches`](prompts/44-branches.md), [`50-branches-smaller`](prompts/50-branches-smaller.md), [`53-lines-files`](prompts/53-lines-files.md), [`54-three-faults`](prompts/54-three-faults.md), [`57-sonar-filter`](prompts/57-sonar-filter.md) and [`63-true-reasons`](prompts/63-true-reasons.md), and in [`tokens.ts`](../src/tokens.ts) and [`files.ts`](../src/files.ts), both written in [`53-lines-files`](prompts/53-lines-files.md); [`63-true-reasons`](prompts/63-true-reasons.md) added the lines of only commas or semicolons to `tokens.ts`. [`source.ts`](../src/source.ts), [`referee.ts`](../src/referee.ts) and [`verdict.ts`](../src/verdict.ts) apply them; these three began under [Plan and first version](#plan-and-first-version).
 
 ### First trials
 
@@ -166,6 +168,53 @@ Times are Korean time (UTC+9) on 23 December 2026. Sessions with the same name c
 | 18:26 | 2 min 37 s | countersign-plug | claude-opus-5-6 | 13 | corrections |  | [`75e9b12`](https://github.com/SihyeonJeon/countersign/commit/75e9b12) | [38-readme-fixes.md](prompts/38-readme-fixes.md) |
 | 18:29 | 28 s | countersign-plug | claude-opus-5-6 | 4 | quote the original description |  | [`75e9b12`](https://github.com/SihyeonJeon/countersign/commit/75e9b12) | [39-readme-quote.md](prompts/39-readme-quote.md) |
 | 18:30 | 12 s | countersign-plug | claude-opus-5-6 | 2 | one word |  | [`75e9b12`](https://github.com/SihyeonJeon/countersign/commit/75e9b12) | [40-word.md](prompts/40-word.md) |
+| 19:16 | 4 min 56 s | countersign-first-screen | claude-opus-5-6 | 45 | what a reader looks for first; the night's facts |  | [`8a1a3a8`](https://github.com/SihyeonJeon/countersign/commit/8a1a3a8) | [46-first-screen.md](prompts/46-first-screen.md) |
+| 19:22 | 28 s | countersign-first-screen | claude-opus-5-6 | 4 | corrections in the README and on this page |  | [`8a1a3a8`](https://github.com/SihyeonJeon/countersign/commit/8a1a3a8) | [48-text-fixes.md](prompts/48-text-fixes.md) |
+
+### This page
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 19:16 | 3 min 04 s | countersign-built | claude-opus-5-6 | 24 | this page and the copies of the prompts |  | [`97ab013`](https://github.com/SihyeonJeon/countersign/commit/97ab013) | [45-built-with.md](prompts/45-built-with.md) |
+| 19:23 | 13 s | countersign-first-screen | claude-opus-5-6 | 2 | words for dashes in the tables |  | [`8a1a3a8`](https://github.com/SihyeonJeon/countersign/commit/8a1a3a8) | [49-dashes.md](prompts/49-dashes.md) |
+| 22:37 | 2 min 15 s | countersign-built | claude-opus-5-6 | 16 | the later sessions on this page |  | this one | [65-built-later.md](prompts/65-built-later.md) |
+| 22:49 | still running when this was written | countersign-limits | claude-opus-5-6 | none counted | three pieces of work made to agree; the newest sessions and totals here | still running | this one | [66-join.md](prompts/66-join.md) |
+
+### What decides "kept"
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 19:13 | 11 min 07 s | countersign-branches | claude-opus-5-6 | not recorded | a fault for each side of a branch; built more than was asked for | stopped by us | [`bf37b18`](https://github.com/SihyeonJeon/countersign/commit/bf37b18) | [44-branches.md](prompts/44-branches.md) |
+| 19:24 | 12 min 20 s | countersign-branches | claude-opus-5-6 | 53 | the same, made smaller |  | [`bf37b18`](https://github.com/SihyeonJeon/countersign/commit/bf37b18) | [50-branches-smaller.md](prompts/50-branches-smaller.md) |
+| 19:44 | 4 min 03 s | countersign-plug | claude-opus-5-6 | 8 | a test brought in line with the new rule |  | [`bf37b18`](https://github.com/SihyeonJeon/countersign/commit/bf37b18) | [52-merged-refusal.md](prompts/52-merged-refusal.md) |
+| 20:33 | 21 min 30 s | countersign-branches | claude-opus-5-6 | 35 | changed lines by whole tokens; every changed file accounted for |  | [`4d84209`](https://github.com/SihyeonJeon/countersign/commit/4d84209) | [53-lines-files.md](prompts/53-lines-files.md) |
+| 21:00 | 26 min 55 s | countersign-branches | claude-opus-5-6 | 30 | faults for comparisons, limits and numbers |  | [`5beca26`](https://github.com/SihyeonJeon/countersign/commit/5beca26) | [54-three-faults.md](prompts/54-three-faults.md) |
+| 21:28 | 29 s | countersign-branches | claude-opus-5-6 | 4 | S7727: a function passed to `filter` |  | [`adc3039`](https://github.com/SihyeonJeon/countersign/commit/adc3039) | [57-sonar-filter.md](prompts/57-sonar-filter.md) |
+| 22:37 | 14 min 54 s | countersign-branches | claude-opus-5-6 | 15 | reasons that are true; lines of only commas or semicolons |  | this one | [63-true-reasons.md](prompts/63-true-reasons.md) |
+
+### Which Countersign made a record
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 20:35 | 6 min 20 s | countersign-plug | claude-opus-5-6 | 13 | the commit in every new record; what `reproduce` leaves out |  | [`18060a1`](https://github.com/SihyeonJeon/countersign/commit/18060a1) | [56-which-revision.md](prompts/56-which-revision.md) |
+| 20:42 | 1 min 24 s | countersign-plug | claude-opus-5-6 | 3 | one wording |  | [`18060a1`](https://github.com/SihyeonJeon/countersign/commit/18060a1) | [57-began-with.md](prompts/57-began-with.md) |
+
+### Limits
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 21:02 | 15 min 14 s | countersign-limits | claude-opus-5-6 | 48 | when a verdict is wrong or unhelpful, with examples to run |  | [`0f5aba7`](https://github.com/SihyeonJeon/countersign/commit/0f5aba7) | [55-limits.md](prompts/55-limits.md) |
+| 21:20 | 4 min 28 s | countersign-limits | claude-opus-5-6 | 12 | the page after the new faults; one merge conflict |  | [`0f5aba7`](https://github.com/SihyeonJeon/countersign/commit/0f5aba7) | [56-limits-after-faults.md](prompts/56-limits-after-faults.md) |
+| 21:34 | 2 min 32 s | countersign-limits | claude-opus-5-6 | 7 | the page as the only source of its examples |  | [`0f5aba7`](https://github.com/SihyeonJeon/countersign/commit/0f5aba7) | [58-limits-one-source.md](prompts/58-limits-one-source.md) |
+| 22:37 | 4 min 22 s | countersign-limits | claude-opus-5-6 | 16 | more examples on the page about limits |  | this one | [64-limits-more.md](prompts/64-limits-more.md) |
+
+### The plug test's report and timing
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 19:17 | 9 min 18 s | countersign-plug | claude-opus-5-6 | 26 | a report that works for a stranger |  | [`7cde9f3`](https://github.com/SihyeonJeon/countersign/commit/7cde9f3) | [47-standin-report.md](prompts/47-standin-report.md) |
+| 19:27 | 6 min 12 s | countersign-plug | claude-opus-5-6 | 7 | say that the stops are part of the test |  | [`7cde9f3`](https://github.com/SihyeonJeon/countersign/commit/7cde9f3) | [51-kills-sentence.md](prompts/51-kills-sentence.md) |
+| 21:52 | 11 min 31 s | countersign-branches | claude-opus-5-6 | 9 | a race in the stand-ins |  | [`eb5879f`](https://github.com/SihyeonJeon/countersign/commit/eb5879f) | [60-plug-race.md](prompts/60-plug-race.md) |
 
 ### Records
 
@@ -175,6 +224,8 @@ Times are Korean time (UTC+9) on 23 December 2026. Sessions with the same name c
 | 19:01 | 10 min 02 s | countersign-plug | claude-opus-5-6 | 12 | one log left out; exit code of `reproduce` |  | [`2f145a0`](https://github.com/SihyeonJeon/countersign/commit/2f145a0) | [43-runs-readme.md](prompts/43-runs-readme.md) |
 <!-- later sessions -->
 
+The sessions for the note on the night follow when the night's folder is added.
+
 ## How this was cleaned
 
-In the prompts, local paths were replaced with `[local path cut]`; nothing else was changed. They still have their mistakes and their references to things a reader can't see. The first plan was typed into Tirion's own screen; its text is [`01-plan.md`](prompts/01-plan.md). There are 59 prompt files. Six sessions of the first trials have none here: three tried whether Tirion runs with and without a screen, two were the first calls to the Claude model, and one checked whether a session goes on with the new model.
+In the prompts, local paths were replaced with `[local path cut]`; nothing else was changed. They still have their mistakes and their references to things a reader can't see. Where a prompt says that a judge or an independent check looked at the repository, that was another AI session playing that part, not a judge of the event. The first plan was typed into Tirion's own screen; its text is [`01-plan.md`](prompts/01-plan.md). There are 81 prompt files. Six sessions of the first trials have none here: three tried whether Tirion runs with and without a screen, two were the first calls to the Claude model, and one checked whether a session goes on with the new model.

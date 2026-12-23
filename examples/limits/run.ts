@@ -83,11 +83,11 @@ async function put(folder: string, files: Record<string, string>) {
   }
 }
 
-const outcome = "const outcome = call => { try { return inspect(call()) } catch (e) { return `throws ${e.name}: ${e.message}` } }\n"
-const imports = (example: Example) => `import { inspect } from 'node:util'\nimport { ${/export (?:function|const) (\w+)/.exec(example.before)![1]} } from './index.js'\n${outcome}`
+const outcome = "const outcome = async call => { try { return inspect(await call()) } catch (e) { return `throws ${e.name}: ${e.message}` } }\n"
+const imports = (example: Example) => `import { inspect } from 'node:util'\nimport { ${/export (?:async function|function|const) (\w+)/.exec(example.before)![1]} } from './index.js'\n${outcome}`
 // What the code in this folder gives for each call.
 async function results(folder: string, example: Example, calls: string[]): Promise<string[]> {
-  const code = `${imports(example)}console.log(JSON.stringify([${calls.map(call => `outcome(() => ${call})`).join(', ')}]))`
+  const code = `${imports(example)}console.log(JSON.stringify([${calls.map(call => `await outcome(() => ${call})`).join(', ')}]))`
   return JSON.parse(await must([process.execPath, '--input-type=module', '--eval', code], folder))
 }
 
@@ -111,7 +111,7 @@ async function row(example: Example, root: string): Promise<string> {
   const scope = await clerk(ctx)
   await checkout(ctx, scope.base, ctx.pinner)
   await put(ctx.pinner, { 'public.test.mjs': `import { test } from 'node:test'\nimport assert from 'node:assert/strict'\n${imports(example)}`
-    + example.tests.map((call, i) => `test(${JSON.stringify(call)}, () => assert.equal(outcome(() => ${call}), ${JSON.stringify(before[i])}))\n`).join('') })
+    + example.tests.map((call, i) => `test(${JSON.stringify(call)}, async () => assert.equal(await outcome(() => ${call}), ${JSON.stringify(before[i])}))\n`).join('') })
   const evidence = await referee(ctx, scope), result = verdict(ctx, scope, evidence)
 
   const tests = example.tests.map((call, i) => `${code(call)} is ${code(before[i]!)}`).join(', ')
