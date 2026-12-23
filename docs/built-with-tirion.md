@@ -15,18 +15,18 @@ This page and the prompts come from the records of the sessions. The full sessio
 
 ## Totals
 
-Counted by a script from the session data, up to `68-night-pages`. That session wrote these totals: it counts as a session, but its length and tool calls aren't in them.
+Counted by a script from the session data, up to `69-film`. That session wrote these totals: it counts as a session, but its length and tool calls aren't in them.
 
 | Model | Sessions | Hours | Tool calls |
 |---|---|---|---|
 | `gpt-5.6-terra` | 3 | 0.02 | 18 |
 | `gpt-6.1-sol` | 16 | 2.16 | 445 |
-| `claude-opus-5-6` | 73 | 12.51 | 1,531 + two not recorded |
-| **All** | 92 | 14.70 | 1,994 + two not recorded |
+| `claude-opus-5-6` | 74 | 12.59 | 1,550 + two not recorded |
+| **All** | 93 | 14.78 | 2,013 + two not recorded |
 
-Sessions often ran side by side, so the hours add up to more than the clock shows: the first one started at 11:26 and the last one that had ended by then did so at 23:57.
+Sessions often ran side by side, so the hours add up to more than the clock shows: the first one started at 11:26 and the last one that had ended by then did so at 00:00 on 24 December.
 
-11 sessions were stopped by us, 5 ended with an error or at a limit, 3 have no recorded end, and `68-night-pages` was still running. All others ended normally. Six further starts were refused within two seconds, because another process still held the session; they aren't counted.
+11 sessions were stopped by us, 5 ended with an error or at a limit, `68-night-pages` ended as incomplete, 3 have no recorded end, and `69-film` was still running. All others ended normally. Six further starts were refused within two seconds, because another process still held the session; they aren't counted.
 
 ## The models
 
@@ -46,7 +46,7 @@ Tirion also works inside the crew: the Pinner, the agent that writes the tests f
 
 ## Every session
 
-Times are Korean time (UTC+9) on 23 December 2026. Sessions with the same name continue one conversation; "not named" means that no name was recorded. An empty "End" means that the session ended normally. The commit is the one the work went into, so several sessions can share one.
+Times are Korean time (UTC+9) on 23 December 2026; only `69-film` started after midnight, on 24 December. Sessions with the same name continue one conversation; "not named" means that no name was recorded. An empty "End" means that the session ended normally. The commit is the one the work went into, so several sessions can share one.
 
 The newer rules that decide "kept" are in [`branches.ts`](../src/branches.ts), written in [`44-branches`](prompts/44-branches.md), [`50-branches-smaller`](prompts/50-branches-smaller.md), [`53-lines-files`](prompts/53-lines-files.md), [`54-three-faults`](prompts/54-three-faults.md), [`57-sonar-filter`](prompts/57-sonar-filter.md) and [`63-true-reasons`](prompts/63-true-reasons.md), and in [`tokens.ts`](../src/tokens.ts) and [`files.ts`](../src/files.ts), both written in [`53-lines-files`](prompts/53-lines-files.md); [`63-true-reasons`](prompts/63-true-reasons.md) added the lines of only commas or semicolons to `tokens.ts`. [`source.ts`](../src/source.ts), [`referee.ts`](../src/referee.ts) and [`verdict.ts`](../src/verdict.ts) apply them; these three began under [Plan and first version](#plan-and-first-version).
 
@@ -227,12 +227,12 @@ The newer rules that decide "kept" are in [`branches.ts`](../src/branches.ts), w
 
 | Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
 |---|---|---|---|---|---|---|---|---|
-| 21:59 | 5 min 30 s | countersign-note | claude-opus-5-6 | 30 | the note: were the merges right? |  | this one | [59-night-note.md](prompts/59-night-note.md) |
-| 22:07 | 35 s | countersign-note | claude-opus-5-6 | 2 | links to the original pull requests in it |  | this one | [61-note-links.md](prompts/61-note-links.md) |
-| 23:55 | 1 min 54 s | countersign-note | claude-opus-5-6 | 13 | the note brought up to all 43 merges |  | this one | [67-note-final.md](prompts/67-note-final.md) |
-| 23:55 | still running when this was written | countersign-built | claude-opus-5-6 | none counted | what the night did, in the README and the run folders; sessions and totals here | still running | this one | [68-night-pages.md](prompts/68-night-pages.md) |
-<!-- later sessions -->
+| 21:59 | 5 min 30 s | countersign-note | claude-opus-5-6 | 30 | the note: were the merges right? |  | [`b361cf3`](https://github.com/SihyeonJeon/countersign/commit/b361cf3) | [59-night-note.md](prompts/59-night-note.md) |
+| 22:07 | 35 s | countersign-note | claude-opus-5-6 | 2 | links to the original pull requests in it |  | [`b361cf3`](https://github.com/SihyeonJeon/countersign/commit/b361cf3) | [61-note-links.md](prompts/61-note-links.md) |
+| 23:55 | 1 min 54 s | countersign-note | claude-opus-5-6 | 13 | the note brought up to all 43 merges |  | [`b361cf3`](https://github.com/SihyeonJeon/countersign/commit/b361cf3) | [67-note-final.md](prompts/67-note-final.md) |
+| 23:55 | 4 min 39 s | countersign-built | claude-opus-5-6 | 19 | what the night did, in the README and the run folders; sessions and totals here | incomplete: a test that needs a local server failed in the sandbox, passed outside | [`9fa4cd4`](https://github.com/SihyeonJeon/countersign/commit/9fa4cd4) | [68-night-pages.md](prompts/68-night-pages.md) |
+| 00:05 | still running when this was written | countersign-built | claude-opus-5-6 | none counted | the film's address | still running | this one | [69-film.md](prompts/69-film.md) |
 
 ## How this was cleaned
 
-In the prompts, local paths were replaced with `[local path cut]`; nothing else was changed. They still have their mistakes and their references to things a reader can't see. Where a prompt says that a judge or an independent check looked at the repository, that was another AI session playing that part, not a judge of the event. The first plan was typed into Tirion's own screen; its text is [`01-plan.md`](prompts/01-plan.md). There are 85 prompt files. Six sessions of the first trials have none here: three tried whether Tirion runs with and without a screen, two were the first calls to the Claude model, and one checked whether a session goes on with the new model.
+In the prompts, local paths were replaced with `[local path cut]`; nothing else was changed. They still have their mistakes and their references to things a reader can't see. Where a prompt says that a judge or an independent check looked at the repository, that was another AI session playing that part, not a judge of the event. The first plan was typed into Tirion's own screen; its text is [`01-plan.md`](prompts/01-plan.md). There are 86 prompt files. Six sessions of the first trials have none here: three tried whether Tirion runs with and without a screen, two were the first calls to the Claude model, and one checked whether a session goes on with the new model.
