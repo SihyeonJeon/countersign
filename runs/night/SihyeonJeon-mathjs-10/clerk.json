@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "f9bbd710f87eafb6ea071aa29543cb1cbfa10448",
+  "message": "nighttrace(pkg--typescript-eslint-parser): Update typescript-eslint/parser from 8.73.0 to 8.76.0\n\nCarried over from commit 03644f3d35acc7df0b96845b48d916e6101259e7, pull request 4 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

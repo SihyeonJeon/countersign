@@ -1,0 +1,326 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#5",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "de0e6d1476b822d441a0b752213673db7719801a",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "312081d6464e6881c8fdc637046d59edb6d82878a197ac607054d8486270841a",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 125,
+      "assertions": 125,
+      "durationMs": 2142
+    },
+    "head": {
+      "ok": true,
+      "tests": 125,
+      "assertions": 125,
+      "durationMs": 2115
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 125,
+        "assertions": 125,
+        "durationMs": 2011
+      },
+      {
+        "ok": true,
+        "tests": 125,
+        "assertions": 125,
+        "durationMs": 2142
+      }
+    ],
+    "testNames": [
+      "public:num(`2`)",
+      "public:num(`-2.5`)",
+      "public:num(`+3`)",
+      "public:num(`.5`)",
+      "public:num(`5.`)",
+      "public:num(`1e3`)",
+      "public:num(`007`)",
+      "public:num(`0`)",
+      "public:num(`-0`)",
+      "public:num(`0x1F`)",
+      "public:num(`0b101`)",
+      "public:num(`0o17`)",
+      "public:num(``)",
+      "public:num(` `)",
+      "public:num(`\\n\\t`)",
+      "public:num(` 2 `)",
+      "public:num(`2\\n`)",
+      "public:num(`\\u00a02`)",
+      "public:num(`\\ufeff2`)",
+      "public:num(`\\u200b2`)",
+      "public:num(`Infinity`)",
+      "public:num(`+Infinity`)",
+      "public:num(`-Infinity`)",
+      "public:num(`1e400`)",
+      "public:num(`-1e400`)",
+      "public:num(`1e-400`)",
+      "public:num(`9007199254740993`)",
+      "public:num(`0.1234567890123456789`)",
+      "public:num(`NaN`)",
+      "public:num(`nan`)",
+      "public:num(`infinity`)",
+      "public:num(`2px`)",
+      "public:num(`1,5`)",
+      "public:num(`1_000`)",
+      "public:num(`1 000`)",
+      "public:num(`--2`)",
+      "public:num(`1e`)",
+      "public:num(`.`)",
+      "public:num(`0x`)",
+      "public:num(`-0x10`)",
+      "public:num(`0b2`)",
+      "public:num(`2\\0`)",
+      "public:num(`2n`)",
+      "public:num(`1/2`)",
+      "public:num(`2i`)",
+      "public:num(`true`)",
+      "public:num(`null`)",
+      "public:num(`[1]`)",
+      "public:num(`abc`)",
+      "public:num(`a\\nb`)",
+      "public:num(`\"`)",
+      "public:num(`\\u0663`)",
+      "public:num(`😀`)",
+      "public:num(`\\ud800`)",
+      "public:num(NaN)",
+      "public:num(true)",
+      "public:num(5n)",
+      "public:num(new String(`2`))",
+      "public:num(null)",
+      "public:num([`2`])",
+      "public:nums(`1`, 2, true)",
+      "public:nums(1, `b`, `c`)",
+      "public:math.typed({ 'number | BigNumber': x => x })(`x`)",
+      "public:math.typed({ number: x => x, string: x => x })(`NaN`)",
+      "public:math.typed.convert(`2`, `number`)",
+      "public:math.typed.convert(``, `number`)",
+      "public:math.typed.convert(`NaN`, `number`)",
+      "public:math.typed.convert(`x`, `number`)",
+      "public:math.typed.find(math.sqrt, `string`)(`x`)",
+      "public:math.sqrt(`4`)",
+      "public:math.sqrt(`-4`)",
+      "public:math.sqrt(`x`)",
+      "public:math.unaryMinus(`0`)",
+      "public:math.factorial(``)",
+      "public:math.not(`x`)",
+      "public:math.isNaN(`2`)",
+      "public:math.isNaN(`NaN`)",
+      "public:math.add(`2`, `3`)",
+      "public:math.add(`2`, 3)",
+      "public:math.add(2, `x`)",
+      "public:math.add(`x`, `y`)",
+      "public:math.add(`1`, `2`, `x`)",
+      "public:math.divide(`1`, `-0`)",
+      "public:math.subtract(`Infinity`, `Infinity`)",
+      "public:math.equal(`x`, `x`)",
+      "public:math.round(2.567, `2`)",
+      "public:math.bitAnd(`5.5`, `3`)",
+      "public:math.range(1, 4, `x`)",
+      "public:math.unit(`x`, `cm`)",
+      "public:math.complex(`2`, `3`)",
+      "public:math.add(`2`, 3n)",
+      "public:math.add(`x`, math.bignumber(3))",
+      "public:math.add(`x`, math.fraction(1, 3))",
+      "public:math.add(`x`, math.complex(1, 1))",
+      "public:math.sum([`1`, `2`])",
+      "public:math.sum(`1`, `NaN`)",
+      "public:math.max(`3`, `20`)",
+      "public:math.max(`3`, `x`)",
+      "public:math.add([`1`, ``], 1)",
+      "public:math.add([`1`, `x`], 1)",
+      "public:math.map([`4`, `x`], math.sqrt)",
+      "public:math.add(math.matrix([1, 2], `dense`, `number`), `3`).valueOf()",
+      "public:math.add(math.matrix([1, 2], `dense`, `number`), `x`)",
+      "public:math.multiply(math.sparse([[1, 0]], `number`), `x`)",
+      "public:math.sparse([[`1`, `x`]])",
+      "public:math.sparse([[`1`, ``]], `number`).valueOf()",
+      "public:math.sparse([[`1`, `NaN`]], `number`).valueOf()",
+      "public:math.sparse([[`1`, `x`]], `number`)",
+      "public:math.evaluate(`\"2\" + 3`)",
+      "public:math.evaluate(`\"0x10\" + 1`)",
+      "public:math.evaluate(`\"NaN\" * 2`)",
+      "public:math.evaluate(`x + 1`, { x: `5` })",
+      "public:math.evaluate(`x + 1`, { x: `five` })",
+      "public:math.chain(`4`).sqrt().done()",
+      "public:math.chain(`x`).sqrt()",
+      "public:math.create({ number: `BigNumber` }).add(`0.1`, `0.2`)",
+      "public:math.create({ number: `BigNumber` }).sqrt(`x`)",
+      "direct:createTyped({}).convert(`2`, `number`)",
+      "direct:createTyped({}).convert(``, `number`)",
+      "direct:createTyped({}).convert(`-Infinity`, `number`)",
+      "direct:createTyped({}).convert(`NaN`, `number`)",
+      "direct:createTyped({}).convert(`x`, `number`)",
+      "direct:createTyped({})({ BigNumber: x => x, number: x => x })(`2`)",
+      "direct:createTyped({})({ BigNumber: x => x, number: x => x })(`x`)",
+      "direct:createTyped({})({ BigNumber: x => x })(`2`)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fcore%2Ffunction%2Ftyped.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-5-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fcore%2Ffunction%2Ftyped.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-5-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-5-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-5-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/core/function/typed.js",
+        "line": 287,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/core/function/typed.js",
+        "line": 287,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/core/function/typed.js",
+        "line": 287,
+        "original": "isNaN(n)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.add(`1`, `2`, `x`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"x\" to a number",
+            "after": "throws Error: Cannot convert \"1\" to a number"
+          },
+          {
+            "input": "math.bitAnd(`5.5`, `3`)",
+            "level": "public",
+            "before": "throws Error: Integers expected in function bitAnd",
+            "after": "throws Error: Cannot convert \"5.5\" to a number"
+          },
+          {
+            "input": "math.sum(`1`, `NaN`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"NaN\" to a number",
+            "after": "throws Error: Cannot convert \"1\" to a number"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/core/function/typed.js",
+        "line": 287,
+        "original": "isNaN(n)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "num(`\\u200b2`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"​2\" to a number",
+            "after": "NaN"
+          },
+          {
+            "input": "num(`NaN`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"NaN\" to a number",
+            "after": "NaN"
+          },
+          {
+            "input": "num(`nan`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"nan\" to a number",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/core/function/typed.js",
+        "line": 287,
+        "original": "Number.isNaN(n)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.add(`1`, `2`, `x`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"x\" to a number",
+            "after": "throws Error: Cannot convert \"1\" to a number"
+          },
+          {
+            "input": "math.bitAnd(`5.5`, `3`)",
+            "level": "public",
+            "before": "throws Error: Integers expected in function bitAnd",
+            "after": "throws Error: Cannot convert \"5.5\" to a number"
+          },
+          {
+            "input": "math.sum(`1`, `NaN`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"NaN\" to a number",
+            "after": "throws Error: Cannot convert \"1\" to a number"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/core/function/typed.js",
+        "line": 287,
+        "original": "Number.isNaN(n)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "num(`\\u200b2`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"​2\" to a number",
+            "after": "NaN"
+          },
+          {
+            "input": "num(`NaN`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"NaN\" to a number",
+            "after": "NaN"
+          },
+          {
+            "input": "num(`nan`)",
+            "level": "public",
+            "before": "throws Error: Cannot convert \"nan\" to a number",
+            "after": "NaN"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 2,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/2",
+    "commit": "de0e6d1476b822d441a0b752213673db7719801a",
+    "title": "fix(sonar): resolve javascript:S7773 in src/core/function/typed.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-5'",
+  "claim": "The change claims to resolve the Sonar issue `javascript:S7773` in `src/core/function/typed.js`, as a fix. It names the functions `isNaN` and `Number.isNaN`, replacing the former with the latter in the check on `n`, within `createTyped`."
+}

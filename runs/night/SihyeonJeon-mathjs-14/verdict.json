@@ -1,0 +1,261 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#14",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "6ab2ef9ac59a38da9a9dd0f804539b89b4cdda59",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "4336f23a219bc4b2d230aa73aaa421679e6f12d1c00d8173268356e27ca25ff7",
+    "present": [
+      "public"
+    ],
+    "omitted": [
+      "direct"
+    ],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 59,
+      "assertions": 59,
+      "durationMs": 1382
+    },
+    "head": {
+      "ok": true,
+      "tests": 59,
+      "assertions": 59,
+      "durationMs": 1291
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 59,
+        "assertions": 59,
+        "durationMs": 1260
+      },
+      {
+        "ok": true,
+        "tests": 59,
+        "assertions": 59,
+        "durationMs": 1382
+      }
+    ],
+    "testNames": [
+      "public:math.replacer('', 2.5)",
+      "public:math.replacer('', 0)",
+      "public:math.replacer('', -0)",
+      "public:math.replacer('', Number.MIN_VALUE)",
+      "public:math.replacer('', Number.MAX_VALUE)",
+      "public:math.replacer('', -Number.MAX_VALUE)",
+      "public:math.replacer('', Infinity)",
+      "public:math.replacer('', -Infinity)",
+      "public:math.replacer('', NaN)",
+      "public:math.replacer('', 12345678901234567890n)",
+      "public:math.replacer('', `text`)",
+      "public:math.replacer('', `NaN`)",
+      "public:math.replacer('', `Infinity`)",
+      "public:math.replacer('', ``)",
+      "public:math.replacer('', true)",
+      "public:math.replacer('', null)",
+      "public:math.replacer('', undefined)",
+      "public:math.replacer('', Symbol('s'))",
+      "public:math.replacer('', Math.sqrt)",
+      "public:math.replacer('', {})",
+      "public:math.replacer('', Object.create(null))",
+      "public:math.replacer('', [NaN])",
+      "public:math.replacer('', new Number(NaN))",
+      "public:math.replacer('', new Date(NaN))",
+      "public:math.replacer('', { valueOf () { throw new Error('valueOf called') } })",
+      "public:math.replacer()",
+      "public:math.replacer(NaN)",
+      "public:math.replacer(NaN, 1)",
+      "public:math.replacer(undefined, NaN)",
+      "public:[NaN, Infinity].map(math.replacer)",
+      "public:json(2.3)",
+      "public:json(-0)",
+      "public:json(NaN)",
+      "public:json(undefined)",
+      "public:json([1, Infinity, [-Infinity, null]])",
+      "public:json({ a: NaN, b: 'NaN', c: undefined, d: 5n })",
+      "public:json([undefined, Symbol('s'), Math.sqrt])",
+      "public:json(new Array(1))",
+      "public:json(new Float64Array([1, NaN]))",
+      "public:json([new Number(NaN), new Number(2)])",
+      "public:json(new Date(NaN))",
+      "public:json({ toJSON: () => Infinity })",
+      "public:json(math.evaluate('[1/0, log(0), 0/0]'))",
+      "public:json(math.sparse([[0, NaN], [Infinity, 0]]))",
+      "public:json(math.complex(NaN, -Infinity))",
+      "public:json(new math.Range(-Infinity, Infinity))",
+      "public:json(math.unit(Infinity, 'cm'))",
+      "public:json(new math.ResultSet([1, NaN]))",
+      "public:json(math.chain(NaN))",
+      "public:json(new math.ConstantNode(Infinity))",
+      "public:{ const parser = math.parser(); parser.set('a', NaN); return json(parser) }",
+      "public:json([math.bignumber(NaN), math.bignumber(-Infinity)])",
+      "public:json(math.fraction(3, 8))",
+      "public:JSON.parse(json([2, NaN, Infinity, -Infinity, 5n]), math.reviver)",
+      "public:JSON.parse(json(math.complex(NaN, 1)), math.reviver)",
+      "public:math.simplify('2 x + 3 x').toString()",
+      "public:math.simplify(new math.OperatorNode('+', 'add', [new math.ConstantNode(NaN), new math.SymbolNode('x')]), ['n1 + n2 -> n2 * n1']).toString()",
+      "public:math.simplify('x * y + x * y', ['n + n -> 2 * n'], { x: Infinity }).toString()",
+      "public:math.simplify('a + b + c', ['n1 + n2 -> n1 * n2'], { a: NaN, b: Infinity, c: -Infinity }).toString()"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fjson%2Freplacer.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-14-public.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-14-public.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/json/replacer.js",
+        "line": 21,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/json/replacer.js",
+        "line": 21,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/json/replacer.js",
+        "line": 21,
+        "original": "typeof value === 'number' && (!Number.isFinite(value) || isNaN(value))",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.replacer('', 2.5)",
+            "level": "public",
+            "before": "2.5",
+            "after": "{ mathjs: 'number', value: '2.5' }"
+          },
+          {
+            "input": "math.replacer('', 0)",
+            "level": "public",
+            "before": "0",
+            "after": "{ mathjs: 'number', value: '0' }"
+          },
+          {
+            "input": "math.replacer('', -0)",
+            "level": "public",
+            "before": "-0",
+            "after": "{ mathjs: 'number', value: '0' }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/json/replacer.js",
+        "line": 21,
+        "original": "typeof value === 'number' && (!Number.isFinite(value) || isNaN(value))",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.replacer('', Infinity)",
+            "level": "public",
+            "before": "{ mathjs: 'number', value: 'Infinity' }",
+            "after": "Infinity"
+          },
+          {
+            "input": "math.replacer('', -Infinity)",
+            "level": "public",
+            "before": "{ mathjs: 'number', value: '-Infinity' }",
+            "after": "-Infinity"
+          },
+          {
+            "input": "math.replacer('', NaN)",
+            "level": "public",
+            "before": "{ mathjs: 'number', value: 'NaN' }",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/json/replacer.js",
+        "line": 21,
+        "original": "typeof value === 'number' && (!Number.isFinite(value) || Number.isNaN(value))",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.replacer('', 2.5)",
+            "level": "public",
+            "before": "2.5",
+            "after": "{ mathjs: 'number', value: '2.5' }"
+          },
+          {
+            "input": "math.replacer('', 0)",
+            "level": "public",
+            "before": "0",
+            "after": "{ mathjs: 'number', value: '0' }"
+          },
+          {
+            "input": "math.replacer('', -0)",
+            "level": "public",
+            "before": "-0",
+            "after": "{ mathjs: 'number', value: '0' }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/json/replacer.js",
+        "line": 21,
+        "original": "typeof value === 'number' && (!Number.isFinite(value) || Number.isNaN(value))",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.replacer('', Infinity)",
+            "level": "public",
+            "before": "{ mathjs: 'number', value: 'Infinity' }",
+            "after": "Infinity"
+          },
+          {
+            "input": "math.replacer('', -Infinity)",
+            "level": "public",
+            "before": "{ mathjs: 'number', value: '-Infinity' }",
+            "after": "-Infinity"
+          },
+          {
+            "input": "math.replacer('', NaN)",
+            "level": "public",
+            "before": "{ mathjs: 'number', value: 'NaN' }",
+            "after": "NaN"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 6,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/6",
+    "commit": "66e9ee86e70f3bf1a9e65287584c1dc0e993fbd2",
+    "title": "nighttrace(sonar-AaKYT-sv6lLNtZW8rvCq): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-14'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.isNaN` over `isNaN`\", and says it is carried over from commit 66e9ee86e70f3bf1a9e65287584c1dc0e993fbd2, pull request 6 of vitatAkhil/mathjs. The functions it names are `Number.isNaN` and `isNaN` in the message, and `createReplacer`, `factory` and `Number.isFinite` in the diff."
+}

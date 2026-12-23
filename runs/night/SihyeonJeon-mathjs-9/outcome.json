@@ -1,0 +1,26 @@
+{
+  "action": "labelled only",
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 3,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/3",
+    "commit": "5e380d626bc9ba7619e158130083dd71f2cdc80a",
+    "title": "nighttrace(pkg--babel-plugin-transform-object-assign): Update babel/plugin-transform-object-assign from 7.27.1 to 7.29.7",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": null,
+  "durationMs": 11102,
+  "tokens": {
+    "input": 0,
+    "cached": 0,
+    "output": 0
+  },
+  "finishedAt": "2026-12-23T08:35:37.813Z",
+  "stateBytes": 9154
+}

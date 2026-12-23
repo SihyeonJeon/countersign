@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 6,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/6",
+    "commit": "ba0c49d301c919a232a6e1a284eedeca5be1e9f2",
+    "title": "fix(sonar): resolve javascript:S7773 in src/expression/transform/print.transform.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "ab3dbbb17a2b8e7ded81213b69cfd3895ec82d39"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "ab3dbbb17a2b8e7ded81213b69cfd3895ec82d39",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=12"
+  },
+  "mergeCommit": "e53f9cb934965c1f5e56736c6c2ab57ab09a662c",
+  "comment": null,
+  "durationMs": 301345,
+  "tokens": {
+    "input": 180406,
+    "cached": 149016,
+    "output": 10022
+  },
+  "finishedAt": "2026-12-23T08:44:46.875Z",
+  "stateBytes": 203321
+}

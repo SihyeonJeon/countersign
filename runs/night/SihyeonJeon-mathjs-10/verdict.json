@@ -1,0 +1,20 @@
+{
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "pr": "SihyeonJeon/mathjs#10",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "f9bbd710f87eafb6ea071aa29543cb1cbfa10448",
+  "failures": [],
+  "evidence": null,
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 4,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/4",
+    "commit": "03644f3d35acc7df0b96845b48d916e6101259e7",
+    "title": "nighttrace(pkg--typescript-eslint-parser): Update typescript-eslint/parser from 8.73.0 to 8.76.0",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-10'"
+}

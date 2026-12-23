@@ -1,0 +1,20 @@
+{
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "pr": "SihyeonJeon/mathjs#7",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "ad6c0db76ec7925351947e00149222ef7e4b83ee",
+  "failures": [],
+  "evidence": null,
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 1,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/1",
+    "commit": "a9b879e7825abba95a04e30db5c740a628124f2a",
+    "title": "nighttrace(pkg-webpack): Update webpack from 5.105.0 to 5.114.1",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-7'"
+}

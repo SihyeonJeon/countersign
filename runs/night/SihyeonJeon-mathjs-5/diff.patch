@@ -1,0 +1,7 @@
+diff --git a/src/core/function/typed.js b/src/core/function/typed.js
+index a6cbe8ff1..63ed8920c 100644
+--- a/src/core/function/typed.js
++++ b/src/core/function/typed.js
+@@ -287 +287 @@ export const createTyped = /* #__PURE__ */ factory('typed', dependencies, functi
+-        if (isNaN(n)) {
++        if (Number.isNaN(n)) {

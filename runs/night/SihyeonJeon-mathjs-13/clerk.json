@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "7a3d2ec6967631cea401f16d061cf2ca73e62835",
+  "message": "nighttrace(pkg-babel-loader): Update babel-loader from 10.0.0 to 10.1.1\n\nCarried over from commit 41d8ca31f0bfcb735b7476693517df17de295f1b, pull request 5 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

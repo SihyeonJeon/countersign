@@ -1,0 +1,356 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#8",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "cb60c1ed7318e3ee21e4fe6dcdebd26bc13db65f",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "065d7330791631690d74488e7931d72bc923f3c8c4ddf69e3d437e6cd0c503f6",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 2,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 143,
+      "assertions": 143,
+      "durationMs": 3043
+    },
+    "head": {
+      "ok": true,
+      "tests": 143,
+      "assertions": 143,
+      "durationMs": 3048
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 143,
+        "assertions": 143,
+        "durationMs": 3157
+      },
+      {
+        "ok": true,
+        "tests": 143,
+        "assertions": 143,
+        "durationMs": 3043
+      }
+    ],
+    "testNames": [
+      "public:invmod(1, 0)",
+      "public:invmod(5, -0)",
+      "public:invmod(0, 0)",
+      "public:invmod(1n, 0n)",
+      "public:invmod(0n, 0n)",
+      "public:invmod(bignumber(3), bignumber(0))",
+      "public:invmod(bignumber(3), bignumber(`-0`))",
+      "public:invmod(3, 0n)",
+      "public:invmod(3n, 0)",
+      "public:invmod(3, bignumber(0))",
+      "public:invmod(bignumber(3), 0)",
+      "public:invmod(3n, bignumber(0))",
+      "public:invmod(bignumber(3), 0n)",
+      "public:invmod(3, 1e-16)",
+      "public:invmod(3, -1e-16)",
+      "public:invmod(3, 1e-15)",
+      "public:invmod(3, 1.1e-15)",
+      "public:invmod(3n, 1e-16)",
+      "public:invmod(bignumber(3), bignumber(`1e-16`))",
+      "public:invmod(bignumber(3), bignumber(`1e-14`))",
+      "public:invmod(8, 12)",
+      "public:invmod(7, 7)",
+      "public:invmod(0, 5)",
+      "public:invmod(-8, 12)",
+      "public:invmod(8, -12)",
+      "public:invmod(8n, 12n)",
+      "public:invmod(0n, 5n)",
+      "public:invmod(8n, -12n)",
+      "public:invmod(bignumber(8), bignumber(12))",
+      "public:invmod(bignumber(0), bignumber(5))",
+      "public:invmod(bignumber(8), bignumber(-12))",
+      "public:invmod(8, 12n)",
+      "public:invmod(8n, 12)",
+      "public:invmod(8, bignumber(12))",
+      "public:invmod(bignumber(8), 12)",
+      "public:invmod(8n, bignumber(12))",
+      "public:invmod(bignumber(8), 12n)",
+      "public:invmod(7, 13)",
+      "public:invmod(-2, 7)",
+      "public:invmod(3, -11)",
+      "public:invmod(5n, 13n)",
+      "public:invmod(5n, -13n)",
+      "public:invmod(bignumber(13), bignumber(25))",
+      "public:invmod(bignumber(3), bignumber(-11))",
+      "public:invmod(5, 37n)",
+      "public:invmod(12n, 37)",
+      "public:invmod(4, bignumber(15))",
+      "public:invmod(bignumber(44), 7)",
+      "public:invmod(10n, bignumber(37))",
+      "public:invmod(bignumber(2), 37n)",
+      "public:invmod(5, 1)",
+      "public:invmod(5, -1)",
+      "public:invmod(5n, 1n)",
+      "public:invmod(5n, -1n)",
+      "public:invmod(bignumber(5), bignumber(1))",
+      "public:invmod(bignumber(5), bignumber(-1))",
+      "public:invmod(2, 2 ** 53)",
+      "public:invmod(3, 1e20)",
+      "public:invmod(1e300, 7)",
+      "public:invmod(3n, 10n ** 40n)",
+      "public:invmod(2n ** 64n, 3)",
+      "public:invmod(3, 2n ** 64n)",
+      "public:invmod(bignumber(3), bignumber(`1e40`))",
+      "public:invmod(bignumber(2), bignumber(`1e40`))",
+      "public:invmod(bignumber(`1e70`), bignumber(7))",
+      "public:invmod(2 ** 53, bignumber(7))",
+      "public:typeOf(invmod(bignumber(3), bignumber(0)))",
+      "public:typeOf(invmod(bignumber(8), bignumber(12)))",
+      "public:typeOf(invmod(bignumber(3), bignumber(11)))",
+      "public:typeOf(invmod(3n, 0n))",
+      "public:typeOf(invmod(8n, 12n))",
+      "public:typeOf(invmod(8, bignumber(12)))",
+      "public:invmod(2.3, 0)",
+      "public:invmod(2, 4.1)",
+      "public:invmod(NaN, 0)",
+      "public:invmod(3, NaN)",
+      "public:invmod(Infinity, 0)",
+      "public:invmod(3, Infinity)",
+      "public:invmod(bignumber(2.5), 0n)",
+      "public:invmod(bignumber(3), bignumber(NaN))",
+      "public:invmod(1 + 1e-14, 0)",
+      "public:invmod(1 + 1e-14, 6)",
+      "public:invmod(5, 6 + 1e-13)",
+      "public:invmod(1 + 1e-14, 6n)",
+      "public:invmod(5n, 6 + 1e-13)",
+      "public:invmod(bignumber(`1.00000000000001`), bignumber(6))",
+      "public:invmod(`7`, `15`)",
+      "public:invmod(`3`, `0`)",
+      "public:invmod(`3`, ``)",
+      "public:invmod(3n, `0`)",
+      "public:invmod(bignumber(3), `-0`)",
+      "public:invmod(`8`, 12n)",
+      "public:invmod(`a`, 0)",
+      "public:invmod(3, `0n`)",
+      "public:invmod(true, false)",
+      "public:invmod(false, 5)",
+      "public:invmod(false, true)",
+      "public:invmod(fraction(3), 0)",
+      "public:invmod(3, fraction(0))",
+      "public:invmod(complex(3, 0), 0)",
+      "public:invmod(3, complex(0, 0))",
+      "public:invmod(3, null)",
+      "public:invmod([3, 8], 12)",
+      "public:invmod(3)",
+      "public:invmod(3, 0, 1)",
+      "public:evaluate(`invmod(3, 0)`)",
+      "public:evaluate(`invmod(8, 12) + 1`)",
+      "public:evaluate(`invmod(bignumber(8), bignumber(12)) * bignumber(2)`)",
+      "public:evaluate(`isNaN(invmod(a, m))`, { a: 8n, m: 12n })",
+      "public:evaluate(`map([3, 8, 0], f(a) = invmod(a, 12))`)",
+      "public:math.chain(3).invmod(0).done()",
+      "public:math.map([5, 8], [0, 12], invmod)",
+      "public:math.create({ number: `BigNumber` }).evaluate(`[invmod(3, 0), invmod(8, 12), invmod(5, 12)]`).toArray()",
+      "public:math.create({ number: `bigint` }).evaluate(`[invmod(3, 0), invmod(8, 12), invmod(5, 12)]`).toArray()",
+      "public:math.create({ matrix: `Array` }).invmod(8, 12)",
+      "public:math.create({ matrix: `Array` }).invmod(5n, 12n)",
+      "public:math.create({ predictable: true }).invmod(8n, 12n)",
+      "public:math.create({ absTol: 1 }).invmod(5, 1)",
+      "public:math.create({ absTol: 1 }).invmod(5n, 1n)",
+      "public:math.create({ absTol: 1e-17 }).invmod(3, 1e-16)",
+      "public:math.create({ relTol: 0.5 }).invmod(2, 4)",
+      "public:math.create({ relTol: 0.5 }).invmod(2n, 4n)",
+      "public:math.create({ relTol: 0.5 }).invmod(bignumber(2), bignumber(4))",
+      "public:math.create({ relTol: 0.5 }).invmod(3, 6)",
+      "direct:steps(3, 0)",
+      "direct:steps(3n, 0n)",
+      "direct:steps(3, 0n)",
+      "direct:steps(8, 12)",
+      "direct:steps(8n, 12n)",
+      "direct:steps(5, 12)",
+      "direct:steps(5n, 12n)",
+      "direct:invmodWith({ isZero: () => 1 })(5, 12)",
+      "direct:invmodWith({ isZero: () => undefined })(5, 12)",
+      "direct:invmodWith({ isZero: () => false })(5, 0)",
+      "direct:invmodWith({ isZero: () => false })(1, 0)",
+      "direct:invmodWith({ isZero: () => { throw new RangeError(`isZero`) } })(5, 12)",
+      "direct:invmodWith({ xgcd: () => [-1, 5, 0] })(5, 12)",
+      "direct:invmodWith({ xgcd: () => [NaN, 5, 0] })(5, 12)",
+      "direct:invmodWith({ xgcd: () => [1 + 1e-13, 5, 0] })(5, 12)",
+      "direct:invmodWith({ xgcd: () => [1 + 1e-11, 5, 0] })(5, 12)",
+      "direct:invmodWith({ xgcd: () => [] })(5, 12)",
+      "direct:invmodWith({ equalScalar: () => 0 })(5, 12)",
+      "direct:invmodWith({ equalScalar: () => 1 })(8, 12)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Farithmetic%2Finvmod.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-8-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Farithmetic%2Finvmod.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-8-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-8-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-8-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/invmod.js",
+        "line": 58,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/invmod.js",
+        "line": 61,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/arithmetic/invmod.js",
+        "line": 58,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/arithmetic/invmod.js",
+        "line": 61,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/invmod.js",
+        "line": 58,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "invmod(1, 0)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "invmod(5, -0)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "invmod(0, 0)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/invmod.js",
+        "line": 61,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "invmod(8, 12)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "invmod(7, 7)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "invmod(0, 5)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/arithmetic/invmod.js",
+        "line": 58,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "invmod(1, 0)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "invmod(5, -0)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "invmod(0, 0)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/arithmetic/invmod.js",
+        "line": 61,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "invmod(8, 12)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "invmod(7, 7)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "invmod(0, 5)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 2,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/2",
+    "commit": "f73a5e711f8fb763fe39de9859533c186f787357",
+    "title": "nighttrace(sonar-AaKYT-mc6lLNtZW8rvBL): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-8'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.NaN` over `NaN`\", carried over from commit f73a5e711f8fb763fe39de9859533c186f787357 (pull request 2 of vitatAkhil/mathjs). The message names no functions; the diff names `createInvmod`, in `src/function/arithmetic/invmod.js`."
+}
