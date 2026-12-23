@@ -9647,3 +9647,101 @@
 {"time":"2026-12-23T14:51:35.074Z","run":"night","pr":"SihyeonJeon/mathjs#92","role":"Gatekeeper","step":"outcome","attempt":1,"event":"start","message":"outcome started","data":{}}
 {"time":"2026-12-23T14:51:35.108Z","run":"night","pr":"SihyeonJeon/mathjs#92","role":"Gatekeeper","step":"outcome","attempt":1,"event":"done","message":"merged: the tests gave the same results on base and head, and the gate is OK","data":{"effect":"3066c1daebe946eee362511ff4c319fb","commit":"4f59937cbcbc4e0e8e0f34bde8241714f6cb153a","gate":"OK"}}
 {"time":"2026-12-23T14:51:35.110Z","run":"night","pr":"SihyeonJeon/mathjs#92","role":"Gatekeeper","step":"outcome","attempt":1,"event":"done","message":"outcome done","data":{"next":"done"}}
+{"time":"2026-12-23T14:51:41.374Z","run":"night","pr":"shift","role":"command","step":"crew","attempt":0,"event":"start","message":"start git","data":{"kind":"forge"}}
+{"time":"2026-12-23T14:51:46.240Z","run":"night","pr":"shift","role":"command","step":"crew","attempt":0,"event":"done","message":"done git exit=0 wall=4869ms peak=108820KiB","data":{"kind":"forge","exitCode":0,"durationMs":4869,"peakRssKb":108820,"timedOut":false}}
+{"time":"2026-12-23T14:51:46.242Z","run":"night","pr":"shift","role":"crew","step":"crew","attempt":0,"event":"done","message":"published de5dc1bbee148e136cf59c2fad0075a27c76bb0c","data":{"commit":"de5dc1bbee148e136cf59c2fad0075a27c76bb0c"}}
+{"time":"2026-12-23T14:51:46.244Z","run":"night","pr":"SihyeonJeon/mathjs#5","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.246Z","run":"night","pr":"SihyeonJeon/mathjs#6","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.248Z","run":"night","pr":"SihyeonJeon/mathjs#7","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.251Z","run":"night","pr":"SihyeonJeon/mathjs#8","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.254Z","run":"night","pr":"SihyeonJeon/mathjs#9","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.257Z","run":"night","pr":"SihyeonJeon/mathjs#10","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.259Z","run":"night","pr":"SihyeonJeon/mathjs#11","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.262Z","run":"night","pr":"SihyeonJeon/mathjs#12","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.264Z","run":"night","pr":"SihyeonJeon/mathjs#13","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.266Z","run":"night","pr":"SihyeonJeon/mathjs#14","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.269Z","run":"night","pr":"SihyeonJeon/mathjs#15","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.272Z","run":"night","pr":"SihyeonJeon/mathjs#16","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.274Z","run":"night","pr":"SihyeonJeon/mathjs#17","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.276Z","run":"night","pr":"SihyeonJeon/mathjs#18","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.279Z","run":"night","pr":"SihyeonJeon/mathjs#19","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.281Z","run":"night","pr":"SihyeonJeon/mathjs#20","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.284Z","run":"night","pr":"SihyeonJeon/mathjs#21","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.287Z","run":"night","pr":"SihyeonJeon/mathjs#22","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.289Z","run":"night","pr":"SihyeonJeon/mathjs#23","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.292Z","run":"night","pr":"SihyeonJeon/mathjs#24","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.294Z","run":"night","pr":"SihyeonJeon/mathjs#25","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.297Z","run":"night","pr":"SihyeonJeon/mathjs#26","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.299Z","run":"night","pr":"SihyeonJeon/mathjs#27","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.301Z","run":"night","pr":"SihyeonJeon/mathjs#28","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.304Z","run":"night","pr":"SihyeonJeon/mathjs#29","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.306Z","run":"night","pr":"SihyeonJeon/mathjs#30","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.308Z","run":"night","pr":"SihyeonJeon/mathjs#31","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.310Z","run":"night","pr":"SihyeonJeon/mathjs#32","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.313Z","run":"night","pr":"SihyeonJeon/mathjs#33","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.316Z","run":"night","pr":"SihyeonJeon/mathjs#34","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.319Z","run":"night","pr":"SihyeonJeon/mathjs#35","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.322Z","run":"night","pr":"SihyeonJeon/mathjs#36","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.325Z","run":"night","pr":"SihyeonJeon/mathjs#37","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.327Z","run":"night","pr":"SihyeonJeon/mathjs#38","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.329Z","run":"night","pr":"SihyeonJeon/mathjs#39","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.333Z","run":"night","pr":"SihyeonJeon/mathjs#40","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.336Z","run":"night","pr":"SihyeonJeon/mathjs#41","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.339Z","run":"night","pr":"SihyeonJeon/mathjs#42","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.341Z","run":"night","pr":"SihyeonJeon/mathjs#43","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.344Z","run":"night","pr":"SihyeonJeon/mathjs#44","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.346Z","run":"night","pr":"SihyeonJeon/mathjs#45","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.349Z","run":"night","pr":"SihyeonJeon/mathjs#46","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.352Z","run":"night","pr":"SihyeonJeon/mathjs#47","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.354Z","run":"night","pr":"SihyeonJeon/mathjs#48","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.356Z","run":"night","pr":"SihyeonJeon/mathjs#49","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.358Z","run":"night","pr":"SihyeonJeon/mathjs#50","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.360Z","run":"night","pr":"SihyeonJeon/mathjs#51","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.362Z","run":"night","pr":"SihyeonJeon/mathjs#52","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.364Z","run":"night","pr":"SihyeonJeon/mathjs#53","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.367Z","run":"night","pr":"SihyeonJeon/mathjs#54","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.369Z","run":"night","pr":"SihyeonJeon/mathjs#55","role":"crew","step":"crew","attempt":0,"event":"done","message":"cannot tell, commented","data":{}}
+{"time":"2026-12-23T14:51:46.371Z","run":"night","pr":"SihyeonJeon/mathjs#56","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.373Z","run":"night","pr":"SihyeonJeon/mathjs#57","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.375Z","run":"night","pr":"SihyeonJeon/mathjs#58","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.377Z","run":"night","pr":"SihyeonJeon/mathjs#59","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.379Z","run":"night","pr":"SihyeonJeon/mathjs#60","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.381Z","run":"night","pr":"SihyeonJeon/mathjs#61","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.383Z","run":"night","pr":"SihyeonJeon/mathjs#62","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.385Z","run":"night","pr":"SihyeonJeon/mathjs#63","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.387Z","run":"night","pr":"SihyeonJeon/mathjs#64","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.389Z","run":"night","pr":"SihyeonJeon/mathjs#65","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.393Z","run":"night","pr":"SihyeonJeon/mathjs#66","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.395Z","run":"night","pr":"SihyeonJeon/mathjs#67","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.397Z","run":"night","pr":"SihyeonJeon/mathjs#68","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.400Z","run":"night","pr":"SihyeonJeon/mathjs#69","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.402Z","run":"night","pr":"SihyeonJeon/mathjs#70","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.404Z","run":"night","pr":"SihyeonJeon/mathjs#71","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.406Z","run":"night","pr":"SihyeonJeon/mathjs#72","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.408Z","run":"night","pr":"SihyeonJeon/mathjs#73","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.411Z","run":"night","pr":"SihyeonJeon/mathjs#74","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.413Z","run":"night","pr":"SihyeonJeon/mathjs#75","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.416Z","run":"night","pr":"SihyeonJeon/mathjs#76","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.418Z","run":"night","pr":"SihyeonJeon/mathjs#77","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.421Z","run":"night","pr":"SihyeonJeon/mathjs#78","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.423Z","run":"night","pr":"SihyeonJeon/mathjs#79","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.425Z","run":"night","pr":"SihyeonJeon/mathjs#80","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.427Z","run":"night","pr":"SihyeonJeon/mathjs#81","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.430Z","run":"night","pr":"SihyeonJeon/mathjs#82","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.432Z","run":"night","pr":"SihyeonJeon/mathjs#83","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.434Z","run":"night","pr":"SihyeonJeon/mathjs#84","role":"crew","step":"crew","attempt":0,"event":"done","message":"cannot tell, commented","data":{}}
+{"time":"2026-12-23T14:51:46.436Z","run":"night","pr":"SihyeonJeon/mathjs#85","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.439Z","run":"night","pr":"SihyeonJeon/mathjs#86","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.441Z","run":"night","pr":"SihyeonJeon/mathjs#87","role":"crew","step":"crew","attempt":0,"event":"done","message":"changed, commented","data":{}}
+{"time":"2026-12-23T14:51:46.443Z","run":"night","pr":"SihyeonJeon/mathjs#88","role":"crew","step":"crew","attempt":0,"event":"done","message":"cannot tell, commented","data":{}}
+{"time":"2026-12-23T14:51:46.446Z","run":"night","pr":"SihyeonJeon/mathjs#89","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.448Z","run":"night","pr":"SihyeonJeon/mathjs#90","role":"crew","step":"crew","attempt":0,"event":"done","message":"out of scope, labelled only","data":{}}
+{"time":"2026-12-23T14:51:46.450Z","run":"night","pr":"SihyeonJeon/mathjs#91","role":"crew","step":"crew","attempt":0,"event":"done","message":"cannot tell, commented","data":{}}
+{"time":"2026-12-23T14:51:46.452Z","run":"night","pr":"SihyeonJeon/mathjs#92","role":"crew","step":"crew","attempt":0,"event":"done","message":"kept, merged","data":{}}
+{"time":"2026-12-23T14:51:46.454Z","run":"night","pr":"SihyeonJeon/mathjs#93","role":"crew","step":"crew","attempt":0,"event":"done","message":"not reached","data":{}}
+{"time":"2026-12-23T14:51:46.456Z","run":"night","pr":"SihyeonJeon/mathjs#94","role":"crew","step":"crew","attempt":0,"event":"done","message":"not reached","data":{}}
+{"time":"2026-12-23T14:51:46.458Z","run":"night","pr":"SihyeonJeon/mathjs#95","role":"crew","step":"crew","attempt":0,"event":"done","message":"not reached","data":{}}
+{"time":"2026-12-23T14:51:46.460Z","run":"night","pr":"SihyeonJeon/mathjs#96","role":"crew","step":"crew","attempt":0,"event":"done","message":"not reached","data":{}}
+{"time":"2026-12-23T14:51:46.462Z","run":"night","pr":"SihyeonJeon/mathjs#97","role":"crew","step":"crew","attempt":0,"event":"done","message":"not reached","data":{}}
+{"time":"2026-12-23T14:51:46.464Z","run":"night","pr":"SihyeonJeon/mathjs#98","role":"crew","step":"crew","attempt":0,"event":"done","message":"not reached","data":{}}
+{"time":"2026-12-23T14:51:46.466Z","run":"night","pr":"shift","role":"crew","step":"crew","attempt":0,"event":"done","message":"end of the shift: 88 of 94 reviewed, 43 merged, 18 changed behaviour","data":{}}

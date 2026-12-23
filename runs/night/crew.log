@@ -1692,3 +1692,98 @@
 14:51:25Z  mathjs#92  Gatekeeper  done     merged as d25fd9c
 14:51:35Z  mathjs#92  Gatekeeper  done     labelled "countersign: kept"
 14:51:35Z  mathjs#92  Gatekeeper  done     outcome: merged
+14:51:46Z  mathjs#5   crew        done     kept, merged
+14:51:46Z  mathjs#6   crew        done     kept, merged
+14:51:46Z  mathjs#7   crew        done     out of scope, labelled only
+14:51:46Z  mathjs#8   crew        done     kept, merged
+14:51:46Z  mathjs#9   crew        done     out of scope, labelled only
+14:51:46Z  mathjs#10  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#11  crew        done     changed, commented
+14:51:46Z  mathjs#12  crew        done     kept, merged
+14:51:46Z  mathjs#13  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#14  crew        done     kept, merged
+14:51:46Z  mathjs#15  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#16  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#17  crew        done     kept, merged
+14:51:46Z  mathjs#18  crew        done     changed, commented
+14:51:46Z  mathjs#19  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#20  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#21  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#22  crew        done     kept, merged
+14:51:46Z  mathjs#23  crew        done     kept, merged
+14:51:46Z  mathjs#24  crew        done     changed, commented
+14:51:46Z  mathjs#25  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#26  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#27  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#28  crew        done     kept, merged
+14:51:46Z  mathjs#29  crew        done     kept, merged
+14:51:46Z  mathjs#30  crew        done     kept, merged
+14:51:46Z  mathjs#31  crew        done     changed, commented
+14:51:46Z  mathjs#32  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#33  crew        done     kept, merged
+14:51:46Z  mathjs#34  crew        done     changed, commented
+14:51:46Z  mathjs#35  crew        done     changed, commented
+14:51:46Z  mathjs#36  crew        done     kept, merged
+14:51:46Z  mathjs#37  crew        done     changed, commented
+14:51:46Z  mathjs#38  crew        done     kept, merged
+14:51:46Z  mathjs#39  crew        done     kept, merged
+14:51:46Z  mathjs#40  crew        done     changed, commented
+14:51:46Z  mathjs#41  crew        done     kept, merged
+14:51:46Z  mathjs#42  crew        done     kept, merged
+14:51:46Z  mathjs#43  crew        done     kept, merged
+14:51:46Z  mathjs#44  crew        done     kept, merged
+14:51:46Z  mathjs#45  crew        done     kept, merged
+14:51:46Z  mathjs#46  crew        done     kept, merged
+14:51:46Z  mathjs#47  crew        done     kept, merged
+14:51:46Z  mathjs#48  crew        done     kept, merged
+14:51:46Z  mathjs#49  crew        done     kept, merged
+14:51:46Z  mathjs#50  crew        done     kept, merged
+14:51:46Z  mathjs#51  crew        done     kept, merged
+14:51:46Z  mathjs#52  crew        done     kept, merged
+14:51:46Z  mathjs#53  crew        done     kept, merged
+14:51:46Z  mathjs#54  crew        done     kept, merged
+14:51:46Z  mathjs#55  crew        done     cannot tell, commented
+14:51:46Z  mathjs#56  crew        done     kept, merged
+14:51:46Z  mathjs#57  crew        done     changed, commented
+14:51:46Z  mathjs#58  crew        done     kept, merged
+14:51:46Z  mathjs#59  crew        done     kept, merged
+14:51:46Z  mathjs#60  crew        done     kept, merged
+14:51:46Z  mathjs#61  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#62  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#63  crew        done     kept, merged
+14:51:46Z  mathjs#64  crew        done     kept, merged
+14:51:46Z  mathjs#65  crew        done     changed, commented
+14:51:46Z  mathjs#66  crew        done     changed, commented
+14:51:46Z  mathjs#67  crew        done     changed, commented
+14:51:46Z  mathjs#68  crew        done     changed, commented
+14:51:46Z  mathjs#69  crew        done     kept, merged
+14:51:46Z  mathjs#70  crew        done     kept, merged
+14:51:46Z  mathjs#71  crew        done     changed, commented
+14:51:46Z  mathjs#72  crew        done     kept, merged
+14:51:46Z  mathjs#73  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#74  crew        done     kept, merged
+14:51:46Z  mathjs#75  crew        done     kept, merged
+14:51:46Z  mathjs#76  crew        done     kept, merged
+14:51:46Z  mathjs#77  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#78  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#79  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#80  crew        done     changed, commented
+14:51:46Z  mathjs#81  crew        done     changed, commented
+14:51:46Z  mathjs#82  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#83  crew        done     changed, commented
+14:51:46Z  mathjs#84  crew        done     cannot tell, commented
+14:51:46Z  mathjs#85  crew        done     kept, merged
+14:51:46Z  mathjs#86  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#87  crew        done     changed, commented
+14:51:46Z  mathjs#88  crew        done     cannot tell, commented
+14:51:46Z  mathjs#89  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#90  crew        done     out of scope, labelled only
+14:51:46Z  mathjs#91  crew        done     cannot tell, commented
+14:51:46Z  mathjs#92  crew        done     kept, merged
+14:51:46Z  mathjs#93  crew        done     not reached
+14:51:46Z  mathjs#94  crew        done     not reached
+14:51:46Z  mathjs#95  crew        done     not reached
+14:51:46Z  mathjs#96  crew        done     not reached
+14:51:46Z  mathjs#97  crew        done     not reached
+14:51:46Z  mathjs#98  crew        done     not reached
+14:51:46Z  shift      crew        done     end of the shift: 88 of 94 reviewed, 43 merged, 18 changed behaviour
