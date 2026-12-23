@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, readFile, writeFile, rm, cp, mkdir } from 'node:fs/promises'
+import { mkdtemp, readFile, readdir, writeFile, rm, cp, mkdir } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
@@ -41,7 +41,8 @@ test('practice has reproducible commits and a passing package test', async t => 
 
 test('GitHub calls, real merges, moved heads, conflicts, concurrent comments and delayed Sonar results', async t => {
   const dir = await temporary(t), f = await buildPractice(dir, 0)
-  await fast(dir, 0.15)
+  // No analysis becomes due by itself here: the test moves its time (see makeDue).
+  await fast(dir, 60)
   const gh = async (endpoint: string, method = 'GET', body?: unknown) => {
     const r = await command(process.execPath, [standin('gh.mjs'), 'api', ...(method === 'GET' ? [] : ['-X', method]), `repos/practice/parcel/${endpoint}`, ...(body ? ['--input', '-'] : [])], dir, body ? JSON.stringify(body) : '', { COUNTERSIGN_PRACTICE: dir })
     return { ...r, data: JSON.parse(r.stdout) }
@@ -50,9 +51,13 @@ test('GitHub calls, real merges, moved heads, conflicts, concurrent comments and
   assert.equal(pulls.data.length, 8)
   assert.deepEqual((await gh('pulls?state=open&sort=created&direction=asc&per_page=100&page=2')).data, [])
   assert.equal((await gh('pulls/1')).data.head.sha, f.pulls[0]!.head.sha)
+  // Recovery must not let simultaneous writers steal one another's new lock.
+  await mkdir(path.join(dir, 'github.lock'), { recursive: true })
+  await writeFile(path.join(dir, 'github.lock', 'dead-owner.json'), JSON.stringify({ pid: 2147483647, identity: 'dead', number: 0 }))
   await Promise.all(['first\nmore', 'second'].map(body => gh('issues/1/comments', 'POST', { body })))
   const comments = (await gh('issues/1/comments?per_page=100&page=1')).data
   assert.equal(comments.length, 2); assert.equal(new Set(comments.map((c: any) => c.id)).size, 2)
+  assert.deepEqual(comments.map((c: any) => c.body).sort(), ['first\nmore', 'second'])
   assert.deepEqual((await gh('issues/1/comments?per_page=100&page=2')).data, [])
   for (let i = 0; i < 2; i++) await gh('issues/1/labels', 'POST', { labels: ['kept'] })
   const merge = (n: number, sha = f.pulls[n - 1]!.head.sha) => gh(`pulls/${n}/merge`, 'PUT', { sha, merge_method: 'merge', commit_title: `Merge PR ${n}`, commit_message: 'Executed evidence' })
@@ -83,13 +88,19 @@ test('GitHub calls, real merges, moved heads, conflicts, concurrent comments and
   await git(work, 'push', f.repository, `${sha}:refs/heads/pr-2`)
   assert.equal(await git(work, 'ls-remote', f.repository, 'refs/heads/pr-2'), `${sha}\trefs/heads/pr-2`)
   assert.equal(await git(work, '--git-dir', f.repository, 'rev-parse', 'refs/pull/2/head'), sha)
-  assert.notEqual((await listing()).pullRequests.find((p: any) => p.key === '2').commit.sha, sha)
-  const waitFor = async (expected: string) => {
-    const deadline = Date.now() + 3000
-    while (Date.now() < deadline) { const p = (await listing()).pullRequests.find((p: any) => p.key === '2'); if (p.commit.sha === expected) return p; await new Promise(resolve => setTimeout(resolve, 10)) }
-    throw new Error('Sonar analysis did not follow push')
+  const shown = async () => (await listing()).pullRequests.find((p: any) => p.key === '2')
+  // Nothing else writes github.json now: the push hook has ended and the server only writes while answering.
+  const makeDue = async (pushed: string) => {
+    const file = path.join(dir, 'github.json'), db = await load(file)
+    const analysis = db.analyses.find((a: any) => a.pr === 2 && a.sha === pushed)
+    assert.ok(analysis, 'the push must have scheduled an analysis')
+    analysis.due = Date.now() - 1000
+    await writeFile(file, JSON.stringify(db))
   }
-  assert.equal((await waitFor(sha)).status.qualityGateStatus, 'ERROR')
+  assert.equal((await shown()).commit.sha, f.pulls[1]!.head.sha, 'the earlier commit is shown until the analysis is due')
+  await makeDue(sha)
+  const flawed = await shown()
+  assert.equal(flawed.commit.sha, sha); assert.equal(flawed.status.qualityGateStatus, 'ERROR')
   const findings = await get('/api/issues/search?componentKeys=parcel&pullRequest=2&resolved=false&ps=500')
   assert.equal(findings.total, 1); assert.equal(findings.issues[0].rule, 'javascript:S1481'); assert.match(findings.issues[0].component, /pr-2-public/)
   assert.equal((await get('/api/qualitygates/project_status?projectKey=parcel&pullRequest=2')).projectStatus.status, 'ERROR')
@@ -98,7 +109,10 @@ test('GitHub calls, real merges, moved heads, conflicts, concurrent comments and
   await git(work, 'add', '.'); await git(work, 'commit', '-m', 'Remove unused binding')
   const repaired = await git(work, 'rev-parse', 'HEAD'); await git(work, 'push', f.repository, `${repaired}:refs/heads/pr-2`)
   assert.equal((await merge(2)).data.status, 409, 'a genuinely moved head must be refused')
-  assert.equal((await waitFor(repaired)).status.qualityGateStatus, 'OK')
+  assert.equal((await shown()).commit.sha, sha, 'the flawed commit is shown until the repair is analysed')
+  await makeDue(repaired)
+  const clean = await shown()
+  assert.equal(clean.commit.sha, repaired); assert.equal(clean.status.qualityGateStatus, 'OK')
   assert.equal((await get('/api/issues/search?componentKeys=parcel&pullRequest=2&resolved=false&ps=500')).total, 0)
   assert.equal((await get('/api/qualitygates/project_status?projectKey=parcel&pullRequest=2')).projectStatus.status, 'OK')
   const lines = (await readFile(path.join(dir, 'github-record.log'), 'utf8')).trim().split('\n')
@@ -108,26 +122,41 @@ test('GitHub calls, real merges, moved heads, conflicts, concurrent comments and
 
 test('Tirion refuses a live session and copies the Sonar repair without inventing a verdict', async t => {
   const dir = await temporary(t); await buildPractice(dir, 0)
-  await writeFile(path.join(dir, 'settings.json'), JSON.stringify({ tirionSeconds: 0.15, gateSeconds: 0, answerSeconds: 0 }))
+  await writeFile(path.join(dir, 'settings.json'), JSON.stringify({ tirionSeconds: 600, gateSeconds: 0, answerSeconds: 0 }))
   const work = path.join(dir, 'parcel'), result = path.join(dir, 'answer.json')
   const args = [standin('tirion.mjs'), '--in-process', '--session-id', 'standins-session', '--resume-existing', '--session-storage-dir', path.join(dir, 'sessions'), '--mode', 'build', '--no-subagents', '--format', 'result-json', '--result-file', result, '--timeout', '10', '--prompt', '-']
   const prompt = 'Write test/countersign/pr-1-public.test.mjs and test/countersign/pr-1-direct.test.mjs'
-  const first = command(process.execPath, args, work, prompt, { TIRION_HOME: dir })
-  const deadline = Date.now() + 3000
-  while (!(await readFile(path.join(dir, 'tirion-calls.log'), 'utf8').catch(() => ''))) {
-    assert.ok(Date.now() < deadline, 'Tirion never started'); await new Promise(resolve => setTimeout(resolve, 5))
-  }
-  const competing = await command(process.execPath, args, work, prompt, { TIRION_HOME: dir })
-  assert.notEqual(competing.code, 0); assert.match(competing.stderr, /held by live process/)
-  assert.equal((await first).code, 0)
+  // The first call holds its session until it is killed, however slow the machine is.
+  const first = spawn(process.execPath, args, { cwd: work, env: { ...process.env, TIRION_HOME: dir }, stdio: ['pipe', 'ignore', 'ignore'] })
+  const ended = new Promise<void>(resolve => first.once('close', () => resolve()))
+  try {
+    first.stdin.end(prompt)
+    // Its log line comes before the lock, so wait for the numbered ticket itself.
+    const locks = path.join(dir, 'sessions/standins-session.lock')
+    const held = async () => {
+      for (const name of await readdir(locks).catch(() => [])) if (name.endsWith('.json') && (await load(path.join(locks, name))).number > 0) return true
+      return false
+    }
+    while (!await held()) {
+      assert.ok(first.exitCode === null && first.signalCode === null, 'Tirion ended without holding its session')
+      await new Promise(resolve => setTimeout(resolve, 10))
+    }
+    const competing = await command(process.execPath, args, work, prompt, { TIRION_HOME: dir })
+    assert.notEqual(competing.code, 0); assert.match(competing.stderr, /held by live process/)
+  } finally { first.kill('SIGKILL'); await ended }
+  // A dead holder's session is taken over.
+  await fast(dir)
+  assert.equal((await command(process.execPath, args, work, prompt, { TIRION_HOME: dir })).code, 0)
   const publicFile = path.join(work, 'test/countersign/pr-1-public.test.mjs')
   assert.match(await readFile(publicFile, 'utf8'), /const recordedWeight/)
-  await fast(dir)
   assert.equal((await command(process.execPath, args, work, prompt + '\nSonarQube: javascript:S1481 unused variable', { TIRION_HOME: dir })).code, 0)
   assert.doesNotMatch(await readFile(publicFile, 'utf8'), /const recordedWeight/)
   const answer = await load(result); assert.equal(answer.exit_classification, 'success'); assert.ok(!('verdict' in answer))
   const calls = (await readFile(path.join(dir, 'tirion-calls.log'), 'utf8')).trim().split('\n').map(line => JSON.parse(line))
-  assert.equal(calls.length, 4); assert.ok(calls.every(c => c.pullRequest === 1 && c.role === 'pinner' && c.started)); assert.equal(calls.filter(c => c.finished).length, 2)
+  // Killed (started only), refused, first version, repair.
+  assert.equal(calls.length, 7); assert.ok(calls.every(c => c.pullRequest === 1 && c.role === 'pinner' && c.started))
+  assert.equal(calls.filter(c => c.finished && c.status === 'success').length, 2)
+  assert.equal(calls.filter(c => c.finished && c.status === 'failed').length, 1)
 })
 
 describe('prepared tests go through the real review crew', { concurrency: 3 }, () => {

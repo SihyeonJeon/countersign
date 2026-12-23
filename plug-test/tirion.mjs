@@ -16,11 +16,12 @@ const number = Number(prompt.match(/pr-(\d+)-/)?.[1]) || practice.pulls.find(p =
 const storage = arg('--session-storage-dir'); fs.mkdirSync(storage, { recursive: true })
 const session = arg('--session-id')
 if (!/^[\w.-]+$/.test(session)) throw new Error('Unsafe session ID')
-const release = await lock(path.join(storage, `${session}.lock`), true)
+let release
 const started = new Date().toISOString()
-const log = finished => fs.appendFileSync(path.join(dir, 'tirion-calls.log'), JSON.stringify({ time: new Date().toISOString(), role, pullRequest: number || null, session, pid: process.pid, started, finished }) + '\n')
+const log = (finished, status) => fs.appendFileSync(path.join(dir, 'tirion-calls.log'), JSON.stringify({ time: new Date().toISOString(), role, pullRequest: number || null, session, pid: process.pid, started, finished, status }) + '\n')
 try {
-  log(null)
+  log(null, 'started')
+  release = await lock(path.join(storage, `${session}.lock`), true)
   await sleep(json(path.join(dir, 'settings.json')).tirionSeconds)
   let text
   if (role === 'claim') {
@@ -44,6 +45,9 @@ try {
   }
   const result = { schema_version: 1, session_id: session, exit_code: 0, exit_classification: 'success', final_text: text, model_steps: 0, effective_model: 'prepared-tests-stand-in' }
   atomic(arg('--result-file'), JSON.stringify(result))
-  log(new Date().toISOString())
+  log(new Date().toISOString(), 'success')
   console.log(JSON.stringify(result))
-} finally { release() }
+} catch (error) {
+  log(new Date().toISOString(), 'failed')
+  throw error
+} finally { release?.() }
