@@ -1,0 +1,21 @@
+diff --git a/tools/matrixmarket.js b/tools/matrixmarket.js
+index b2d66239c..a2fc14403 100644
+--- a/tools/matrixmarket.js
++++ b/tools/matrixmarket.js
+@@ -90,3 +90,3 @@ const _importFromStream = function (stream) {
+-            mm.rows = parseInt(matches[1])
+-            mm.columns = parseInt(matches[2])
+-            mm.entries = parseInt(matches[3])
++            mm.rows = Number.parseInt(matches[1])
++            mm.columns = Number.parseInt(matches[2])
++            mm.entries = Number.parseInt(matches[3])
+@@ -101,2 +101,2 @@ const _importFromStream = function (stream) {
+-            mm.rows = parseInt(matches[1])
+-            mm.columns = parseInt(matches[2])
++            mm.rows = Number.parseInt(matches[1])
++            mm.columns = Number.parseInt(matches[2])
+@@ -133,2 +133,2 @@ const _importFromStream = function (stream) {
+-              const r = parseInt(matches[1]) - 1
+-              const c = parseInt(matches[2]) - 1
++              const r = Number.parseInt(matches[1]) - 1
++              const c = Number.parseInt(matches[2]) - 1

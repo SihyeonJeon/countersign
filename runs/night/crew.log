@@ -920,3 +920,104 @@
 11:32:36Z  mathjs#52  Gatekeeper  done     merged as 012b989
 11:32:45Z  mathjs#52  Gatekeeper  done     labelled "countersign: kept"
 11:32:45Z  mathjs#52  Gatekeeper  done     outcome: merged
+11:32:57Z  mathjs#53  Clerk       start    reading the pull request
+11:32:58Z  mathjs#53  Clerk       done     1 file, 2 changed lines on base and 2 on head, 4 faults to plant → Clerk (claim)
+11:32:58Z  mathjs#53  Clerk       start    reading the change’s claim
+11:33:06Z  mathjs#53  Clerk       done     claims: "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.parseInt` over `parseInt`\", by replacing `parseInt` with `Number.parseInt` in two `ysq` computations in `src/function/special/erf.js`, and says it is carried over from commit 9cd41def2cda7401b434fb861a83b02bb24f6fe3, pull request 36 of vitatAkhil/mathjs. The functions it names are `parseInt`, `Number.parseInt` and `createErf`." (Tirion, 8.0 s, 15,374 tokens in, 174 out) → Pinner
+11:33:06Z  mathjs#53  Pinner      start    attempt 1 of 3: writing tests on base aa69c6d
+11:35:48Z  mathjs#53  Pinner      done     Tirion answered (161.1 s, 164,072 tokens in, 8,807 out)
+11:35:48Z  mathjs#53  Pinner      done     2 test files written → Referee
+11:35:48Z  mathjs#53  Referee     start    checking the test files
+11:35:49Z  mathjs#53  Referee     done     test files accepted → base runs
+11:35:49Z  mathjs#53  Referee     start    running tests twice on base
+11:35:52Z  mathjs#53  Referee     done     base: 119 tests passed twice, every changed line executed → faults on base
+11:35:52Z  mathjs#53  Referee     start    planting faults on base
+11:35:56Z  mathjs#53  Referee     done     base: 2 planted faults noticed → tests on head
+11:35:56Z  mathjs#53  Referee     start    running tests on head
+11:35:58Z  mathjs#53  Referee     done     head: 119 tests, 0 differences → faults on head
+11:35:58Z  mathjs#53  Referee     start    planting faults on head
+11:36:01Z  mathjs#53  Referee     done     head: 2 planted faults noticed → verdict
+11:36:01Z  mathjs#53  Referee     verdict  kept
+11:36:07Z  mathjs#53  Gatekeeper  start    pushing 2 test files as 507f8c1
+11:36:11Z  mathjs#53  Gatekeeper  done     pushed 2 test files as 507f8c1 → SonarQube
+11:37:09Z  mathjs#53  Gatekeeper  done     gate OK on 507f8c1, 0 new issues
+11:38:07Z  mathjs#53  Gatekeeper  done     merged with develop at 012b989: 3207 tests in 57 files passed
+11:38:16Z  mathjs#53  Gatekeeper  start    merging 507f8c1
+11:38:22Z  mathjs#53  Gatekeeper  done     merged as 2182cff
+11:38:31Z  mathjs#53  Gatekeeper  done     labelled "countersign: kept"
+11:38:31Z  mathjs#53  Gatekeeper  done     outcome: merged
+11:38:31Z  mathjs#54  Clerk       start    reading the pull request
+11:38:33Z  mathjs#54  Clerk       done     1 file, 1 changed line on base and 1 on head, 2 faults to plant → Clerk (claim)
+11:38:33Z  mathjs#54  Clerk       start    reading the change’s claim
+11:38:40Z  mathjs#54  Clerk       done     claims: "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.parseFloat` over `parseFloat`\", by using `Number.parseFloat` in place of `parseFloat` for the exponent in `splitNumber` in `src/utils/number.js`. The message says it is carried over from commit 168c39391b85ce1449ace4cd9607d912b85a8107, pull request 37 of vitatAkhil/mathjs." (Tirion, 7.1 s, 15,256 tokens in, 149 out) → Pinner
+11:38:40Z  mathjs#54  Pinner      start    attempt 1 of 3: writing tests on base aa69c6d
+11:41:38Z  mathjs#54  Pinner      done     Tirion answered (178.2 s, 309,774 tokens in, 11,752 out)
+11:41:38Z  mathjs#54  Pinner      done     2 test files written → Referee
+11:41:38Z  mathjs#54  Referee     start    checking the test files
+11:41:40Z  mathjs#54  Referee     done     test files accepted → base runs
+11:41:40Z  mathjs#54  Referee     start    running tests twice on base
+11:41:43Z  mathjs#54  Referee     done     base: 139 tests passed twice, every changed line executed → faults on base
+11:41:43Z  mathjs#54  Referee     start    planting faults on base
+11:41:45Z  mathjs#54  Referee     done     base: 1 planted fault noticed → tests on head
+11:41:45Z  mathjs#54  Referee     start    running tests on head
+11:41:47Z  mathjs#54  Referee     done     head: 139 tests, 0 differences → faults on head
+11:41:47Z  mathjs#54  Referee     start    planting faults on head
+11:41:48Z  mathjs#54  Referee     done     head: 1 planted fault noticed → verdict
+11:41:48Z  mathjs#54  Referee     verdict  kept
+11:41:54Z  mathjs#54  Gatekeeper  start    pushing 2 test files as c479617
+11:41:59Z  mathjs#54  Gatekeeper  done     pushed 2 test files as c479617 → SonarQube
+11:43:15Z  mathjs#54  Gatekeeper  done     gate OK on c479617, 0 new issues
+11:44:18Z  mathjs#54  Gatekeeper  done     merged with develop at 2182cff: 3346 tests in 59 files passed
+11:44:26Z  mathjs#54  Gatekeeper  start    merging c479617
+11:44:32Z  mathjs#54  Gatekeeper  done     merged as 18c8fb1
+11:44:41Z  mathjs#54  Gatekeeper  done     labelled "countersign: kept"
+11:44:41Z  mathjs#54  Gatekeeper  done     outcome: merged
+11:44:42Z  mathjs#55  Clerk       start    reading the pull request
+11:44:44Z  mathjs#55  Clerk       done     1 file, 7 changed lines on base and 7 on head, 14 faults to plant → Clerk (claim)
+11:44:44Z  mathjs#55  Clerk       start    reading the change’s claim
+11:44:52Z  mathjs#55  Clerk       done     claims: "The change claims to fix a MINOR SonarQube CODE_SMELL, \"Prefer `Number.parseInt` over `parseInt`\", in `tools/matrixmarket.js`, and says it was carried over from commit 21c123a3490dec7d1d0fe382011c00b1604dfe04, pull request 38 of vitatAkhil/mathjs. The functions it names are `parseInt` and `Number.parseInt`, with `_importFromStream` named as the function containing the changed lines." (Tirion, 7.3 s, 15,580 tokens in, 167 out) → Pinner
+11:44:52Z  mathjs#55  Pinner      start    attempt 1 of 3: writing tests on base aa69c6d
+11:48:21Z  mathjs#55  Pinner      done     Tirion answered (209.5 s, 428,845 tokens in, 15,923 out)
+11:48:21Z  mathjs#55  Pinner      done     1 test file written → Referee
+11:48:21Z  mathjs#55  Referee     start    checking the test files
+11:48:22Z  mathjs#55  Referee     retry    test/countersign/pr-55-direct.test.mjs: direct file must import a changed module → Pinner, attempt 2 of 3
+11:48:22Z  mathjs#55  Pinner      start    attempt 2 of 3: writing tests on base aa69c6d
+11:48:57Z  mathjs#55  Pinner      done     Tirion answered (35.3 s, 202,624 tokens in, 2,713 out)
+11:48:57Z  mathjs#55  Pinner      done     1 test file written → Referee
+11:48:57Z  mathjs#55  Referee     start    checking the test files
+11:48:58Z  mathjs#55  Referee     retry    test/countersign/pr-55-direct.test.mjs: direct file must import a changed module → Pinner, attempt 3 of 3
+11:48:58Z  mathjs#55  Pinner      start    attempt 3 of 3: writing tests on base aa69c6d
+11:49:41Z  mathjs#55  Pinner      done     Tirion answered (42.7 s, 145,005 tokens in, 3,748 out)
+11:49:41Z  mathjs#55  Pinner      done     1 test file written → Referee
+11:49:41Z  mathjs#55  Referee     start    checking the test files
+11:49:41Z  mathjs#55  Referee     done     test/countersign/pr-55-direct.test.mjs: direct file must import a changed module → verdict
+11:49:41Z  mathjs#55  Referee     verdict  cannot tell: test/countersign/pr-55-direct.test.mjs: direct file must import a changed module
+11:49:48Z  mathjs#55  Gatekeeper  done     commented the result
+11:49:54Z  mathjs#55  Gatekeeper  done     labelled "countersign: cannot tell"
+11:49:54Z  mathjs#55  Gatekeeper  done     outcome: commented: test/countersign/pr-55-direct.test.mjs: direct file must import a changed module
+11:49:54Z  mathjs#56  Clerk       start    reading the pull request
+11:49:56Z  mathjs#56  Clerk       done     1 file, 1 changed line on base and 1 on head, 2 faults to plant → Clerk (claim)
+11:49:56Z  mathjs#56  Clerk       start    reading the change’s claim
+11:50:03Z  mathjs#56  Clerk       done     claims: "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.parseInt` over `parseInt`\", by replacing `parseInt` with `Number.parseInt` in the function `decCoefficientToBinaryString` in `src/utils/bignumber/bitwise.js`. The message says it is carried over from commit cf67424f06c492aac963c377983019feb1cd8590, pull request 39 of vitatAkhil/mathjs." (Tirion, 6.6 s, 15,304 tokens in, 154 out) → Pinner
+11:50:03Z  mathjs#56  Pinner      start    attempt 1 of 3: writing tests on base aa69c6d
+11:53:29Z  mathjs#56  Pinner      done     Tirion answered (205.9 s, 332,731 tokens in, 15,680 out)
+11:53:29Z  mathjs#56  Pinner      done     2 test files written → Referee
+11:53:29Z  mathjs#56  Referee     start    checking the test files
+11:53:30Z  mathjs#56  Referee     done     test files accepted → base runs
+11:53:30Z  mathjs#56  Referee     start    running tests twice on base
+11:53:34Z  mathjs#56  Referee     done     base: 108 tests passed twice, every changed line executed → faults on base
+11:53:34Z  mathjs#56  Referee     start    planting faults on base
+11:57:37Z  mathjs#56  Referee     done     base: 1 planted fault noticed → tests on head
+11:57:37Z  mathjs#56  Referee     start    running tests on head
+11:57:39Z  mathjs#56  Referee     done     head: 108 tests, 0 differences → faults on head
+11:57:39Z  mathjs#56  Referee     start    planting faults on head
+12:01:41Z  mathjs#56  Referee     done     head: 1 planted fault noticed → verdict
+12:01:41Z  mathjs#56  Referee     verdict  kept
+12:01:48Z  mathjs#56  Gatekeeper  start    pushing 2 test files as 50cf6ce
+12:01:52Z  mathjs#56  Gatekeeper  done     pushed 2 test files as 50cf6ce → SonarQube
+12:02:51Z  mathjs#56  Gatekeeper  done     gate OK on 50cf6ce, 7 new issues
+12:04:04Z  mathjs#56  Gatekeeper  done     merged with develop at 18c8fb1: 3454 tests in 61 files passed
+12:04:13Z  mathjs#56  Gatekeeper  start    merging 50cf6ce
+12:04:18Z  mathjs#56  Gatekeeper  done     merged as b7a4cb9
+12:04:27Z  mathjs#56  Gatekeeper  done     labelled "countersign: kept"
+12:04:27Z  mathjs#56  Gatekeeper  done     outcome: merged

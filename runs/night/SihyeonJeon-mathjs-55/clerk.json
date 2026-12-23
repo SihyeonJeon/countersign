@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "932e9cd7614f1e9b076202f6a155ceae56dc3e60",
+  "message": "nighttrace(sonar-AaKYT-2v6lLNtZW8rvJk): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.\n\nCarried over from commit 21c123a3490dec7d1d0fe382011c00b1604dfe04, pull request 38 of vitatAkhil/mathjs.",
+  "files": [
+    "tools/matrixmarket.js"
+  ],
+  "lines": 14,
+  "faults": 14
+}

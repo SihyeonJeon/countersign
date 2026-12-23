@@ -1,0 +1,252 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#56",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "d095c8b7e8b6472dcb903c052197792764dee804",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "d0a1745c863f998722e1b5bc86806ba5b04d948179fb79e1e7c83628133ac35f",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 108,
+      "assertions": 108,
+      "durationMs": 1777
+    },
+    "head": {
+      "ok": true,
+      "tests": 108,
+      "assertions": 108,
+      "durationMs": 1866
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 108,
+        "assertions": 108,
+        "durationMs": 1809
+      },
+      {
+        "ok": true,
+        "tests": 108,
+        "assertions": 108,
+        "durationMs": 1777
+      }
+    ],
+    "testNames": [
+      "public:math.bitAnd(math.bignumber(12), math.bignumber(10))",
+      "public:math.bitOr(math.bignumber(12), math.bignumber(10))",
+      "public:math.bitXor(math.bignumber(12), math.bignumber(10))",
+      "public:math.bitAnd(math.bignumber(9), math.bignumber(6))",
+      "public:math.bitXor(math.bignumber(987), math.bignumber(6543210))",
+      "public:math.bitOr(math.bignumber(1), math.bignumber(1024))",
+      "public:math.bitOr(math.bignumber(1024), math.bignumber(1))",
+      "public:math.bitAnd(math.bignumber(-12), math.bignumber(10))",
+      "public:math.bitAnd(math.bignumber(12), math.bignumber(-10))",
+      "public:math.bitAnd(math.bignumber(-12), math.bignumber(-10))",
+      "public:math.bitOr(math.bignumber(-12), math.bignumber(10))",
+      "public:math.bitOr(math.bignumber(12), math.bignumber(-10))",
+      "public:math.bitOr(math.bignumber(-12), math.bignumber(-10))",
+      "public:math.bitXor(math.bignumber(-12), math.bignumber(10))",
+      "public:math.bitXor(math.bignumber(12), math.bignumber(-10))",
+      "public:math.bitXor(math.bignumber(-12), math.bignumber(-10))",
+      "public:math.bitAnd(math.bignumber(-2), math.bignumber(1000))",
+      "public:math.bitXor(math.bignumber(9999999), math.bignumber(1))",
+      "public:math.bitXor(math.bignumber(10000000), math.bignumber(1))",
+      "public:math.bitXor(math.bignumber(10000001), math.bignumber(2))",
+      "public:math.bitXor(math.bignumber(30000000000005), math.bignumber(2))",
+      "public:math.bitXor(math.bignumber(1200000000), math.bignumber(1))",
+      "public:math.bitXor(math.bignumber(-10000000), math.bignumber(1))",
+      "public:math.bitXor(math.bignumber(-10000001), math.bignumber(1))",
+      "public:math.bitAnd(math.bignumber(4294967296), math.bignumber(4294967297))",
+      "public:math.bitOr(math.bignumber(`9007199254740993`), math.bignumber(2))",
+      "public:math.bitAnd(math.bignumber(`18446744073709551615`), math.bignumber(`12297829382473034410`))",
+      "public:math.bitXor(math.bignumber(`1e31`), math.bignumber(`1e32`))",
+      "public:math.bitAnd(math.bignumber(`-1e31`), math.bignumber(`-1e32`))",
+      "public:math.bitAnd(math.bignumber(`2.1877409333271352879E+75`), math.bignumber(`-3.220131224058161211554E+42`))",
+      "public:math.bitOr(math.bignumber(`1e80`), math.bignumber(1))",
+      "public:math.bitAnd(math.bignumber(`1e400`), math.bignumber(`1267650600228229401496703205375`))",
+      "public:math.bitOr(math.bignumber(`0xff00`), math.bignumber(`0b1010`))",
+      "public:math.bitOr(math.bignumber(2).pow(100), math.bignumber(7))",
+      "public:lowPrecision.bitOr(lowPrecision.bignumber(`123456789`), lowPrecision.bignumber(1024))",
+      "public:lowPrecision.bitAnd(lowPrecision.bignumber(`-123456789`), lowPrecision.bignumber(`987654321`))",
+      "public:[lowPrecision.bitOr(lowPrecision.bignumber(5), lowPrecision.bignumber(2)), lowPrecision.bignumber(1).div(3)]",
+      "public:math.bitXor(lowPrecision.bignumber(`123456789`), math.bignumber(5))",
+      "public:math.bitAnd(math.bignumber(12), 10)",
+      "public:math.bitOr(12, math.bignumber(10))",
+      "public:math.bitXor(math.bignumber(12), -10)",
+      "public:math.bitXor(math.bignumber(12), 10n)",
+      "public:math.bitXor(2n ** 70n, math.bignumber(1))",
+      "public:math.bitOr(math.bignumber(2), true)",
+      "public:math.bitXor(true, math.bignumber(12))",
+      "public:math.bitXor(math.bignumber(12), `10`)",
+      "public:math.bitOr(`0x10`, math.bignumber(1))",
+      "public:math.bitXor(JSON.parse(`{\"mathjs\":\"BigNumber\",\"value\":\"12\"}`, math.reviver), 10)",
+      "public:math.bitXor(math.bignumber(12), ` 10\\n`)",
+      "public:math.bitXor(math.bignumber(12), ``)",
+      "public:math.bitXor(math.bignumber(12), `x`)",
+      "public:math.bitXor(math.bignumber(12), `1.5`)",
+      "public:math.bitXor(math.bignumber(12), 2 ** 60)",
+      "public:math.bitXor(math.bignumber(12), math.fraction(10))",
+      "public:math.bitXor(math.bignumber(12), math.complex(10, 0))",
+      "public:math.bitAnd(math.bignumber(12.5), math.bignumber(10))",
+      "public:math.bitOr(math.bignumber(12), math.bignumber(0.5))",
+      "public:math.bitAnd(math.bignumber(0), math.bignumber(10))",
+      "public:math.bitOr(math.bignumber(-0), math.bignumber(5))",
+      "public:math.bitOr(math.bignumber(12), math.bignumber(-1))",
+      "public:math.bitXor(math.bignumber(12), math.bignumber(-1))",
+      "public:math.bitXor(math.bignumber(12), math.bignumber(12))",
+      "public:math.bitOr(math.bignumber(NaN), math.bignumber(10))",
+      "public:math.bitAnd(math.bignumber(Infinity), math.bignumber(10))",
+      "public:math.bitXor(math.bignumber(-Infinity), math.bignumber(10))",
+      "public:math.bitAnd([math.bignumber(12), math.bignumber(-7)], math.bignumber(10))",
+      "public:math.bitOr(math.bignumber(12), [[1, 2], [3, 4]])",
+      "public:math.bitXor([math.bignumber(12), 5], [math.bignumber(10), 3])",
+      "public:math.bitXor(math.matrix([math.bignumber(12)]), math.bignumber(10)).toArray()",
+      "public:math.bitAnd(math.sparse([[math.bignumber(12), 0], [0, math.bignumber(7)]]), math.bignumber(10)).toArray()",
+      "public:math.bitOr(math.sparse([[math.bignumber(12), 0]]), math.bignumber(3)).toArray()",
+      "public:math.bitXor([math.bignumber(12), math.bignumber(1.5)], math.bignumber(10))",
+      "public:math.evaluate(`bignumber(12) & bignumber(10)`)",
+      "public:math.evaluate(`bignumber(12) | 3`)",
+      "public:math.evaluate(`bignumber(12) ^| -10`)",
+      "public:math.evaluate(`bitAnd(x, y)`, { x: math.bignumber(12), y: math.bignumber(10) })",
+      "public:bignumbers.evaluate(`12 | 3`)",
+      "public:bignumbers.evaluate(`~12 & 100`)",
+      "public:bignumbers.evaluate(`2^100 ^| 1`)",
+      "public:bignumbers.evaluate(`12.5 | 3`)",
+      "public:math.chain(math.bignumber(12)).bitAnd(10).done()",
+      "direct:bitwise(new Decimal(12.5), new Decimal(10), or)",
+      "direct:bitwise(new Decimal(10), new Decimal(12.5), or)",
+      "direct:bitwise(new Decimal(12.5), new Decimal(10), and)",
+      "direct:bitwise(new Decimal(12.5), new Decimal(10), xor)",
+      "direct:bitwise(new Decimal(12345678.25), new Decimal(1), or)",
+      "direct:bitwise(new Decimal(1.5), new Decimal(0), or)",
+      "direct:bitwise(new Decimal(0.5), new Decimal(0), or)",
+      "direct:bitwise(new Decimal(0.05), new Decimal(0), or)",
+      "direct:bitwise(new Decimal(1e-7), new Decimal(0), or)",
+      "direct:bitwise(new Decimal(-12.5), new Decimal(10), and)",
+      "direct:bitwise(new Decimal(10), new Decimal(-0.5), and)",
+      "direct:bitwise(new Decimal(0), new Decimal(0), or)",
+      "direct:bitwise(new Decimal(-0), new Decimal(5), or)",
+      "direct:bitwise(new Decimal(0), new Decimal(-5), xor)",
+      "direct:bitwise(new Decimal(-1), new Decimal(5), and)",
+      "direct:bitwise(new Decimal(-1), new Decimal(-1), xor)",
+      "direct:bitwise(new Decimal(12), new Decimal(12), and)",
+      "direct:bitwise(new Decimal(12), new Decimal(12), xor)",
+      "direct:bitwise(new Decimal(12), new Decimal(10), (a, b) => a & ~b)",
+      "direct:bitwise(new Decimal(12), new Decimal(10), (a, b) => 1 ^ (a | b))",
+      "direct:bitwise(new Decimal(12), new Decimal(10))",
+      "direct:bitwise(new Decimal(NaN), new Decimal(5), or)",
+      "direct:bitwise(new Decimal(5), new Decimal(NaN), or)",
+      "direct:bitwise(new Decimal(5), new Decimal(-Infinity), or)",
+      "direct:bitwise(12, 10, or)",
+      "direct:bitwise(new Decimal(12), 10, or)",
+      "direct:bitAndBigNumber(new Decimal(12), 10)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Futils%2Fbignumber%2Fbitwise.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-56-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Futils%2Fbignumber%2Fbitwise.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-56-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-56-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-56-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-56-direct.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-56-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-56-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-56-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 257,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 257,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 257,
+        "original": "parseInt(str.charAt(i++))",
+        "planted": [
+          "undefined",
+          "(str.charAt(i++))"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.bitAnd(math.bignumber(12), math.bignumber(10))",
+            "level": "public",
+            "before": "8",
+            "after": "100"
+          },
+          {
+            "input": "math.bitOr(math.bignumber(12), math.bignumber(10))",
+            "level": "public",
+            "before": "14",
+            "after": "102"
+          },
+          {
+            "input": "math.bitXor(math.bignumber(12), math.bignumber(10))",
+            "level": "public",
+            "before": "6",
+            "after": "2"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bignumber/bitwise.js",
+        "line": 257,
+        "original": "Number.parseInt(str.charAt(i++))",
+        "planted": [
+          "undefined",
+          "(str.charAt(i++))"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.bitAnd(math.bignumber(12), math.bignumber(10))",
+            "level": "public",
+            "before": "8",
+            "after": "100"
+          },
+          {
+            "input": "math.bitOr(math.bignumber(12), math.bignumber(10))",
+            "level": "public",
+            "before": "14",
+            "after": "102"
+          },
+          {
+            "input": "math.bitXor(math.bignumber(12), math.bignumber(10))",
+            "level": "public",
+            "before": "6",
+            "after": "2"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 39,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/39",
+    "commit": "cf67424f06c492aac963c377983019feb1cd8590",
+    "title": "nighttrace(sonar-AaKYT-sc6lLNtZW8rvCO): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-56'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.parseInt` over `parseInt`\", by replacing `parseInt` with `Number.parseInt` in the function `decCoefficientToBinaryString` in `src/utils/bignumber/bitwise.js`. The message says it is carried over from commit cf67424f06c492aac963c377983019feb1cd8590, pull request 39 of vitatAkhil/mathjs."
+}

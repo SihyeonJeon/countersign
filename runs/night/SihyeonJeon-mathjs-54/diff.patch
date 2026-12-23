@@ -1,0 +1,7 @@
+diff --git a/src/utils/number.js b/src/utils/number.js
+index 78dd910a4..ae43979c3 100644
+--- a/src/utils/number.js
++++ b/src/utils/number.js
+@@ -367 +367 @@ export function splitNumber (value) {
+-  let exponent = parseFloat(match[4] || '0')
++  let exponent = Number.parseFloat(match[4] || '0')
