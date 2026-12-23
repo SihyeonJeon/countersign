@@ -1,0 +1,28 @@
+diff --git a/src/utils/bignumber/bitwise.js b/src/utils/bignumber/bitwise.js
+index 5afcc464f..2ef604f44 100644
+--- a/src/utils/bignumber/bitwise.js
++++ b/src/utils/bignumber/bitwise.js
+@@ -29 +29 @@ export function bitAndBigNumber (x, y) {
+-    return new BigNumber(NaN)
++    return new BigNumber(Number.NaN)
+@@ -117 +117 @@ export function bitOrBigNumber (x, y) {
+-    return new BigNumber(NaN)
++    return new BigNumber(Number.NaN)
+@@ -257 +257 @@ function decCoefficientToBinaryString (x) {
+-    arr[0] += parseInt(str.charAt(i++)) // convert to int
++    arr[0] += Number.parseInt(str.charAt(i++)) // convert to int
+@@ -299 +299 @@ export function bitXor (x, y) {
+-    return new BigNumber(NaN)
++    return new BigNumber(Number.NaN)
+@@ -356 +356 @@ export function leftShiftBigNumber (x, y) {
+-    return new BigNumber(NaN)
++    return new BigNumber(Number.NaN)
+@@ -362 +362 @@ export function leftShiftBigNumber (x, y) {
+-    return new BigNumber(NaN)
++    return new BigNumber(Number.NaN)
+@@ -398 +398 @@ export function rightArithShiftBigNumber (x, y) {
+-    return new BigNumber(NaN)
++    return new BigNumber(Number.NaN)
+@@ -408 +408 @@ export function rightArithShiftBigNumber (x, y) {
+-      return new BigNumber(NaN)
++      return new BigNumber(Number.NaN)

@@ -1,0 +1,26 @@
+{
+  "action": "labelled only",
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 56,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/56",
+    "commit": "d014bffac3630a07ae367360ca4d36c36ef585b2",
+    "title": "nighttrace(pkg--babel-register): Update babel/register from 7.28.6 to 7.29.17",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": null,
+  "durationMs": 10150,
+  "tokens": {
+    "input": 0,
+    "cached": 0,
+    "output": 0
+  },
+  "finishedAt": "2026-12-23T14:01:49.608Z",
+  "stateBytes": 8476
+}

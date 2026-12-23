@@ -1,0 +1,11 @@
+{
+  "id": "135c41d8bc5fdfc25e52578d",
+  "version": "countersign-shift-v3",
+  "state": "../../../.countersign",
+  "root": "../../..",
+  "tests": {
+    "test/countersign/pr-83-direct.test.mjs": "062558e4fa8509eca8ef939d49ea35da8d6c89e3390726e67e8460eae38bb44c"
+  },
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "9aafd5af29ccc7416a63218abb5e3c62eb1794dd"
+}

@@ -1,0 +1,7 @@
+diff --git a/test/typescript-tests/testTypes.ts b/test/typescript-tests/testTypes.ts
+index 7c58d9ba0..2be0dd55f 100644
+--- a/test/typescript-tests/testTypes.ts
++++ b/test/typescript-tests/testTypes.ts
+@@ -2729 +2729 @@ Factory Test
+-  assert.strictEqual(math.isBounded(NaN), false)
++  assert.strictEqual(math.isBounded(Number.NaN), false)

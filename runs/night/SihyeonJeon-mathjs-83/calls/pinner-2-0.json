@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 2,
+  "retry": 0,
+  "wallMs": 43626,
+  "peakRssKb": 845576,
+  "requests": 5,
+  "inputTokens": 253666,
+  "cachedTokens": 209326,
+  "outputTokens": 3390,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_265c824ab76a5eae\npermission: shell, allowed once without asking\ntool: shell, grep -nE \"import\" test/countersign/pr-*-direct.test.mjs; git status --short T=$(mktemp -d); echo 'console.log(\"loaded\", import.meta.url.split(\"/\").pop())' > $T/s.mjs cat > $T/m.mjs <<'E' import { registerHooks } from 'node:module' let runs = 0 registerHooks({ resolve (s, c, next) { const r = next(s, c); return r.url.endsWith('/s.mjs') ? { ...r, url: `${r.url}?run=${++runs}` } : r } }) const f = () => import('./s.mjs') await f(); await f(); await f() E node --permission --freeze-flags-after-init --allow-fs-read=\"$T\" $T/m.mjs\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata "
+}

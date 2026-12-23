@@ -1,0 +1,11 @@
+diff --git a/tools/update-authors.js b/tools/update-authors.js
+index 56da34142..cab9939ef 100644
+--- a/tools/update-authors.js
++++ b/tools/update-authors.js
+@@ -137 +137 @@ const authorRe =
+-  /(^Author:|^\s*Co-authored-by:)\s+(?<author>[^<]+)\s+(?<email><[^>]+>)/i
++  /^(?:Author:|\s*Co-authored-by:)\s+(?<author>.*?)\s+(?<email><[^>]+>)/i
+@@ -179 +179 @@ rl.on('close', () => {
+-})
++})
+\ No newline at end of file

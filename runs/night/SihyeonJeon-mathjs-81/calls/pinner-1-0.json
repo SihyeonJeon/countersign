@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 236823,
+  "peakRssKb": 760764,
+  "requests": 10,
+  "inputTokens": 590292,
+  "cachedTokens": 514278,
+  "outputTokens": 16779,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_6867f8ba3ea2cd02\ntool: shell, sed -n '225,720p' src/utils/number.js; ls test test/countersign; git log --oneline | head -3; node --version; ls lib node_modules | head -5; cat src/defaultInstance.js; grep -n '\"type\"' package.json\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: grep, \\b(splitNumber|toEngineering|toFixed|toExponential|toPrecision|nearlyEqual|format|formatNumber|roundDigits)\\b.*(from|\\()|utils/number\\.js\ntool: shell, ls src/utils; grep -rnE \"(nearlyEqual|splitNumber|toEngineering|toFixed|toExponential|t"
+}

@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 3,
+  "retry": 0,
+  "wallMs": 47234,
+  "peakRssKb": 802964,
+  "requests": 2,
+  "inputTokens": 117460,
+  "cachedTokens": 63367,
+  "outputTokens": 4367,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_265c824ab76a5eae\ntool: apply_patch, test/countersign/pr-83-direct.test.mjs\ntool: shell, node --permission --no-experimental-sqlite --freeze-flags-after-init --allow-fs-read=\"$PWD\" --test --experimental-test-isolation=none test/countersign/pr-83-direct.test.mjs\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\npermission: shell, allowed once without asking\ntool: shell, git status --short; sed -n 1,75p test/countersign/pr-83-direct.test.mjs H=$(mktemp -d); mkdir -p $H/tools $H/test/countersign; cp package.json .mailmap $H/; c"
+}

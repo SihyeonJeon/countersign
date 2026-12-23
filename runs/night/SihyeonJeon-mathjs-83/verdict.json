@@ -1,0 +1,396 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#83",
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "9aafd5af29ccc7416a63218abb5e3c62eb1794dd",
+  "failures": [
+    {
+      "input": "authors(`    Co-authored-by: Bob  <b@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[ 'Bob  <b@b.c>' ]",
+      "after": "[ 'Bob <b@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`    Co-authored-by:  <b@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ ' <b@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`    Co-authored-by: B<b <b@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ 'B<b <b@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author: Ann  <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[ 'Ann  <a@b.c>' ]",
+      "after": "[ 'Ann <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author: Ann    <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[ 'Ann    <a@b.c>' ]",
+      "after": "[ 'Ann <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author: Ann \\t<a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[ 'Ann  <a@b.c>' ]",
+      "after": "[ 'Ann <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author: Ann\\u00a0 <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[ 'Ann  <a@b.c>' ]",
+      "after": "[ 'Ann <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author:  <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ ' <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author:   <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[ '  <a@b.c>' ]",
+      "after": "[ ' <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author:     <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[ '  <a@b.c>' ]",
+      "after": "[ ' <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author:\\t\\t\\t<a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[ '\\t <a@b.c>' ]",
+      "after": "[ ' <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author: I<3math <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ 'I<3math <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author: Ann<nick> <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ 'Ann<nick> <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author: Ann <> <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ 'Ann <> <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author: <Ann> <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ '<Ann> <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author:  <Ann> <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ '<Ann> <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author:   <Ann> <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[ '  <Ann>' ]",
+      "after": "[ '<Ann> <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author: <Ann Lee <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ '<Ann Lee <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author: Some<one <24110399@iitgn.ac.in>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ 'Yash Goyal <yashgoyal17305@gmail.com>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author:  <24110399@iitgn.ac.in>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[]",
+      "after": "[ 'Yash Goyal <yashgoyal17305@gmail.com>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author: Ann  <a@b.c>\\nAuthor: Ann <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[ 'Ann  <a@b.c>' ]",
+      "after": "[ 'Ann <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author:  <a@b.c>\\nAuthor: Ann <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[ 'Ann <a@b.c>' ]",
+      "after": "[ ' <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "authors(`Author: A<nn <a@b.c>\\nAuthor: Ann <a@b.c>`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "[ 'Ann <a@b.c>' ]",
+      "after": "[ 'A<nn <a@b.c>' ]",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "bec5403581ff1a03c355239f34ff63bcc86b2bb56acdbafb21d44a4bceea3122",
+    "present": [
+      "direct"
+    ],
+    "omitted": [
+      "public"
+    ],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 74,
+      "assertions": 74,
+      "durationMs": 663
+    },
+    "head": {
+      "ok": false,
+      "tests": 74,
+      "assertions": 51,
+      "durationMs": 681
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 74,
+        "assertions": 74,
+        "durationMs": 650
+      },
+      {
+        "ok": true,
+        "tests": 74,
+        "assertions": 74,
+        "durationMs": 663
+      }
+    ],
+    "testNames": [
+      "direct:script",
+      "direct:authors(`Author: Ann <a@b.c>`)",
+      "direct:authors(`Author: Ann van der Lee <a@b.c>`)",
+      "direct:authors(`Author: Zoë 李 (dev) \"Z\" <a@b.c>`)",
+      "direct:authors(`Author: dependabot[bot] <1+bot@users.noreply.github.com>`)",
+      "direct:authors(`author: Ann <a@b.c>`)",
+      "direct:authors(`Author: Ann <a@b.c>\\r\\nDate: today\\r\\n`)",
+      "direct:authors(`    Co-authored-by: Bob <b@b.c>`)",
+      "direct:authors(`Co-authored-by: Bob <b@b.c>`)",
+      "direct:authors(`\\tCO-AUTHORED-BY:\\tBob\\t<b@b.c>`)",
+      "direct:authors(`    Co-authored-by: Bob <b@b.c> and Cas <c@b.c>`)",
+      "direct:authors(`    Co-authored-by: Bob  <b@b.c>`)",
+      "direct:authors(`    Co-authored-by:  <b@b.c>`)",
+      "direct:authors(`    Co-authored-by: B<b <b@b.c>`)",
+      "direct:authors(`    Author: Ann <a@b.c>`)",
+      "direct:authors(`Original Author: Ann <a@b.c>`)",
+      "direct:authors(`    * Co-authored-by: Bob <b@b.c>`)",
+      "direct:authors(`    Signed-off-by: Bob <b@b.c>`)",
+      "direct:authors(`Author Ann <a@b.c>`)",
+      "direct:authors(`Author:Ann <a@b.c>`)",
+      "direct:authors(`    Co-authored-by:Bob <b@b.c>`)",
+      "direct:authors(`Author: Co-authored-by: Bob <b@b.c>`)",
+      "direct:authors(`Author:     Ann <a@b.c>`)",
+      "direct:authors(`Author: Ann  <a@b.c>`)",
+      "direct:authors(`Author: Ann    <a@b.c>`)",
+      "direct:authors(`Author: Ann \\t<a@b.c>`)",
+      "direct:authors(`Author: Ann\\u00a0<a@b.c>`)",
+      "direct:authors(`Author: Ann\\u00a0 <a@b.c>`)",
+      "direct:authors(`Author: Ann  Lee <a@b.c>`)",
+      "direct:authors(`Author: Ann<a@b.c>`)",
+      "direct:authors(`Author: <a@b.c>`)",
+      "direct:authors(`Author:  <a@b.c>`)",
+      "direct:authors(`Author:   <a@b.c>`)",
+      "direct:authors(`Author:     <a@b.c>`)",
+      "direct:authors(`Author:\\t\\t\\t<a@b.c>`)",
+      "direct:authors(`Author:<a@b.c>`)",
+      "direct:authors(`Author: I<3math <a@b.c>`)",
+      "direct:authors(`Author: I <3 math <a@b.c>`)",
+      "direct:authors(`Author: Ann > Lee <a@b.c>`)",
+      "direct:authors(`Author: Ann <nick> Lee <a@b.c>`)",
+      "direct:authors(`Author: Ann<nick> <a@b.c>`)",
+      "direct:authors(`Author: Ann <> <a@b.c>`)",
+      "direct:authors(`Author: <Ann> <a@b.c>`)",
+      "direct:authors(`Author:  <Ann> <a@b.c>`)",
+      "direct:authors(`Author:   <Ann> <a@b.c>`)",
+      "direct:authors(`Author: <Ann Lee <a@b.c>`)",
+      "direct:authors(`Author: Ann <>`)",
+      "direct:authors(`Author: Ann < >`)",
+      "direct:authors(`Author: Ann <a@b.c`)",
+      "direct:authors(`Author: Ann a@b.c`)",
+      "direct:authors(`Author: Ann`)",
+      "direct:authors(`Author:`)",
+      "direct:authors(`Author: Ann <none>`)",
+      "direct:authors(`Author: Ann <<a@b.c>>`)",
+      "direct:authors(`Author: Ann <a@b.c> (work)`)",
+      "direct:authors(`Author: Ann\\nLee <a@b.c>`)",
+      "direct:authors(`Author: Ann\\rAuthor: Lee <a@b.c>`)",
+      "direct:authors(`Author: Ann\\u2028Lee <a@b.c>`)",
+      "direct:authors(`Author: Ann\\vLee <a@b.c>`)",
+      "direct:authors(`Author: Someone <24110399@iitgn.ac.in>`)",
+      "direct:authors(`Author: Some<one <24110399@iitgn.ac.in>`)",
+      "direct:authors(`Author:  <24110399@iitgn.ac.in>`)",
+      "direct:authors(`Author: Ann <a@chromium.org>`)",
+      "direct:authors(`Author: Ann <erik.corry@gmail.com>`)",
+      "direct:authors(`Author: Bot <greenkeeper[bot]@b.c>`)",
+      "direct:authors(`Author: Ann <a@b.c>\\nAuthor: Ann Lee <a@b.c>`)",
+      "direct:authors(`Author: Ann <a@b.c>\\nAuthor: Ann <A@b.c>`)",
+      "direct:authors(`Author: Ann  <a@b.c>\\nAuthor: Ann <a@b.c>`)",
+      "direct:authors(`Author:  <a@b.c>\\nAuthor: Ann <a@b.c>`)",
+      "direct:authors(`Author: A<nn <a@b.c>\\nAuthor: Ann <a@b.c>`)",
+      "direct:authors(`commit 12\\nAuthor: Ann <a@b.c>\\n\\n    fix: x\\n\\n    Co-authored-by: Bob <b@b.c>\\n`)",
+      "direct:authors(`commit 43d4551e7c19f51d30e71b35009437c7ec6491f0\\nAuthor: Ann <a@b.c>\\ncommit 12\\nAuthor: Bob <b@b.c>`)",
+      "direct:authorsFile(`Author: Ann <a@b.c>`)",
+      "direct:authorsFile(``)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Ftools%2Fupdate-authors.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-83-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-83-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "tools/update-authors.js",
+        "line": 137,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "tools/update-authors.js",
+        "line": 137,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "tools/update-authors.js",
+        "line": 137,
+        "original": "/(^Author:|^\\s*Co-authored-by:)\\s+(?<author>[^<]+)\\s+(?<email><[^>]+>)/i",
+        "planted": [
+          "undefined",
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "authors(`Author: Ann <a@b.c>`)",
+            "level": "direct",
+            "before": "[ 'Ann <a@b.c>' ]",
+            "after": "[]"
+          },
+          {
+            "input": "authors(`Author: Ann van der Lee <a@b.c>`)",
+            "level": "direct",
+            "before": "[ 'Ann van der Lee <a@b.c>' ]",
+            "after": "[]"
+          },
+          {
+            "input": "authors(`Author: Zoë 李 (dev) \"Z\" <a@b.c>`)",
+            "level": "direct",
+            "before": "[ 'Zoë 李 (dev) \"Z\" <a@b.c>' ]",
+            "after": "[]"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 58,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/58",
+    "commit": "c07938b451ab89cb00e6fde362e2bf0caf17103b",
+    "title": "nighttrace(sonar-AaKYT-2Z6lLNtZW8rvJS): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-83'",
+  "claim": "The change claims to fix a MAJOR SonarQube code smell by simplifying a regular expression to reduce its runtime, because it \"has super-linear performance due to backtracking\"; it says it is carried over from commit c07938b451ab89cb00e6fde362e2bf0caf17103b, pull request 58 of vitatAkhil/mathjs. It names no functions; the regular expression is the constant `authorRe` in `tools/update-authors.js`.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 23,
+        "public": 0,
+        "examples": [
+          {
+            "input": "authors(`    Co-authored-by:  <b@b.c>`)",
+            "level": "direct",
+            "before": "[]",
+            "after": "[ ' <b@b.c>' ]"
+          },
+          {
+            "input": "authors(`Author: Ann  <a@b.c>`)",
+            "level": "direct",
+            "before": "[ 'Ann  <a@b.c>' ]",
+            "after": "[ 'Ann <a@b.c>' ]"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 0,
+    "otherResults": 0
+  }
+}
