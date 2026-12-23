@@ -1,4 +1,6 @@
 import ts from 'typescript'
+import { branchPlants } from './branches.ts'
+import type { Plant } from './branches.ts'
 import type { CodeLine, Fault } from './contracts.ts'
 
 type Change = { line: number; from: number; to: number }
@@ -75,13 +77,25 @@ function alternatives(node: ts.Expression): string[] {
   return ['false', '(0)', '""']
 }
 
+// The faults for the sides of changed branches, after those of the lines themselves and
+// without the ones that are already there. Each is named by its place, since a line can have many.
+function forSides(file: string, side: Side, tree: ts.SourceFile, plants: Plant[], own: Fault[]): Fault[] {
+  const key = (f: { start: number; end: number; replacement: string }) => `${f.start}-${f.end}:${f.replacement}`
+  const planted = new Set(own.filter(f => f.side === side).map(key))
+  return plants.filter(p => !planted.has(key(p)) && planted.add(key(p))).map(({ start, end, replacement, deciding }) => {
+    const at = tree.getLineAndCharacterOfPosition(start), line = at.line + 1, original = tree.text.slice(start, end)
+    return { id: `${side}:${file}:${line}:${at.character + 1}-${at.character + 1 + end - start}:${replacement}`, file, line, side, start, end, replacement, original,
+      description: `${side} ${file}:${line}: ${original} -> ${replacement}`, deciding }
+  })
+}
+
 export function analyze(file: string, base: string, head: string, diff: string): { lines: CodeLine[]; faults: Fault[] } {
   const inventory = changes(diff), lines: CodeLine[] = [], faults: Fault[] = []
   for (const side of ['base', 'head'] as const) {
     const text = side === 'base' ? base : head
     const tree = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true)
     const starts = tree.getLineStarts()
-    const nodes: ts.Node[] = []
+    const nodes: ts.Node[] = [], plants: Plant[] = []
     const visit = (node: ts.Node) => { if (!typeOnly(node)) { nodes.push(node); ts.forEachChild(node, visit) } }
     visit(tree)
     for (const change of inventory[side]) {
@@ -146,7 +160,9 @@ export function analyze(file: string, base: string, head: string, diff: string):
           description: `${side} ${file}:${change.line}: ${text.slice(start, stop)} -> ${replacement || '(remove statement)'}`,
           ...(replacement === 'undefined' ? { alternatives: alternatives(selected as ts.Expression) } : {}) })
       }
+      plants.push(...branchPlants(tree, nodes, { start: from, end: to }, { start, end: stop }))
     }
+    faults.push(...forSides(file, side, tree, plants, faults))
   }
   return { lines, faults }
 }

@@ -173,6 +173,8 @@ test('a merged result that asks for what the restriction refuses, and catches it
   const f = await shiftFixture(t, { 1: { change: 'hAsks' }, 2: { change: 'b' } })
   await finish(f)
   assert.equal((await f.outcome(1)).action, 'merged', (await f.outcome(1)).reason)
+  // Alone, neither of them asks for anything.
+  for (const n of [1, 2]) { const v = await f.load(`runs/night/test-repo-${n}/verdict.json`); assert.equal(v.verdict, 'kept'); assert.equal(v.evidence.refused, undefined) }
   const refused = /the merge with base at \w{7} fails 1 of 2 tests: b\(-2\) \(test\/countersign\/pr-2-public\.test\.mjs\): the restricted run refused reading \/etc\/hostname \(h\.js:2:\d+\)/
   assert.equal((await f.outcome(2)).action, 'not merged'); assert.match((await f.outcome(2)).reason, refused); assert.match(await f.log(), refused)
   assert.deepEqual((await f.forge()).effects.filter((e: string) => e.startsWith('merge')), ['merge 1'])

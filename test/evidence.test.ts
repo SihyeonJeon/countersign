@@ -170,6 +170,36 @@ test('condition true and false are separate required faults', async t => {
   assert.deepEqual(e.faults?.map(f => f.fault.replacement), ['true', 'false', 'true', 'false'])
 })
 
+test('a new branch is only kept or changed when tests ran each side of it and noticed when it was gone', async t => {
+  const one = ['f(1)', '2'], returns = (value: string) => `export function f(x) {\n return ${value}\n}\n`
+  const cases: [base: string, head: string, too: string[][], other: string[], expected: string, reason: RegExp][] = [
+    // The behaviour changes only behind the new condition.
+    ['x + 1', 'x === 0 ? 99 : x + 1', [one], ['f(0)', '1'], 'changed', /"x === 0" -> "false": `x === 0` being true never decided a result$/],
+    ['Math.abs(x)', 'x < 0 ? -x : x', [['f(1)', '1']], ['f(-1)', '1'], 'kept', /"x < 0" -> "false": `x < 0` being true never decided a result$/],
+    ['[x, 5].find(v => v != null)', 'x ?? 5', [['f(1)', '1']], ['f(null)', '5'], 'kept', /"x \?\? 5" -> "x": `5` never decided a result$/],
+    ['Number(x)', 'Number(x) || 0', [['f(1)', '1']], ["f('a')", 'NaN'], 'changed', /-> "Number\(x\)": `0` never decided a result$/]
+  ]
+  for (const [base, head, too, other, expected, reason] of cases) {
+    const { ctx, scope, add } = await fixture(t, returns(base), returns(head))
+    await add('public', tests('./index.js', too))
+    const without = await referee(ctx, scope)
+    assert.equal(verdict(ctx, scope, without).verdict, 'cannot tell', head)
+    assert.match(without.feedback, /^fault not noticed: head module.js:2: /); assert.match(without.feedback, reason)
+    await add('public', tests('./index.js', [...too, other]))
+    const both = await referee(ctx, scope)
+    assert.equal(verdict(ctx, scope, both).verdict, expected, both.feedback)
+  }
+})
+
+test('a changed operand that can decide nothing ends as cannot tell and is named', async t => {
+  const base = 'export function f(x) {\n if (!Number.isFinite(x) || isNaN(x)) {\n  return 0\n }\n return x\n}\n'
+  const { ctx, scope, add } = await fixture(t, base, base.replace('|| isNaN', '|| Number.isNaN'))
+  await add('public', tests('./index.js', [['f(1)', '1'], ['f(NaN)', '0'], ['f(Infinity)', '0'], ["f('1')", '0']]))
+  const e = await referee(ctx, scope)
+  assert.equal(verdict(ctx, scope, e).verdict, 'cannot tell')
+  assert.match(e.feedback, /: `isNaN\(x\)` never decided a result$/)
+})
+
 test('an additions-only PR is kept only when its new line is reached and its fault noticed', async t => {
   const base = 'export function f(x) {\n return x + 1\n}\n'
   const head = base.replace(' return', ' x = Math.abs(x)\n return')

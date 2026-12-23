@@ -29,6 +29,7 @@ export interface Fault {
   description: string
   side: 'base' | 'head'
   alternatives?: string[]
+  deciding?: string // for one side of a branch: what a test has to show, in words
 }
 export interface CodeLine { file: string; line: number; side: 'base' | 'head'; noFault?: string }
 export interface ClerkResult {

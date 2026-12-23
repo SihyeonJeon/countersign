@@ -20,7 +20,9 @@ export const changes = {
   b: { edit: ['b.js', 'Math.abs(x)', 'h(x)'], cases: [['b(-2)', '2']] },
   c: { edit: ['c.js', 'x * 2', '2 * x'], cases: [['c(3)', '6']] },
   hNarrow: { edit: ['h.js', 'Math.abs(x)', 'x'], cases: [['h(1)', '1']] },
-  hAsks: { edit: ['h.js', 'Math.abs(x)', "Math.abs((x < 0 && process.getBuiltinModule('fs').promises.readFile('/etc/hostname').catch(() => 0), x))"], cases: [['h(1)', '1']] },
+  // Asks only for a negative number, which its own test doesn't show. Without an operator that
+  // decides: for those the Referee wants a test of each side, and that one would be refused.
+  hAsks: { edit: ['h.js', 'Math.abs(x)', "Math.abs(([x].filter(n => n < 0).forEach(() => process.getBuiltinModule('fs').promises.readFile('/etc/hostname').catch(() => 0)), x))"], cases: [['h(1)', '1']] },
   hOther: { edit: ['h.js', 'Math.abs(x)', 'Math.abs(+x)'], cases: [['h(1)', '1']] },
   notes: { edit: ['notes.md', '', 'only words\n'], cases: [] }
 } as const
