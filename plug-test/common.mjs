@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
+import { program } from './programs.mjs'
 export const sleep = seconds => new Promise(resolve => setTimeout(resolve, seconds * 1000))
 export const json = file => JSON.parse(fs.readFileSync(file, 'utf8'))
 export function atomic(file, text) {
@@ -15,9 +16,10 @@ export function atomic(file, text) {
 }
 const identity = pid => {
   try {
-    const text = execFileSync('ps', ['-p', String(pid), '-o', 'lstart=', '-o', 'stat='], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    const text = execFileSync(program('ps'), ['-p', String(pid), '-o', 'lstart=', '-o', 'stat='], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
     // R/S changes are scheduling state, not a different owner. Zombies are dead.
-    return /\sZ\S*$/.test(text) ? '' : text.replace(/\s+\S+$/, '')
+    const state = text.lastIndexOf(' ') + 1
+    return text.startsWith('Z', state) ? '' : text.slice(0, state).trimEnd()
   } catch { return '' }
 }
 export async function lock(file, refuse = false) {
@@ -49,7 +51,7 @@ export async function lock(file, refuse = false) {
     }
   } catch (e) { release(); throw e }
 }
-export const git = (dir, ...args) => execFileSync('git', ['--git-dir', path.join(dir, 'github.git'), ...args], { encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+export const git = (dir, ...args) => execFileSync(program('git'), ['--git-dir', path.join(dir, 'github.git'), ...args], { encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 export const settings = dir => json(path.join(dir, 'settings.json'))
 export function save(dir, db) {
   atomic(path.join(dir, 'github.json'), JSON.stringify(db, null, 2) + '\n')

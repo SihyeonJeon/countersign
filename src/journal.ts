@@ -24,9 +24,11 @@ const secrets: [string, RegExp][] = [
 ]
 const word = (text: string) => new RegExp(`(?<![A-Za-z0-9])${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z0-9])`, 'i')
 
+const thisMachine = () => ({ home: homedir(), user: userInfo().username, host: hostname() })
+
 // Names the first file with something that must not be public, and the kind of
 // thing; never the thing itself.
-export async function scan(folder: string, machine = { home: homedir(), user: userInfo().username, host: hostname() }): Promise<{ file: string; kind: string } | undefined> {
+export async function scan(folder: string, machine = thisMachine()): Promise<{ file: string; kind: string } | undefined> {
   const checks: [string, RegExp][] = [...secrets, ["this machine's home folder", new RegExp(machine.home.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))],
     ["this machine's user name", word(machine.user)], ...(machine.host && machine.host !== 'localhost' ? [["this machine's host name", word(machine.host)] as [string, RegExp]] : [])]
   for (const entry of (await readdir(folder, { withFileTypes: true, recursive: true })).sort((a, b) => a.name.localeCompare(b.name))) {

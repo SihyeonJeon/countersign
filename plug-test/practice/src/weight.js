@@ -1,6 +1,6 @@
 export function readWeight(text) {
-  return parseInt(text, 10)
+  return Number.parseInt(`${text}`, 10)
 }
 export function invalidWeight(value) {
-  return isNaN(value)
+  return Number.isNaN(Number(value))
 }

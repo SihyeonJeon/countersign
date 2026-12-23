@@ -5,6 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { lock, json, git, save, event, pull, settings, sleep, recover, finishMerge } from './common.mjs'
+import { program } from './programs.mjs'
 const dir = process.env.COUNTERSIGN_PRACTICE
 if (!dir) throw new Error('COUNTERSIGN_PRACTICE must name the practice folder')
 let input = ''; for await (const chunk of process.stdin) input += chunk
@@ -39,7 +40,7 @@ try {
     else {
       const work = fs.mkdtempSync(path.join(os.tmpdir(), 'parcel-merge-'))
       const env = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_AUTHOR_NAME: 'Countersign', GIT_AUTHOR_EMAIL: 'countersign@example.invalid', GIT_COMMITTER_NAME: 'Countersign', GIT_COMMITTER_EMAIL: 'countersign@example.invalid' }
-      const run = (...args) => execFileSync('git', args, { cwd: work, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+      const run = (...args) => execFileSync(program('git'), args, { cwd: work, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
       try {
         run('clone', '--quiet', path.join(dir, 'github.git'), '.')
         try { run('merge', '--no-ff', p.head.sha, '-m', body.commit_title || p.title, '-m', body.commit_message || '') }
@@ -50,7 +51,7 @@ try {
           const pending = { pr: p.number, sha, base: p.base.sha, head: p.head.sha, time: new Date().toISOString() }
           db.pendingMerge = pending; save(dir, db)
           try {
-            execFileSync('git', ['--git-dir', path.join(dir, 'github.git'), 'update-ref', '--stdin'], { env, input: `start\nverify refs/heads/${p.head.ref} ${p.head.sha}\nupdate refs/heads/main ${sha} ${p.base.sha}\nprepare\ncommit\n`, stdio: ['pipe', 'pipe', 'pipe'] })
+            execFileSync(program('git'), ['--git-dir', path.join(dir, 'github.git'), 'update-ref', '--stdin'], { env, input: `start\nverify refs/heads/${p.head.ref} ${p.head.sha}\nupdate refs/heads/main ${sha} ${p.base.sha}\nprepare\ncommit\n`, stdio: ['pipe', 'pipe', 'pipe'] })
             finishMerge(db, pending); changed = true
             result = { sha, merged: true, message: 'Pull request successfully merged' }
           } catch {

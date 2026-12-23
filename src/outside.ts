@@ -53,6 +53,25 @@ export function words(text: string): string[] {
 }
 export const forgePrefix = (repository: string, text = process.env.COUNTERSIGN_FORGE_PREFIX ?? '') => words(text).map(word => word.replaceAll('{repository}', repository))
 
+// The first /pull/7, /issues/7, /commit/abc1234 and the like in a link, and what stands before it.
+function reference(link: string): { before: string; kind: string; id: string } | undefined {
+  const parts = link.split('/') // repeated slashes give empty parts
+  for (let i = 1; i < parts.length; i++) {
+    if (/[\n\r\u2028\u2029]/.test(parts[i - 1]!)) return undefined
+    if (!/^(?:pulls?|issues?|merge_requests|discussions|commits?)$/i.test(parts[i]!)) continue
+    let next = i + 1
+    while (parts[next] === '') next++
+    const id = /^(?:\d+|[0-9a-f]{7,64})(?![\w-])/i.exec(parts[next] ?? '')?.[0]
+    if (id) return { before: parts.slice(0, i).join('/'), kind: parts[i]!.toLowerCase(), id }
+  }
+  return undefined
+}
+function closingPunctuation(text: string): string {
+  let start = text.length
+  while (start > 0 && '.,;:!?'.includes(text[start - 1]!)) start--
+  return text.slice(start)
+}
+
 // The one decision about what GitHub may see in a title, comment or commit message.
 // Text is harmless exactly when this returns it unchanged. References become
 // plain words, so the reader keeps the information and GitHub finds no link.
@@ -63,13 +82,13 @@ export function harmless(text: string): string {
       .replace(/(?:https?:\/\/|\b(?:[\w-]+\.)*github\.com(?::\d+)?\/)[^\s<>()[\]"'`]+/gi, link => {
         let plain = link
         try { plain = decodeURIComponent(link) } catch {}
-        const found = /^(.*?)\/+(pulls?|issues?|merge_requests|discussions|commits?)\/+(\d+|[0-9a-f]{7,64})(?![\w-])/i.exec(plain)
+        const found = reference(plain)
         if (!found) return link
-        const kind = found[2]!.toLowerCase(), commit = kind.startsWith('commit')
-        if (!commit && !/^\d+$/.test(found[3]!)) return link
-        const owner = found[1]!.replace(/^https?:\/\//i, '').split('/').slice(1).filter(part => part && part !== '-').slice(-2).join('/')
+        const { kind, id } = found, commit = kind.startsWith('commit')
+        if (!commit && !/^\d+$/.test(id)) return link
+        const owner = found.before.replace(/^https?:\/\//i, '').split('/').slice(1).filter(part => part && part !== '-').slice(-2).join('/')
         const name = commit ? 'commit' : kind.startsWith('issue') ? 'issue' : kind.startsWith('discussion') ? 'discussion' : 'pull request'
-        return `${name} ${found[3]}${owner ? ` of ${owner}` : ''}${/[.,;:!?]*$/.exec(link)![0]}`
+        return `${name} ${id}${owner ? ` of ${owner}` : ''}${closingPunctuation(link)}`
       })
       .replace(/(?<=[\w.+-])@(?=\w)/g, ' at ').replaceAll('@', '')
       .replace(/(?<=\w)#(?=\d)/g, ' number ').replace(/#(?=\d)/g, 'number ')

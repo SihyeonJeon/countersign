@@ -41,11 +41,12 @@ export default async function* reporter(events: AsyncIterable<any>) {
 // reachable through its runtime functions. This opens nothing: --permission leaves
 // v8.setFlagsFromString to every program. The syntax is on only while this compiles.
 const noCoverage = 'countersign: this Node version offers no coverage under --permission'
-const START = '%DebugTogglePreciseCoverage(true); %DebugToggleBlockCoverage(true)'
-const TAKE = '%DebugCollectCoverage()'
 function collector(step: 'start' | 'take'): any {
   setFlagsFromString('--allow-natives-syntax')
-  try { return (step === 'start' ? new vm.Script(START) : new vm.Script(TAKE)).runInThisContext() }
+  try {
+    const script = step === 'start' ? new vm.Script('%DebugTogglePreciseCoverage(true); %DebugToggleBlockCoverage(true)') : new vm.Script('%DebugCollectCoverage()')
+    return script.runInThisContext()
+  }
   catch (error) { throw new Error(noCoverage, { cause: error }) }
   finally { setFlagsFromString('--no-allow-natives-syntax') }
 }

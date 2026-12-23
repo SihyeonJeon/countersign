@@ -1,8 +1,6 @@
-#!/usr/bin/env node
 // Replaces SonarQube only; the Countersign crew and its checks remain real.
 import http from 'node:http'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { git, json, lock, recover } from './common.mjs'
 // Deliberately small S1481 subset: simple const/let/var bindings in JS tests.
 // Strip comments and quoted strings so a name in prose is not counted as a use.
@@ -46,9 +44,10 @@ export function startSonarqube(dir, port) {
   server.on('close', () => clearTimeout(idle))
   return server
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2), get = key => args[args.indexOf(key) + 1]
-  if (!args.includes('--dir') || !args.includes('--port')) throw new Error('usage: sonarqube.mjs --dir DIR --port PORT')
-  const server = startSonarqube(path.resolve(get('--dir')), Number(get('--port')))
+// Called by the sonarqube.mjs that practice.ts puts in a desk, which names its own folder.
+export function serve(dir) {
+  const args = process.argv.slice(2)
+  if (!args.includes('--port')) throw new Error('usage: sonarqube.mjs --port PORT')
+  const server = startSonarqube(dir, Number(args[args.indexOf('--port') + 1]))
   server.on('listening', () => console.log(`SonarQube stand-in listening on 127.0.0.1:${server.address().port}`))
 }

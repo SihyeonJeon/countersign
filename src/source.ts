@@ -131,7 +131,7 @@ export function analyze(file: string, base: string, head: string, diff: string):
         // whole change (`return a` became `if (b) return a`). Take the statement's own
         // value: the condition of the first statement the change touches, else the first whole expression.
         const touching = nodes.filter(n => inside(n) && overlaps(n))
-        selected = touching.filter(ts.isStatement).map(condition).find(n => n && overlaps(n))
+        selected = touching.filter(n => ts.isStatement(n)).map(condition).find(n => n && overlaps(n))
         if (selected) replacements = ['true', 'false']
         else {
           selected = touching.find(valueExpression)

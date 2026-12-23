@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { readdir, readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
-import { atomic, count, relativeText } from './log.ts'
+import { atomic, count, oneLine as unwrapped, relativeText } from './log.ts'
 import { page } from './report-page.ts'
 import type { Origin } from './publication.ts'
 import type { CaseFailure } from './contracts.ts'
@@ -49,7 +49,7 @@ export function duration(ms: number): string {
   return h ? `${h} h${m ? ` ${m} min` : ''}` : m ? `${m} min${s % 60 ? ` ${s % 60} s` : ''}` : `${s} s`
 }
 const number = (n: number) => n.toLocaleString('en-US')
-const oneLine = (text: string, max: number) => { const line = text.replace(/\s*\r?\n\s*/g, ' ').trim(); return line.length > max ? line.slice(0, max - 1) + '…' : line }
+const oneLine = (text: string, max: number) => { const line = unwrapped(text).trim(); return line.length > max ? line.slice(0, max - 1) + '…' : line }
 const sentence = (text: string, max = 400) => { const line = oneLine(text, max); return (/^[a-z]+(?:['’]s)?(?=[\s:,]|$)/.test(line) ? line.charAt(0).toUpperCase() + line.slice(1) : line) + (/[.!?…]$/.test(line) ? '' : '.') }
 // The crew names a line `base file:3`; a reader knows the old code and the new code.
 const sides = (text: string) => text.replace(/\b(base|head) (\S+:\d+)/g, (_, side, place) => `${place} in the ${side === 'base' ? 'old' : 'new'} code`)
@@ -157,7 +157,7 @@ export function publishedList(text: string): Set<string> {
     Object.values(value).forEach(walk)
   }
   try { walk(JSON.parse(text)) } catch {}
-  if (!found.size && !/^\s*(?:\[\s*\]|\{\s*\})?\s*$/.test(text)) throw new Error('the published list names no pull request: it needs links to pull requests, OWNER/REPO#NUMBER, or objects with repository and number')
+  if (!found.size && !['', '[]', '{}'].includes(text.replaceAll(/\s+/g, ''))) throw new Error('the published list names no pull request: it needs links to pull requests, OWNER/REPO#NUMBER, or objects with repository and number')
   return found
 }
 
@@ -182,7 +182,7 @@ export function clarity(f: CaseFailure): number {
   const before = f.before ?? '', after = f.after ?? '', throws = [before, after].filter(t => t.startsWith('throws ')).length
   return (/Symbol|valueOf|toString|toPrimitive|toJSON|Proxy|Reflect|defineProperty|Object\.|Object\(|__proto__|prototype|=>|\bfunction\b|\bclass\b|\bnew\b|\bthrow|\bget \w|Promise|\bscope\b|withConfig|Array\(/.test(f.input) ? 100 : 0)
     + (f.input.includes('…') ? 60 : 0) + (f.input.includes('\\') ? 10 : 0) + (before === after ? 50 : 0) + (throws === 2 ? 40 : throws * 10)
-    + (/undefined|null|NaN|Infinity|\{|-0\b/.test(f.input) ? 15 : 0) + (/\d+n\b|bigint/i.test(f.input) ? 12 : 0)
+    + (/undefined|null|NaN|Infinity|\{|-0\b/.test(f.input) ? 15 : 0) + (/\dn\b|bigint/i.test(f.input) ? 12 : 0)
     + ((before + after).includes('…') ? 15 : 0) + f.input.length / 4 + (before.length + after.length) / 10
 }
 // Clear first, each input once, and different effects before more of the same.
@@ -193,7 +193,7 @@ export function clearest(failures: CaseFailure[], max: number): CaseFailure[] {
   while (chosen.length < max) {
     const open = left.filter(x => !chosen.some(c => c.input === x.f.input))
     if (!open.length) break
-    chosen.push(open.reduce((a, b) => cost(b) < cost(a) ? b : a).f)
+    chosen.push(open.reduce((a, b) => cost(b) < cost(a) ? b : a, open[0]!).f)
   }
   return chosen
 }

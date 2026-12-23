@@ -59,7 +59,7 @@ export async function shiftFixture(t: { after: (fn: () => Promise<void>) => void
   await json('target.json', { repository: origin, branch: 'base', install: [], publicEntry: 'index.js', publicTest: 'test/countersign/pr-{number}-public.test.mjs', directTest: 'test/countersign/pr-{number}-direct.test.mjs',
     excluded: ['test/'], maxLines: 100, maxFiles: 5, timeoutMs: 10000, agentTimeoutMs: 30000, binaries: { tirion: here('./shift-tirion.mjs') },
     pullRequests: { repository: 'test/repo', command: forge('').slice(0, 3), git: forge('git') } /* the crew's own `api` is the fake's mode */, commitAs: { name: 'Night Crew', email: 'crew@example.invalid' },
-    gate: { url: 'http://sonar.invalid', project: 'key', pollSeconds: 0.05, waitMinutes: 0, ...options.gate } })
+    gate: { url: 'https://sonar.invalid', project: 'key', pollSeconds: 0.05, waitMinutes: 0, ...options.gate } })
   await json('shift.json', { targets: [{ target: 'target.json', pulls: Object.keys(specs).map(Number) }], hours: 0, idlePollSeconds: 0.05, minFreeMb: 1, ...options.shift })
   const start = (run = 'night') => {
     const child = spawn(process.execPath, [here('./shift-driver.ts'), run], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TIRION_HOME: root, NODE_TEST_CONTEXT: undefined, ...options.env } })

@@ -4,11 +4,12 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
+import { program } from '../plug-test/programs.mjs'
 const [folder, mode, ...args] = process.argv.slice(2)
 const file = path.join(folder, 'forge.json'), origin = path.join(folder, 'origin')
 const db = JSON.parse(readFileSync(file, 'utf8'))
 const env = { ...process.env, GIT_AUTHOR_NAME: 'Fake', GIT_AUTHOR_EMAIL: 'fake@example.invalid', GIT_COMMITTER_NAME: 'Fake', GIT_COMMITTER_EMAIL: 'fake@example.invalid' }
-const git = (...argv) => execFileSync('git', argv, { cwd: origin, encoding: 'utf8', env }).trim()
+const git = (...argv) => execFileSync(program('git'), argv, { cwd: origin, encoding: 'utf8', env }).trim()
 const find = n => db.pulls.find(p => p.number === Number(n))
 const answer = p => ({ number: p.number, title: p.title, body: '', state: p.merged ? 'closed' : 'open', merged: !!p.merged, merge_commit_sha: p.merged ?? null, html_url: 'https://example.invalid/' + p.number,
   head: { ref: p.branch, sha: git('rev-parse', p.branch), repo: { full_name: 'test/repo' } }, base: { ref: 'base', sha: git('rev-parse', 'base') } })
@@ -16,7 +17,7 @@ let effect, output = ''
 db.calls.push([process.env.TEST_PREFIX_SEEN ?? '', mode, ...args.slice(0, 5)].join(' ').trim())
 if (mode === 'git') {
   if (!['push', 'ls-remote', 'fetch'].includes(args[0])) throw new Error(`unexpected git call ${args}`)
-  output = execFileSync('git', args, { encoding: 'utf8' }).trimEnd()
+  output = execFileSync(program('git'), args, { encoding: 'utf8' }).trimEnd()
   const branch = args[0] === 'push' && args[2].split(':refs/heads/')[1], p = db.pulls.find(p => p.branch === branch)
   if (p) { git('update-ref', `refs/pull/${p.number}/head`, branch); db.effects.push(`push ${p.number}`); effect = 'push' }
 } else {

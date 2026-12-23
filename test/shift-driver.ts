@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import fs, { existsSync, readFileSync } from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 import path from 'node:path'
+import { program } from '../plug-test/programs.mjs'
 const root = process.cwd(), run = process.argv[2]!
 const read = (name: string) => JSON.parse(readFileSync(path.join(root, name), 'utf8'))
 // `killAtDone`: dies right after each new line of the log that ends a step, before
@@ -20,7 +21,7 @@ if (existsSync(path.join(root, 'kill-at-done.json'))) {
   syncBuiltinESMExports()
 }
 const { shift } = await import('../src/shift.ts'), { review } = await import('../src/state.ts')
-const git = (...args: string[]) => execFileSync('git', args, { cwd: path.join(root, 'origin'), encoding: 'utf8' }).trim()
+const git = (...args: string[]) => execFileSync(program('git'), args, { cwd: path.join(root, 'origin'), encoding: 'utf8' }).trim()
 const fake = async (input: string | URL | Request) => {
   const url = new URL(String(input)), sonar = read('sonar.json'), number = Number(url.searchParams.get('pullRequest'))
   if (sonar.missing) return new Response('{}', { status: 404 })

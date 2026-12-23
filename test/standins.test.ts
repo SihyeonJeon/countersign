@@ -70,7 +70,7 @@ test('GitHub calls, real merges, moved heads, conflicts, concurrent comments and
   assert.equal((await merge(3)).data.sha, third.data.sha)
   assert.equal((await gh('pulls?state=open&sort=created&direction=asc&per_page=100&page=1')).data.length, 6)
 
-  const server = spawn(process.execPath, [standin('sonarqube.mjs'), '--dir', dir, '--port', '0'], { stdio: ['ignore', 'pipe', 'pipe'] })
+  const server = spawn(process.execPath, [path.join(dir, 'sonarqube.mjs'), '--port', '0'], { stdio: ['ignore', 'pipe', 'pipe'] })
   t.after(async () => { server.kill(); await new Promise<void>(resolve => { if (server.exitCode !== null || server.signalCode !== null) resolve(); else server.once('close', () => resolve()) }) })
   const url = await new Promise<string>((resolve, reject) => {
     let output = ''

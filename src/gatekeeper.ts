@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { atomic, count, relativeText } from './log.ts'
+import { atomic, count, oneLine as unwrapped, relativeText } from './log.ts'
 import { checkout, git, install } from './clerk.ts'
 import { runTests } from './runner.ts'
 import { Forge } from './forge.ts'
@@ -34,7 +34,7 @@ export const interruptibleSleep = (signal: AbortSignal) => (ms: number) => new P
   if (signal.aborted) abort()
 })
 const short = (sha: string) => sha.slice(0, 7)
-const oneLine = (text: string, max = 200) => { const line = text.replace(/\s*\r?\n\s*/g, ' ').trim(); return line.length > max ? line.slice(0, max - 1) + '…' : line }
+const oneLine = (text: string, max = 200) => { const line = unwrapped(text).trim(); return line.length > max ? line.slice(0, max - 1) + '…' : line }
 const code = (text: string) => fenced(oneLine(text).replaceAll('|', '\\|') || ' ')
 const list = (findings: Finding[]) => findings.slice(0, 10).map(f => `${f.component}:${f.line ?? '?'} ${f.rule ?? 'hotspot'}: ${f.message}`).join('; ')
 const copied = (component: string, ranges: Range[]): Finding => ({ component, rule: copiedLines, line: ranges[0]![0],
@@ -124,7 +124,7 @@ export class Gatekeeper {
         }
         if (!found) unknown.push(`${metricKey}: whose lines these are is not known`)
       } else {
-        const kind = /hotspot|security_review/.test(metricKey) ? r.findings.filter(f => !f.rule) : /violations|issues|bugs|vulnerabilities|code_smells|_rating$/.test(metricKey) ? r.findings.filter(f => f.rule) : []
+        const kind = /hotspot|security_review/.test(metricKey) ? r.findings.filter(f => !f.rule) : metricKey.endsWith('_rating') || /violations|issues|bugs|vulnerabilities|code_smells/.test(metricKey) ? r.findings.filter(f => f.rule) : []
         if (!kind.length) unknown.push(`${metricKey}: SonarQube does not say whose files this is about`)
       }
     }

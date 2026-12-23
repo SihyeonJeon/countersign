@@ -63,6 +63,35 @@ const checked = (what: string, r: Result) => {
   return r.stdout.trim()
 }
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase()
+// OWNER/REPO at the end of a GitHub address, in the https, ssh or host:path form.
+// Every loop only moves forward, so a long address costs no more than its length.
+export function githubRepository(url: string): string | undefined {
+  let end = url.length
+  while (url[end - 1] === '/') end--
+  const address = url.slice(0, end), slash = address.lastIndexOf('/')
+  if (slash < 1) return undefined
+  const before = address.slice(0, slash), name = address.slice(slash + 1), folder = before.lastIndexOf('/')
+  for (const host of before.matchAll(/github\.com/gi)) {
+    const from = host.index + host[0].length, port = afterPort(before, from)
+    const owner = ownerAt(before, port, folder) ?? ownerAt(before, from, folder)
+    if (owner !== undefined) return `${before.slice(owner)}/${withoutGit(name)}`
+  }
+  return undefined
+}
+function afterPort(text: string, from: number): number {
+  if (text[from] !== ':') return from
+  let at = from + 1
+  while (text[at]! >= '0' && text[at]! <= '9') at++
+  return at > from + 1 ? at : from
+}
+// The owner follows the separators and holds no slash, so it starts after the last one.
+function ownerAt(text: string, from: number, lastSlash: number): number | undefined {
+  let at = from
+  while (text[at] === '/' || text[at] === ':') at++
+  at = Math.min(at, text.length - 1)
+  return at > from && at > lastSlash ? at : undefined
+}
+const withoutGit = (name: string) => name.length > 4 && name.toLowerCase().endsWith('.git') ? name.slice(0, -4) : name
 
 export async function intake(options: IntakeOptions, hooks: IntakeHooks = {}): Promise<Row[]> {
   const { from, dryRun = false } = options
@@ -76,7 +105,7 @@ export async function intake(options: IntakeOptions, hooks: IntakeHooks = {}): P
   const local = !/^[\w+.-]+:/.test(target.repository) && !target.repository.includes('@')
   const ourUrl = local ? path.resolve(root, target.repository) : target.repository
   const sourceUrl = hooks.source ?? `https://github.com/${from}.git`
-  const pushesTo = /github\.com(?::\d+)?[/:]+([^/]+\/[^/]+?)(?:\.git)?\/*$/i.exec(ourUrl)?.[1]
+  const pushesTo = githubRepository(ourUrl)
   if (same(from, forge.repository) || same(ourUrl, sourceUrl) || (pushesTo && same(pushesTo, from))) throw new Error('the source is our own repository; nothing to bring in')
   if (pushesTo && !same(pushesTo, forge.repository)) throw new Error(`repository (${pushesTo}) and pullRequests.repository (${forge.repository}) are not the same`)
 

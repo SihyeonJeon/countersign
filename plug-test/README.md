@@ -28,7 +28,8 @@ const desk = await buildPractice('/absolute/path/to/empty-folder', 9000)
 ```
 
 The result contains `github.git`, `github.json`, `github-record.log`,
-`settings.json`, a working `parcel/` checkout, and absolute-path target/shift
+`settings.json`, `sonarqube.mjs` (starts the gate for this desk), a working
+`parcel/` checkout, and absolute-path target/shift
 files under `targets/` and `shifts/`. All PRs start from the same fixed base;
 merge 1 then 3 to move main, then 7 conflicts with 3. Fixture commit identities,
 dates, modes and contents are fixed. Building does not require GitHub.
@@ -37,7 +38,7 @@ Set `TIRION_HOME` and `COUNTERSIGN_PRACTICE` to the desk's absolute folder when
 launching the crew. Start the gate separately with:
 
 ```sh
-node plug-test/sonarqube.mjs --dir /absolute/path/to/desk --port 9000
+node /absolute/path/to/desk/sonarqube.mjs --port 9000
 ```
 
 The target already selects the Tirion/GitHub commands. Its numbered test paths
@@ -53,6 +54,9 @@ only 127.0.0.1 and exits after 15 idle minutes.
   public test has an unused local binding; S1481 feedback selects its repair.
   PR 6 has three distinct attempts that miss the diplomatic branch. PR 4 needs
   no answer because the real Clerk rejects its documentation-only diff.
+* PR 1 drops a string conversion that `Number.parseInt` makes anyway, so weights
+  stay the same. PR 2 drops the number conversion before `Number.isNaN`, so
+  `'heavy'` and `undefined` stop being invalid. The old code has no finding.
 * GitHub serializes state writers, persists effects before answer delays,
   maintains pull refs after pushes, makes real two-parent merge commits and
   checks expected head/base refs atomically. A pending-merge journal adopts a
