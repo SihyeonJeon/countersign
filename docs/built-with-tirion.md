@@ -233,6 +233,8 @@ The newer rules that decide "kept" are in [`branches.ts`](../src/branches.ts), w
 | 23:55 | 4 min 39 s | countersign-built | claude-opus-5-6 | 19 | what the night did, in the README and the run folders; sessions and totals here | incomplete: a test that needs a local server failed in the sandbox, passed outside | [`9fa4cd4`](https://github.com/SihyeonJeon/countersign/commit/9fa4cd4) | [68-night-pages.md](prompts/68-night-pages.md) |
 | 00:05 | still running when this was written | countersign-built | claude-opus-5-6 | none counted | the film's address | still running | this one | [69-film.md](prompts/69-film.md) |
 
+One more short session, after `69-film`, replaced the address and length of the film in the README with those of the final film; it is not in the table or the totals. The prompt in `69-film.md` still names the earlier film, as it was given.
+
 ## How this was cleaned
 
 In the prompts, local paths were replaced with `[local path cut]`; nothing else was changed. They still have their mistakes and their references to things a reader can't see. Where a prompt says that a judge or an independent check looked at the repository, that was another AI session playing that part, not a judge of the event. The first plan was typed into Tirion's own screen; its text is [`01-plan.md`](prompts/01-plan.md). There are 86 prompt files. Six sessions of the first trials have none here: three tried whether Tirion runs with and without a screen, two were the first calls to the Claude model, and one checked whether a session goes on with the new model.

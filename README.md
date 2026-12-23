@@ -17,7 +17,7 @@ This needs Node 22.18 or later, npm, Git and `ps`, but no accounts. It kills the
 - **Tirion as builder:** [how it built this repository](docs/built-with-tirion.md)
 - **The plug test:** [what to look for](#pull-the-plug-yourself)
 - **A real result, checked again:** [`reproduce`](runs/README.md#check-a-result-yourself)
-- **The film:** [the crew's night in 2 min 58 s](https://youtu.be/_ohpIz44W4I)
+- **The film:** [the crew's night in 2 min 54 s](https://youtu.be/vizua0Jby2Q)
 
 A ["kept" verdict](docs/how-it-works.md#what-a-verdict-means) covers the recorded inputs, [not every input](docs/limits.md).
 
