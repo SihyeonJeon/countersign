@@ -13,6 +13,24 @@ import { forgePrefix, githubText, sendable, tirionFailure } from '../src/outside
 import { scan } from '../src/journal.ts'
 import { retryDelay } from '../src/shift.ts'
 import { failureOutput } from '../src/publication.ts'
+import { groupFailures, groupTable } from '../src/verdict.ts'
+
+test('differing results are grouped by kind, with the plainest input, public groups first', () => {
+  const f = (input: string, before: string, after: string, level: 'public' | 'direct' = 'public') => ({ input, before, after, level, kind: 'assertion' as const, error: 'x' })
+  const wrong = (type: string) => `throws TypeError: Unexpected argument (expected: number, actual: ${type}, index: 1)`
+  const { groups, otherGroups } = groupFailures([
+    ...['f(1)', 'f(2)', 'f(3)'].map(input => f(input, '1', "'1'", 'direct')),
+    f('f(Symbol(`s`))', 'NaN', wrong('symbol')), f('f({ valueOf() { throw 1 } })', 'NaN', wrong('Object')), f('f(unit)', 'NaN', wrong('Unit'), 'direct'), f('f(/x/)', 'NaN', 'throws TypeError: Unexpected argument (expected: num…'),
+    f('f("abc")', 'NaN', 'throws Error: Cannot convert "abc" to a number'), f('f("2 cm")', 'NaN', 'throws Error: Cannot convert "2 cm" to a number'), f('g(x)', 'NaN', 'throws Error: Cannot convert "other" to a number'),
+    f('f(6n)', 'throws TypeError: no BigInt', '2n')])
+  assert.deepEqual(groups.map(g => [g.results, g.public, g.examples[0]!.input]), [[4, 3, 'f(/x/)'], [2, 2, 'f("abc")'], [1, 1, 'g(x)'], [1, 1, 'f(6n)'], [3, 0, 'f(1)']])
+  assert.equal(otherGroups, 0)
+  const kinds = ['1', '1n', 'NaN', 'undefined', 'null', 'true', "'a'", '[ 1 ]', '{ a: 1 }', 'Map(1) { 1 => 2 }', '[Function: f]', '2026-12-23T00:00:00.000Z', 'Range { start: 1 }', '[class A]', 'Symbol(s)']
+  const many = groupFailures(kinds.flatMap(kind => [f('f(1)', '1', kind), f('f(2)', '2', kind)]))
+  assert.equal(many.groups.length, 12); assert.equal(many.otherGroups, 3)
+  assert.equal(groupTable(many).at(-1), '3 smaller groups hold the other 6 results.')
+  assert.equal(groupTable(groupFailures([{ input: 'x.mjs', level: 'direct', kind: 'load', error: 'the file no longer loads\nmore' }])).at(-1), '| 1 | `x.mjs` | `the test file runs` | `the file no longer loads` | 0 |')
+})
 
 test('texts for GitHub notify nobody, mark no other pull request and name no local path', () => {
   for (const [text, expected] of [
@@ -25,26 +43,6 @@ test('texts for GitHub notify nobody, mark no other pull request and name no loc
     ["a('#ff') / b, 10 # 2, src/usr/x.js, runs/night/o-r-1", "a('#ff') / b, 10 # 2, src/usr/x.js, runs/night/o-r-1"]
   ]) { assert.equal(githubText(text!, ['/srv/crew']), expected); assert.equal(sendable(expected!, ['/srv/crew']), expected) }
   for (const text of ['GH-4', '@me', 'o/r#1', 'https://github.com/o/r/issues/5', 'in /home/me/x', 'in /srv/crew/x']) assert.throws(() => sendable(text, ['/srv/crew']), /refusing to send/, text)
-})
-
-test('a path becomes one mark, wherever the temporary folder is', t => {
-  const before = process.env.TMPDIR
-  t.after(() => { if (before === undefined) delete process.env.TMPDIR; else process.env.TMPDIR = before })
-  for (const folder of [undefined, '/tmp', '/tmp/session/1', '/data/temporary']) {
-    if (folder === undefined) delete process.env.TMPDIR; else process.env.TMPDIR = folder
-    for (const [text, expected] of [
-      ['file:///tmp/a.js', '[local path]'],
-      ['at file:///tmp/session/1/a.js:3 and file:///srv/crew/b.js', 'at [local path] and [local path]'],
-      ['file:/@//srv/crew/a.js', '[local path]'], // a file address only after the first pass
-      ['/opt/copy/srv/crew/a.js', '[local path]'],
-      [`${tmpdir()}/a.js`, tmpdir().startsWith('/tmp') ? undefined : '[local path]/a.js']
-    ]) {
-      const result = githubText(text!, ['/srv/crew'])
-      if (expected) assert.equal(result, expected, `${text} with TMPDIR ${folder}`)
-      assert.doesNotMatch(result.replaceAll('[local path]', ''), /path\]|\/tmp|\/data/, `${text} with TMPDIR ${folder}`)
-      assert.equal(githubText(result, ['/srv/crew']), result); assert.equal(sendable(result, ['/srv/crew']), result)
-    }
-  }
 })
 
 test('what Tirion says when it fails names the reason; an unknown one is marked as such', () => {

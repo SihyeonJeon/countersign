@@ -23,7 +23,7 @@ export const changes = {
   hOther: { edit: ['h.js', 'Math.abs(x)', 'Math.abs(+x)'], cases: [['h(1)', '1']] },
   notes: { edit: ['notes.md', '', 'only words\n'], cases: [] }
 } as const
-export interface PullSpec { change: keyof typeof changes; unused?: boolean; copies?: boolean | 'always' | 'stuck'; moves?: boolean; noRef?: boolean }
+export interface PullSpec { change: keyof typeof changes; unused?: boolean; copies?: boolean | 'always' | 'stuck'; direct?: boolean; moves?: boolean; noRef?: boolean }
 
 export async function shiftFixture(t: { after: (fn: () => Promise<void>) => void }, specs: Record<number, PullSpec>, options: { shift?: object; gate?: object; tirion?: object; sonar?: object; stop?: string[]; driver?: object; env?: Record<string, string> } = {}) {
   const root = await mkdtemp(path.join(tmpdir(), 'countersign-shift-')), origin = path.join(root, 'origin'), state = path.join(root, 'state'), children = new Set<ChildProcess>()
@@ -48,7 +48,7 @@ export async function shiftFixture(t: { after: (fn: () => Promise<void>) => void
     await git('checkout', '-q', '-b', branch, 'base'); await writeFile(path.join(origin, file), before ? base[file]!.replace(before, after) : after)
     await git('add', '.'); await git('commit', '-qm', `rewrite ${file}`)
     if (!spec.noRef) await git('update-ref', `refs/pull/${number}/head`, 'HEAD')
-    pulls.push({ number: Number(number), branch, title: `rewrite ${file}`, moves: spec.moves }); prepared[number] = { cases, unused: spec.unused, copies: spec.copies }
+    pulls.push({ number: Number(number), branch, title: `rewrite ${file}`, moves: spec.moves }); prepared[number] = { cases, unused: spec.unused, copies: spec.copies, direct: spec.direct }
   }
   await git('checkout', '-q', 'main')
   await json('forge.json', { pulls, comments: {}, labels: {}, effects: [], calls: [], stop: options.stop ?? [] })

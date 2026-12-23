@@ -4,7 +4,7 @@ import path from 'node:path'
 import { binaries } from './binaries.ts'
 import { Recovery } from './recovery.ts'
 import { Forge } from './forge.ts'
-import { atomic, logger, relativeText } from './log.ts'
+import { answeredEarlier, atomic, logger, relativeText } from './log.ts'
 import { review, readJSON } from './state.ts'
 import { interruptibleSleep } from './gatekeeper.ts'
 import type { GateRuntime, Parking } from './gatekeeper.ts'
@@ -32,6 +32,7 @@ interface SavedShift {
   active?: { target: number; number: number }
   idleSince?: number; closed?: boolean
   missing: Record<string, { count: number; saidAt: number }>
+  answered?: string[] // left out of the queue: an earlier shift labelled them
 }
 export interface ShiftOptions { root: string; state: string; shift: string; run: string }
 export interface ShiftHooks extends GateRuntime { freeMb?: () => Promise<number>; retryMs?: number[]; giveUpMs?: number; diskPollMs?: number }
@@ -85,8 +86,19 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
   const refresh = async () => {
     for (const [index, item] of s.config.targets.entries()) {
       ctx.target = s.targets[index]!
-      const pulls = item.pulls === 'open' ? (await new Forge(ctx, recovery).open()).filter(p => p.base.ref === ctx.target.branch).map(p => p.number) : item.pulls
-      for (const number of pulls) if (!s.queue.some(e => e.target === index && e.number === number)) s.queue.push({ target: index, number })
+      const pulls = item.pulls === 'open' ? (await new Forge(ctx, recovery).open()).filter(p => p.base.ref === ctx.target.branch) : item.pulls.map(number => ({ number, labels: [] }))
+      for (const { number, labels } of pulls) {
+        // The queue is saved before any of its pull requests is opened, so a label on
+        // one that is not in it comes from an earlier shift.
+        if (s.queue.some(e => e.target === index && e.number === number)) continue
+        const label = labels?.map(l => typeof l === 'string' ? l : l.name).find(name => name.startsWith('countersign: '))
+        if (!label) { s.queue.push({ target: index, number }); continue }
+        const key = pr({ target: index, number })
+        if (s.answered?.includes(key)) continue
+        s.answered = [...s.answered ?? [], key]; save()
+        const before = ctx.pr
+        ctx.pr = key; say(`${answeredEarlier}: ${label.slice('countersign: '.length)}`, 'skipped'); ctx.pr = before
+      }
     }
     save()
   }

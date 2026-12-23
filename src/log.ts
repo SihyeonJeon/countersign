@@ -19,6 +19,7 @@ export const stepName = (step: string) => ({ clerk: 'the Clerk', claim: 'the cla
   head: 'the tests on head', 'head-faults': 'the faults on head', verdict: 'the verdict', publish: 'the push', gate: 'SonarQube', 'sonar-repair': 'the repair for SonarQube', 'merge-check': 'the test of the merged result',
   merge: 'the merge', comment: 'the comment', label: 'the label', outcome: 'the outcome' }[step] ?? step)
 export const count = (n: number, thing: string) => `${n} ${thing}${n === 1 ? '' : 's'}`
+export const answeredEarlier = 'answered in an earlier shift' // the report leaves these out too
 const days = new Map<string, string>() // several loggers may write one file
 export function relativeText(text: string, ctx: Pick<Context, 'root' | 'state' | 'artifacts'> & { target?: Target }): string {
   const programs = Object.values(ctx.target?.binaries ?? {}).filter((p): p is string => !!p).map(p => [p, path.basename(p)])
@@ -30,6 +31,8 @@ export function relativeText(text: string, ctx: Pick<Context, 'root' | 'state' |
 }
 // Each run of whitespace is visited once; only runs that break the line are folded.
 export const oneLine = (text: string) => text.replaceAll(/\s+/g, run => run.includes('\n') ? ' ' : run)
+// One line of at most `max` characters.
+export const clip = (text: string, max = 200) => { const line = oneLine(text).trim(); return line.length > max ? line.slice(0, max - 1) + '…' : line }
 export function logger(ctx: Pick<Context, 'root' | 'state' | 'artifacts' | 'run' | 'pr'> & { target?: Target }, now: () => Date = () => new Date()) {
   const dir = path.dirname(ctx.artifacts)
   mkdirSync(dir, { recursive: true })

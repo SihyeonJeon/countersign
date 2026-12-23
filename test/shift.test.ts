@@ -64,9 +64,9 @@ test('a usage limit uses no attempt; killed after the comment landed, it is ther
   assert.equal(count(log, 'attempt 1 of 3'), 1); assert.equal(count(log, 'attempt 2 of 3'), 0); assert.equal(count(log, /resume/), 1)
   const { body } = forge.comments['1'][0]
   assert.doesNotMatch(body, /@|#\d|\/pull\/|\/home\/|github\.com/)
-  assert.match(body, /\| `a\(1\)` \| `2` \| `3` \| the public entry \|/); assert.match(body, /node src\/cli\.ts reproduce 'runs\/night\/test-repo-1'/)
+  assert.match(body, /3 results differ, grouped by what changed/); assert.match(body, /\| 1 \| `a\(1\)` \| `2` \| `3` \| 1 \|/); assert.match(body, /node src\/cli\.ts reproduce 'runs\/night\/test-repo-1'/)
   // A name with template literals is code in both tables, its backticks and backslashes visible.
-  assert.ok(body.includes("| `` a(`x\\n`) `` | `'x\\n1'` | `'x\\n2'` | the public entry |"), body)
+  assert.ok(body.includes("| 2 | `` a(`x\\n`) ``<br>`a('someone [number removed] \\| x')` | `'x\\n1'`<br>"), body)
   assert.ok((await f.text('runs/night/test-repo-1/report.md')).includes("| public | `` a(`x\\n`) `` | 'x\\n1' | 'x\\n2' |"))
   assert.match(body, /<!-- countersign [a-f0-9]{32} -->/)
   assert.deepEqual(forge.labels['1'], ['countersign: changed'])
@@ -116,6 +116,37 @@ test('duplicated lines: ours are repaired, or named as ours; the change is only 
   for (const n of [2, 4, 5, 6, 7]) assert.doesNotMatch(body(n), /for the change itself/)
   for (const n of [3, 4, 5, 6]) assert.equal((await f.calls(n)).length, 1)
   assert.equal(count(await f.log(), 'for the change itself'), 2) // said once when it stops, once as the outcome
+  const report = await f.text('runs/night/report.md'), wrong = report.slice(report.indexOf('## What went wrong tonight'), report.indexOf('## Every pull request'))
+  assert.equal(count(wrong, 'SonarQube had findings on our own tests'), 4) // 1 once, 2 twice, 7 once
+  assert.match(wrong, /The repair of these tests failed: the test files did not change\./); assert.ok(!wrong.includes('The repair is not finished'))
+})
+
+test('reviewed again with our tests on the branch: they are not the change, and are replaced, kept or removed', async t => {
+  const f = await shiftFixture(t, { 1: { change: 'a', copies: 'stuck' }, 2: { change: 'c' }, 3: { change: 'b', direct: true } }, { sonar: { uncovered: [2, 3] } })
+  await finish(f)
+  assert.deepEqual((await f.forge()).effects, ['push 1', 'comment 1', 'push 2', 'comment 2', 'push 3', 'comment 3'])
+  const old = await Promise.all([1, 2, 3].map(n => f.git('rev-parse', `change-${n}`)))
+  // Now the tests on the branch would be too many lines, and would count as source.
+  await f.json('target.json', { ...await f.load('target.json'), maxLines: 2, maxFiles: 1, excluded: [] })
+  const tirion = await f.load('tirion.json')
+  delete tirion.pulls[1].copies; delete tirion.pulls[3].direct
+  await f.json('tirion.json', tirion); await f.json('sonar.json', {})
+  const before = (await f.text('tirion-calls.jsonl')).split('\n').length - 1
+  await finish(f, 'second')
+  assert.deepEqual((await f.forge()).effects.slice(6), ['push 1', 'merge 1', 'merge 2', 'push 3', 'merge 3'])
+  const [first, second, third] = await Promise.all([1, 2, 3].map(n => f.outcome(n, 'second')))
+  const shown = (commit: string) => f.git('show', '--format=%P %s', '--name-status', commit)
+  assert.equal(await shown(first.commits[0]), `${old[0]} Replace the tests that record the behaviour this change keeps\n\nM\ttest/countersign/pr-1-public.test.mjs`)
+  assert.deepEqual(second.commits, [old[1]]); assert.equal(second.gate.commit, old[1]); assert.match(await f.log('second'), /nothing to push: \w{7} already has these tests/)
+  assert.equal(await shown(third.commits[0]), `${old[2]} Replace the tests that record the behaviour this change keeps\n\nD\ttest/countersign/pr-3-direct.test.mjs`)
+  assert.deepEqual((await f.git('ls-tree', '-r', '--name-only', 'base', 'test/')).split('\n'), [1, 2, 3].map(n => `test/countersign/pr-${n}-public.test.mjs`))
+  for (const n of [1, 2, 3]) {
+    const clerk = await f.load(`runs/second/test-repo-${n}/clerk.json`)
+    assert.deepEqual(clerk.files, [['a.js', 'c.js', 'b.js'][n - 1]]); assert.equal(clerk.lines, 2); assert.match(clerk.message, /^rewrite /)
+    assert.doesNotMatch(await f.text(`runs/second/test-repo-${n}/diff.patch`), /countersign/)
+  }
+  const prompts = (await f.text('tirion-calls.jsonl')).split('\n').filter(Boolean).slice(before).map(line => JSON.parse(line))
+  assert.equal(prompts.length, 6); assert.ok(prompts.every(c => c.prompt.includes('diff --git') && !c.prompt.includes('+import { test }')))
 })
 
 test('a merge conflict, a merged result that fails, and a moved branch are not merged', async t => {
@@ -173,6 +204,38 @@ test('no project yet: said when the number changes; a later start of the same sh
   assert.match(await f.log(), /this shift is finished/)
 })
 
+test('a later shift leaves out what an earlier one answered, says so once, and takes it in again without the label', async t => {
+  const f = await shiftFixture(t, { 1: { change: 'aDiffers' }, 2: { change: 'b' }, 3: { change: 'c' } }, { tirion: { hang: 2 }, shift: { targets: [{ target: 'target.json', pulls: 'open' }] } })
+  await f.json('forge.json', { ...await f.forge(), labels: { 1: ['bug', 'countersign: changed'], 3: ['other'] } })
+  await killAt(f, 'hanging')
+  await finish(f)
+  let log = await f.log()
+  assert.equal(count(log, 'answered in an earlier shift'), 1)
+  assert.match(log, /repo#1 +crew +skipped +answered in an earlier shift: changed\n/)
+  assert.match(log, /end of the shift: 2 of 2 reviewed, 2 merged, 0 changed behaviour/)
+  assert.equal((await f.calls(1)).length, 0); assert.equal((await f.forge()).comments['1'], undefined)
+  const report = await f.text('runs/night/report.md')
+  assert.match(report, /The queue had 2 pull requests/); assert.ok(!report.includes('pull/1)'))
+  // A person removes the label: a new shift reviews it. An explicit list needs no removal.
+  await f.json('forge.json', { ...await f.forge(), labels: {} })
+  await finish(f, 'second'); log = await f.log('second')
+  assert.equal((await f.calls(1)).length, 1); assert.match(log, /end of the shift: 1 of 1 reviewed, 0 merged, 1 changed behaviour/)
+  await f.json('shift.json', { ...await f.load('shift.json'), targets: [{ target: 'target.json', pulls: [1] }] })
+  await finish(f, 'third')
+  assert.equal((await f.calls(1)).length, 2); assert.ok(!(await f.log('third')).includes('earlier shift'))
+})
+
+test('killed after its own label landed while it waits for SonarQube: it stays in the queue and is merged', async t => {
+  const f = await shiftFixture(t, { 1: { change: 'a' } }, { sonar: { held: [1] }, stop: ['label'], shift: { targets: [{ target: 'target.json', pulls: 'open' }] } })
+  await killAt(f, 'stopped-label')
+  assert.deepEqual((await f.forge()).labels['1'], ['countersign: kept'])
+  await finish(f)
+  assert.equal((await f.outcome(1)).action, 'kept, waiting for SonarQube')
+  await f.json('sonar.json', {})
+  await finish(f)
+  assert.deepEqual((await f.forge()).effects, ['push 1', 'merge 1']); assert.ok(!(await f.log()).includes('earlier shift'))
+})
+
 test('the log is published with the state of the shift in words; a planted token stops publishing, not the shift', async t => {
   const f = await shiftFixture(t, { 1: { change: 'notes' } }, { shift: { publish: { repository: 'me/journal', branch: 'night', everyMinutes: 30 } } })
   const remote = path.join(f.root, 'me/journal.git'), git = async (...args: string[]) => (await exec('git', args, { cwd: remote })).stdout.trim()
@@ -182,7 +245,7 @@ test('the log is published with the state of the shift in words; a planted token
   await finish(f)
   assert.deepEqual((await git('log', '--format=%s|%an', 'night')).split('\n'), ['Night shift: 1 of 1 reviewed, 0 merged, 0 changed behaviour|Night Crew', 'Night shift: 0 of 0 reviewed, 0 merged, 0 changed behaviour|Night Crew'])
   const files = await git('ls-tree', '-r', '--name-only', 'night')
-  for (const name of ['crew.log', 'events.jsonl', 'test-repo-1/outcome.json', 'test-repo-1/verdict.json']) assert.ok(files.includes(`runs/night/${name}`), files)
+  for (const name of ['crew.log', 'events.jsonl', 'test-repo-1/outcome.json', 'test-repo-1/verdict.json', 'report.md', 'report.html']) assert.ok(files.includes(`runs/night/${name}`), files)
   assert.match(await git('show', 'night:runs/night/crew.log'), /end of the shift/)
   const published = await git('grep', '-iE', `${userInfo().username}|${hostname()}`, 'night').catch(() => ''); assert.equal(published, '')
 

@@ -11,7 +11,7 @@ const db = JSON.parse(readFileSync(file, 'utf8'))
 const env = { ...process.env, GIT_AUTHOR_NAME: 'Fake', GIT_AUTHOR_EMAIL: 'fake@example.invalid', GIT_COMMITTER_NAME: 'Fake', GIT_COMMITTER_EMAIL: 'fake@example.invalid' }
 const git = (...argv) => execFileSync(program('git'), argv, { cwd: origin, encoding: 'utf8', env }).trim()
 const find = n => db.pulls.find(p => p.number === Number(n))
-const answer = p => ({ number: p.number, title: p.title, body: '', state: p.merged ? 'closed' : 'open', merged: !!p.merged, merge_commit_sha: p.merged ?? null, html_url: 'https://example.invalid/' + p.number,
+const answer = p => ({ number: p.number, title: p.title, body: '', state: p.merged ? 'closed' : 'open', merged: !!p.merged, merge_commit_sha: p.merged ?? null, html_url: 'https://example.invalid/' + p.number, labels: (db.labels[p.number] ?? []).map(name => ({ name })),
   head: { ref: p.branch, sha: git('rev-parse', p.branch), repo: { full_name: 'test/repo' } }, base: { ref: 'base', sha: git('rev-parse', 'base') } })
 let effect, output = ''
 db.calls.push([process.env.TEST_PREFIX_SEEN ?? '', mode, ...args.slice(0, 5)].join(' ').trim())
@@ -33,7 +33,7 @@ if (mode === 'git') {
     db.comments[n] ??= []
     if (!body) output = db.comments[n]
     else { output = { id: 1, body: body.body, html_url: 'https://example.invalid/comment' }; db.comments[n].push(output); db.effects.push(`comment ${n}`); effect = 'comment' }
-  } else if (endpoint.endsWith('/labels')) { db.labels[n] = [...new Set([...(db.labels[n] ?? []), ...body.labels])]; output = db.labels[n].map(name => ({ name })) }
+  } else if (endpoint.endsWith('/labels')) { db.labels[n] = [...new Set([...(db.labels[n] ?? []), ...body.labels])]; output = db.labels[n].map(name => ({ name })); effect = 'label' }
   else if (endpoint.endsWith('/merge')) {
     const p = find(n)
     if (git('rev-parse', p.branch) !== body.sha) { console.log(JSON.stringify({ message: 'head moved', status: '409' })); process.exit(1) }

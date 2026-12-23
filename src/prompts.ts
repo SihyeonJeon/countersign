@@ -40,5 +40,5 @@ ${clerk.diff}
 ${feedback ? `\nRepair ${attempt - 1} of 2. The Referee measured:\n${feedback.feedback}\nExtend or correct the tests to address this feedback. Keep the expected outcomes from this base checkout; do not adapt them to head.` : ''}`
 }
 export function claimPrompt(clerk: ClerkResult): string {
-  return `In one or two sentences, state what this change claims to do and which functions it touches. Do not decide whether it is correct or whether behaviour is kept. Use only this commit message and diff.\n\n${clerk.message}\n\n${clerk.diff}`
+  return `In one or two sentences, state what this change claims to do and which functions it names. Use only this commit message and diff. Write only what they do say: leave out anything you could not see or determine, and do not describe the diff itself. Do not decide whether the change is correct or whether behaviour is kept.\n\n${clerk.message}\n\n${clerk.diff}`
 }

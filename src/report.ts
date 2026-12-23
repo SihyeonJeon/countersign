@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { readdir, readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
-import { atomic, count, oneLine as unwrapped, relativeText } from './log.ts'
+import { answeredEarlier, atomic, count, clip as oneLine, relativeText } from './log.ts'
 import { page } from './report-page.ts'
 import type { Origin } from './publication.ts'
 import type { CaseFailure } from './contracts.ts'
@@ -49,7 +49,6 @@ export function duration(ms: number): string {
   return h ? `${h} h${m ? ` ${m} min` : ''}` : m ? `${m} min${s % 60 ? ` ${s % 60} s` : ''}` : `${s} s`
 }
 const number = (n: number) => n.toLocaleString('en-US')
-const oneLine = (text: string, max: number) => { const line = unwrapped(text).trim(); return line.length > max ? line.slice(0, max - 1) + '…' : line }
 const sentence = (text: string, max = 400) => { const line = oneLine(text, max); return (/^[a-z]+(?:['’]s)?(?=[\s:,]|$)/.test(line) ? line.charAt(0).toUpperCase() + line.slice(1) : line) + (/[.!?…]$/.test(line) ? '' : '.') }
 // The crew names a line `base file:3`; a reader knows the old code and the new code.
 const sides = (text: string) => text.replace(/\b(base|head) (\S+:\d+)/g, (_, side, place) => `${place} in the ${side === 'base' ? 'old' : 'new'} code`)
@@ -99,7 +98,7 @@ async function load(options: ReportOptions): Promise<Night & { list?: Set<string
 
   const found = new Map<string, QueueEntry | undefined>()
   for (const q of queue?.queue ?? []) { const repository = queue!.targets[q.target]?.pullRequests?.repository; if (repository) found.set(`${repository}#${q.number}`, q) }
-  for (const e of night) if (/^[\w.-]+\/[\w.-]+#\d+$/.test(e.pr ?? '') && !found.has(e.pr)) found.set(e.pr, undefined)
+  for (const e of night) if (/^[\w.-]+\/[\w.-]+#\d+$/.test(e.pr ?? '') && !found.has(e.pr) && !e.message.startsWith(answeredEarlier)) found.set(e.pr, undefined)
   const folderOf = (key: string) => key.replaceAll('/', '-').replace('#', '-')
   for (const name of await names(folder)) {
     if ([...found.keys()].some(key => folderOf(key) === name)) continue

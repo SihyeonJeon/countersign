@@ -31,10 +31,13 @@ export async function inventory(ctx: Context): Promise<ClerkResult> {
   const head = await git(ctx, ['rev-parse', 'refs/heads/review-head'])
   const base = await git(ctx, ['merge-base', 'refs/heads/review-base', head])
   if (ctx.reviewId) for (const [name, sha] of [['base', base], ['head', head]]) await git(ctx, ['update-ref', `refs/countersign/${ctx.reviewId}/${name}`, sha!])
-  const diff = await git(ctx, ['diff', '--no-ext-diff', '--no-renames', '--unified=0', base, head, '--'])
-  const message = await git(ctx, ['show', '-s', '--format=%B', head])
+  // Our own tests from an earlier review of this pull request are not part of the change.
+  const all = (await git(ctx, ['diff', '--name-only', '-z', '--no-renames', base, head])).split('\0').filter(Boolean)
+  const tests = [ctx.target.publicTest, ctx.target.directTest], files = all.filter(f => !tests.includes(f))
+  const others = files.length < all.length ? ['.', ...tests.map(f => `:(exclude,literal)${f}`)] : []
+  const diff = await git(ctx, ['diff', '--no-ext-diff', '--no-renames', '--unified=0', base, head, '--', ...others])
+  const message = others.length && await git(ctx, ['log', '-1', '--format=%B', `${base}..${head}`, '--', ...others]) || await git(ctx, ['show', '-s', '--format=%B', head])
   await writeFile(path.join(ctx.artifacts, 'diff.patch'), diff + '\n')
-  const files = (await git(ctx, ['diff', '--name-only', '-z', '--no-renames', base, head])).split('\0').filter(Boolean)
   const source = files.filter(f => /\.(?:[cm]?js|jsx|tsx?)$/.test(f) && !ctx.target.excluded.some(p => f === p || f.startsWith(p)))
   const result: ClerkResult = { status: 'ready', base, head, diff, message, files: source, lines: [], faults: [] }
   const out = (reason: string) => ({ ...result, status: 'out of scope' as const, reason })

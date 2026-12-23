@@ -2,14 +2,14 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { atomic, count, oneLine as unwrapped, relativeText } from './log.ts'
+import { atomic, count, clip as oneLine, relativeText } from './log.ts'
 import { checkout, git, install } from './clerk.ts'
 import { runTests } from './runner.ts'
 import { Forge } from './forge.ts'
 import type { Pull } from './forge.ts'
 import { copiedLines, missingProject, Sonar } from './sonar.ts'
 import type { Finding, Range, Reading } from './sonar.ts'
-import { fenced } from './verdict.ts'
+import { groupFailures, groupTable } from './verdict.ts'
 import { networkFailure, plainReason, unavailable, Unavailable } from './outside.ts'
 import type { Context, Verdict } from './contracts.ts'
 import type { Recovery } from './recovery.ts'
@@ -34,8 +34,6 @@ export const interruptibleSleep = (signal: AbortSignal) => (ms: number) => new P
   if (signal.aborted) abort()
 })
 const short = (sha: string) => sha.slice(0, 7)
-const oneLine = (text: string, max = 200) => { const line = unwrapped(text).trim(); return line.length > max ? line.slice(0, max - 1) + '…' : line }
-const code = (text: string) => fenced(oneLine(text).replaceAll('|', '\\|') || ' ')
 const list = (findings: Finding[]) => findings.slice(0, 10).map(f => `${f.component}:${f.line ?? '?'} ${f.rule ?? 'hotspot'}: ${f.message}`).join('; ')
 const copied = (component: string, ranges: Range[]): Finding => ({ component, rule: copiedLines, line: ranges[0]![0],
   message: `${count(ranges.reduce((sum, [first, last]) => sum + last - first + 1, 0), 'duplicated line')}: ${ranges.map(([first, last]) => first === last ? first : `${first}-${last}`).join(', ')}` })
@@ -85,24 +83,28 @@ export class Gatekeeper {
       await mkdir(path.dirname(path.join(this.ctx.referee, file)), { recursive: true })
       await writeFile(path.join(this.ctx.referee, file), await readFile(path.join(this.ctx.state, 'tests', this.id, v.evidence!.fingerprint!, file)))
     }
+    // The branch may carry our tests from an earlier review; these take their place.
+    const old = (await this.local('ls-tree', '-r', '--name-only', '-z', parent, '--', ...this.tests)).split('\0').filter(Boolean), gone = old.filter(file => !files.includes(file))
+    if (gone.length) await this.local('rm', '-q', '-f', '--', ...gone)
     await this.local('add', '-f', '--', ...files)
     const who = this.ctx.target.commitAs!, date = await this.local('show', '-s', '--format=%cI', v.head)
-    const message = this.forge.text(`Add tests that record the behaviour this change keeps\n\n${count(v.evidence?.base?.tests ?? 0, 'test')} gave the same results before and after the change.`)
+    const message = this.forge.text(`${old.length ? 'Replace the' : 'Add'} tests that record the behaviour this change keeps\n\n${count(v.evidence?.base?.tests ?? 0, 'test')} gave the same results before and after the change.`)
     const made = await this.ctx.exec([this.recovery.bins.node, fileURLToPath(new URL('./commit.ts', import.meta.url)), this.recovery.bins.git, this.ctx.referee, who.name, who.email, date, parent, message], this.ctx.root, 'git')
     if (made.exitCode) throw new Error(`cannot make the commit with the tests: ${made.stderr}`)
     const commit = made.stdout.trim()
     await this.local('push', '--quiet', '--force', this.ctx.mirror, `${commit}:refs/countersign/${this.id}/tests-${g.repairs}`)
     const adopt = () => { g.commit = commit; if (!g.commits.includes(commit)) g.commits.push(commit) }
     const remote = await this.forge.tip(pull.head.ref)
-    if (remote === commit) { adopt(); return this.event('push', subject, `already there: the tests, as ${short(commit)}`, { event: 'skipped', commit, humanNext: 'SonarQube' }) }
+    if (remote === commit) { adopt(); return this.event('push', subject, commit === parent ? `nothing to push: ${short(commit)} already has these tests` : `already there: the tests, as ${short(commit)}`, { event: 'skipped', commit, humanNext: 'SonarQube' }) }
     if (remote !== parent) return this.stop(g, `someone moved the branch of the pull request from ${short(parent)} to ${remote ? short(remote) : 'nothing'}`)
-    this.event('push', subject, `pushing ${count(files.length, 'test file')} as ${short(commit)}`, { event: 'start', commit })
+    const what = `${count(files.length, 'test file')}${gone.length ? ` and the removal of ${count(gone.length, 'old one')}` : ''}`
+    this.event('push', subject, `pushing ${what} as ${short(commit)}`, { event: 'start', commit })
     try { await this.forge.git(['push', this.ctx.target.repository, `${commit}:refs/heads/${pull.head.ref}`], { cwd: this.ctx.referee }) }
     catch (error) {
       if (/\[remote rejected\]/.test(String(error))) return this.stop(g, `GitHub refused the push: ${plainReason(error)}`)
       throw error
     }
-    adopt(); this.event('push', subject, `pushed ${count(files.length, 'test file')} as ${short(commit)}`, { commit, humanNext: 'SonarQube' })
+    adopt(); this.event('push', subject, `pushed ${what} as ${short(commit)}`, { commit, humanNext: 'SonarQube' })
   }
 
   // Whose lines SonarQube objects to: our tests', the change's, or, in words, what is not known.
@@ -141,7 +143,7 @@ export class Gatekeeper {
     let since = this.now()
     try { since = JSON.parse(await readFile(file, 'utf8')).since } catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; atomic(file, { since }) }
     const sonar = new Sonar(config, this.recovery.controller.signal, this.runtime.fetch)
-    const changed = (await git(this.ctx, ['diff', '--name-only', '-z', '--no-renames', '--diff-filter=d', v.base, v.head])).split('\0').filter(Boolean)
+    const changed = (await git(this.ctx, ['diff', '--name-only', '-z', '--no-renames', '--diff-filter=d', v.base, v.head])).split('\0').filter(file => file && !this.tests.includes(file))
     for (;;) {
       let seen: string | undefined, why = `no SonarQube result for ${short(commit)} after ${count(config.waitMinutes, 'minute')}`
       try {
@@ -245,9 +247,8 @@ export class Gatekeeper {
     const runs = `${count(e?.base?.tests ?? 0, 'test')} recorded what the changed code does before this pull request; then the same tests ran with it.`
     if (kept) lines.push('**This change keeps the behaviour that was tested, but it was not merged automatically.**', '', runs + ' The results are the same.', '', `Why it was not merged: ${oneLine(g.reason ?? 'the merge could not be completed', 1000)}.`)
     else if (v.verdict === 'changed') {
-      const rows = [...v.failures].sort((a, b) => Number(b.level === 'public') - Number(a.level === 'public'))
-      lines.push('**This change alters behaviour.**', '', `${runs} ${count(rows.length, 'result')} differ${rows.length === 1 ? 's' : ''}${rows.length > 10 ? '; the first ten' : ''}:`, '', '| Input | Before | After | Reached through |', '| --- | --- | --- | --- |',
-        ...rows.slice(0, 10).map(f => `| ${code(f.input)} | ${code(f.before ?? 'the test file runs')} | ${code(f.after ?? f.error.split('\n')[0]!)} | ${f.level === 'public' ? 'the public entry' : 'the changed module, called directly'} |`),
+      const n = v.failures.length
+      lines.push('**This change alters behaviour.**', '', `${runs} ${count(n, 'result')} differ${n === 1 ? 's' : ''}${n > 1 ? ', grouped by what changed' : ''}:`, '', ...groupTable(groupFailures(v.failures)),
         '', 'Whether the new results are wanted is for a person to decide. Nothing was changed on this branch.')
     } else lines.push('**The tests could not establish whether this change keeps behaviour.**', '', v.reason === 'the crew failed on this one' ? 'The check itself stopped with an error, which says nothing about this change.' : `What is missing: ${e?.missing.length ? 'no test reached ' + e.missing.slice(0, 10).map(l => `line ${l.line} of ${l.file} ${l.side === 'base' ? 'before' : 'after'} the change`).join(', ') : oneLine(v.reason ?? 'no complete set of results', 1000)}.`, '', 'Nothing was changed on this branch.')
     if (v.claim && !v.claim.startsWith('Claim missing')) lines.push('', 'What the change says it does, summarised from its commit message and diff:', '', ...v.claim.trim().split('\n').map(line => `> ${line}`))
