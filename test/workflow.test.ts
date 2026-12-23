@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile, writeFile, readdir } from 'node:fs/promises'
+import { readFile, writeFile, readdir, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
@@ -10,6 +10,14 @@ import { homedir, userInfo } from 'node:os'
 import { SqliteWorkflowRunStore } from '../src/omega.ts'
 const exec = promisify(execFile)
 const starts = (events: any[], step: string) => events.filter(e => e.event === 'start' && e.step === step && e.message === `${step} started`).length
+// One new start and one continued one, told apart by the event alone, and the line people read.
+async function goesOn(f: Awaited<ReturnType<typeof fixture>>, line: string, left: object) {
+  const begun = (await f.events()).filter(e => e.event === 'start' && e.step === 'pinner' && e.role === 'Pinner')
+  assert.deepEqual(begun.map(e => [e.message, e.attempt, e.data]), [['pinner started', 1, {}], ['pinner continued', 1, { continued: true, left }]])
+  const log = await readFile(path.join(f.root, 'runs/test-run/crew.log'), 'utf8')
+  assert.equal(log.match(/Pinner +start .*writing tests/g)?.length, 1)
+  assert.ok(log.includes(`attempt 1 of 3 ${line}\n`), log)
+}
 
 // Each case owns its repositories, SQLite files, sessions and process registry.
 // Overlap independent crews instead of serializing every CLI/Node startup.
@@ -158,7 +166,8 @@ test('kill -9 during Tirion recovers its session even without registered child i
   await assert.rejects(readFile(path.join(checkout, 'extra.txt')), { code: 'ENOENT' })
   assert.ok(!after[2].prompt.includes('Repair 1 of 2'), 'a crash must not consume a repair')
   const events = await f.events()
-  assert.equal(starts(events, 'clerk'), 1); assert.equal(starts(events, 'claim'), 1); assert.equal(starts(events, 'pinner'), 2)
+  assert.equal(starts(events, 'clerk'), 1); assert.equal(starts(events, 'claim'), 1); assert.equal(starts(events, 'pinner'), 1)
+  await goesOn(f, 'goes on in the same Tirion session: public.test.mjs and direct.test.mjs were there', { session: true, present: ['public.test.mjs', 'direct.test.mjs'], absent: [] })
   assert.equal(starts(events, 'base'), 1)
   assert.ok(events.some(e => e.event === 'crash'))
   assert.ok(events.some(e => e.event === 'skipped' && e.step === 'clerk'))
@@ -201,6 +210,25 @@ test('a second crew names the owner; SIGTERM ends children and leaves a resumabl
   assert.match(resumedCall.prompt, /direct.test.mjs: absent/)
   const events = await f.events()
   assert.ok(events.some(e => e.message.includes('SIGTERM')))
-  assert.equal(starts(events, 'clerk'), 1); assert.equal(starts(events, 'claim'), 1); assert.equal(starts(events, 'pinner'), 2)
+  assert.equal(starts(events, 'clerk'), 1); assert.equal(starts(events, 'claim'), 1); assert.equal(starts(events, 'pinner'), 1)
+  await goesOn(f, "goes on in the same Tirion session: public.test.mjs was there, direct.test.mjs wasn't", { session: true, present: ['public.test.mjs'], absent: ['direct.test.mjs'] })
+})
+
+test("the Pinner's line after a kill says what was left to go on with", async t => {
+  const nothing = { session: false, present: [], absent: ['public.test.mjs', 'direct.test.mjs'] }
+  for (const [session, file, line, left] of [
+    [true, false, 'goes on in the same Tirion session: no test file was there yet', { ...nothing, session: true }],
+    [false, true, "goes on in a new Tirion session, since no saved one was found: public.test.mjs was there, direct.test.mjs wasn't", { session: false, present: ['public.test.mjs'], absent: ['direct.test.mjs'] }],
+    [false, false, 'begins again: no Tirion session and no test file was there to go on with', nothing]] as const) {
+    const f = await fixture(t, 'kept', { hangFirst: true }), first = f.start(), folder = (id: string) => path.join(f.state, 'sessions', id)
+    const [id] = await until(() => readdir(path.join(f.state, 'reviews')).catch(() => []), ids => ids.length > 0)
+    await until(() => readFile(path.join(folder(id!), 'work-written'), 'utf8').catch(() => ''), Boolean)
+    first.child.kill('SIGKILL'); await first.finished
+    if (!session) await rm(path.join(folder(id!), `.countersign-${id}-pinner.session-alias.json`))
+    if (!file) await rm(path.join(f.state, 'reviews', id!, 'pinner', 'public.test.mjs'))
+    const resumed = await f.start().finished
+    assert.equal(resumed.code, 0, resumed.stderr); assert.match(resumed.stdout, /^kept/)
+    await goesOn(f, line, left)
+  }
 })
 })

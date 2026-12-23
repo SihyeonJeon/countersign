@@ -54,22 +54,37 @@ export function words(text: string): string[] {
 export const forgePrefix = (repository: string, text = process.env.COUNTERSIGN_FORGE_PREFIX ?? '') => words(text).map(word => word.replaceAll('{repository}', repository))
 
 // The first /pull/7, /issues/7, /commit/abc1234 and the like in a link, and what stands before it.
-function reference(link: string): { before: string; kind: string; id: string } | undefined {
+function reference(link: string): { before: string[]; kind: string; id: string; rest: string } | undefined {
   const parts = link.split('/') // repeated slashes give empty parts
   for (let i = 1; i < parts.length; i++) {
     if (/[\n\r\u2028\u2029]/.test(parts[i - 1]!)) return undefined
     if (!/^(?:pulls?|issues?|merge_requests|discussions|commits?)$/i.test(parts[i]!)) continue
     let next = i + 1
     while (parts[next] === '') next++
-    const id = /^(?:\d+|[0-9a-f]{7,64})(?![\w-])/i.exec(parts[next] ?? '')?.[0]
-    if (id) return { before: parts.slice(0, i).join('/'), kind: parts[i]!.toLowerCase(), id }
+    // GitHub leaves an underscore behind the number out of the address.
+    const last = parts[next] ?? '', id = /^(?:\d+|[0-9a-f]{7,64})(?![a-z\d-])/i.exec(last)?.[0]
+    if (id) return { before: parts.slice(0, i), kind: parts[i]!.toLowerCase(), id, rest: last.slice(id.length) }
   }
   return undefined
 }
 function closingPunctuation(text: string): string {
   let start = text.length
-  while (start > 0 && '.,;:!?'.includes(text[start - 1]!)) start--
+  while (start > 0 && '.,;:!?_'.includes(text[start - 1]!)) start--
   return text.slice(start)
+}
+
+// A link to a pull request, issue or commit as plain words; any other link as it is. One
+// without a host is resolved against GitHub's own address, unless it names a file.
+function inWords(link: string, relative = false): string {
+  let plain = link
+  try { plain = decodeURIComponent(link) } catch {}
+  const found = reference(relative ? `/${plain}` : plain.replace(/^https?:\/\//i, ''))
+  if (!found || relative && /^\.\w/.test(found.rest)) return link
+  const { kind, id } = found, commit = kind.startsWith('commit')
+  if (!commit && !/^\d+$/.test(id)) return link
+  const owner = found.before.slice(1).filter(part => part && !['-', '.', '..'].includes(part)).slice(-2).join('/')
+  const name = commit ? 'commit' : kind.startsWith('issue') ? 'issue' : kind.startsWith('discussion') ? 'discussion' : 'pull request'
+  return `${name} ${id}${owner ? ` of ${owner}` : ''}${closingPunctuation(link)}`
 }
 
 // The one decision about what GitHub may see in a title, comment or commit message.
@@ -79,17 +94,9 @@ export function harmless(text: string): string {
   for (let before = ''; before !== text;) {
     before = text // removing one character can join the two halves of another reference
     text = text.replace(/&(?:commat|#0*64|#x0*40);/gi, '@').replace(/&(?:num|#0*35|#x0*23);/gi, '#')
-      .replace(/(?:https?:\/\/|\b(?:[\w-]+\.)*github\.com(?::\d+)?\/)[^\s<>()[\]"'`]+/gi, link => {
-        let plain = link
-        try { plain = decodeURIComponent(link) } catch {}
-        const found = reference(plain)
-        if (!found) return link
-        const { kind, id } = found, commit = kind.startsWith('commit')
-        if (!commit && !/^\d+$/.test(id)) return link
-        const owner = found.before.replace(/^https?:\/\//i, '').split('/').slice(1).filter(part => part && part !== '-').slice(-2).join('/')
-        const name = commit ? 'commit' : kind.startsWith('issue') ? 'issue' : kind.startsWith('discussion') ? 'discussion' : 'pull request'
-        return `${name} ${id}${owner ? ` of ${owner}` : ''}${closingPunctuation(link)}`
-      })
+      .replace(/(?:https?:\/\/|\b(?:[\w-]+\.)*github\.com(?::\d+)?\/)[^\s<>()[\]"'`]+/gi, link => inWords(link))
+      // Where a link has its address: [text](address), [name]: address, href="address".
+      .replace(/(\]\(\s*<?|\]:\s*<?|\bhref\s*=\s*["']?)([^\s<>()[\]"'`]+)/gi, (_, start: string, link: string) => start + inWords(link, true))
       .replace(/(?<=[\w.+-])@(?=\w)/g, ' at ').replaceAll('@', '')
       .replace(/(?<=\w)#(?=\d)/g, ' number ').replace(/#(?=\d)/g, 'number ')
       .replace(/(?<![a-z0-9])(GH)-(?=\d)/gi, '$1 ')

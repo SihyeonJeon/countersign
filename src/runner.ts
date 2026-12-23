@@ -1,13 +1,13 @@
 import { spawn } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import fs, { existsSync, readFileSync } from 'node:fs'
 import { mkdtemp, readdir, readlink, realpath, rm } from 'node:fs/promises'
 import { stripTypeScriptTypes } from 'node:module'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { inspect } from 'node:util'
 import vm from 'node:vm'
-import type { CaseFailure, Command, Context, TestRun } from './contracts.ts'
+import type { CaseFailure, Command, Context, Refusal, TestRun } from './contracts.ts'
 
 // Loaded by node --test-reporter, inside the restricted process: this file is
 // readable there, its siblings are not, so import only built-ins and types.
@@ -78,8 +78,84 @@ function takeCoverage(files: Measured[]): { path: string; lines: number[] }[] {
     return [{ path, lines }]
   })
 }
+// Refusals inside the restricted process, also those that the code catches. Node 24 has
+// diagnostics channels for them, but 22 has none, a mere permission.has() reports there too,
+// and a subscriber can be taken off. On both, Node assigns `permission` and `resource` to
+// every error of a refusal, and an assignment runs a setter further up the prototype chain.
+// The setters can't be removed, and each refusal is written out before the code goes on.
+const noRecording = "countersign: this Node version doesn't show what --permission refuses"
+export function startRecording() {
+  // The checkout's code can replace any of these later, an imported binding included.
+  const { defineProperty, getPrototypeOf, setPrototypeOf } = Object, { apply } = Reflect, { stringify } = JSON, { from, byteLength } = Buffer, E = Error
+  const write = fs.writeSync, { abort, dlopen } = process, standard = E.prepareStackTrace
+  const plain = <T extends object>(object: T): T => setPrototypeOf(object, null)
+  const lock = (target: object, key: string, descriptor: PropertyDescriptor) => { defineProperty(target, key, plain({ ...descriptor, configurable: false })) }
+  const text = (value: unknown) => typeof value === 'string' ? stringify(value) : '""'
+  const trace = () => { try { return E.prepareStackTrace === standard ? new E().stack : '' } catch { return '' } }
+  let seen: Record<string, boolean> | undefined, checked = 0, running: string[] = [], names = '[]', permission: unknown
+  const record = (kind: unknown, target: unknown) => {
+    if (!seen) { checked++; return }
+    const line = `\n${mark}{"type":"refused","data":{"permission":${text(kind)},"target":${text(target)},"running":${text(names)},"stack":${text(trace())}}}\n`
+    if (seen[line]) return
+    seen[line] = true
+    try {
+      const bytes = from(line), size = byteLength(line)
+      for (let sent = 0; sent < size;) try { sent += write(1, bytes, sent, size - sent) } catch (error: any) { if (error?.code !== 'EAGAIN') throw error }
+    } catch { abort() } // a refusal that can't be recorded must not pass
+  }
+  const watch = (prototype: object) => {
+    for (const key of ['permission', 'resource']) lock(prototype, key, { enumerable: false, get: () => undefined, set(value: unknown) {
+      defineProperty(this, key, plain({ value, writable: true, enumerable: true, configurable: true }))
+      if (key === 'permission') permission = value
+      else record(permission, value)
+    } })
+  }
+  watch(E.prototype)
+  // Errors that Node makes in JavaScript have one more prototype, which code could cover up.
+  try { (process as any).binding('fs') } catch (error) { if (getPrototypeOf(error) !== E.prototype) watch(getPrototypeOf(error)) }
+  try { fs.readdirSync('/') } catch { /* refused: that is the check */ }
+  if (checked !== 2) throw new E(noRecording)
+  // A native addon is refused with an error that names no permission.
+  lock(process, 'dlopen', { enumerable: true, writable: false, value(this: unknown, ...args: unknown[]) {
+    try { return apply(dlopen, this, args) } catch (error: any) { if (error?.code === 'ERR_DLOPEN_DISABLED') record('Addon', args[1]); throw error }
+  } })
+  const { beforeEach, afterEach } = process.getBuiltinModule('node:test')
+  const change = (next: string[]) => { running = next; names = stringify(running) }
+  beforeEach(t => change([...running, (t as { fullName: string }).fullName]))
+  afterEach(t => { const at = running.lastIndexOf((t as { fullName: string }).fullName); change(running.filter((_, i) => i !== at)) })
+  seen = plain({})
+}
+// One recorded refusal, read outside that process. Undefined: an error of the code's own
+// that has fields of the same names.
+function refusal(data: any, cwd: string, file: string): Refusal | undefined {
+  const frames = String(data.stack).split('\n').slice(1).map(line => line.trim().slice('at '.length)).filter(line => !line.includes(import.meta.url) && !line.includes('(node:internal/errors:'))
+  // Who made the error. One that Node makes later, for a promise, has only async frames.
+  const maker = frames.find(line => !line.startsWith('async '))
+  if (data.permission !== 'Addon' && maker && !/(?:^|\()node:/.test(maker)) return undefined
+  let tests: string[] = []
+  try { tests = JSON.parse(data.running) } catch { /* the code broke the list; the file is still known */ }
+  const test = tests.filter(name => !tests.some(other => other.startsWith(`${name} > `))).join(' or ')
+  const roots = [`${pathToFileURL(cwd).href}/`, `${cwd}/`]
+  const at = frames.flatMap(line => roots.filter(root => line.includes(root)).slice(0, 1).map(root => line.slice(line.indexOf(root) + root.length).replace(/\)$/, '')))[0]
+  // A few functions are switched off as a whole; which one only the stack tells.
+  const whole = !data.permission
+  const target = whole ? (frames[0] ?? 'a function that is switched off').split(' (')[0]!.replace(/^Object\./, '') : String(data.target)
+  return { file, ...(test ? { test } : {}), permission: whole ? 'Function' : data.permission, target: target.startsWith(`${cwd}/`) ? target.slice(cwd.length + 1) : target === cwd ? '.' : target, ...(at ? { at } : {}) }
+}
+const asked: Record<string, string> = { FileSystemRead: 'reading', FileSystemWrite: 'writing', ChildProcess: 'starting the process', WorkerThreads: 'starting a worker', WASI: 'using WASI', Inspector: 'using the inspector:', Addon: 'loading the native addon', Function: 'calling' }
+export const refusedText = (r: Refusal) => `${asked[r.permission] ?? r.permission} ${r.target}`.trim() + (r.at ? ` (${r.at})` : '')
+// The refusals that no failure of the run tells already, one entry per test or file.
+export function refusedCases(run: TestRun): { input: string; error: string }[] {
+  const cases = new Map<string, Set<string>>()
+  for (const r of run.refusals ?? []) {
+    const input = r.test ?? r.file
+    if (run.failures.some(f => needsMore(f) && (input === f.input || input.endsWith(` > ${f.input}`)))) continue
+    cases.set(input, (cases.get(input) ?? new Set()).add(refusedText(r)))
+  }
+  return [...cases].map(([input, texts]) => ({ input, error: `the restricted run refused ${[...texts].join(', ')}` }))
+}
 // --permission alone leaves two ways to write any file: node:sqlite, and V8 options set
-// while running, such as --redirect-code-traces-to. The README lists what stays open.
+// while running, such as --redirect-code-traces-to. docs/how-it-works.md lists what stays open.
 export const closed = ['--no-experimental-sqlite', '--freeze-flags-after-init']
 // Node checks no permission for the crash report that process.report asks for, and its
 // file name is free. Gone before any file of the checkout loads, and for good: nothing
@@ -87,9 +163,9 @@ export const closed = ['--no-experimental-sqlite', '--freeze-flags-after-init']
 const withoutReport = "Object.defineProperty(process, 'report', { value: undefined, writable: false, enumerable: false, configurable: false })"
 const preload = (code: string) => ['--import', `data:text/javascript,${encodeURIComponent(code)}`]
 function restricted(node: string, checkout: string, measure: string[]): string[] {
-  const start = `import { startCoverage } from ${JSON.stringify(import.meta.url)}; startCoverage(${JSON.stringify(measure.map(file => path.join(checkout, file)))})`
-  return [node, '--permission', ...closed, `--allow-fs-read=${checkout}`, `--allow-fs-read=${fileURLToPath(import.meta.url)}`, ...preload(withoutReport),
-    ...(measure.length ? ['--allow-natives-syntax', ...preload(start)] : [])]
+  const start = `import { startCoverage, startRecording } from ${JSON.stringify(import.meta.url)}; startRecording(); ${measure.length ? `startCoverage(${JSON.stringify(measure.map(file => path.join(checkout, file)))})` : ''}`
+  return [node, '--permission', ...closed, `--allow-fs-read=${checkout}`, `--allow-fs-read=${fileURLToPath(import.meta.url)}`, ...preload(withoutReport), ...preload(start),
+    ...(measure.length ? ['--allow-natives-syntax'] : [])]
 }
 // --permission follows symbolic links, so one committed (or installed) in the
 // checkout would open whatever it points at.
@@ -166,7 +242,7 @@ function ownPackage(diagnostic: string, file: string): boolean {
 }
 
 export async function runTests(ctx: Context, folder: string, files: string[], options: { coverage?: boolean; coverageFiles?: string[] } = {}): Promise<TestRun> {
-  const result: TestRun = { ok: true, assertions: 0, tests: 0, names: [], failures: [], covered: {}, coverageByLevel: {}, output: '', durationMs: 0 }
+  const result: TestRun = { ok: true, refusals: [], assertions: 0, tests: 0, names: [], failures: [], covered: {}, coverageByLevel: {}, output: '', durationMs: 0 }
   const commands: string[] = []
   const cwd = await realpath(folder), node = ctx.target.binaries?.node ?? process.execPath
   const link = await escapingLink(cwd)
@@ -187,10 +263,11 @@ export async function runTests(ctx: Context, folder: string, files: string[], op
     }
     result.durationMs += run.duration
     result.output += run.stdout + run.stderr
-    // No test can repair this, so it must not reach the Pinner as a failed run.
-    if (measure.length && run.stderr.includes(noCoverage)) throw new Error(`${noCoverage}: ${node}`)
+    // No test can repair these, so they must not reach the Pinner as a failed run.
+    for (const missing of [noRecording, ...(measure.length ? [noCoverage] : [])]) if (run.stderr.includes(missing)) throw new Error(`${missing}: ${node}`)
     return run
   }
+  const eventsOf = (stdout: string): any[] => stdout.split('\n').filter(line => line.startsWith(mark)).flatMap(line => { try { return [JSON.parse(line.slice(mark.length))] } catch { return [] } })
   for (const file of files) {
     const route = file === ctx.target.publicTest ? 'public' : 'direct'
     const measure = options.coverage === false ? [] : options.coverageFiles ?? []
@@ -198,8 +275,11 @@ export async function runTests(ctx: Context, folder: string, files: string[], op
       '--test-reporter', fileURLToPath(import.meta.url), '--test-reporter-destination', 'stdout', file]
     let run = await start(args, measure)
     // A busy machine can use up the limit too: only the same outcome twice is a hang.
+    const first = run.timedOut ? eventsOf(run.stdout) : []
     if (run.timedOut) run = await start(args, measure, 2)
-    const events = run.stdout.split('\n').filter(line => line.startsWith(mark)).flatMap(line => { try { return [JSON.parse(line.slice(mark.length))] } catch { return [] } })
+    const events = eventsOf(run.stdout)
+    const refused = [...first, ...events].filter(e => e.type === 'refused').flatMap(e => refusal(e.data, cwd, file) ?? [])
+    result.refusals!.push(...new Map(refused.map(r => [JSON.stringify(r), r])).values())
     const failures: CaseFailure[] = []
     let fileTests = 0, loadError: any
     for (const { type, data } of events) {

@@ -11,6 +11,8 @@ import type { Recovery } from './recovery.ts'
 // `rejected` keeps what the session changed beyond its two files: the checkout it
 // left is not looked at again.
 export interface AgentAnswer { text: string; files: Record<string, string>; rejected?: string[] }
+// What an attempt that was cut off finds to go on with.
+export interface Left { session: boolean; present: string[]; absent: string[] }
 export class Tirion implements ModelProvider {
   readonly id = 'tirion'
   readonly supports = ['text'] as const
@@ -38,6 +40,13 @@ export class Tirion implements ModelProvider {
     if (!await this.interrupted('pinner', attempt)) return undefined
     if (await readFile(this.ownerFile, 'utf8').catch(() => '') === `${this.reviewId}:${attempt}`) return this.testFiles()
     return readFile(this.kept(attempt), 'utf8').then(text => JSON.parse(text), () => undefined)
+  }
+  private session(role: string) { return `countersign-${this.reviewId}-${role}` }
+  private get sessions() { return path.join(this.ctx.state, 'sessions', this.reviewId) }
+  // Tirion 0.6.0 names a file after the session's id once the session exists.
+  async left(files: Record<string, string>): Promise<Left> {
+    const names = [this.ctx.target.publicTest, this.ctx.target.directTest], saved = await readdir(this.sessions).catch(() => [])
+    return { session: saved.some(name => name.includes(this.session('pinner'))), present: names.filter(name => name in files), absent: names.filter(name => !(name in files)) }
   }
   private async testFiles(): Promise<Record<string, string>> {
     const files: Record<string, string> = {}
@@ -80,8 +89,8 @@ export class Tirion implements ModelProvider {
       const cwd = this.ctx.pinner
       const prompt = request.messages.map(m => `[${m.role}]\n${messageToText(m)}`).join('\n\n')
       const timeoutMs = this.ctx.target.agentTimeoutMs ?? 900000
-      const args = ['--in-process', '--session-id', `countersign-${this.reviewId}-${role}`, '--resume-existing',
-        '--session-storage-dir', path.join(this.ctx.state, 'sessions', this.reviewId), '--mode', role === 'pinner' ? 'build' : 'ask',
+      const args = ['--in-process', '--session-id', this.session(role), '--resume-existing',
+        '--session-storage-dir', this.sessions, '--mode', role === 'pinner' ? 'build' : 'ask',
         '--no-subagents', '--format', 'result-json', '--result-file', file, '--timeout', String(Math.ceil(timeoutMs / 1000)), '--prompt', '-']
       let peakRssKb = 0, exitCode = 0, timedOut = false
       const sandbox: Sandbox = { mode: 'none',
@@ -93,7 +102,7 @@ export class Tirion implements ModelProvider {
         writeFile: (f, text) => writeFile(path.resolve(cwd, f), text), listFiles: f => readdir(path.resolve(cwd, f)) }
       const run = await new CommandSubagentRunner().run({ task: prompt, stdin: prompt, profile: {
         id: role, name: role === 'pinner' ? 'Pinner' : 'Clerk', runtime: 'code-agent', command: this.recovery.bins.tirion, args, cwd, timeoutMs: timeoutMs + 5000
-      }, sandbox, signal: request.signal, parent: { agentId: role, sessionId: `countersign-${this.reviewId}-${role}` } })
+      }, sandbox, signal: request.signal, parent: { agentId: role, sessionId: this.session(role) } })
       this.recovery.controller.signal.throwIfAborted()
       let aggregate: any
       try { aggregate = JSON.parse(await readFile(file, 'utf8').catch(() => run.stdout)) } catch {}

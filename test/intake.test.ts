@@ -81,11 +81,29 @@ test('every kind of reference becomes plain words, and stays harmless', () => {
     ['https://github.com/o/r/%70ull/%34', 'pull request 4 of o/r'], ['https://github.com/o/r//pull//4', 'pull request 4 of o/r'], ['https://x.example/?to=https://github.com/o/r/pull/4', 'pull request 4 of o/r'],
     ['https://gitlab.com/o/r/-/merge_requests/4', 'pull request 4 of o/r'],
     ['&#64;octocat &commat;x &#x40;y', 'octocat x y'], ['&#35;12 &num;13', 'number 12 number 13'],
+    ['[one](/o/r/pull/4)', '[one](pull request 4 of o/r)'], ['[two](../../o/r/issues/9 "title")', '[two](issue 9 of o/r "title")'], ['<a href="/o/r/pull/5">three</a>', '<a href="pull request 5 of o/r">three</a>'],
+    ["<a class=x HREF = '/o/r/pull/5/files'>x</a>", "<a class=x HREF = 'pull request 5 of o/r'>x</a>"], ['<a href=/o/r/pull/5>x</a>', '<a href=pull request 5 of o/r>x</a>'],
+    ['[x](../pull/4)', '[x](pull request 4)'], ['[x](pull/4#issuecomment-1)', '[x](pull request 4)'], ['[x](</o/r/%70ull/4>)', '[x](<pull request 4 of o/r>)'], ['[x][1]\n\n[1]: /o/r/discussions/4', '[x][1]\n\n[1]: discussion 4 of o/r'],
+    [`[x](/o/r/commit/${sha})`, `[x](commit ${sha} of o/r)`], ['[![x](a.png)](/o/r/pull/4_)', '[![x](a.png)](pull request 4 of o/r_)'], ['[x](//github.com/o/r/pull/4)', '[x](//pull request 4 of o/r)'],
+    ['https://github.com/o/r/pull/4_', 'pull request 4 of o/r_'], ['_https://github.com/o/r/issues/4_.', '_issue 4 of o/r_.'], ['https://github.com/o/r/pull/4_/files', 'pull request 4 of o/r'], [`https://github.com/o/r/commit/${sha}_`, `commit ${sha} of o/r_`],
     ['#@12', 'number 12'], ['GH@-12', 'GH-12'.replace('-', ' ')], ['@@a', 'a']
   ]) {
     const result = harmless(text!)
     assert.equal(result, expected, text); assert.equal(harmless(result), result)
     assert.doesNotMatch(result, /@|#\d|\bGH-\d|\/(?:pull|issues|commit)\//i)
+  }
+})
+
+test('links to files and other pages stay as they are', () => {
+  for (const text of ['[docs](docs/how-it-works.md)', '[x](/o/r/blob/main/src/pull/index.js)', '[x](docs/issues/12.md)', '[x](../pulls)', '<a href="#usage">x</a>', '[x](https://github.com/o/r)', '[1]: ./notes/commit.md', 'the file src/pull/4 in prose', 'https://github.com/o/r/pull/4a'])
+    assert.equal(harmless(text), text)
+})
+
+test('long hostile links are read in one pass', () => {
+  const n = 100000
+  for (const text of [`](${' '.repeat(n)}`, `]:${' '.repeat(n)}<`, `href${' '.repeat(n)}`, `href=${' '.repeat(n)}x`, ']('.repeat(n), `](${'/pull'.repeat(n)}`, `](/pull/${'4'.repeat(n)}a`, `https://x/pull/4${'_'.repeat(n)}a`]) {
+    const start = performance.now(); harmless(text)
+    assert.ok(performance.now() - start < 2000, text.slice(0, 20))
   }
 })
 

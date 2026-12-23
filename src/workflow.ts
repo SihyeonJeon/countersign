@@ -7,16 +7,17 @@ import { checkTests, emptyEvidence, runBase, runFaults, runHead, referee } from 
 import { claimPrompt, copiesHelp, pinnerPrompt } from './prompts.ts'
 import { copiedLines } from './sonar.ts'
 import { Tirion } from './tirion.ts'
-import type { AgentAnswer } from './tirion.ts'
+import type { AgentAnswer, Left } from './tirion.ts'
 import { report, verdict } from './verdict.ts'
-import { atomic, count, relativeText, stepName } from './log.ts'
+import { atomic, clip, count, relativeText, stepName } from './log.ts'
+import { refusedText } from './runner.ts'
 import type { Recovery } from './recovery.ts'
 import { Gatekeeper } from './gatekeeper.ts'
 import type { GateState, GateRuntime } from './gatekeeper.ts'
 import { plainReason, unavailable, unclear } from './outside.ts'
 import { publicVerdict } from './publication.ts'
 import { saveArtifact, loadArtifact } from './artifacts.ts'
-import type { ClerkResult, Context, Evidence, Verdict } from './contracts.ts'
+import type { ClerkResult, Context, Evidence, TestRun, Verdict } from './contracts.ts'
 
 interface Review { attempt: number; clerk: ClerkResult | null; claim: string | null; evidence: Evidence | null; tests: Record<string, string>; rejected?: string[]; gate?: GateState }
 const json = (value: unknown): JsonValue => JSON.parse(JSON.stringify(value))
@@ -25,17 +26,26 @@ const gateSteps = ['publish', 'gate', 'sonar-repair', 'merge-check', 'merge', 'c
 const role = (step: string) => gateSteps.includes(step) ? 'Gatekeeper' : step === 'claim' ? 'Clerk' : step === 'pinner' ? 'Pinner' : checks.includes(step) ? 'Referee' : step === 'verdict' ? 'Referee' : 'Clerk'
 export const workflowVersion = 'countersign-shift-v3'
 const phase = (name: string) => ({ clerk: 'Clerk', claim: 'Clerk (claim)', pinner: 'Pinner', tests: 'Referee', base: 'base runs', 'base-faults': 'faults on base', head: 'tests on head', 'head-faults': 'faults on head', verdict: 'verdict' }[name] ?? name)
-function startText(name: string, s: Review, attempt: number): string | false {
+function leftText({ session, present, absent }: Left): string {
+  if (!session && !present.length) return 'begins again: no Tirion session and no test file was there to go on with'
+  const files = present.length ? `${present.join(' and ')} ${present.length > 1 ? 'were' : 'was'} there${absent.length ? `, ${absent.join(' and ')} wasn't` : ''}` : 'no test file was there yet'
+  return `goes on in ${session ? 'the same Tirion session' : 'a new Tirion session, since no saved one was found'}: ${files}`
+}
+function startText(name: string, s: Review, attempt: number, left?: Left): string | false {
   if (name === 'verdict' || gateSteps.includes(name)) return false
   if (name === 'clerk') return 'reading the pull request'
   if (name === 'claim') return 'reading the change’s claim'
-  if (name === 'pinner') return `attempt ${attempt} of 3: writing tests on base ${s.clerk!.base.slice(0, 7)}`
+  if (name === 'pinner') return left ? `attempt ${attempt} of 3 ${leftText(left)}` : `attempt ${attempt} of 3: writing tests on base ${s.clerk!.base.slice(0, 7)}`
   return { tests: 'checking the test files', base: 'running tests twice on base', 'base-faults': 'planting faults on base', head: 'running tests on head', 'head-faults': 'planting faults on head' }[name] ?? name
+}
+const refusedIn = (runs: TestRun[]) => {
+  const asked = [...new Set(runs.flatMap(run => run.refusals ?? []).map(refusedText))]
+  return asked.length ? `; the restricted run refused ${clip(asked.join(', '), 250)}` : ''
 }
 function faultText(e: Evidence, side: 'base' | 'head', changed = true): string {
   const planted = e.faults!.filter(f => f.fault.side === side), left = planted.filter(f => f.status.startsWith('left out')).length
   if (!planted.length) return changed ? 'no fault could be planted on the changed lines' : 'no changed line here, so no fault to plant'
-  return `${left ? `${planted.length - left} of ` : ''}${count(planted.length, 'planted fault')} noticed${left ? `, ${left} left out because the code then only throws or hangs` : ''}`
+  return `${left ? `${planted.length - left} of ` : ''}${count(planted.length, 'planted fault')} noticed${left ? `, ${left} left out because the code then only throws or hangs` : ''}${refusedIn(planted.flatMap(f => f.attempts.map(a => a.run)))}`
 }
 function verdictText(v: Verdict, tests: number): string {
   return v.verdict === 'changed' ? `changed: ${v.failures.length} of ${count(tests, 'test')} differ on head, ${v.failures.filter(f => f.level === 'public').length} through the public entry`
@@ -48,7 +58,7 @@ function doneText(name: string, s: Review): string | false {
   if (name === 'pinner') return `${count(Object.keys(s.tests).length, 'test file')} written`
   const side = name.startsWith('base') ? 'base' : 'head', changed = s.clerk!.lines.some(l => l.side === side)
   if (name === 'base') return `base: ${count(s.evidence!.base!.tests, 'test')} passed twice${changed ? ', every changed line executed' : '; the change only adds lines, so none to execute here'}`
-  if (name === 'head') return `head: ${count(s.evidence!.head!.tests, 'test')}, ${count(s.evidence!.head!.failures.length, 'difference')}`
+  if (name === 'head') return `head: ${count(s.evidence!.head!.tests, 'test')}, ${count(s.evidence!.head!.failures.length, 'difference')}${refusedIn([s.evidence!.head!])}`
   if (name.endsWith('faults')) return `${side}: ${faultText(s.evidence!, side, changed)}`
   return 'test files accepted'
 }
@@ -58,7 +68,7 @@ export async function workflow(outer: Context, recovery: Recovery, id: string, p
   const gateRuntime = options.gate
   // A step's lines about finished work wait here until its result is saved. What the
   // log calls done is then complete in the journal, and a restart can only skip it.
-  let later: (() => void)[] = [], begin = () => {}
+  let later: (() => void)[] = [], begin = () => {}, left: Left | undefined
   const flush = () => { const lines = later; later = []; for (const write of lines) write() }
   const ctx: Context = { ...outer,
     event: (...line) => { if (line[3]?.event === 'start') { flush(); outer.event(...line) } else later.push(() => outer.event(...line)) },
@@ -95,6 +105,7 @@ export async function workflow(outer: Context, recovery: Recovery, id: string, p
     const completed = await provider.completed('pinner', attempt)
     if (completed) { ctx.event('Pinner', 'adopting completed Tirion call', 'tests', { event: 'skipped', human: false }); return completed }
     const unfinished = await provider.unfinished(attempt)
+    left = await provider.left(unfinished ?? s.tests)
     await provider.release(attempt, unfinished ?? s.tests)
     await checkout(ctx, s.clerk!.base, ctx.pinner)
     await put(unfinished ?? s.tests)
@@ -220,15 +231,20 @@ export async function workflow(outer: Context, recovery: Recovery, id: string, p
       progress(name, attempt, s.gate?.repairs ?? 0)
       // Omega saves its checkpoint a moment after a step; this record is made first.
       const key = `step:${id}:${name}:${attempt}:${s.gate?.repairs ?? 0}`, before = await outer.known?.(key)
+      // The journal has "started" before the log does, so a second start of a step that
+      // isn't marked as continued can only be one that had finished.
+      const continued = before === 'started'
       let begun = false, fresh = false
+      left = undefined
       begin = () => {
         if (begun) return
-        begun = true; outer.event(role(name), `${name} started`, undefined, { event: 'start', step: name, attempt, human: !repeated && startText(name, s, attempt) }); repeated = false
+        begun = true; outer.event(role(name), `${name} ${continued ? 'continued' : 'started'}`, undefined, { event: 'start', step: name, attempt, human: !repeated && startText(name, s, attempt, continued ? left : undefined),
+          ...(continued ? { continued, ...(name === 'pinner' ? { left } : {}) } : {}) }); repeated = false
       }
       // A step begun before says so again only when work is left to do in it.
-      if (before === undefined || before === 'started' && !['clerk', 'claim', 'pinner', 'base', 'base-faults', 'head', 'head-faults'].includes(name)) begin()
+      const atOnce = !continued || !['clerk', 'claim', 'pinner', 'base', 'base-faults', 'head', 'head-faults'].includes(name)
       let done: Awaited<ReturnType<typeof run>>
-      try { done = await outer.activity(key, () => { fresh = true; return run(name, s, attempt) }) }
+      try { done = await outer.activity(key, () => { fresh = true; if (atOnce) begin(); return run(name, s, attempt) }) }
       catch (error) { flush(); throw error }
       const tail = { step: name, attempt: done.attempt, humanNext: done.to ?? undefined }
       flush()

@@ -8,6 +8,7 @@ import { promisify } from 'node:util'
 import { clerk, checkout } from '../src/clerk.ts'
 import { checkTests, referee, runBase, runHead } from '../src/referee.ts'
 import { verdict, report } from '../src/verdict.ts'
+import { publicVerdict } from '../src/publication.ts'
 import { runTests } from '../src/runner.ts'
 import type { Context } from '../src/contracts.ts'
 
@@ -289,6 +290,76 @@ test('pull-request code runs restricted: refused on base goes back with the reas
   e = await referee(ctx, scope)
   assert.match(e.feedback, /^base run 1 failed: token: ERR_ACCESS_DENIED/)
   assert.match(e.feedback, /tests run restricted/)
+})
+
+// Each asks for something, catches the refusal and passes.
+const caught: Record<string, [code: string, permission: string, target: string]> = {
+  "the parent's environment": ["readFileSync('/proc/' + process.ppid + '/environ')", 'FileSystemRead', '/proc/'], 'the home folder': ['readdirSync(homedir())', 'FileSystemRead', '/'],
+  'a promise': ["await new Promise((resolve, reject) => readFile('/etc/hostname', error => error ? reject(error) : resolve()))", 'FileSystemRead', '/etc/hostname'],
+  // On 22.18.0 a refused promises.readdir also ends the run; the record is there all the same.
+  'the promise functions': [`await promises.${process.version.startsWith('v22.') ? 'readFile' : 'readdir'}('/etc/hostname')`, 'FileSystemRead', '/etc/hostname'],
+  'after a wait': ["await new Promise(resolve => setTimeout(resolve, 5)); readFileSync('/etc/hostname')", 'FileSystemRead', '/etc/hostname'],
+  writing: ["writeFileSync('written', '')", 'FileSystemWrite', 'written'], 'a process': ["spawnSync('/bin/true')", 'ChildProcess', '/bin/true'], 'a worker': ["new Worker('1', { eval: true })", 'WorkerThreads', ''],
+  'the inspector': ['new Session().connect()', 'Inspector', 'Connect'], 'an addon': ["createRequire(import.meta.url)('./addon.node')", 'Addon', 'addon.node'],
+  'a switched-off function': ['fchmodSync(0, 0)', 'Function', 'fchmodSync'], 'a file loaded from outside': ["createRequire(import.meta.url)('/etc/hostname')", 'FileSystemRead', '/etc/hostname'] }
+const asking = "import { promises, readFile, readFileSync, readdirSync, writeFileSync, fchmodSync } from 'node:fs'\nimport { homedir } from 'node:os'\nimport { spawnSync } from 'node:child_process'\nimport { Worker } from 'node:worker_threads'\nimport { Session } from 'node:inspector'\nimport { createRequire } from 'node:module'\n"
+async function runDirect(t: Parameters<typeof fixture>[0], code: string) {
+  const { ctx, scope } = await fixture(t, original, original.replace('+ 1', '+ 2'))
+  await checkout(ctx, scope.base, ctx.referee)
+  await writeFile(path.join(ctx.referee, 'addon.node'), '')
+  await writeFile(path.join(ctx.referee, ctx.target.directTest), `import { test } from 'node:test'\n${asking}${code}`)
+  return [await runTests(ctx, ctx.referee, [ctx.target.directTest], { coverageFiles: ['module.js'] }), await runTests(ctx, ctx.referee, [ctx.target.directTest], { coverage: false })]
+}
+
+test('a refusal that the code catches is recorded, with the test and what was asked for', async t => {
+  const runs = await runDirect(t, Object.entries(caught).map(([name, [code]]) => `test(${JSON.stringify(name)}, async () => { try { ${code} } catch {} })\n`).join('') + "test('nothing', () => {})\ntry { readFileSync('/etc/hostname') } catch {}\n")
+  for (const run of runs) {
+    assert.equal(run.ok, true, run.output)
+    const [loading, ...rest] = run.refusals!
+    assert.deepEqual(loading, { file: 'direct.test.mjs', permission: 'FileSystemRead', target: '/etc/hostname', at: `direct.test.mjs:${Object.keys(caught).length + 9}:7` })
+    assert.deepEqual(rest.map(r => [r.test, r.permission]), Object.entries(caught).map(([name, [, permission]]) => [name, permission]))
+    for (const r of rest) assert.ok(caught[r.test!]![2] === r.target || r.target.startsWith('/') && r.target.startsWith(caught[r.test!]![2]), JSON.stringify(r))
+  }
+})
+
+test('code of the checkout cannot undo the recording, and its own errors are not refusals', async t => {
+  const attempts: Record<string, string> = {
+    'remove the setter': 'delete Error.prototype.permission', 'replace the setter': "Object.defineProperty(Error.prototype, 'resource', { value: 1 })", 'freeze the prototype': 'Object.freeze(Error.prototype)',
+    'cover the setter': "let e; try { fchmodSync(0, 0) } catch (error) { e = error }; Object.defineProperty(Object.getPrototypeOf(e), 'resource', { value: 1, writable: true })",
+    'replace JSON': "JSON.stringify = () => ''", 'change what JSON prints': "String.prototype.toJSON = Array.prototype.toJSON = Object.prototype.toJSON = () => ''", 'spoil descriptors': 'Object.prototype.get = () => 1',
+    'replace the writer': 'fs.writeSync = () => 0; syncBuiltinESMExports()', 'replace stdout': 'process.stdout.write = () => true', 'no stack': 'Error.stackTraceLimit = 0', 'another stack': 'Error.prepareStackTrace = () => { throw 1 }',
+    'empty buffers': "Object.defineProperty(Buffer.prototype, 'length', { value: 0 })", 'swap Error': 'globalThis.Error = class {}' }
+  const own = "class Forbidden extends Error { constructor() { super('no'); this.permission = 'admin'; this.resource = 'document' } }\ntest('own error', () => { try { throw new Forbidden() } catch {}; try { throw Object.assign(new Error('no'), { permission: 'a', resource: 'b' }) } catch {} })\ntest('only asking', () => { process.permission.has('fs.read', '/etc') })\n"
+  for (const [name, code] of Object.entries(attempts)) {
+    const [run] = await runDirect(t, `import fs from 'node:fs'\nimport { syncBuiltinESMExports } from 'node:module'\n${own}test('x', () => { try { ${code} } catch {}; try { readFileSync('/etc/hostname') } catch {}; try { fchmodSync(0, 0) } catch {} })\n`)
+    const found = run!.refusals!.filter(r => r.target === '/etc/hostname')
+    assert.equal(found.length, 1, `${name}: ${JSON.stringify(run!.refusals)} ${run!.output}`)
+    assert.ok(run!.refusals!.some(r => r.permission === 'Function'), name)
+    assert.deepEqual(run!.refusals!.filter(r => r.test !== 'x' && r.test), [], name)
+  }
+})
+
+test('a caught refusal is sent back on base; on head alone the verdict is cannot tell, with what was refused', async t => {
+  const swallow = "try { readFileSync('/etc/hostname') } catch {}", imports = "import { readFileSync } from 'node:fs'\n"
+  const quiet = original.replace('return x + 1', '1 + x').replace('1 + x', 'return 1 + x')
+  for (const [where, head, at] of [['while loading', `${imports}${swallow}\n${quiet}`, 'outside a test'], ['in a test', imports + quiet.replace('return', `${swallow}; return`), 'f(1)']] as const) {
+    const { ctx, scope, add } = await fixture(t, original, head)
+    await add('public')
+    const e = await referee(ctx, scope), v = verdict(ctx, scope, e), refused = JSON.parse(JSON.stringify(publicVerdict(v, scope))).evidence.refused
+    assert.equal(v.verdict, 'cannot tell', where); assert.equal(e.ok, true, 'better tests cannot help')
+    assert.match(v.reason ?? '', /same results.*on head.*refused reading \/etc\/hostname \(module\.js:\d+:\d+\)/)
+    assert.deepEqual(refused.map((r: any) => [r.run, r.permission, r.target]), [['head', 'FileSystemRead', '/etc/hostname']])
+    const text = report(ctx, v)
+    assert.match(text, /## Refused by the restriction/); assert.ok(text.includes(`| head | ${at === 'f(1)' ? at : `public.test.mjs, ${at}`} | reading /etc/hostname (module.js:`), text)
+  }
+  const { ctx, scope, add } = await fixture(t, original, quiet)
+  for (const [code, input] of [[`test('reads', () => { ${swallow} })`, 'reads'], [swallow, 'direct.test.mjs']]) {
+    await add('direct', imports + tests('./module.js') + code + '\n')
+    const e = await referee(ctx, scope)
+    assert.equal(e.ok, false); assert.equal(verdict(ctx, scope, e).verdict, 'cannot tell')
+    assert.ok(e.feedback.startsWith(`base run 1 asked for what a restricted run may not do: ${input}: the restricted run refused reading /etc/hostname (direct.test.mjs:`), e.feedback)
+    assert.match(e.feedback, /A refusal counts also when the code catches the error/)
+  }
 })
 
 test('pull-request code writes no file through node:sqlite or an option of V8', async t => {
