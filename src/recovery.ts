@@ -50,7 +50,7 @@ export class Recovery {
       this.controller.abort(new Error(reason))
     }
   }
-  private async endLaunch(file: string, fallbackPid?: number) {
+  private async endLaunch(file: string, fallbackPid?: number, recovering = false) {
     const launch: Launch = JSON.parse(await readFile(file, 'utf8'))
     const all = processes(this.bins.ps)
     const sessionIndex = launch.argv.indexOf('--session-id'), session = sessionIndex < 0 ? undefined : launch.argv[sessionIndex + 1]
@@ -73,11 +73,11 @@ export class Recovery {
       if (tries === 99) throw new Error('owned child did not end; refusing to reset its checkout')
       await pause(20)
     }
-    if (owned.length) this.event('recovery', `ended ${owned.length} owned processes`, undefined, { event: 'done', processes: owned.map(p => ({ pid: p.pid, program: path.basename(p.command.split(' ')[0]!) })) })
+    if (owned.length) this.event('recovery', `ended ${owned.length} owned processes`, undefined, { event: 'done', human: recovering && launch.kind === 'tirion' ? `ended the leftover Tirion (pid ${owned.find(p => p.command.includes('--session-id'))?.pid ?? owned[0]!.pid})` : false, processes: owned.map(p => ({ pid: p.pid, program: path.basename(p.command.split(' ')[0]!) })) })
     return owned.length
   }
   async recover(folders: string[]) {
-    if (this.previous) this.event('crew', `prior crew disappeared during ${this.previous.step ?? 'startup'}, attempt ${this.previous.attempt ?? 0}`, undefined, { event: 'crash', pid: this.previous.process.pid })
+    if (this.previous) this.event('crew', `prior crew disappeared during ${this.previous.step ?? 'startup'}, attempt ${this.previous.attempt ?? 0}`, undefined, { event: 'crash', pid: this.previous.process.pid, human: `the crew stopped without warning during ${this.previous.step === 'pinner' ? "the Pinner's attempt " + this.previous.attempt : this.previous.step ?? 'startup'}` })
     for (const file of await readdir(path.join(this.state, 'processes')).catch(() => [])) {
       if (!file.endsWith('.json')) continue
       const full = path.join(this.state, 'processes', file)
@@ -85,8 +85,10 @@ export class Recovery {
       if (!launch.ended && launch.kind === 'tirion') this.event('Tirion', 'interrupted Tirion call; usage not reported', undefined, {
         event: 'crash', wallMs: Date.now() - (launch.startedAt ?? Date.now()), peakRssKb: launch.peakRssKb ?? null,
         requests: null, inputTokens: null, cachedTokens: null, outputTokens: null, model: null })
-      await this.endLaunch(full)
-      launch.ended = true; atomic(full, launch)
+      if (!launch.ended) {
+        await this.endLaunch(full, undefined, true)
+        launch.ended = true; atomic(full, launch)
+      }
     }
     // Only our isolated repositories, never the user's working tree; include
     // nested ref locks and our bare mirror's metadata.
@@ -109,6 +111,7 @@ export class Recovery {
     const program = this.bins[argv[0] as keyof Binaries] ?? argv[0]!
     if (!path.isAbsolute(program)) throw new Error(`command is not resolved: ${program}`)
     argv = [program, ...argv.slice(1)]
+    if (kind === 'git') return this.git(argv, cwd, stdin, timeoutMs)
     const homeRoot = path.join(this.state, 'homes'); await mkdir(homeRoot, { recursive: true })
     const home = await mkdtemp(path.join(homeRoot, 'command-'))
     const env: Record<string, string> = kind === 'tirion'
@@ -158,6 +161,31 @@ export class Recovery {
         })
       })
     } finally { await rm(home, { recursive: true, force: true }) }
+  }
+  private async git(argv: string[], cwd: string, stdin: string | undefined, timeoutMs: number): Promise<CommandResult> {
+    const home = path.join(this.state, 'homes', 'git')
+    await mkdir(home, { recursive: true })
+    const start = Date.now()
+    return new Promise((resolve, reject) => {
+      const child = spawn(argv[0]!, argv.slice(1), { cwd, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: {
+        HOME: home, TMPDIR: home, PATH: '/usr/bin:/bin', LANG: 'C.UTF-8', TZ: 'UTC', GIT_TERMINAL_PROMPT: '0'
+      } })
+      let stdout = '', stderr = '', timedOut = false
+      const end = () => { if (child.pid) signal(-child.pid, 'SIGKILL') }
+      const timer = setTimeout(() => { timedOut = true; end() }, timeoutMs)
+      this.controller.signal.addEventListener('abort', end, { once: true })
+      child.stdout.on('data', data => { stdout += data }); child.stderr.on('data', data => { stderr += data })
+      child.stdin.on('error', error => { if ((error as NodeJS.ErrnoException).code !== 'EPIPE') reject(error) })
+      child.stdin.end(stdin ?? '')
+      const clean = () => { clearTimeout(timer); this.controller.signal.removeEventListener('abort', end) }
+      child.once('error', error => { clean(); reject(error) })
+      child.once('close', code => {
+        clean(); end()
+        if (this.controller.signal.aborted) reject(this.controller.signal.reason)
+        else resolve({ exitCode: code ?? -1, stdout, stderr, timedOut, durationMs: Date.now() - start })
+      })
+      if (this.controller.signal.aborted) end()
+    })
   }
   async close() {
     if (this.stopping) return

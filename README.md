@@ -34,16 +34,16 @@ One Omega workflow per review runs:
 clerk → claim → pinner → tests → base → base-faults → head → head-faults → verdict
 ```
 
-Each node occupies its own round, saved synchronously through `createWorkflowCheckpointer` and `SqliteWorkflowRunStore`. Every failed check can loop to Pinner, with **two repairs total**, using `workflowLoopEdge`. Individual completed runs and faults are committed to Omega's SQLite task journal. An unfinished activity may repeat; a committed one is replayed. The claim is advisory, is never supplied to Pinner, and may be missing after one retry. Pinner repairs reuse one Tirion session.
+Each node occupies its own round, saved synchronously through `createWorkflowCheckpointer` and `SqliteWorkflowRunStore`. Every failed check can loop to Pinner, with **two repairs total**, using `workflowLoopEdge`. Individual completed runs and faults are committed to Omega's SQLite task journal. An unfinished activity may repeat; a committed one is replayed. The claim is advisory, is never supplied to Pinner, and may be missing after one retry. Pinner repairs reuse one Tirion session. An interrupted call also resumes that session without consuming a repair: its two permitted test files are retained, everything else is reset, and the prompt lists which files survived and asks Tirion to finish them. Both agents run in the isolated base checkout, not Countersign's own project folder.
 
 ## Find the evidence
 
 ```text
-runs/<run>/crew.log                 readable, appended events
-runs/<run>/events.jsonl             the same structured events
+runs/<run>/crew.log                 aligned prose, UTC day headers
+runs/<run>/events.jsonl             full structured events and guarded commands
 runs/<run>/<owner>-<repo>-<number>/
   verdict.json                     measured decision and evidence
-  report.md                        claim, inputs, before/after and commands
+  report.md                        minute-long reading view and one replay command
   diff.patch, clerk.json            pinned scope and line inventory
   public/direct test files          exact accepted test bytes
   tests/<fingerprint>/              immutable accepted versions
@@ -51,8 +51,11 @@ runs/<run>/<owner>-<repo>-<number>/
   calls/                           per-call result, timing, usage and model
   replay.json                      relative state locator and test hashes
 .countersign/                      checkouts, sessions, process identities,
-                                   frozen requests and Omega SQLite stores
+                                   frozen requests, content-addressed evidence
+                                   objects and compact Omega SQLite checkpoints
 ```
+
+The report puts public differences first, one row per input, then execution counts and a compact fault table. Full test names, commands and changed-file coverage remain in verdict.json. Planted-fault runs do not collect coverage. Checkpoints and the activity journal carry artifact references instead of copying test output and coverage; keep the state objects with the SQLite files. Omega uses focused imports and parsing runs in short-lived helpers to keep the crew's memory bounded. Short Git commands run directly without process sampling or command events; Tirion, installs and tests retain the child guard.
 
 Reports and logs use relative paths and redact home/account paths. Private process records retain exact commands for identity checks. Per Tirion call, logs/artifacts record wall time, model steps (requests), tokens in/cached/out, model and sampled peak process-tree RSS in KiB. Missing usage is `null`, not a made-up zero. Event words are `start`, `done`, `skipped`, `retry`, `crash`, `resume`, and `verdict`.
 
@@ -71,7 +74,7 @@ npx tsc --noEmit
 npm test
 ```
 
-The offline suite creates small temporary Git repositories and handwritten test cases. A scripted executable in `test/scripted-tirion.mjs` goes through the **real Omega agents and CommandSubagentRunner provider**; it does not calculate verdicts, coverage or fault results. Tests cover all outcomes, repairs, scope/import violations, load failures, timeouts/child cleanup, competing crews, SIGTERM, and deterministic SIGKILL/restart barriers during Tirion and between faults. Integration/restart tests take several minutes.
+The offline suite creates small temporary Git repositories and handwritten test cases. A scripted executable in `test/scripted-tirion.mjs` goes through the **real Omega agents and CommandSubagentRunner provider**; it does not calculate verdicts, coverage or fault results. Tests cover all outcomes, repairs, scope/import violations, load failures, timeouts/child cleanup, competing crews, SIGTERM, and deterministic SIGKILL/restart barriers during Tirion and between faults. Files run side by side, and independent workflow cases overlap two at a time. The suite also checks preserved interrupted work, report size, changed-file-only coverage, checkpoints below 100 KB, crew RSS below 450 MiB and checkpoint pauses below a second.
 
 An explicit **online**, plain-code Clerk smoke check fetches mathjs PR 4 and inventories its diff, lines and faults without starting either agent or running a review:
 

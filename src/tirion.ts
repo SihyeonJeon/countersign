@@ -1,4 +1,4 @@
-import { CommandSubagentRunner, messageToText } from '@future-agi/omega-core'
+import { CommandSubagentRunner, messageToText } from './omega.ts'
 import type { ModelProvider, ModelRequest, Sandbox } from '@future-agi/omega-core'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -15,6 +15,10 @@ export class Tirion implements ModelProvider {
   readonly reviewId: string
   constructor(ctx: Context, recovery: Recovery, reviewId: string) { this.ctx = ctx; this.recovery = recovery; this.reviewId = reviewId }
   private file(role: string, attempt: number, retry: number) { return path.join(this.ctx.state, 'calls', this.reviewId, `${role}-${attempt}-${retry}.json`) }
+  async interrupted(role: string, attempt: number): Promise<boolean> {
+    return !!await readFile(`${this.file(role, attempt, 0)}.started`, 'utf8').catch(() => '')
+      || this.recovery.previous?.pr === this.ctx.pr && this.recovery.previous.step === role && this.recovery.previous.attempt === attempt
+  }
   async completed(role: string, attempt: number, retry = 0): Promise<AgentAnswer | undefined> {
     const file = this.file(role, attempt, retry)
     const saved = await readFile(`${file}.answer`, 'utf8').catch(() => undefined)
@@ -48,7 +52,8 @@ export class Tirion implements ModelProvider {
         if (terminal?.exit_classification && terminal.exit_classification !== 'success') throw new Error(`Tirion ${role} failed: ${terminal.error ?? terminal.exit_classification}`)
       }
       await mkdir(path.dirname(file), { recursive: true })
-      const cwd = role === 'pinner' ? this.ctx.pinner : this.ctx.root
+      atomic(`${file}.started`, { role, attempt })
+      const cwd = this.ctx.pinner
       const prompt = request.messages.map(m => `[${m.role}]\n${messageToText(m)}`).join('\n\n')
       const timeoutMs = this.ctx.target.agentTimeoutMs ?? 900000
       const args = ['--in-process', '--session-id', `countersign-${this.reviewId}-${role}`, '--resume-existing',
@@ -72,7 +77,9 @@ export class Tirion implements ModelProvider {
       const metrics = { role, attempt, retry, wallMs: run.durationMs, peakRssKb, requests: aggregate?.model_steps ?? null,
         inputTokens: usage?.input_tokens ?? null, cachedTokens: usage?.cached_input_tokens ?? null, outputTokens: usage?.output_tokens ?? null,
         model: aggregate?.effective_model ?? aggregate?.configured_model ?? null, status: run.status }
-      this.ctx.event(role, `Tirion call ${run.status}, ${run.durationMs}ms`, undefined, { event: 'done', ...metrics })
+      this.ctx.event(role, `Tirion call ${run.status}, ${run.durationMs}ms`, undefined, { event: 'done', ...metrics,
+        human: role === 'claim' && run.status === 'succeeded' ? `claims: ${JSON.stringify(String(aggregate?.final_text ?? '').slice(0, 2000))} (Tirion, ${(run.durationMs / 1000).toFixed(1)} s, ${usage?.input_tokens?.toLocaleString('en-US') ?? '?'} tokens in, ${usage?.output_tokens?.toLocaleString('en-US') ?? '?'} out)` : role === 'pinner' ? `Tirion ${run.status} (${(run.durationMs / 1000).toFixed(1)} s, ${usage?.input_tokens?.toLocaleString('en-US') ?? '?'} tokens in, ${usage?.output_tokens?.toLocaleString('en-US') ?? '?'} out)` : false,
+        humanNext: role === 'claim' && run.status === 'succeeded' ? 'Pinner' : undefined })
       atomic(path.join(this.ctx.artifacts, 'calls', `${role}-${attempt}-${retry}.json`), JSON.parse(relativeText(JSON.stringify({ ...metrics, result: aggregate ?? null, stderr: run.stderr }), this.ctx)))
       if (run.status !== 'succeeded' || aggregate?.exit_classification !== 'success' || aggregate?.exit_code !== 0) throw new Error(`Tirion ${role} failed: ${aggregate?.error ?? run.stderr ?? run.status}`)
       // Some compatible executables write the aggregate only to stdout.

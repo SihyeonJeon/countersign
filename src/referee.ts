@@ -17,6 +17,7 @@ const files = (ctx: Context, e: Evidence) => [ctx.target.publicTest, ctx.target.
 
 export async function checkTests(ctx: Context, clerk: ClerkResult): Promise<Evidence> {
   const e = emptyEvidence()
+  e.lines = { base: clerk.lines.filter(l => l.side === 'base').length, head: clerk.lines.filter(l => l.side === 'head').length }
   if (clerk.status !== 'ready') return stop(e, clerk.reason ?? clerk.status)
   const policy = await checkPolicy(ctx, clerk)
   e.present = policy.present; e.omitted = policy.omitted
@@ -35,8 +36,8 @@ async function setup(ctx: Context, clerk: ClerkResult, e: Evidence, side: 'base'
     await writeFile(path.join(ctx.referee, file), await readFile(path.join(ctx.artifacts, 'tests', e.fingerprint!, file)))
   }
 }
-async function run(ctx: Context, e: Evidence, key: string) {
-  const result = await ctx.activity(`referee:${e.fingerprint}:${key}`, () => runTests(ctx, ctx.referee, files(ctx, e)))
+async function run(ctx: Context, clerk: ClerkResult, e: Evidence, key: string) {
+  const result = await ctx.activity(`referee:${e.fingerprint}:${key}`, () => runTests(ctx, ctx.referee, files(ctx, e), { coverageFiles: clerk.files }))
   e.commands!.push(result.command ?? '')
   return result
 }
@@ -47,7 +48,7 @@ function covered(clerk: ClerkResult, e: Evidence, side: 'base' | 'head', run: Te
 export async function runBase(ctx: Context, clerk: ClerkResult, e: Evidence): Promise<Evidence> {
   await setup(ctx, clerk, e, 'base')
   for (let i = 1; i <= 2; i++) {
-    const base = await run(ctx, e, `base-${i}`)
+    const base = await run(ctx, clerk, e, `base-${i}`)
     e.baseRuns!.push(base); e.base = base
     if (!base.ok) return stop(e, `base run ${i} failed: ${base.failures.map(f => `${f.input}: ${f.error}`).join('\n')}`)
     if (i === 2 && JSON.stringify(base.names) !== JSON.stringify(e.baseRuns![0]!.names)) return stop(e, 'base test inventory is unstable between runs')
@@ -57,7 +58,7 @@ export async function runBase(ctx: Context, clerk: ClerkResult, e: Evidence): Pr
 }
 export async function runHead(ctx: Context, clerk: ClerkResult, e: Evidence): Promise<Evidence> {
   await setup(ctx, clerk, e, 'head')
-  e.head = await run(ctx, e, 'head')
+  e.head = await run(ctx, clerk, e, 'head')
   if (!e.head.ok) {
     if (e.head.failures.some(f => ['assertion', 'load', 'hang'].includes(f.kind ?? ''))) {
       e.ok = true; e.feedback = 'head differs from base'; return e
@@ -79,7 +80,7 @@ export async function runFaults(ctx: Context, clerk: ClerkResult, e: Evidence, s
       try {
         for (const replacement of [fault.replacement, ...(fault.alternatives ?? [])]) {
           await writeFile(file, source.slice(0, fault.start) + replacement + source.slice(fault.end))
-          const result = await runTests(ctx, ctx.referee, files(ctx, e))
+          const result = await runTests(ctx, ctx.referee, files(ctx, e), { coverage: false })
           attempts.push({ replacement, run: result })
           if (valueChanged(result)) return { fault, status: 'noticed', attempts }
           if (result.ok) return { fault: { ...fault, replacement }, status: 'miss', attempts }

@@ -102,6 +102,7 @@ export interface Evidence {
   noFault?: CodeLine[]
   commands?: string[]
   fingerprint?: string
+  lines?: { base: number; head: number }
 }
 export interface Verdict {
   verdict: 'kept' | 'changed' | 'cannot tell' | 'out of scope'

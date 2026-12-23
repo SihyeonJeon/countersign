@@ -20,21 +20,26 @@ if (oldPid) {
   if (status && !status.startsWith('Z')) throw new Error(`Session ${arg('--session-id')} runs in another Tirion process`)
 }
 await writeFile(lock, String(process.pid))
-await appendFile(callsFile, JSON.stringify({ role, pid: process.pid, session: arg('--session-id'), prompt, env: Object.keys(process.env).sort() }) + '\n')
+await appendFile(callsFile, JSON.stringify({ role, cwd: process.cwd(), pid: process.pid, session: arg('--session-id'), prompt, env: Object.keys(process.env).sort() }) + '\n')
 const call = previous.filter(p => p.role === role).length + 1
-if (role === 'pinner' && config.hangFirst && call === 1) {
-  const child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' })
-  await writeFile(path.join(directory, 'grandchild.pid'), String(child.pid))
-  setInterval(() => {}, 1000)
-  await new Promise(() => {})
-}
-if (role === 'pinner') {
+const remembered = role === 'pinner' && config.rememberWork && call > 1
+if (remembered && !prompt.includes('was interrupted')) throw new Error('Resumed session was not told about the interruption')
+if (role === 'pinner' && !remembered) {
   const cases = (config.never || (config.repair && call === 1)) ? [['f(1)', '999']] : config.cases ?? [['f(1)', '2']]
   for (const [file, entry] of [['public.test.mjs', './index.js'], ...(config.direct ? [['direct.test.mjs', './module.js']] : [])]) {
     const text = `import { test } from 'node:test'\nimport assert from 'node:assert/strict'\nimport { inspect } from 'node:util'\nimport { f } from '${entry}'\nconst outcome = fn => { try { return inspect(fn()) } catch (e) { return 'throws ' + e.name + ': ' + e.message } }\n`
       + cases.map(([input, expected]) => `test(${JSON.stringify(input)}, () => assert.equal(outcome(() => ${input}), ${JSON.stringify(expected)}))`).join('\n') + '\n'
     await writeFile(file, text + "assert.equal(process.env.COUNTERSIGN_TEST_SECRET, undefined)\nassert.ok(process.env.HOME.includes('/homes/command-'))\n")
   }
+}
+if (role === 'pinner' && config.hangFirst && call === 1) {
+  // Persist a session memory after writing: a resumed call claims to be done
+  // without writing again, just as a real interrupted Tirion can.
+  await writeFile(path.join(directory, 'work-written'), 'done')
+  const child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' })
+  await writeFile(path.join(directory, 'grandchild.pid'), String(child.pid))
+  setInterval(() => {}, 1000)
+  await new Promise(() => {})
 }
 const failed = role === 'claim' && call <= (config.claimFailures ?? 0)
 const result = { schema_version: 1, session_id: arg('--session-id'), exit_code: failed ? 1 : 0, exit_classification: failed ? 'failed' : 'success', error: failed ? 'scripted claim failure' : undefined,

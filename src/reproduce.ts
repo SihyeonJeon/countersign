@@ -40,7 +40,7 @@ export async function reproduce(folder: string) {
       for (const [file, text] of Object.entries(files)) {
         await mkdir(path.dirname(path.join(cwd, file)), { recursive: true }); await writeFile(path.join(cwd, file), text)
       }
-      runs.push(await runTests(ctx, cwd, Object.keys(files)))
+      runs.push(await runTests(ctx, cwd, Object.keys(files), { coverage: false }))
     }
     if (!runs[0]!.ok) throw new Error(`frozen tests no longer pass on base: ${runs[0]!.failures.map(f => f.error).join('; ')}`)
     const rows = previous.failures.map(before => {

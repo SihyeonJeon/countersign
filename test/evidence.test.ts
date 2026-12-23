@@ -63,7 +63,7 @@ test('a public difference reports every assertion with before/after and reproduc
   assert.deepEqual(evidence.omitted, ['direct'])
   const markdown = report(ctx, result)
   assert.ok(markdown.startsWith('# changed'))
-  assert.match(markdown, /Changes addition/); assert.match(markdown, /Before: 2/); assert.match(markdown, /After: 3/)
+  assert.match(markdown, /Changes addition/); assert.match(markdown, /\| public \| f\(1\) \| 2 \| 3 \|/); assert.ok(!markdown.includes('Commands executed'))
   assert.match(markdown, /node --test/); assert.match(markdown, /Planted faults/)
   assert.equal(evidence.faults?.length, scope.faults.filter(f => f.side === 'base').length)
 })
@@ -357,8 +357,8 @@ test('a surviving head fault prevents kept even after all base checks pass', asy
 })
 
 test('a listed line without a supported fault cannot silently yield kept', async t => {
-  const base = 'export function f(x) {\n return x\n}\n'
-  const { ctx, scope, add } = await fixture(t, base, base.replace('return x', 'return (x)'))
+  const base = 'export function f(x) {\n label: { return x }\n}\n'
+  const { ctx, scope, add } = await fixture(t, base, base.replace('label:', 'renamed:'))
   await add('public', tests('./index.js', [['f(1)', '1']]))
   const e = await referee(ctx, scope)
   assert.equal(verdict(ctx, scope, e).verdict, 'cannot tell')

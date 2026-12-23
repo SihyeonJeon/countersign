@@ -1,4 +1,4 @@
-import { appendFileSync, closeSync, fsyncSync, mkdirSync, openSync, renameSync, writeFileSync } from 'node:fs'
+import { appendFileSync, closeSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { homedir, tmpdir, userInfo } from 'node:os'
 import { fileURLToPath } from 'node:url'
@@ -22,18 +22,29 @@ export function relativeText(text: string, ctx: Pick<Context, 'root' | 'state' |
   }
   return text.replaceAll(userInfo().username, '<user>')
 }
-export function logger(ctx: Pick<Context, 'root' | 'state' | 'artifacts' | 'run' | 'pr'> & { target?: Target }) {
+export function logger(ctx: Pick<Context, 'root' | 'state' | 'artifacts' | 'run' | 'pr'> & { target?: Target }, now: () => Date = () => new Date()) {
   const dir = path.dirname(ctx.artifacts)
   mkdirSync(dir, { recursive: true })
   const state = { step: 'crew', attempt: 0 }
+  let day = ''
+  try { day = [...readFileSync(path.join(dir, 'crew.log'), 'utf8').matchAll(/^\d{4}-\d{2}-\d{2}$/gm)].at(-1)?.[0] ?? '' } catch {}
   const event: Context['event'] = (role, message, next, extra = {}) => {
-    const { event = 'done', step = state.step, attempt = state.attempt, ...data } = extra
+    const { event = 'done', step = state.step, attempt = state.attempt, human, humanNext, ...data } = extra
     if (!['start', 'done', 'skipped', 'retry', 'crash', 'resume', 'verdict'].includes(String(event))) throw new Error(`invalid event word: ${event}`)
-    const record = { time: new Date().toISOString(), run: ctx.run, pr: ctx.pr, role, step, attempt, event, message, data: { ...data, ...(next ? { next } : {}) } }
+    const record = { time: now().toISOString(), run: ctx.run, pr: ctx.pr, role, step, attempt, event, message, data: { ...data, ...(next ? { next } : {}) } }
     const json = relativeText(JSON.stringify(record), ctx)
     const safe = JSON.parse(json)
-    const line = `${safe.time} ${safe.pr} ${role} ${event} [${step} attempt=${attempt}] ${safe.message.replaceAll('\n', ' ')}${next ? ` → ${next}` : ''} ${JSON.stringify(safe.data)}\n`
-    for (const [file, text] of [['events.jsonl', json + '\n'], ['crew.log', line]]) {
+    const visible = human !== false && (typeof human === 'string' || !['command', 'Tirion', 'recovery', 'claim', 'pinner'].includes(role) && !(role === 'crew' && data.key))
+    let line = ''
+    if (visible) {
+      const date = safe.time.slice(0, 10)
+      if (date !== day) { line += date + '\n'; day = date }
+      const label = role === 'claim' ? 'Clerk' : role === 'pinner' ? 'Pinner' : role === 'recovery' ? 'crew' : role
+      const text = relativeText(String(human ?? safe.message), ctx).replaceAll(/\s*\n\s*/g, ' ')
+      const destination = humanNext ?? (typeof human === 'string' ? undefined : next)
+      line += `${safe.time.slice(11, 19)}Z  ${safe.pr.split('/').at(-1).padEnd(9)}  ${label.padEnd(10)}${String(event).padEnd(9)}${text}${destination ? ` → ${destination}` : ''}\n`
+    }
+    for (const [file, text] of [['events.jsonl', json + '\n'], ...(line ? [['crew.log', line]] : [])]) {
       const fd = openSync(path.join(dir, file!), 'a', 0o600)
       try { appendFileSync(fd, text!); fsyncSync(fd) } finally { closeSync(fd) }
     }

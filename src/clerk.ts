@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
-import { analyze } from './source.ts'
+import { analyzeSyntax } from './syntax.ts'
 import type { ClerkResult, Context } from './contracts.ts'
 
 async function git(ctx: Context, args: string[], cwd = ctx.mirror): Promise<string> {
@@ -54,7 +54,7 @@ export async function inventory(ctx: Context): Promise<ClerkResult> {
       throw new Error(`cannot read ${revision}:${file}: ${found.stderr}`)
     }
     const patch = await git(ctx, ['diff', '--no-ext-diff', '--no-renames', '--unified=0', base, head, '--', file])
-    const analyzed = analyze(file, await contents(base), await contents(head), patch)
+    const analyzed = await analyzeSyntax(file, await contents(base), await contents(head), patch)
     result.lines.push(...analyzed.lines); result.faults.push(...analyzed.faults)
   }
   if (!result.lines.length) return out('source changes contain no executable code (comments, whitespace or types only)')

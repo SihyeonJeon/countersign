@@ -1,4 +1,4 @@
-import { test } from 'node:test'
+import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile, writeFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
@@ -7,21 +7,46 @@ import { promisify } from 'node:util'
 import { fixture, until, cli } from './workflow-fixture.ts'
 import { processes, sameProcess } from '../src/processes.ts'
 import { homedir, userInfo } from 'node:os'
+import { SqliteWorkflowRunStore } from '../src/omega.ts'
 const exec = promisify(execFile)
 const starts = (events: any[], step: string) => events.filter(e => e.event === 'start' && e.step === step && e.message === `${step} started`).length
 
+// Each case owns its repositories, SQLite files, sessions and process registry.
+// Overlap independent crews instead of serializing every CLI/Node startup.
+describe('workflow', { concurrency: 2 }, () => {
 test('real provider and Omega workflow reach changed, publish portable evidence, and reproduce', async t => {
-  const f = await fixture(t, 'changed', { direct: true })
-  const result = await f.start().finished
+  const f = await fixture(t, 'changed', { direct: true, cases: Array.from({ length: 78 }, (_, i) => [`f(${i})`, String(i + 1)]) })
+  const running = f.start()
+  const result = await running.finished
+  // Guard against Omega's root import (~400 MiB extra), allowing GC/platform variation.
+  assert.ok(running.peakRssKb < 450 * 1024, `crew peak RSS ${running.peakRssKb} KiB`)
+  const [reviewId] = await readdir(path.join(f.state, 'reviews'))
+  const store = await SqliteWorkflowRunStore.open(path.join(f.state, 'workflows.sqlite'))
+  try {
+    const records = await store.listByThread(reviewId!)
+    assert.ok(records.length)
+    const bytes = records.flatMap(record => record.run.checkpoints.map(checkpoint => Buffer.byteLength(JSON.stringify(checkpoint))))
+    assert.ok(bytes.every(size => size < 100000), 'checkpoint exceeded 100 KB')
+    t.diagnostic(`largest checkpoint ${Math.max(...bytes)} bytes; crew peak RSS ${running.peakRssKb} KiB`)
+  } finally { store.close() }
   assert.equal(result.code, 0, result.stderr)
   assert.match(result.stdout, /^changed\nCLAIM_ONLY_MARKER/, await readFile(path.join(f.artifacts, 'report.md'), 'utf8').catch(() => 'missing report') + '\n' + JSON.stringify(await f.events()))
   const verdict = JSON.parse(await readFile(path.join(f.artifacts, 'verdict.json'), 'utf8'))
-  assert.equal(verdict.verdict, 'changed'); assert.equal(verdict.failures[0].before, '2'); assert.equal(verdict.failures[0].after, '3')
+  assert.equal(verdict.verdict, 'changed'); assert.equal(verdict.failures[0].before, '1'); assert.equal(verdict.failures[0].after, '2')
+  assert.deepEqual(Object.keys(verdict.evidence.base.covered), ['module.js'])
+  assert.ok(verdict.evidence.faults.every((f: any) => f.attempts.every((a: any) => Object.keys(a.run.covered).length === 0)))
   const events = await f.events()
+  assert.ok(!events.some(e => e.role === 'command' && e.data.kind === 'git'))
+  assert.ok(events.some(e => e.step === 'claim' && e.event === 'done' && e.data.next === 'pinner'))
+  for (let i = 1; i < events.length; i++) if (events[i].event === 'start' && events[i].message.endsWith(' started')) {
+    const previous = events.slice(0, i).findLast(e => e.message.includes(' done'))
+    if (previous) assert.ok(Date.parse(events[i].time) - Date.parse(previous.time) < 1000, 'checkpoint pause exceeded one second')
+  }
   for (const step of ['clerk', 'claim', 'pinner', 'tests', 'base', 'base-faults', 'head', 'verdict']) assert.equal(starts(events, step), 1, step)
   assert.equal(starts(events, 'head-faults'), 0)
   const calls = await f.calls()
   assert.deepEqual(calls.map(c => c.role), ['claim', 'pinner'])
+  assert.equal(calls[0].cwd, calls[1].cwd); assert.ok(calls[0].cwd.endsWith('/pinner'))
   assert.ok(!calls[1].prompt.includes('CLAIM_ONLY_MARKER'))
   assert.ok(calls.every(c => !c.env.includes('COUNTERSIGN_TEST_SECRET')))
   const metric = JSON.parse(await readFile(path.join(f.artifacts, 'calls/pinner-1-0.json'), 'utf8'))
@@ -29,6 +54,16 @@ test('real provider and Omega workflow reach changed, publish portable evidence,
   assert.ok(metric.wallMs > 0); assert.ok(metric.peakRssKb > 0)
   const report = await readFile(path.join(f.artifacts, 'report.md'), 'utf8')
   assert.match(report, /node src\/cli.ts reproduce/)
+  assert.equal(report.match(/node src\/cli.ts reproduce/g)?.length, 1)
+  assert.ok(Buffer.byteLength(report) < 20000, 'reading report is too large')
+  assert.ok(!report.includes('Commands executed')); assert.ok(!report.includes('coverage module.js'))
+  assert.equal(report.match(/\| public \| f\(1\) \|/g)?.length, 1)
+  assert.ok(!report.includes('| direct | f(1) |'))
+  const human = await readFile(path.join(f.root, 'runs/test-run/crew.log'), 'utf8')
+  assert.match(human, /^\d{4}-\d{2}-\d{2}\n/)
+  assert.ok(!human.includes('{')); assert.ok(!human.includes('[clerk attempt=')); assert.ok(!human.includes('command'))
+  assert.match(human, /Clerk\s+done\s+claims:.*tokens in/)
+  assert.match(human, /Referee\s+verdict\s+changed:/)
   assert.ok(!report.includes(homedir())); assert.ok(!report.includes(userInfo().username))
   const reproduced = await exec(process.execPath, [cli, 'reproduce', f.artifacts], { cwd: f.root })
   assert.match(reproduced.stdout, /f\(1\) \| 2 \| 3/)
@@ -77,12 +112,16 @@ test('a missing claim after one retry is reported but cannot decide the verdict'
 })
 
 test('kill -9 during Tirion recovers its session even without registered child identities', async t => {
-  const f = await fixture(t, 'kept', { hangFirst: true })
+  const f = await fixture(t, 'kept', { hangFirst: true, rememberWork: true, direct: true })
   const first = f.start()
   const calls = await until(f.calls, calls => calls.some(c => c.role === 'pinner'))
   const pinner = calls.find(c => c.role === 'pinner')!
   const identity = processes('/usr/bin/ps').find(p => p.pid === pinner.pid)!
   assert.ok(identity)
+  const [reviewId] = await readdir(path.join(f.state, 'reviews'))
+  await until(() => readFile(path.join(f.state, 'sessions', reviewId!, 'work-written'), 'utf8').catch(() => ''), Boolean)
+  const checkout = path.join(f.state, 'reviews', reviewId!, 'pinner')
+  const originalTests = await Promise.all(['public.test.mjs', 'direct.test.mjs'].map(file => readFile(path.join(checkout, file), 'utf8')))
   first.child.kill('SIGKILL'); await first.finished
   assert.ok(processes('/usr/bin/ps').some(p => sameProcess(p, identity)), 'Tirion must survive the crew crash')
   const records = await readdir(path.join(f.state, 'processes'))
@@ -94,14 +133,21 @@ test('kill -9 during Tirion recovers its session even without registered child i
     if (guard) { try { process.kill(guard.pid, 'SIGKILL') } catch {} }
     record.processes = []; await writeFile(full, JSON.stringify(record))
   }
-  const [reviewId] = await readdir(path.join(f.state, 'reviews'))
-  await writeFile(path.join(f.state, 'reviews', reviewId!, 'pinner/.git/index.lock'), '')
+  await writeFile(path.join(checkout, '.git/index.lock'), '')
+  await writeFile(path.join(checkout, 'module.js'), 'throw new Error("discard interrupted source edit")')
+  await writeFile(path.join(checkout, 'extra.txt'), 'discard this too')
   const resumed = await f.start().finished
   assert.equal(resumed.code, 0, resumed.stderr); assert.match(resumed.stdout, /^kept/)
   assert.ok(!processes('/usr/bin/ps').some(p => sameProcess(p, identity)))
   const after = await f.calls()
   assert.deepEqual(after.map(c => c.role), ['claim', 'pinner', 'pinner'])
   assert.equal(after[1].session, after[2].session)
+  assert.match(after[2].prompt, /previous call was interrupted/)
+  for (const [i, file] of ['public.test.mjs', 'direct.test.mjs'].entries()) {
+    assert.ok(after[2].prompt.includes(`${file}: present`))
+    assert.equal(await readFile(path.join(checkout, file), 'utf8'), originalTests[i])
+  }
+  await assert.rejects(readFile(path.join(checkout, 'extra.txt')), { code: 'ENOENT' })
   assert.ok(!after[2].prompt.includes('Repair 1 of 2'), 'a crash must not consume a repair')
   const events = await f.events()
   assert.equal(starts(events, 'clerk'), 1); assert.equal(starts(events, 'claim'), 1); assert.equal(starts(events, 'pinner'), 2)
@@ -127,7 +173,7 @@ test('kill -9 between faults resumes at the next fault, not the earlier steps', 
 })
 
 test('a second crew names the owner; SIGTERM ends children and leaves a resumable review', async t => {
-  const f = await fixture(t, 'kept', { hangFirst: true })
+  const f = await fixture(t, 'kept', { hangFirst: true, rememberWork: true })
   const first = f.start()
   const calls = await until(f.calls, calls => calls.some(c => c.role === 'pinner'))
   const pid = calls.find(c => c.role === 'pinner')!.pid
@@ -141,7 +187,11 @@ test('a second crew names the owner; SIGTERM ends children and leaves a resumabl
   assert.ok(!processes('/usr/bin/ps').some(p => sameProcess(p, identity)), 'SIGTERM left a child running')
   const resumed = await f.start().finished
   assert.equal(resumed.code, 0, resumed.stderr); assert.match(resumed.stdout, /^kept/)
+  const resumedCall = (await f.calls()).at(-1)!
+  assert.match(resumedCall.prompt, /public.test.mjs: present/)
+  assert.match(resumedCall.prompt, /direct.test.mjs: absent/)
   const events = await f.events()
   assert.ok(events.some(e => e.message.includes('SIGTERM')))
   assert.equal(starts(events, 'clerk'), 1); assert.equal(starts(events, 'claim'), 1); assert.equal(starts(events, 'pinner'), 2)
+})
 })

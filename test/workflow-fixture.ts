@@ -42,12 +42,18 @@ export async function fixture(t: { after: (fn: () => Promise<void>) => void }, s
   const start = (driver = false) => {
     const child = spawn(process.execPath, driver ? [fileURLToPath(new URL('./crew-driver.ts', import.meta.url)), root, state, targetFile] : [cli, ...args], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, COUNTERSIGN_TEST_SECRET: 'not-forwarded', NODE_TEST_CONTEXT: undefined } })
     children.add(child)
-    let stdout = '', stderr = ''
+    let stdout = '', stderr = '', peakRssKb = 0
+    const sample = setInterval(() => {
+      void readFile(`/proc/${child.pid}/status`, 'utf8').then(text => {
+        peakRssKb = Math.max(peakRssKb, Number(/^VmRSS:\s+(\d+)/m.exec(text)?.[1] ?? 0))
+      }, () => {})
+    }, 50)
+    child.once('close', () => clearInterval(sample))
     child.stdout!.on('data', data => { stdout += data }); child.stderr!.on('data', data => { stderr += data })
     const finished = new Promise<{ code: number | null; signal: string | null; stdout: string; stderr: string }>((resolve, reject) => {
       child.once('error', reject); child.once('close', (code, sig) => resolve({ code, signal: sig, stdout, stderr }))
     })
-    return { child, finished }
+    return { child, finished, get peakRssKb() { return peakRssKb } }
   }
   const artifacts = path.join(root, 'runs/test-run/test-repo-1')
   const events = async () => (await readFile(path.join(root, 'runs/test-run/events.jsonl'), 'utf8').catch(() => '')).split('\n').filter(Boolean).map(s => JSON.parse(s))

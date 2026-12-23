@@ -49,7 +49,17 @@ function typeOnly(node: ts.Node): boolean {
     || (ts.isExportDeclaration(node) && node.isTypeOnly)
 }
 function valueExpression(node: ts.Node): node is ts.Expression {
-  if (!ts.isExpression(node) || ts.isIdentifier(node) || ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) return false
+  if (!ts.isExpression(node)) return false
+  if (ts.isIdentifier(node) || ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) {
+    const p = node.parent
+    return (ts.isReturnStatement(p) || ts.isThrowStatement(p)) && p.expression === node
+      || ts.isVariableDeclaration(p) && p.initializer === node
+      || ts.isPropertyAssignment(p) && p.initializer === node
+      || ts.isBinaryExpression(p) && (p.right === node || p.operatorToken.kind < ts.SyntaxKind.FirstAssignment || p.operatorToken.kind > ts.SyntaxKind.LastAssignment)
+      || (ts.isCallExpression(p) || ts.isNewExpression(p)) && !!p.arguments?.some(a => a === node)
+      || ts.isArrayLiteralExpression(p) && p.elements.some(a => a === node)
+      || ts.isConditionalExpression(p) || ts.isParenthesizedExpression(p)
+  }
   if (ts.isStringLiteral(node) && (ts.isImportDeclaration(node.parent) || ts.isExportDeclaration(node.parent))) return false
   if (ts.isLiteralExpression(node) && ts.isPropertyAssignment(node.parent) && node.parent.name === node) return false
   return !ts.isArrowFunction(node) && !ts.isFunctionExpression(node) && !ts.isClassExpression(node)
@@ -95,17 +105,23 @@ export function analyze(file: string, base: string, head: string, diff: string):
         : n.getStart(tree) < to && n.end > from
       const wholeLine = change.from === 0 && change.to >= text.slice(offset, end).trimEnd().length
       const covers = (n: ts.Node) => wholeLine || touched.every(t => n.getStart(tree) <= t.start && n.end >= t.end)
-      const conditions = nodes.map(condition).filter((n): n is ts.Expression => !!n && overlaps(n) && covers(n))
       const smallest = <T extends ts.Node>(list: T[]) => list.sort((a, b) => (a.end - a.getStart(tree)) - (b.end - b.getStart(tree)))[0]
+      // Never escape a return/assignment/etc. to mutate a surrounding factory
+      // call, function expression or module initializer.
+      const statement = smallest(nodes.filter(n => ts.isStatement(n) && !ts.isBlock(n) && overlaps(n) && covers(n)))
+      const inside = (n: ts.Node) => !!statement && n.getStart(tree) >= statement.getStart(tree) && n.end <= statement.end
+      const conditions = nodes.filter(inside).map(condition).filter((n): n is ts.Expression => !!n && overlaps(n) && covers(n))
       let selected: ts.Node | undefined = smallest(conditions)
       let replacements: string[] = selected ? ['true', 'false'] : []
       if (!selected) {
-        selected = smallest(nodes.filter(n => valueExpression(n) && overlaps(n) && covers(n)))
+        const values = nodes.filter(n => inside(n) && valueExpression(n) && overlaps(n) && covers(n))
+        const atom = (n: ts.Node) => ts.isIdentifier(n) || ts.isPropertyAccessExpression(n) || ts.isElementAccessExpression(n)
+        selected = wholeLine ? smallest(values.filter(n => !atom(n))) ?? smallest(values) : smallest(values)
         if (selected) replacements = ['undefined']
       }
       if (!selected) {
         selected = smallest(nodes.filter(n => (ts.isExpressionStatement(n) || ts.isThrowStatement(n)
-          || ts.isBreakStatement(n) || ts.isContinueStatement(n) || (ts.isReturnStatement(n) && !n.expression)) && overlaps(n) && covers(n)))
+          || ts.isBreakStatement(n) || ts.isContinueStatement(n) || (ts.isReturnStatement(n) && !n.expression)) && inside(n) && overlaps(n) && covers(n)))
         if (selected) replacements = ['']
       }
       if (!selected) { obligation.noFault = 'changed code has no supported expression or removable statement'; continue }

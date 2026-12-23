@@ -34,6 +34,26 @@ test('comment, trivia and type-only changes do not create obligations', () => {
   }
 })
 
+test('value identifiers and property accesses are faults without escaping their statement', () => {
+  for (const [base, head, expected] of [
+    ['return NaN', 'return Infinity', 'NaN'],
+    ['const x = value', 'const x = other', 'value'],
+    ['send(value)', 'send(other)', 'value'],
+    ['return x === value', 'return x === other', 'value'],
+    ['return obj.value', 'return obj.other', 'obj.value'],
+    ['return obj[key]', 'return obj[next]', 'obj[key]']
+  ]) {
+    const found = analyze('a.js', base!, head!, diff(base!, head!))
+    assert.equal(found.faults.find(f => f.side === 'base')?.original, expected)
+  }
+  const base = 'const x = factory(() => {\n class Before {}\n return NaN\n})'
+  const head = base.replace('Before', 'After').replace('NaN', 'Infinity')
+  const found = analyze('a.js', base, head, 'diff --git a/a.js b/a.js\n@@ -2,2 +2,2 @@\n- class Before {}\n- return NaN\n+ class After {}\n+ return Infinity\n')
+  assert.ok(found.lines.filter(l => l.line === 2).every(l => l.noFault))
+  assert.deepEqual(found.faults.map(f => f.original), ['NaN', 'Infinity'])
+  assert.ok(found.faults.every(f => !f.original.includes('factory')))
+})
+
 test('standalone additions and removals are inventoried on the side where they exist', () => {
   const addition = 'diff --git a/a.js b/a.js\n--- a/a.js\n+++ b/a.js\n@@ -0,0 +1 @@\n+x = Math.abs(x)\n'
   const added = analyze('a.js', '', 'x = Math.abs(x)\n', addition)

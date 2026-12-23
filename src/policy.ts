@@ -1,6 +1,6 @@
 import { lstat, readFile } from 'node:fs/promises'
 import path from 'node:path'
-import ts from 'typescript'
+import { inspectImports } from './syntax.ts'
 import type { ClerkResult, Context } from './contracts.ts'
 
 export interface TestFiles { files: Record<string, string>; present: string[]; omitted: string[]; errors: string[] }
@@ -37,17 +37,8 @@ export async function checkPolicy(ctx: Context, clerk: ClerkResult): Promise<Tes
       result.omitted.push(level(ctx, file)); continue
     }
     result.files[file] = text; result.present.push(level(ctx, file))
-    const tree = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)
-    const imports: string[] = []
-    const visit = (node: ts.Node) => {
-      if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) imports.push(node.moduleSpecifier.text)
-      if (file === ctx.target.publicTest && ((ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword)
-        || (ts.isIdentifier(node) && ['require', 'createRequire'].includes(node.text)) || ts.isImportEqualsDeclaration(node))) {
-        result.errors.push(`${file}: no dynamic import, require or createRequire in public tests`)
-      }
-      ts.forEachChild(node, visit)
-    }
-    visit(tree)
+    const { imports, unsafe } = await inspectImports(file, text)
+    if (file === ctx.target.publicTest && unsafe) result.errors.push(`${file}: no dynamic import, require or createRequire in public tests`)
     if (file === ctx.target.publicTest) {
       for (const spec of imports) if (!['node:test', 'node:assert', 'node:assert/strict', 'node:util'].includes(spec)
         && resolveImport(file, spec) !== ctx.target.publicEntry) result.errors.push(`${file}: public file imports forbidden entry ${spec}`)

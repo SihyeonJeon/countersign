@@ -39,11 +39,11 @@ async function execute(argv: string[], cwd: string, timeout: number, home: strin
   })
 }
 
-function coverage(text: string, cwd: string): Record<string, number[]> {
+function coverage(text: string, cwd: string, included?: string[]): Record<string, number[]> {
   const result: Record<string, number[]> = {}
   let file = ''
   for (const line of text.split('\n')) {
-    if (line.startsWith('SF:')) { file = path.relative(cwd, path.resolve(cwd, line.slice(3))); result[file] ??= [] }
+    if (line.startsWith('SF:')) { file = path.relative(cwd, path.resolve(cwd, line.slice(3))); if (included && !included.includes(file)) file = ''; if (file) result[file] ??= [] }
     const hit = /^DA:(\d+),(\d+)/.exec(line)
     if (hit && file && Number(hit[2]) > 0) result[file]!.push(Number(hit[1]))
   }
@@ -51,7 +51,7 @@ function coverage(text: string, cwd: string): Record<string, number[]> {
 }
 const assertion = (error: any): any => error?.code === 'ERR_ASSERTION' ? error : error?.cause ? assertion(error.cause) : undefined
 
-export async function runTests(ctx: Context, cwd: string, files: string[]): Promise<TestRun> {
+export async function runTests(ctx: Context, cwd: string, files: string[], options: { coverage?: boolean; coverageFiles?: string[] } = {}): Promise<TestRun> {
   const result: TestRun = { ok: true, assertions: 0, tests: 0, names: [], failures: [], covered: {}, coverageByLevel: {}, output: '', durationMs: 0 }
   const commands: string[] = []
   for (const file of files) {
@@ -59,9 +59,11 @@ export async function runTests(ctx: Context, cwd: string, files: string[]): Prom
     const temp = await mkdtemp(path.join(tmpdir(), 'countersign-run-'))
     try {
       const lcov = path.join(temp, 'coverage.lcov')
-      const argv = [ctx.target.binaries?.node ?? process.execPath, '--test', '--test-concurrency=1', '--experimental-test-coverage',
-        '--test-reporter', fileURLToPath(import.meta.url), '--test-reporter-destination', 'stdout',
-        '--test-reporter', 'lcov', '--test-reporter-destination', lcov, file]
+      const argv = [ctx.target.binaries?.node ?? process.execPath, '--test', '--test-concurrency=1',
+        ...(options.coverage === false ? [] : ['--experimental-test-coverage',
+          ...(options.coverageFiles ?? []).map(source => `--test-coverage-include=${source}`),
+          '--test-reporter', 'lcov', '--test-reporter-destination', lcov]),
+        '--test-reporter', fileURLToPath(import.meta.url), '--test-reporter-destination', 'stdout', file]
       const command = `cd ${quote(cwd)} && ${argv.map(quote).join(' ')}`
       commands.push(command)
       const commandResult = ctx.managedTests ? await ctx.exec(argv, cwd, 'target') : undefined
@@ -101,7 +103,7 @@ export async function runTests(ctx: Context, cwd: string, files: string[]): Prom
       }
       result.failures.push(...failures)
       result.ok &&= run.code === 0 && !run.timedOut && failures.length === 0
-      const covered = coverage(await readFile(lcov, 'utf8').catch(() => ''), cwd)
+      const covered = coverage(await readFile(lcov, 'utf8').catch(() => ''), cwd, options.coverageFiles)
       result.coverageByLevel![route] = covered
       for (const [source, lines] of Object.entries(covered)) result.covered[source] = [...new Set([...(result.covered[source] ?? []), ...lines])].sort((a, b) => a - b)
     } finally { await rm(temp, { recursive: true, force: true }) }

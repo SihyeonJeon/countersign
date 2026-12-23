@@ -1,12 +1,13 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { SqliteOmegaDurableTaskJournalStore } from '@future-agi/omega-core'
+import { SqliteOmegaDurableTaskJournalStore } from './omega.ts'
 import { binaries } from './binaries.ts'
 import type { Binaries } from './binaries.ts'
 import { atomic, logger, relativeText } from './log.ts'
 import { Recovery } from './recovery.ts'
 import { workflow, workflowVersion } from './workflow.ts'
+import { saveArtifact, loadArtifact } from './artifacts.ts'
 import type { Context, Target, Verdict } from './contracts.ts'
 
 export interface ReviewOptions { root: string; state: string; target: string; pr: string; run: string }
@@ -63,7 +64,7 @@ export async function review(options: ReviewOptions, hooks: ReviewHooks = {}): P
       recovery.controller.signal.throwIfAborted()
       const identity = { taskId: id, epochId: 'evidence', stepId: key, idempotencyKey: `${id}:${key}`, stepKind: 'activity' as const }
       const saved = await journal!.get(identity.idempotencyKey)
-      if (saved?.status === 'succeeded') { ctx.event('crew', `committed activity ${key}`, undefined, { event: 'skipped', key }); return saved.result as T }
+      if (saved?.status === 'succeeded') { ctx.event('crew', `committed activity ${key}`, undefined, { event: 'skipped', key }); return loadArtifact<T>(ctx, saved.result) }
       if (!saved) await journal!.save({ ...identity, status: 'started' })
       const result = await fn()
       recovery.controller.signal.throwIfAborted()
@@ -78,10 +79,10 @@ export async function review(options: ReviewOptions, hooks: ReviewHooks = {}): P
       for (const [i, run] of runs.entries()) if (run?.ok === false && typeof run.output === 'string') {
         atomic(path.join(ctx.artifacts, 'failures', `${digest(key)}-${i}.log`), relativeText(run.output, ctx), true)
       }
-      await journal!.save({ ...identity, status: 'succeeded', result: JSON.parse(JSON.stringify(result)) })
+      await journal!.save({ ...identity, status: 'succeeded', result: saveArtifact(ctx, result) as unknown as import('@future-agi/omega-core').JsonValue })
       if (key.includes(':fault:')) {
         const fault = (result as any).fault
-        ctx.event('Referee', `${fault.side} fault ${fault.file}:${fault.line}: ${(result as any).status}`, undefined, { event: 'done', key, fault: fault.id })
+        ctx.event('Referee', `${fault.side} fault ${fault.file}:${fault.line}: ${(result as any).status}`, undefined, { event: 'done', key, fault: fault.id, human: false })
       }
       await hooks.afterActivity?.(key)
       return result
