@@ -7,7 +7,9 @@
   "engines": { "node": ">=22.18.0" },
   "scripts": {
     "test": "NODE_COMPILE_CACHE=\"$PWD/node_modules/.cache/compile\" node --test test/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "plug-test": "node --disable-warning=ExperimentalWarning plug-test/plug-test.ts",
+    "practice": "node --disable-warning=ExperimentalWarning plug-test/practice-run.ts"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.9.0",

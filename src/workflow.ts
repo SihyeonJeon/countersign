@@ -54,7 +54,7 @@ function doneText(name: string, s: Review): string | false {
 }
 
 export interface WorkflowOptions { gate?: GateRuntime; quiet?: boolean; answered?: () => void }
-export async function workflow(outer: Context, recovery: Recovery, id: string, progress: (step: string, attempt: number) => void, options: WorkflowOptions = {}): Promise<Verdict> {
+export async function workflow(outer: Context, recovery: Recovery, id: string, progress: (step: string, attempt: number, repair: number) => void, options: WorkflowOptions = {}): Promise<Verdict> {
   const gateRuntime = options.gate
   // A step's lines about finished work wait here until its result is saved. What the
   // log calls done is then complete in the journal, and a restart can only skip it.
@@ -217,7 +217,7 @@ export async function workflow(outer: Context, recovery: Recovery, id: string, p
     annotations: { idempotent: true }, execute: async args => {
       recovery.controller.signal.throwIfAborted()
       const s = loadArtifact<Review>(ctx, args.review), attempt = name === 'pinner' ? s.attempt + 1 : s.attempt
-      progress(name, attempt)
+      progress(name, attempt, s.gate?.repairs ?? 0)
       // Omega saves its checkpoint a moment after a step; this record is made first.
       const key = `step:${id}:${name}:${attempt}:${s.gate?.repairs ?? 0}`, before = await outer.known?.(key)
       let begun = false, fresh = false

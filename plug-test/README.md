@@ -5,7 +5,15 @@ workflow journal, test runner, coverage, fault planting and verdict are Counters
 No accounts, tokens or remote service are used. Requires Node 22.18+, Git and `ps`,
 and Countersign's already installed dependencies.
 
-## Check it
+## The two commands
+
+`npm run plug-test` (`plug-test.ts`) builds a desk in `run/`, kills the crew at four
+known moments and checks the records (`records.ts`, `checks.ts`). `npm run practice`
+(`practice-run.ts`) is a slower shift in `practice-run/` to kill by hand. `desk.ts`
+holds what both share. In `settings.json`, `held` names single answers that take
+longer, such as `"push 1": 60`, so that a kill lands while the crew waits for it.
+
+## Check the stand-ins
 
 From the Countersign checkout:
 
@@ -16,10 +24,10 @@ node --test test/standins.test.ts
 The suite builds repositories in temporary folders, checks all outside interfaces,
 and executes `node src/cli.ts review` for each PR with concrete test paths. It also
 checks a completed review is replayed without another Tirion call. There is no
-crew start/kill driver here; that comes later. This suite is not itself proof of
+crew start/kill driver in it; `npm run plug-test` is that. This suite is not itself proof of
 the full queue/Gatekeeper's kill-at-any-instruction promise.
 
-## Build a desk for the later driver
+## Build a desk
 
 ```js
 import { buildPractice } from './plug-test/practice.ts'

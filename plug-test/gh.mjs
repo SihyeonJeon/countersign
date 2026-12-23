@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { lock, json, git, save, event, pull, settings, sleep, recover, finishMerge } from './common.mjs'
+import { lock, json, git, save, event, pull, answerTime, sleep, recover, finishMerge } from './common.mjs'
 import { program } from './programs.mjs'
 const dir = process.env.COUNTERSIGN_PRACTICE
 if (!dir) throw new Error('COUNTERSIGN_PRACTICE must name the practice folder')
@@ -22,7 +22,7 @@ if (!match) throw new Error(`Unsupported endpoint ${endpoint}`)
 const [, resource, number, operation, query] = match
 const body = input ? JSON.parse(input) : {}, page = Number(new URLSearchParams(query).get('page') ?? 1)
 const release = await lock(path.join(dir, 'github.lock'))
-let changed = false, result
+let changed = false, result, done = ''
 try {
   const db = json(path.join(dir, 'github.json')); recover(dir, db)
   const stored = number ? db.pulls.find(p => p.number === Number(number)) : undefined
@@ -78,7 +78,7 @@ try {
       } finally { fs.rmSync(work, { recursive: true, force: true }) }
     }
   } else throw new Error(`Unsupported call ${method} ${endpoint}`)
-  if (changed) save(dir, db)
+  if (changed) { save(dir, db); const { action, pr } = db.events.at(-1); done = `${action} ${pr}` }
 } finally { release() }
-if (changed) await sleep(settings(dir).answerSeconds)
+if (changed) await sleep(answerTime(dir, done, 'answerSeconds'))
 console.log(JSON.stringify(result))

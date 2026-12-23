@@ -101,7 +101,7 @@ export async function review(options: ReviewOptions, hooks: ReviewHooks = {}): P
       await hooks.afterActivity?.(key)
       return result
     }
-    const visit = (quiet?: boolean) => workflow(ctx, recovery, hooks.failureReason ? `${id}-failure` : id, (step, attempt) => { log.state.step = step; log.state.attempt = attempt; recovery.progress(step, attempt); hooks.progress?.() },
+    const visit = (quiet?: boolean) => workflow(ctx, recovery, hooks.failureReason ? `${id}-failure` : id, (step, attempt, repair) => { Object.assign(log.state, { step, attempt, repair }); recovery.progress(step, attempt); hooks.progress?.() },
       { gate: hooks.gatekeeper ? hooks.runtime ?? {} : undefined, quiet, answered: hooks.answered })
     // A shift waits itself. A review on its own waits a little, then leaves it to a later start.
     const waits = hooks.recovery ? [] : [...hooks.waits ?? [10000, 30000]]

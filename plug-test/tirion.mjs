@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { lock, json, sleep, atomic } from './common.mjs'
+import { lock, json, sleep, atomic, answerTime } from './common.mjs'
 const args = process.argv.slice(2), arg = name => args[args.indexOf(name) + 1]
 for (const key of ['--in-process', '--session-id', '--resume-existing', '--session-storage-dir', '--mode', '--no-subagents', '--format', '--result-file', '--timeout', '--prompt']) if (!args.includes(key)) throw new Error(`Missing ${key}`)
 if (arg('--format') !== 'result-json' || arg('--prompt') !== '-') throw new Error('Expected result-json and prompt on stdin')
@@ -18,7 +18,7 @@ const session = arg('--session-id')
 if (!/^[\w.-]+$/.test(session)) throw new Error('Unsafe session ID')
 let release
 const started = new Date().toISOString()
-const log = (finished, status) => fs.appendFileSync(path.join(dir, 'tirion-calls.log'), JSON.stringify({ time: new Date().toISOString(), role, pullRequest: number || null, session, pid: process.pid, started, finished, status }) + '\n')
+const log = (finished, status) => fs.appendFileSync(path.join(dir, 'tirion-calls.log'), JSON.stringify({ time: new Date().toISOString(), role, pullRequest: number || null, session, call: path.basename(arg('--result-file'), '.json'), continued: prompt.includes('Your previous call was interrupted.'), pid: process.pid, started, finished, status }) + '\n')
 try {
   log(null, 'started')
   release = await lock(path.join(storage, `${session}.lock`), true)
@@ -39,7 +39,7 @@ try {
       if (!fs.existsSync(source)) continue
       fs.mkdirSync(path.dirname(file), { recursive: true })
       fs.copyFileSync(source, file)
-      await sleep(json(path.join(dir, 'settings.json')).tirionSeconds)
+      await sleep(answerTime(dir, `tests ${number}`, 'tirionSeconds'))
     }
     text = number === 8 ? 'Only direct calls distinguish trimming; public callers normalize first.' : 'Recorded base observations through public and direct calls.'
   }

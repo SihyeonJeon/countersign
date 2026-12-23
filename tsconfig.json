@@ -4,5 +4,5 @@
     "allowImportingTsExtensions": true, "noEmit": true, "strict": true,
     "skipLibCheck": true, "verbatimModuleSyntax": true, "erasableSyntaxOnly": true, "types": ["node"]
   },
-  "include": ["src/**/*.ts", "test/**/*.ts"]
+  "include": ["src/**/*.ts", "test/**/*.ts", "plug-test/*.ts"]
 }

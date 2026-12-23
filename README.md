@@ -1,32 +1,78 @@
 # Countersign
 
-Countersign reviews a pinned pull-request revision with **executed behaviour evidence**. Tirion writes ordinary `node:test` characterization tests on base. Plain code checks their scope, runs them twice on base, measures changed-line coverage, and plants small faults to check that assertions notice changed values. The same frozen tests then run on head. Matching head observations also need head coverage and fault evidence.
+Countersign is a night crew for pull requests that promise to change nothing: clean-ups, refactorings, fixes for analyser findings. It finds out by **running code** whether behaviour stays the same. Tirion writes tests that record what the old code does, plain code checks that these tests are good enough to notice a change, and then the same tests run on the new code.
 
-Results are **changed**, **kept**, **cannot tell**, or **out of scope**. `kept` means that the same tests gave the same results on base and head, every changed line that holds code ran, and on each of those lines at least one planted fault that changes a value was noticed and none that changes a value was missed. Faults that only make the code throw or hang are left out of that count and listed as left out. When one test level is omitted, the report says which. When head matches base but no value-changing fault can be planted on a changed line, the verdict is **cannot tell**, without another call of the Pinner, because better tests cannot change that.
+- **kept**: same results before and after. The tests are added to the pull request, and it's merged once SonarQube's gate is OK on exactly that commit.
+- **changed**: some results differ. A comment shows which; a person decides.
+- **cannot tell** or **out of scope**: it says why, and leaves the branch alone.
 
-## Run a review
+It works alone for hours, so it has to survive being stopped at any moment. You can check that yourself.
 
-Requires Node **22.18+**, Git, npm, `ps`, and an installed, configured Tirion. Install Countersign's dependencies with `npm ci`, then:
+## Pull the plug yourself
+
+You need Node **22.18+**, Git and `ps`. It was tried on Linux only. No accounts and no keys; after `npm ci`, no network.
+
+```sh
+npm ci && npm run plug-test
+```
+
+In about two minutes, a shift works through five small pull requests while the test kills the crew with `kill -9` four times: while Tirion is writing tests, and right after a push, a comment and a merge reached GitHub but before the crew heard back. Each time it starts the same command again. It ends with eight checks, each with what was seen, and `PASS` or `FAIL`. A kill that missed its moment counts as `FAIL`.
+
+To pull the plug whenever you like:
+
+```sh
+npm run practice
+```
+
+This shift has eight pull requests and takes four to five minutes, longer on a busy machine. It prints the `kill -9` line to use from a second terminal. Run `npm run practice` again and it goes on, also after you killed everything at once. `npm run practice -- --fresh` starts over.
+
+**What is real:** the crew, started as on a real night with `node src/cli.ts shift`; its journal, the test runs, the planted faults, the verdicts; and Git, with real commits, pushes and merges in a local repository. **What stands in:** three small programs in [`plug-test/`](plug-test/README.md). One plays Tirion and hands out prepared tests, one plays GitHub's API, one plays SonarQube with a single rule.
+
+**What to look for in the log.** Here pull request 3 was merged and the crew was killed before it knew. The lines between ── are the test's, the others are the crew's log:
+
+```text
+08:20:54Z  parcel#3   Gatekeeper  start    merging b0026d2
+
+── pulled the plug (kill -9 1667769) after 3 was merged, before the crew heard back ──
+
+   GitHub recorded the merge at 08:20:55.088, and the crew's call was still open. […]
+
+── started the same command again (process 1671610) ──
+
+08:20:58Z  parcel#3   crew        crash    the crew stopped without warning during the merge
+08:20:58Z  shift      crew        skipped  already finished: parcel#1, parcel#2
+08:20:58Z  parcel#3   crew        resume   from the checkpoint before the merge
+08:20:58Z  parcel#3   Clerk       skipped  already done: reading the pull request, claim
+08:20:59Z  parcel#3   Gatekeeper  skipped  already there: merged as c42b79b
+08:21:01Z  parcel#3   Gatekeeper  done     labelled "countersign: kept"
+08:21:01Z  parcel#3   Gatekeeper  done     outcome: merged
+```
+
+(Left out: one long `already done` line, and at […] what was left running.) `crash` is the new crew noticing what happened to the old one, `resume` is where it goes on, `skipped` is work it didn't do twice.
+
+**Where GitHub's record is.** `plug-test/run/github-record.log` is written by the GitHub stand-in, not by the crew: one line per push, comment, label and merge, so anything done twice would show there. The crew's log is `plug-test/run/runs/plug-test/crew.log`, and `report.md` beside it is what a person reads in the morning. For `npm run practice`, look in `plug-test/practice-run/` and `runs/practice/` in it.
+
+**On the real services so far**, the crew found that [one mathjs pull request](https://github.com/SihyeonJeon/mathjs/pull/1) changes behaviour (`math.evaluate('sqrt(-4) & 3')` gave NaN and now throws), and merged [another](https://github.com/SihyeonJeon/mathjs/pull/2) after SonarQube had refused our tests, a second shift with the corrected test writer had replaced them, and the gate was OK.
+
+## Review one pull request
+
+This and everything below needs an installed, configured Tirion, and npm.
 
 ```sh
 node src/cli.ts review --target mathjs SihyeonJeon/mathjs#1
 ```
 
-The target file `targets/mathjs.json` defines the repository, base branch, dependency installation, public entry, permitted test paths, scope and limits. `--target path/to/target.json` also works. A repository can be a local path or `file:` URL with `refs/heads/<branch>` and `refs/pull/<number>/head`; this works without GitHub.
+`review` changes nothing outside this folder: no push, merge or comment. Its result is in `runs/<date>/<owner>-<repo>-<number>/report.md`. To run the same tests on both versions again and see differing inputs side by side:
 
 ```sh
-node src/cli.ts review --target mathjs --state .countersign --run trial SihyeonJeon/mathjs#1
+node src/cli.ts reproduce runs/<run>/<owner>-<repo>-<number>
 ```
 
-Typed after the first example, this second one says that the review is already finished, where its files are, and that `--run trial` was ignored: a state folder holds one review per pull request, under the run name it began with.
+Keep the state folder as well as the report directory: reproduction needs the pinned Git objects and frozen configuration. Modified published tests are refused by their recorded hashes. Reproduction also takes the state lock.
 
-`--run` defaults to the UTC date. `--state` defaults to `.countersign/`. The first invocation freezes the target settings and resolved executables for that review. `target.binaries` can override `git`, `node`, `npm`, `ps` and `tirion`; `COUNTERSIGN_TIRION` selects a different Tirion unless the target overrides it. Executables are resolved once to absolute paths. `timeoutMs` bounds each target command/test file; a test file that hits it runs once more alone with twice the limit, and only a second timeout counts as a hang; optional `agentTimeoutMs` bounds a Tirion call (default 15 minutes).
+`targets/mathjs.json` defines the repository, base branch, dependency installation, public entry, permitted test paths, scope and limits. The other options are in [how it works](docs/how-it-works.md#command-options).
 
-Tirion uses your HOME, PATH and optional TIRION_HOME. Target commands receive a small environment and a disposable HOME, without your ambient credentials. Every run of the frozen tests, on base, on head, with faults, on the merged result and in `reproduce`, uses Node's `--permission` flag, with `--no-experimental-sqlite` and `--freeze-flags-after-init`. Measured on Node 22.18.0 and 24.22.3, the code in such a run gets `ERR_ACCESS_DENIED` for reading its parent's environment or anything else outside its checkout, for writing through `node:fs`, and for starting processes, workers, WASI or the inspector; native addons are refused too. The two other flags close what `--permission` lets through: `node:sqlite` can't be loaded, and setting a V8 option while running, which could write any file, ends the process. A preload takes `process.report` away before any file of the checkout loads (it is `undefined` there): Node checks no permission for a crash report, so code that ran out of memory could replace any file of this user with one. The crew and its guard also keep `SIGUSR1` from opening their own inspector to that code.
-
-**Some writing stays open**, measured on the same versions. On both, listening on a Unix socket creates that socket at any free path. On 22.18.0 only, `node:trace_events` and `v8.setHeapSnapshotNearHeapLimit` write files with names of their own into the checkout, and `fs.futimes` changes the times of files there. So this restriction stops accidents and simple attacks; for code you distrust, run the crew under a separate user or in a container.
-
-`--permission` also switches off Node's own coverage, so covered lines come from the V8 collector behind it, read inside the restricted process; a Node version without that collector stops the review with a message, and coverage never runs unrestricted. A checkout with a symbolic link that leads outside is refused, because the flag would follow it. **The network stays open**, and so does sending signals to other processes of the same user. A test that needs more fails with `ERR_ACCESS_DENIED`: on base that goes back to the Pinner, on head alone it is a difference. Dependency installation and the Pinner itself run without this restriction, so use a dedicated worker that holds no valuable secrets. Network access and installation must be permitted by the execution environment. `review` changes nothing outside this folder: no push, merge or comment. Only `shift` and `intake` do that.
+**Pull-request code runs here.** Test runs can't read or write outside their checkout through Node's file functions or start processes, but the network stays open, and installing dependencies isn't restricted. Use a worker without valuable secrets, and a separate user or a container for code you distrust. [What a test run may do](docs/how-it-works.md#what-a-test-run-may-do) has the measured details.
 
 ## Leave it alone for a night
 
@@ -44,35 +90,10 @@ works through a queue of pull requests, one at a time, and acts on the verdicts.
 }
 ```
 
-- **Queue.** `pulls` is `"open"` (open pull requests into the target's branch) or a list of numbers. The list is saved, and read again when the queue is empty; new pull requests join at the end. With `"open"`, a pull request that already has a `countersign: …` label from an earlier shift is not taken in, and the log says so once. To have one reviewed again, remove the label. A list of numbers reviews what it names, labelled or not. After `hours` no new one is started. With `hours: 0` the shift ends when the queue is empty. The log ends with one line per pull request.
-- **Disk.** Under `minFreeMb` no new pull request is started; the crew looks again every five minutes.
-- **Tools and services that don't work.** A Tirion usage limit, sign-in, connection, provider error, timeout or crash, and GitHub not answering, say nothing about the pull request: no attempt is used and no verdict saved, and the log says what the crew waits for. It waits 1, 2, 5, 10, then every 20 minutes. After three hours, or after three failures in a row that it doesn't recognise (timeouts and crashes included), the pull request goes to the end of the queue. The second time it is set aside without a verdict, tried again when the queue has been empty for a while, and otherwise by a later start of the same shift. An answer of Tirion that leaves no usable tests is an attempt.
-- **Errors in the crew** are logged, tried once more, and recorded as "cannot tell: the crew failed on this one".
-- **Folders.** All reviews of a target share one mirror, one Pinner checkout and one Referee checkout. Each step puts its checkout into the right state first. The commits of each review stay in the mirror under `refs/countersign/<review>/`.
-
-### The morning report
-
-`node src/cli.ts report --run NAME [--published-list FILE] [--state DIR]` writes `runs/NAME/report.md` and `report.html`: what needs a person, what was merged, what went wrong and what it cost.
-A shift writes both at its end. During the shift the command says up to which moment the report counts; a missing record is named in it.
-`--published-list` sets authors' own lists of pull requests that changed results beside the verdicts.
-
-### What the Gatekeeper does
-
-Plain code, in the same workflow after the verdict, with a checkpoint after each step:
-
-```text
-verdict → publish → gate → merge-check → merge → comment → label → outcome
-             ↑        └→ sonar-repair (at most twice)
-             └───────────────┘
-```
-
-1. A **kept** pull request gets one commit with the accepted test files on its branch, by `commitAs`, dated like the reviewed commit. Tests of ours that are on the branch from an earlier review aren't part of the change: the Clerk leaves them out, and the new ones replace them. If they are the same, nothing is pushed and the existing commit goes to the gate. Pushes are never forced. A branch that someone moved gets no push and no merge.
-2. The crew reads SonarQube's gate, issues and hotspots, and only accepts a result for exactly that commit. When duplicated lines fail the gate, it asks which files hold them. Findings in our tests, duplicated lines included, go back to the Pinner, at most twice, and the Referee checks the repaired tests from the start. Findings in the change itself are named, and it stays unmerged; when SonarQube doesn't show whose lines a failed condition is about, the reason says that.
-3. If there is no result after `waitMinutes`, or the SonarQube project doesn't exist yet, the pull request is **parked**. The crew goes on with the next one, looks at the parked ones between pull requests and while idle, and continues when the result is there. The ones still waiting at the end have the outcome "kept, waiting for SonarQube"; a later start of the same shift picks them up.
-4. If the target branch has moved, the crew builds the merge with its current tip and runs the tests of this pull request there, together with those of every pull request merged before. A conflict or a failing test means no merge. Then it checks both branches again and merges with the exact commit.
-5. **changed** and **cannot tell** get one comment, and so does a kept one that wasn't merged. Differing results are grouped by the kind of result before and after, at most twelve groups; `report.md` starts with the same table, and `verdict.json` has it as `grouped`, counted over all results also when its own list is shortened. A pull request never gets a second comment: a later review updates the one that is there, also after a merge, and keeps what it said before as one dated line. Every pull request gets one label, `countersign: <verdict>`. Out of scope gets the label only.
-
-Every action outside is looked for before it is tried: our commit on the branch, a comment with the action's ID, a merged pull request. A crew killed after GitHub acted and before it heard back finds the result and goes on. Every text for GitHub, from the shift and from `intake`, passes one filter, `harmless` in `src/outside.ts`: `@`, `#n`, `GH-n` and links to pull requests, issues and commits become plain words. The shift also removes this machine's paths. One gate, `sendable`, refuses to send anything that is still not clean.
+- **Queue.** `pulls` is `"open"` or a list of numbers. After `hours` no new pull request is started; with `hours: 0` the shift ends when the queue is empty.
+- **Services that are away.** When Tirion or GitHub doesn't work, the crew waits, says for what, and saves no verdict.
+- **SonarQube's findings.** If they are in our tests, the tests are repaired, at most twice. If they are in the change, it stays unmerged.
+- **Publishing.** `publish` is optional: it commits the run's log to a branch, after a scan for credentials.
 
 A target needs these fields for a shift; `{number}` in the test paths is the pull request's number:
 
@@ -86,17 +107,13 @@ A target needs these fields for a shift; `{number}` in the test paths is the pul
 }
 ```
 
-Calls to GitHub get the crew's full environment. `COUNTERSIGN_FORGE_PREFIX` puts words in front of each of them, for machines that hand out credentials per command; `{repository}` in it becomes the repository of the call. It is read at every start and never saved. Tirion, target code and the crew's own Git commands don't get it.
+The rules for waiting, merging and commenting are in [a shift](docs/how-it-works.md#a-shift) and [what the Gatekeeper does](docs/how-it-works.md#what-the-gatekeeper-does).
 
-`node src/cli.ts recomment --run NAME OWNER/REPO#N` brings our comment on a pull request in line with the saved outcome of a finished review, for example one from before comments were updated. It needs the state folder of that run.
+### The morning report
 
-### The published log
-
-With `publish`, the crew commits `runs/<run>/` to that branch at the start, every `everyMinutes` between pull requests, and at the end. It works in a clone of its own under the state folder. Before each commit it scans the files for credentials and for this machine's home folder, user name and host name. A hit stops publishing, not the shift; the log names the file and the kind of thing. A failed push is tried again at the next interval.
-
-### Whose pull requests these are
-
-If `intake/<target>.json` has an entry for a pull request, `report.md` and `outcome.json` name the original pull request, its author's account and its link.
+`node src/cli.ts report --run NAME [--published-list FILE] [--state DIR]` writes `runs/NAME/report.md` and `report.html`: what needs a person, what was merged, what went wrong and what it cost.
+A shift writes both at its end. During the shift the command says up to which moment the report counts; a missing record is named in it.
+`--published-list` sets authors' own lists of pull requests that changed results beside the verdicts.
 
 ## Bring a queue in
 
@@ -107,84 +124,22 @@ node src/cli.ts intake --target mathjs --from OWNER/REPO --dry-run
 node src/cli.ts intake --target mathjs --from OWNER/REPO --pulls 4,7-12
 ```
 
-The target file needs `pullRequests` and `commitAs`. The source is read with Git only and nothing is sent to it. Each pull request becomes a branch `intake/OWNER/N` and a pull request against the target's `branch`:
-
-- **as it was**: the original commits, when a push would add only the pull request's own commits and no message contains a reference.
-- **carried over**: otherwise, one commit with the same change and the original author and date, committed by `commitAs`. If it doesn't apply cleanly, it is left out and the table says why.
-
-Titles, bodies and commit messages never contain `@`, `#n`, `GH-n` or links to pull requests, issues or commits, because GitHub would notify the people behind them. They are turned into plain words by the same filter the shift uses. An address in a `Co-authored-by` line counts too, so such a commit is carried over.
-
-Git shows neither whether a pull request is still open nor which account opened it. Closed ones are therefore taken in as well, unless the source's default branch already contains their commits; choose with `--pulls`. The recorded account is the owner of the source repository.
-
-`intake/<target>.json` records where each of our pull requests came from; commit it. Running the command again leaves existing branches and pull requests alone and finishes what was interrupted. `COUNTERSIGN_FORGE_PREFIX` works as in a shift, for the commands that go to our repository. The exit code is 1 when something failed, and 0 when pull requests were only left out.
+Nothing is sent to the source, and the people behind the originals aren't notified. How each one is carried over is in [bringing a queue in](docs/how-it-works.md#bringing-a-queue-in).
 
 ## Continue after stopping
 
 Run **the same command again**. When Tirion or GitHub doesn't work, `review` waits 10 and 30 seconds, then stops with exit code 75, says why, and saves no verdict; the same command continues. The pinned base and head stay fixed across a restart, even if the PR moves. A completed review prints its saved result without running its steps again. Use a different state folder for an intentionally fresh review.
 
-One crew owns a state folder. A second start names the live owner and exits. A dead owner is taken over. Recovery checks child PID, start time and command using `ps`, finds the review's session IDs as a fallback, ends surviving process trees, and removes Git locks only inside Countersign's repositories, saying how many. It also removes the temporary folders of killed runs. It never deletes a Tirion session lock. SIGINT/SIGTERM stop children and leave the review resumable; SIGKILL/power loss is detected on the next launch.
-
-One Omega workflow per review runs:
-
-```text
-clerk → claim → pinner → tests → base → base-faults → head → head-faults → verdict
-```
-
-Each node occupies its own round, saved synchronously through `createWorkflowCheckpointer` and `SqliteWorkflowRunStore`. Every failed check can loop to Pinner, with **two repairs total**, using `workflowLoopEdge`. Individual completed runs and faults are committed to Omega's SQLite task journal. An unfinished activity may repeat; a committed one is replayed. Each step's result is saved in that journal before the log calls the step done. After a restart such a step shows as `skipped`, never as started again, and the `verdict` line appears once per review. The claim is advisory and is never supplied to Pinner. If Tirion fails at it twice for a reason nobody recognises, the review goes on without it. Pinner repairs reuse one Tirion session. An interrupted call also resumes that session without consuming a repair: its two permitted test files are retained, everything else is reset, and the prompt lists which files survived and asks Tirion to finish them. Both agents run in the isolated base checkout, not Countersign's own project folder.
-
-## Find the evidence
-
-```text
-runs/<run>/crew.log                 aligned prose, UTC day headers
-runs/<run>/events.jsonl             full structured events and guarded commands
-runs/<run>/<owner>-<repo>-<number>/
-  verdict.json                     decision, inputs, faults, executed lines
-  outcome.json                     shift only: what was done and why, commits, gate,
-                                   time, tokens, bytes left in the state folder
-  report.md                        minute-long reading view and one replay command
-  diff.patch, clerk.json            pinned scope and line inventory
-  public/direct test files          exact accepted test bytes
-  failures/                        output of head and of failed base runs, cut
-  merge-check.json                 shift only: tests on the merged result
-  calls/                           per-call result, timing, usage and model
-  replay.json                      relative state locator and test hashes
-.countersign/                      checkouts, sessions, process identities,
-                                   frozen requests, content-addressed evidence
-                                   objects and compact Omega SQLite checkpoints
-```
-
-The report puts public differences first, one row per input, then execution counts and a compact fault table. A usual review publishes less than 100 KB: verdict.json has the test names once, each changed line and whether it was executed, and up to three inputs that noticed each fault. Raw output of every run stays compressed in the state folder. When a pull request of a shift is finished, its Tirion session, temporary homes and process records are deleted. Checkpoints and the activity journal carry artifact references instead of copying test output and coverage; keep the state objects with the SQLite files. Omega uses focused imports and parsing runs in short-lived helpers to keep the crew's memory bounded. Short Git commands run directly without process sampling or command events; Tirion, installs and tests retain the child guard.
-
-Reports and logs use relative paths and redact home/account paths. Private process records retain exact commands for identity checks. Per Tirion call, logs/artifacts record wall time, model steps (requests), tokens in/cached/out, model and sampled peak process-tree RSS in KiB. Missing usage is `null`, not a made-up zero. Event words are `start`, `done`, `skipped`, `retry`, `crash`, `resume`, and `verdict`.
-
-To rerun the frozen tests on separate base/head checkouts and print differing inputs side by side:
-
-```sh
-node src/cli.ts reproduce runs/<run>/<owner>-<repo>-<number>
-```
-
-Keep the state folder as well as the report directory: reproduction needs the pinned Git objects and frozen configuration. Modified published tests are refused by their recorded hashes. Reproduction also takes the state lock.
+One crew owns a state folder; a second one names the owner and exits. [After a stop](docs/how-it-works.md#after-a-stop) says how leftovers are found and ended.
 
 ## Tests
 
 ```sh
-npx tsc --noEmit
+npm run typecheck
 npm test
 ```
 
-The offline suite creates small temporary Git repositories and handwritten test cases. A scripted executable in `test/scripted-tirion.mjs` goes through the **real Omega agents and CommandSubagentRunner provider**; verdicts, coverage and fault results still come from the real code. Tests cover all outcomes, repairs, scope/import violations, load failures, timeouts/child cleanup, competing crews, SIGTERM, and deterministic SIGKILL/restart barriers during Tirion and between faults. The shift tests use small fakes of GitHub and SonarQube over real Git repositories: crews killed after the push, the comment and the merge landed and at the done line of every step, tools that fail, gate repairs, conflicts, moved branches, parked pull requests, usage limits, and a planted token. `test/standins.test.ts` runs the crew against the stand-ins in `plug-test/`. Test files run side by side, and independent cases in them overlap. The suite also checks preserved interrupted work, report size, changed-file-only coverage, checkpoints below 100 KB, crew RSS below 450 MiB and checkpoint pauses below a second.
-
-An explicit **online**, plain-code Clerk smoke check fetches our mathjs pull request 1 and inventories its diff, lines and faults without Tirion and without running a review:
-
-```sh
-node test/check-mathjs.ts https://github.com/SihyeonJeon/mathjs.git
-```
-
-Its result is `.countersign/clerk-smoke/summary.json`. It is deliberately excluded from `npm test`. If the refs were fetched separately into that mirror, add `--fetched` to perform only the offline inventory, without another network call.
-
-## SonarQube on this repository
-
-`.sonarcloud.properties` excludes `runs/**` and nothing else. Those files are records of the crew's work: logs, evidence, and tests written against mathjs, which SonarQube already checks in the pull requests of the mathjs project. Editing them for an analyser would falsify the record. The quality gate is SonarQube's default one.
+They run offline, and on GitHub with Node 22.18.0 and 24. [What they cover](docs/how-it-works.md#tests).
 
 ## Built with
 

@@ -36,12 +36,13 @@ export const clip = (text: string, max = 200) => { const line = oneLine(text).tr
 export function logger(ctx: Pick<Context, 'root' | 'state' | 'artifacts' | 'run' | 'pr'> & { target?: Target }, now: () => Date = () => new Date()) {
   const dir = path.dirname(ctx.artifacts)
   mkdirSync(dir, { recursive: true })
-  const state = { step: 'crew', attempt: 0 }
+  // `repair`: a repair for SonarQube runs the push and the gate again with the same attempt.
+  const state = { step: 'crew', attempt: 0, repair: 0 }
   if (!days.has(dir)) try { days.set(dir, [...readFileSync(path.join(dir, 'crew.log'), 'utf8').matchAll(/^\d{4}-\d{2}-\d{2}$/gm)].at(-1)?.[0] ?? '') } catch {}
   const event: Context['event'] = (role, message, next, extra = {}) => {
     const { event = 'done', step = state.step, attempt = state.attempt, human, humanNext, ...data } = extra
     if (!['start', 'done', 'skipped', 'retry', 'crash', 'resume', 'verdict'].includes(String(event))) throw new Error(`invalid event word: ${event}`)
-    const record = { time: now().toISOString(), run: ctx.run, pr: ctx.pr, role, step, attempt, event, message, data: { ...data, ...(next ? { next } : {}) } }
+    const record = { time: now().toISOString(), run: ctx.run, pr: ctx.pr, role, step, attempt, ...(state.repair ? { repair: state.repair } : {}), event, message, data: { ...data, ...(next ? { next } : {}) } }
     const json = relativeText(JSON.stringify(record), ctx)
     const safe = JSON.parse(json)
     const visible = human !== false && (typeof human === 'string' || !['command', 'Tirion', 'recovery', 'claim', 'pinner'].includes(role) && !(role === 'crew' && data.key))

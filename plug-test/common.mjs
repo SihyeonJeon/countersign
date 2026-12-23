@@ -53,6 +53,9 @@ export async function lock(file, refuse = false) {
 }
 export const git = (dir, ...args) => execFileSync(program('git'), ['--git-dir', path.join(dir, 'github.git'), ...args], { encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 export const settings = dir => json(path.join(dir, 'settings.json'))
+// How long an answer takes. `held` names single ones, such as "push 1", that take longer,
+// so that the plug can be pulled while the crew waits for exactly that one.
+export const answerTime = (dir, what, usual) => { const s = settings(dir); return s.held?.[what] ?? s[usual] }
 export function save(dir, db) {
   atomic(path.join(dir, 'github.json'), JSON.stringify(db, null, 2) + '\n')
   recordLog(dir, db)
