@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 41,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/41",
+    "commit": "d58f027d8daf535c2a070e1000f70ac2b5cdf645",
+    "title": "nighttrace(sonar-AaKYT-216lLNtZW8rvJo): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "commits": [
+    "3c40ca5c4651e948685780f450de53696c97c7be"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "3c40ca5c4651e948685780f450de53696c97c7be",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=60"
+  },
+  "mergeCommit": "2b97778a43c0c48ec89c843b74b42be53717d4c4",
+  "comment": null,
+  "durationMs": 550552,
+  "tokens": {
+    "input": 376095,
+    "cached": 207578,
+    "output": 8332
+  },
+  "finishedAt": "2026-12-23T12:34:15.027Z",
+  "stateBytes": 331706
+}

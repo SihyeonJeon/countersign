@@ -1,0 +1,20 @@
+{
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "pr": "SihyeonJeon/mathjs#61",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "c18c4170aa61366cb129d07e315e9078bdb5c311",
+  "failures": [],
+  "evidence": null,
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 42,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/42",
+    "commit": "25149ca7b93319578737912ccb5398fc8ef85db0",
+    "title": "nighttrace(sonar-AaKYT-zp6lLNtZW8rvIe): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-61'"
+}

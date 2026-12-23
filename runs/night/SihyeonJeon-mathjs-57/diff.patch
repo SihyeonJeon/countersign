@@ -1,0 +1,10 @@
+diff --git a/src/plain/number/arithmetic.js b/src/plain/number/arithmetic.js
+index bb006d4f9..a457678f4 100644
+--- a/src/plain/number/arithmetic.js
++++ b/src/plain/number/arithmetic.js
+@@ -191 +191 @@ export function nthRootNumber (a, root = 2) {
+-  if (!isFinite(a)) {
++  if (!Number.isFinite(a)) {
+@@ -316 +316 @@ export function roundNumber (value, decimals = 0) {
+-  return parseFloat(toFixed(value, decimals))
++  return Number.parseFloat(toFixed(value, decimals))

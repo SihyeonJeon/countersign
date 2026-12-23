@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 19202,
+  "peakRssKb": 961888,
+  "requests": 2,
+  "inputTokens": 107255,
+  "cachedTokens": 59218,
+  "outputTokens": 846,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_2e275dcd7f8a2325\ntool: shell, cat test/countersign/pr-60-direct.test.mjs; sed -n 107p bin/cli.js; git status --short\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: shell, node --permission --no-experimental-sqlite --freeze-flags-after-init --allow-fs-read=\"$PWD\" --test --experimental-test-isolation=none 'test/countersign/pr-60-direct.test.mjs'\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: completed in 17s, 2 tool calls, claude-opus-5-6, 113,000 input and 1,225 outpu"
+}

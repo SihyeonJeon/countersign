@@ -1,0 +1,670 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#57",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "306546f29a705b626cad410a445e0156823bc728",
+  "failures": [
+    {
+      "input": "math.nthRoot.signatures.number(`16`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "4",
+      "after": "'16'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.nthRoot.signatures.number(16n)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "16n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.nthRoot.signatures[`number,number`](`4`, -2)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "0.5",
+      "after": "0",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(`16`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "4",
+      "after": "'16'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(`4`, -2)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "0.5",
+      "after": "0",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(`-8`, 3)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "-2",
+      "after": "'-8'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(`0`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "0",
+      "after": "'0'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(`0`, -2)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "Infinity",
+      "after": "0",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(``)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "0",
+      "after": "''",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(` 16\\n`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "4",
+      "after": "' 16\\n'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(`0x10`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "4",
+      "after": "'0x10'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(true)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "1",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(false)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "0",
+      "after": "false",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(false, -2)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "Infinity",
+      "after": "0",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(null)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "0",
+      "after": "null",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(null, -2)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "Infinity",
+      "after": "0",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(16n)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "16n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(16n, -2)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "0",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(0n)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "0n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber([])",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "0",
+      "after": "[]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber([16])",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "4",
+      "after": "[ 16 ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(new Date(16))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "4",
+      "after": "1970-01-01T00:00:00.016Z",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(Object(16))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "4",
+      "after": "[Number: 16]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nthRootNumber(new Decimal(16))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "4",
+      "after": "16",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "c966bafcc3844b5458fe5f51cb5faec6c0c163cdf5704a3734a7be2a83cad4a3",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 2,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 150,
+      "assertions": 150,
+      "durationMs": 1919
+    },
+    "head": {
+      "ok": false,
+      "tests": 150,
+      "assertions": 126,
+      "durationMs": 1785
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 150,
+        "assertions": 150,
+        "durationMs": 1758
+      },
+      {
+        "ok": true,
+        "tests": 150,
+        "assertions": 150,
+        "durationMs": 1919
+      }
+    ],
+    "testNames": [
+      "public:math.nthRoot(16)",
+      "public:math.nthRoot(64, 3)",
+      "public:math.nthRoot(-8, 3)",
+      "public:math.nthRoot(-8, -3)",
+      "public:math.nthRoot(4, -2)",
+      "public:math.nthRoot(8, 1.5)",
+      "public:math.nthRoot(16, Infinity)",
+      "public:math.nthRoot(16, NaN)",
+      "public:math.nthRoot(-8, 2)",
+      "public:math.nthRoot(16, 0)",
+      "public:math.nthRoot(-0)",
+      "public:math.nthRoot(0, -2)",
+      "public:math.nthRoot(Number.MAX_VALUE)",
+      "public:math.nthRoot(Number.MIN_VALUE)",
+      "public:math.nthRoot(Infinity)",
+      "public:math.nthRoot(Infinity, -2)",
+      "public:math.nthRoot(Infinity, 0)",
+      "public:math.nthRoot(-Infinity)",
+      "public:math.nthRoot(-Infinity, 3)",
+      "public:math.nthRoot(-Infinity, -3)",
+      "public:math.nthRoot(NaN)",
+      "public:math.nthRoot(NaN, -2)",
+      "public:math.nthRoot(`16`)",
+      "public:math.nthRoot(`64`, `3`)",
+      "public:math.nthRoot(`Infinity`)",
+      "public:math.nthRoot(``)",
+      "public:math.nthRoot(`abc`)",
+      "public:math.nthRoot(true)",
+      "public:math.nthRoot(false)",
+      "public:math.nthRoot(16n)",
+      "public:math.nthRoot(27n, 3)",
+      "public:math.nthRoot(2n ** 53n + 1n)",
+      "public:math.nthRoot(null)",
+      "public:math.nthRoot([4, Infinity, NaN, 0])",
+      "public:math.nthRoot([`4`, true, 9n])",
+      "public:math.nthRoot([4, Infinity], -2)",
+      "public:math.nthRoot([8, -Infinity], [3, 3])",
+      "public:math.nthRoot(Infinity, [1, -1])",
+      "public:math.nthRoot([4, -Infinity])",
+      "public:math.nthRoot(math.matrix([4, Infinity])).toArray()",
+      "public:math.nthRoot(math.sparse([[4, 0], [0, Infinity]])).toArray()",
+      "public:math.evaluate(`nthRoot(1/0, 3)`)",
+      "public:math.nthRoot.signatures.number(`16`)",
+      "public:math.nthRoot.signatures.number(16n)",
+      "public:math.nthRoot.signatures[`number,number`](`4`, -2)",
+      "public:math.round(3.22)",
+      "public:math.round(2.5)",
+      "public:math.round(-2.5)",
+      "public:math.round(-0.4)",
+      "public:math.round(-0)",
+      "public:math.round(2.4999999999999996)",
+      "public:math.round(Number.MAX_SAFE_INTEGER)",
+      "public:math.round(1.5e300)",
+      "public:math.round(5e-324)",
+      "public:math.round(Infinity)",
+      "public:math.round(-Infinity)",
+      "public:math.round(NaN)",
+      "public:math.round(1.005, 2)",
+      "public:math.round(-4.71, 1)",
+      "public:math.round(9.996, 2)",
+      "public:math.round(123.456, 0)",
+      "public:math.round(1e-7, 7)",
+      "public:math.round(1.5e22, 2)",
+      "public:math.round(math.pi, 11)",
+      "public:math.round(math.pi, 12)",
+      "public:math.round(math.pi, 15)",
+      "public:math.round(Infinity, 2)",
+      "public:math.round(NaN, 15)",
+      "public:math.round(math.pi, 16)",
+      "public:math.round(2.5, -1)",
+      "public:math.round(2.5, 1.5)",
+      "public:math.round(`3.7`)",
+      "public:math.round(`3.77`, `1`)",
+      "public:math.round(``)",
+      "public:math.round(`Infinity`)",
+      "public:math.round(`abc`)",
+      "public:math.round(true)",
+      "public:math.round(3.77, true)",
+      "public:math.round(3.77, 1n)",
+      "public:math.round(null)",
+      "public:math.round([3.2, -4.7, Infinity, NaN])",
+      "public:math.round([3.25, `1.55`, true, 7n], 1)",
+      "public:math.round(math.pi, [0, 2, 15])",
+      "public:math.round(math.sparse([[1.26, 0]]), 1).toArray()",
+      "public:math.round(math.unit(3.241, `cm`), 1, math.unit(`mm`)).toString()",
+      "public:math.evaluate(`round(2.345, 2)`)",
+      "public:withRelTol(1e-3, () => math.round(2.4996))",
+      "public:withRelTol(1e-15, () => math.round(2.5))",
+      "public:withRelTol(1e-16, () => math.round(2.5))",
+      "public:math.ceil(3.0000000000000004)",
+      "public:math.floor(2.9999999999999996)",
+      "public:math.floor(3.28, 1)",
+      "public:math.ceil(-Infinity)",
+      "public:math.mod(-1, 3)",
+      "public:math.gcd(12, 18)",
+      "public:math.unit(2.5, `ft`).splitUnit([`ft`, `in`]).toString()",
+      "direct:nthRootNumber(`16`)",
+      "direct:nthRootNumber(`4`, -2)",
+      "direct:nthRootNumber(`-8`, 3)",
+      "direct:nthRootNumber(`-8`)",
+      "direct:nthRootNumber(`0`)",
+      "direct:nthRootNumber(`0`, -2)",
+      "direct:nthRootNumber(``)",
+      "direct:nthRootNumber(` 16\\n`)",
+      "direct:nthRootNumber(`0x10`)",
+      "direct:nthRootNumber(`Infinity`)",
+      "direct:nthRootNumber(`Infinity`, -2)",
+      "direct:nthRootNumber(`-Infinity`, 3)",
+      "direct:nthRootNumber(`abc`)",
+      "direct:nthRootNumber(`abc`, -2)",
+      "direct:nthRootNumber(true)",
+      "direct:nthRootNumber(false)",
+      "direct:nthRootNumber(false, -2)",
+      "direct:nthRootNumber(null)",
+      "direct:nthRootNumber(null, -2)",
+      "direct:nthRootNumber(undefined)",
+      "direct:nthRootNumber(undefined, -2)",
+      "direct:nthRootNumber(16n)",
+      "direct:nthRootNumber(16n, -2)",
+      "direct:nthRootNumber(0n)",
+      "direct:nthRootNumber([])",
+      "direct:nthRootNumber([16])",
+      "direct:nthRootNumber([4, 9])",
+      "direct:nthRootNumber({})",
+      "direct:nthRootNumber({}, -2)",
+      "direct:nthRootNumber(new Date(16))",
+      "direct:nthRootNumber(new Date(NaN))",
+      "direct:nthRootNumber(Object(16))",
+      "direct:nthRootNumber(new Decimal(16))",
+      "direct:nthRootNumber(new Decimal(Infinity), -2)",
+      "direct:nthRootNumber(64, `3`)",
+      "direct:nthRootNumber(16, null)",
+      "direct:nthRootNumber(Infinity, -2n)",
+      "direct:nthRootNumber(16, 2n)",
+      "direct:roundNumber(2.4999999999999996)",
+      "direct:roundNumber(5e-324, 15)",
+      "direct:roundNumber(2.55, true)",
+      "direct:roundNumber(2.55, `1`)",
+      "direct:roundNumber(`3.77`, 1)",
+      "direct:roundNumber(`1E3`)",
+      "direct:roundNumber(` 3.7`)",
+      "direct:roundNumber(`0x10`)",
+      "direct:roundNumber(``)",
+      "direct:roundNumber(`Infinity`)",
+      "direct:roundNumber(true)",
+      "direct:roundNumber(null)",
+      "direct:roundNumber(undefined)",
+      "direct:roundNumber(3n)",
+      "direct:roundNumber([3.7])",
+      "direct:roundNumber({})"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fplain%2Fnumber%2Farithmetic.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-57-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fplain%2Fnumber%2Farithmetic.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-57-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-57-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-57-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/plain/number/arithmetic.js",
+        "line": 191,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/plain/number/arithmetic.js",
+        "line": 316,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/plain/number/arithmetic.js",
+        "line": 191,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/plain/number/arithmetic.js",
+        "line": 316,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/plain/number/arithmetic.js",
+        "line": 191,
+        "original": "!isFinite(a)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.nthRoot(16)",
+            "level": "public",
+            "before": "4",
+            "after": "16"
+          },
+          {
+            "input": "math.nthRoot(64, 3)",
+            "level": "public",
+            "before": "3.9999999999999996",
+            "after": "64"
+          },
+          {
+            "input": "math.nthRoot(-8, 3)",
+            "level": "public",
+            "before": "-2",
+            "after": "-8"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/plain/number/arithmetic.js",
+        "line": 191,
+        "original": "!isFinite(a)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.nthRoot(-Infinity, -3)",
+            "level": "public",
+            "before": "0",
+            "after": "-0"
+          },
+          {
+            "input": "math.nthRoot(NaN, -2)",
+            "level": "public",
+            "before": "0",
+            "after": "NaN"
+          },
+          {
+            "input": "nthRootNumber(`Infinity`)",
+            "level": "direct",
+            "before": "'Infinity'",
+            "after": "Infinity"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/plain/number/arithmetic.js",
+        "line": 316,
+        "original": "parseFloat(toFixed(value, decimals))",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.round(3.22)",
+            "level": "public",
+            "before": "3",
+            "after": "undefined"
+          },
+          {
+            "input": "math.round(2.5)",
+            "level": "public",
+            "before": "3",
+            "after": "undefined"
+          },
+          {
+            "input": "math.round(-2.5)",
+            "level": "public",
+            "before": "-3",
+            "after": "undefined"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 21,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/21",
+    "commit": "306546f29a705b626cad410a445e0156823bc728",
+    "title": "fix(sonar): resolve javascript:S7773 in src/plain/number/arithmetic.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-57'",
+  "claim": "The change claims to resolve the Sonar issue `javascript:S7773` in `src/plain/number/arithmetic.js`. It names `nthRootNumber`, where `isFinite` becomes `Number.isFinite`, and `roundNumber`, where `parseFloat` becomes `Number.parseFloat`.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 7,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.nthRoot.signatures.number(`16`)",
+            "level": "public",
+            "before": "4",
+            "after": "'16'"
+          },
+          {
+            "input": "nthRootNumber(`0`)",
+            "level": "direct",
+            "before": "0",
+            "after": "'0'"
+          }
+        ]
+      },
+      {
+        "results": 6,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.nthRoot.signatures[`number,number`](`4`, -2)",
+            "level": "public",
+            "before": "0.5",
+            "after": "0"
+          },
+          {
+            "input": "nthRootNumber(`0`, -2)",
+            "level": "direct",
+            "before": "Infinity",
+            "after": "0"
+          }
+        ]
+      },
+      {
+        "results": 3,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.nthRoot.signatures.number(16n)",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "16n"
+          },
+          {
+            "input": "nthRootNumber(0n)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "0n"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 0,
+        "examples": [
+          {
+            "input": "nthRootNumber(true)",
+            "level": "direct",
+            "before": "1",
+            "after": "true"
+          },
+          {
+            "input": "nthRootNumber(false)",
+            "level": "direct",
+            "before": "0",
+            "after": "false"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 0,
+        "examples": [
+          {
+            "input": "nthRootNumber([])",
+            "level": "direct",
+            "before": "0",
+            "after": "[]"
+          },
+          {
+            "input": "nthRootNumber([16])",
+            "level": "direct",
+            "before": "4",
+            "after": "[ 16 ]"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "nthRootNumber(null)",
+            "level": "direct",
+            "before": "0",
+            "after": "null"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "nthRootNumber(16n, -2)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "0"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "nthRootNumber(new Date(16))",
+            "level": "direct",
+            "before": "4",
+            "after": "1970-01-01T00:00:00.016Z"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "nthRootNumber(Object(16))",
+            "level": "direct",
+            "before": "4",
+            "after": "[Number: 16]"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 0,
+    "otherResults": 0
+  }
+}

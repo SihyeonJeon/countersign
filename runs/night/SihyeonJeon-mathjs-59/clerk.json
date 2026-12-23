@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "a33e82530c7db6890c9ec62b85fa2bb073f2098f",
+  "message": "nighttrace(sonar-AaKYT-nd6lLNtZW8rvBP): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.\n\nCarried over from commit fcc08a7064261bbb1bdf6372e5b8851634941ecd, pull request 40 of vitatAkhil/mathjs.",
+  "files": [
+    "src/function/arithmetic/pow.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}

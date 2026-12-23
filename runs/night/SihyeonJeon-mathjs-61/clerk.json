@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "c18c4170aa61366cb129d07e315e9078bdb5c311",
+  "message": "nighttrace(sonar-AaKYT-zp6lLNtZW8rvIe): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.\n\nCarried over from commit 25149ca7b93319578737912ccb5398fc8ef85db0, pull request 42 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

@@ -1,0 +1,262 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#59",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "a33e82530c7db6890c9ec62b85fa2bb073f2098f",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "0bf33e8eb0613802782a9a758f137f0135bf3a3aa089c784293907d779a389e4",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 121,
+      "assertions": 121,
+      "durationMs": 10119
+    },
+    "head": {
+      "ok": true,
+      "tests": 121,
+      "assertions": 121,
+      "durationMs": 10191
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 121,
+        "assertions": 121,
+        "durationMs": 10095
+      },
+      {
+        "ok": true,
+        "tests": 121,
+        "assertions": 121,
+        "durationMs": 10119
+      }
+    ],
+    "testNames": [
+      "public:predictable.pow(-2, Infinity)",
+      "public:predictable.pow(-Infinity, Infinity)",
+      "public:predictable.pow(-1.0000000000000002, Infinity)",
+      "public:predictable.pow(-0.5, -Infinity)",
+      "public:predictable.pow(-0.9999999999999999, -Infinity)",
+      "public:predictable.pow(-5e-324, -Infinity)",
+      "public:predictable.pow(-1, Infinity)",
+      "public:predictable.pow(-1, -Infinity)",
+      "public:predictable.pow(-0.5, Infinity)",
+      "public:predictable.pow(-2, -Infinity)",
+      "public:predictable.pow(-Infinity, -Infinity)",
+      "public:predictable.pow(-0, Infinity)",
+      "public:predictable.pow(-0, -Infinity)",
+      "public:predictable.pow(0.5, -Infinity)",
+      "public:predictable.pow(2, Infinity)",
+      "public:predictable.pow(NaN, Infinity)",
+      "public:predictable.pow(-2, Number.MAX_VALUE)",
+      "public:predictable.pow(-0.5, -Number.MAX_VALUE)",
+      "public:predictable.pow(-2, 3)",
+      "public:predictable.pow(-8, 1 / 3)",
+      "public:predictable.pow(-8, 2 / 3)",
+      "public:predictable.pow(-2, 1.5)",
+      "public:predictable.pow(-2, NaN)",
+      "public:math.pow(-2, Infinity)",
+      "public:math.pow(-0.5, -Infinity)",
+      "public:math.pow(-1, Infinity)",
+      "public:math.pow(-0.5, Infinity)",
+      "public:math.pow(-2, -Infinity)",
+      "public:{ const m = math.create({}); m.config({ predictable: true }); return m.pow(-2, Infinity) }",
+      "public:{ const m = math.create({ predictable: true }); m.config({ predictable: false }); return m.pow(-2, Infinity) }",
+      "public:math.create({ predictable: `false` }).pow(-2, Infinity)",
+      "public:math.create({ predictable: 0 }).pow(-2, Infinity)",
+      "public:predictable.pow(`-2`, Infinity)",
+      "public:predictable.pow(-2, `Infinity`)",
+      "public:predictable.pow(`-0.5`, `-Infinity`)",
+      "public:predictable.pow(` -2 `, Infinity)",
+      "public:predictable.pow(``, -Infinity)",
+      "public:predictable.pow(-2, `text`)",
+      "public:predictable.pow(-2n, Infinity)",
+      "public:predictable.pow(-1n, Infinity)",
+      "public:predictable.pow(-(10n ** 17n), Infinity)",
+      "public:predictable.pow(-2n, `Infinity`)",
+      "public:predictable.pow(false, -Infinity)",
+      "public:predictable.pow(-2, true)",
+      "public:predictable.pow(predictable.bignumber(-2), Infinity)",
+      "public:predictable.pow(-2, predictable.bignumber(Infinity))",
+      "public:predictable.pow(predictable.bignumber(-0.5), -Infinity)",
+      "public:predictable.pow(predictable.complex(-2, 0), Infinity)",
+      "public:predictable.pow(predictable.fraction(-2), Infinity)",
+      "public:predictable.pow(predictable.fraction(-2), 0.5)",
+      "public:predictable.pow([[-2]], Infinity)",
+      "public:predictable.pow(predictable.matrix([[-2]]), Infinity)",
+      "public:predictable.pow(null, Infinity)",
+      "public:predictable.pow(-2, undefined)",
+      "public:predictable.pow(-2)",
+      "public:predictable.pow(-2, Infinity, 1)",
+      "public:raw(-2, Infinity)",
+      "public:raw(`-2`, Infinity)",
+      "public:raw(`-0.5`, -Infinity)",
+      "public:raw(-2n, Infinity)",
+      "public:raw([-2], Infinity)",
+      "public:raw({ valueOf: () => -2 }, Infinity)",
+      "public:raw(predictable.bignumber(-2), Infinity)",
+      "public:raw(predictable.fraction(-2), Infinity)",
+      "public:raw(-2, `Infinity`)",
+      "public:raw(-0.5, [-Infinity])",
+      "public:raw(null, -Infinity)",
+      "public:raw(undefined, Infinity)",
+      "public:raw(Symbol(`x`), Infinity)",
+      "public:predictable.pow(predictable.unit(-2, `m`), Infinity).toString()",
+      "public:predictable.pow(predictable.unit(-2, `m`), Infinity).value",
+      "public:predictable.pow(predictable.unit(-50, `cm`), -Infinity).value",
+      "public:predictable.pow(predictable.unit(-50, `cm`), Infinity).value",
+      "public:predictable.pow(predictable.unit(-2, `m`), predictable.bignumber(Infinity)).value",
+      "public:predictable.pow(predictable.unit(`m`), Infinity).value",
+      "public:math.pow(math.unit(-2, `m`), Infinity).value",
+      "public:predictable.dotPow([-2, -1, -0.5, 0, 2], Infinity)",
+      "public:predictable.dotPow([-2, -1, -0.5, 0, 2], -Infinity)",
+      "public:predictable.dotPow(-2, [1, Infinity, -Infinity])",
+      "public:predictable.dotPow([[-2], [-0.5]], [Infinity, -Infinity])",
+      "public:predictable.dotPow([`-2`, -2n, true], Infinity)",
+      "public:predictable.dotPow([predictable.bignumber(-2), predictable.complex(-2, 0)], Infinity)",
+      "public:predictable.dotPow([predictable.unit(-2, `m`)], Infinity).toString()",
+      "public:predictable.dotPow(predictable.matrix([-2, -0.5]), predictable.matrix([Infinity, -Infinity])).toArray()",
+      "public:predictable.dotPow(predictable.sparse([[-2, 0], [0, -0.5]]), Infinity).toArray()",
+      "public:predictable.dotPow(predictable.sparse([[-2, 0], [0, -0.5]]), -Infinity).toArray()",
+      "public:predictable.dotPow(-2, predictable.sparse([[Infinity, 0]])).toArray()",
+      "public:predictable.dotPow(predictable.sparse([[-2, 0]]), predictable.sparse([[Infinity, 0]])).toArray()",
+      "public:math.dotPow([-2, -0.5], Infinity)",
+      "public:predictable.typeOf(predictable.pow(-2, Infinity))",
+      "public:predictable.isNaN(predictable.pow(-2, Infinity))",
+      "public:predictable.format(predictable.pow(-2, Infinity))",
+      "public:predictable.add(predictable.pow(-2, Infinity), 1)",
+      "public:predictable.chain(-2).pow(Infinity).done()",
+      "public:predictable.map([-2, -0.5, 2], x => predictable.pow(x, Infinity))",
+      "public:predictable.evaluate(`(-2)^Infinity`)",
+      "public:predictable.evaluate(`-2^Infinity`)",
+      "public:predictable.evaluate(`(-0.5)^(-1/0)`)",
+      "public:predictable.evaluate(`x^y`, { x: -2, y: Infinity })",
+      "public:predictable.evaluate(`[-2, -0.5].^Infinity`).toArray()",
+      "public:predictable.evaluate(`(-2 m)^Infinity`).toString()",
+      "public:predictable.evaluate(`(-2)^Infinity == NaN`)",
+      "public:math.evaluate(`(-2)^Infinity`)",
+      "public:math.create({ predictable: true, number: `bigint` }).evaluate(`(-2)^Infinity`)",
+      "public:math.create({ predictable: true, number: `BigNumber` }).evaluate(`(-2)^Infinity`)",
+      "public:math.create({ predictable: true, number: `Fraction` }).evaluate(`(-2)^Infinity`)",
+      "public:predictable.simplify(`(-2)^Infinity`).toString()",
+      "public:predictable.simplify(`(-0.5)^x`, { x: -Infinity }).toString()",
+      "public:predictable.simplifyConstant(`(-2)^Infinity`).toString()",
+      "public:predictable.simplifyCore(`(-2)^Infinity`).toString()",
+      "public:predictable.rationalize(`(-2)^Infinity`).toString()",
+      "public:math.simplify(`(-2)^Infinity`).toString()",
+      "direct:pow(strict)(-2, Infinity)",
+      "direct:pow(strict)(-0.5, -Infinity)",
+      "direct:pow({})(-2, Infinity)",
+      "direct:pow(null)(-2, Infinity)",
+      "direct:pow(strict, { fraction: value => ({ n: 1n, d: 1n, value }) })(-2, Infinity)",
+      "direct:pow(strict, { fraction: value => ({ n: 2n, d: 1n, value }) })(-0.5, -Infinity)",
+      "direct:pow(strict, { fraction: value => ({ n: 1n, d: 2n, value }) })(-2, Infinity)",
+      "direct:pow(strict, { fraction: () => ({ n: 1n, d: 1n, value: 5 }) })(-2, Infinity)",
+      "direct:pow(strict, { fraction: () => null })(-0.5, -Infinity)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Farithmetic%2Fpow.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-59-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Farithmetic%2Fpow.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-59-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-59-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-59-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/pow.js",
+        "line": 140,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/arithmetic/pow.js",
+        "line": 140,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/pow.js",
+        "line": 140,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "predictable.pow(-2, Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "predictable.pow(-Infinity, Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "predictable.pow(-1.0000000000000002, Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/arithmetic/pow.js",
+        "line": 140,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "predictable.pow(-2, Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "predictable.pow(-Infinity, Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "predictable.pow(-1.0000000000000002, Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 40,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/40",
+    "commit": "fcc08a7064261bbb1bdf6372e5b8851634941ecd",
+    "title": "nighttrace(sonar-AaKYT-nd6lLNtZW8rvBP): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-59'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.NaN` over `NaN`\", by returning `Number.NaN` instead of `NaN` in `src/function/arithmetic/pow.js`; it says it is carried over from commit fcc08a7064261bbb1bdf6372e5b8851634941ecd, pull request 40 of vitatAkhil/mathjs. The commit message names no function, and the only one named in the diff is `createPow`, in the hunk header."
+}

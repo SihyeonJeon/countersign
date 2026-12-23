@@ -1021,3 +1021,116 @@
 12:04:18Z  mathjs#56  Gatekeeper  done     merged as b7a4cb9
 12:04:27Z  mathjs#56  Gatekeeper  done     labelled "countersign: kept"
 12:04:27Z  mathjs#56  Gatekeeper  done     outcome: merged
+12:04:38Z  mathjs#57  Clerk       start    reading the pull request
+12:04:40Z  mathjs#57  Clerk       done     1 file, 2 changed lines on base and 2 on head, 6 faults to plant → Clerk (claim)
+12:04:40Z  mathjs#57  Clerk       start    reading the change’s claim
+12:04:47Z  mathjs#57  Clerk       done     claims: "The change claims to resolve the Sonar issue `javascript:S7773` in `src/plain/number/arithmetic.js`. It names `nthRootNumber`, where `isFinite` becomes `Number.isFinite`, and `roundNumber`, where `parseFloat` becomes `Number.parseFloat`." (Tirion, 7.0 s, 15,243 tokens in, 107 out) → Pinner
+12:04:47Z  mathjs#57  Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+12:08:59Z  mathjs#57  Pinner      done     Tirion answered (251.6 s, 376,089 tokens in, 14,929 out)
+12:08:59Z  mathjs#57  Pinner      done     2 test files written → Referee
+12:08:59Z  mathjs#57  Referee     start    checking the test files
+12:09:00Z  mathjs#57  Referee     done     test files accepted → base runs
+12:09:00Z  mathjs#57  Referee     start    running tests twice on base
+12:09:04Z  mathjs#57  Referee     done     base: 150 tests passed twice, every changed line executed → faults on base
+12:09:04Z  mathjs#57  Referee     start    planting faults on base
+12:09:09Z  mathjs#57  Referee     done     base: 3 planted faults noticed → tests on head
+12:09:09Z  mathjs#57  Referee     start    running tests on head
+12:09:11Z  mathjs#57  Referee     done     head: 150 tests, 24 differences → verdict
+12:09:11Z  mathjs#57  Referee     verdict  changed: 24 of 150 tests differ on head, 3 through the public entry
+12:09:18Z  mathjs#57  Gatekeeper  done     commented the result
+12:09:25Z  mathjs#57  Gatekeeper  done     labelled "countersign: changed"
+12:09:25Z  mathjs#57  Gatekeeper  done     outcome: commented: 24 results differ on head
+12:09:25Z  mathjs#58  Clerk       start    reading the pull request
+12:09:27Z  mathjs#58  Clerk       done     1 file, 2 changed lines on base and 2 on head, 4 faults to plant → Clerk (claim)
+12:09:27Z  mathjs#58  Clerk       start    reading the change’s claim
+12:09:34Z  mathjs#58  Clerk       done     claims: "The change claims to resolve the Sonar rule `javascript:S7773` in `src/plain/number/probability.js` by using `Number.NaN` in place of the global `NaN`. The functions it names are `gammaNumber` and `lgammaNumber`." (Tirion, 6.8 s, 15,224 tokens in, 86 out) → Pinner
+12:09:34Z  mathjs#58  Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+12:12:36Z  mathjs#58  Pinner      done     Tirion answered (181.5 s, 380,307 tokens in, 10,852 out)
+12:12:36Z  mathjs#58  Pinner      done     2 test files written → Referee
+12:12:36Z  mathjs#58  Referee     start    checking the test files
+12:12:37Z  mathjs#58  Referee     done     test files accepted → base runs
+12:12:37Z  mathjs#58  Referee     start    running tests twice on base
+12:12:41Z  mathjs#58  Referee     done     base: 99 tests passed twice, every changed line executed → faults on base
+12:12:42Z  mathjs#58  Referee     start    planting faults on base
+12:12:46Z  mathjs#58  Referee     done     base: 2 planted faults noticed → tests on head
+12:12:46Z  mathjs#58  Referee     start    running tests on head
+12:12:48Z  mathjs#58  Referee     done     head: 99 tests, 0 differences → faults on head
+12:12:48Z  mathjs#58  Referee     start    planting faults on head
+12:12:52Z  mathjs#58  Referee     done     head: 2 planted faults noticed → verdict
+12:12:52Z  mathjs#58  Referee     verdict  kept
+12:12:58Z  mathjs#58  Gatekeeper  start    pushing 2 test files as eec9546
+12:13:03Z  mathjs#58  Gatekeeper  done     pushed 2 test files as eec9546 → SonarQube
+12:14:07Z  mathjs#58  Gatekeeper  done     gate OK on eec9546, 0 new issues
+12:16:00Z  mathjs#58  Gatekeeper  done     merged with develop at b7a4cb9: 3553 tests in 63 files passed
+12:16:09Z  mathjs#58  Gatekeeper  start    merging eec9546
+12:16:14Z  mathjs#58  Gatekeeper  done     merged as 5ad6cd8
+12:16:24Z  mathjs#58  Gatekeeper  done     labelled "countersign: kept"
+12:16:24Z  mathjs#58  Gatekeeper  done     outcome: merged
+12:16:24Z  mathjs#59  Clerk       start    reading the pull request
+12:16:26Z  mathjs#59  Clerk       done     1 file, 1 changed line on base and 1 on head, 2 faults to plant → Clerk (claim)
+12:16:26Z  mathjs#59  Clerk       start    reading the change’s claim
+12:16:34Z  mathjs#59  Clerk       done     claims: "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.NaN` over `NaN`\", by returning `Number.NaN` instead of `NaN` in `src/function/arithmetic/pow.js`; it says it is carried over from commit fcc08a7064261bbb1bdf6372e5b8851634941ecd, pull request 40 of vitatAkhil/mathjs. The commit message names no function, and the only one named in the diff is `createPow`, in the hunk header." (Tirion, 7.9 s, 15,272 tokens in, 167 out) → Pinner
+12:16:35Z  mathjs#59  Pinner      start    attempt 1 of 3: writing tests on base aa69c6d
+12:20:32Z  mathjs#59  Pinner      done     Tirion answered (237.8 s, 508,520 tokens in, 17,191 out)
+12:20:32Z  mathjs#59  Pinner      done     2 test files written → Referee
+12:20:32Z  mathjs#59  Referee     start    checking the test files
+12:20:34Z  mathjs#59  Referee     done     test files accepted → base runs
+12:20:34Z  mathjs#59  Referee     start    running tests twice on base
+12:20:54Z  mathjs#59  Referee     done     base: 121 tests passed twice, every changed line executed → faults on base
+12:20:54Z  mathjs#59  Referee     start    planting faults on base
+12:20:57Z  mathjs#59  Referee     done     base: 1 planted fault noticed → tests on head
+12:20:57Z  mathjs#59  Referee     start    running tests on head
+12:21:07Z  mathjs#59  Referee     done     head: 121 tests, 0 differences → faults on head
+12:21:07Z  mathjs#59  Referee     start    planting faults on head
+12:21:10Z  mathjs#59  Referee     done     head: 1 planted fault noticed → verdict
+12:21:10Z  mathjs#59  Referee     verdict  kept
+12:21:16Z  mathjs#59  Gatekeeper  start    pushing 2 test files as b394751
+12:21:21Z  mathjs#59  Gatekeeper  done     pushed 2 test files as b394751 → SonarQube
+12:22:18Z  mathjs#59  Gatekeeper  done     gate OK on b394751, 0 new issues
+12:23:37Z  mathjs#59  Gatekeeper  done     merged with develop at 5ad6cd8: 3674 tests in 65 files passed
+12:23:46Z  mathjs#59  Gatekeeper  start    merging b394751
+12:23:51Z  mathjs#59  Gatekeeper  done     merged as a91199b
+12:24:01Z  mathjs#59  Gatekeeper  done     labelled "countersign: kept"
+12:24:01Z  mathjs#59  Gatekeeper  done     outcome: merged
+12:24:04Z  mathjs#60  Clerk       start    reading the pull request
+12:24:06Z  mathjs#60  Clerk       done     1 file, 1 changed line on base and 1 on head, 2 faults to plant → Clerk (claim)
+12:24:06Z  mathjs#60  Clerk       start    reading the change’s claim
+12:24:14Z  mathjs#60  Clerk       done     claims: "The change claims to fix a SonarQube MAJOR code smell by simplifying a regular expression to reduce its runtime, which it says is super-linear due to backtracking. The function it names is `completer(text)` in `bin/cli.js`, and the message says it was carried over from commit d58f027d8daf535c2a070e1000f70ac2b5cdf645, pull request 41 of vitatAkhil/mathjs." (Tirion, 7.7 s, 15,271 tokens in, 140 out) → Pinner
+12:24:14Z  mathjs#60  Pinner      start    attempt 1 of 3: writing tests on base aa69c6d
+12:27:53Z  mathjs#60  crew        retry    waiting 1 minute: Tirion cannot work: tirion: session sess_2e275dcd7f8a2325
+12:29:12Z  mathjs#60  Pinner      done     Tirion answered (19.2 s, 107,255 tokens in, 846 out)
+12:29:12Z  mathjs#60  Pinner      done     1 test file written → Referee
+12:29:12Z  mathjs#60  Referee     start    checking the test files
+12:29:13Z  mathjs#60  Referee     retry    test/countersign/pr-60-direct.test.mjs: direct file must import a changed module → Pinner, attempt 2 of 3
+12:29:13Z  mathjs#60  Pinner      start    attempt 2 of 3: writing tests on base aa69c6d
+12:29:49Z  mathjs#60  Pinner      done     Tirion answered (36.5 s, 120,637 tokens in, 2,299 out)
+12:29:49Z  mathjs#60  Pinner      done     1 test file written → Referee
+12:29:49Z  mathjs#60  Referee     start    checking the test files
+12:29:50Z  mathjs#60  Referee     retry    test/countersign/pr-60-direct.test.mjs: direct file must import a changed module → Pinner, attempt 3 of 3
+12:29:50Z  mathjs#60  Pinner      start    attempt 3 of 3: writing tests on base aa69c6d
+12:30:50Z  mathjs#60  Pinner      done     Tirion answered (60.3 s, 132,932 tokens in, 5,047 out)
+12:30:50Z  mathjs#60  Pinner      done     1 test file written → Referee
+12:30:51Z  mathjs#60  Referee     start    checking the test files
+12:30:51Z  mathjs#60  Referee     done     test files accepted → base runs
+12:30:51Z  mathjs#60  Referee     start    running tests twice on base
+12:31:07Z  mathjs#60  Referee     done     base: 85 tests passed twice, every changed line executed → faults on base
+12:31:07Z  mathjs#60  Referee     start    planting faults on base
+12:31:11Z  mathjs#60  Referee     done     base: 1 planted fault noticed → tests on head
+12:31:11Z  mathjs#60  Referee     start    running tests on head
+12:31:18Z  mathjs#60  Referee     done     head: 85 tests, 0 differences → faults on head
+12:31:18Z  mathjs#60  Referee     start    planting faults on head
+12:31:21Z  mathjs#60  Referee     done     head: 1 planted fault noticed → verdict
+12:31:21Z  mathjs#60  Referee     verdict  kept
+12:31:28Z  mathjs#60  Gatekeeper  start    pushing 1 test file as 3c40ca5
+12:31:33Z  mathjs#60  Gatekeeper  done     pushed 1 test file as 3c40ca5 → SonarQube
+12:32:31Z  mathjs#60  Gatekeeper  done     gate OK on 3c40ca5, 0 new issues
+12:33:49Z  mathjs#60  Gatekeeper  done     merged with develop at a91199b: 3759 tests in 66 files passed
+12:33:58Z  mathjs#60  Gatekeeper  start    merging 3c40ca5
+12:34:03Z  mathjs#60  Gatekeeper  done     merged as 2b97778
+12:34:14Z  mathjs#60  Gatekeeper  done     labelled "countersign: kept"
+12:34:15Z  mathjs#60  Gatekeeper  done     outcome: merged
+12:34:15Z  mathjs#61  Clerk       start    reading the pull request
+12:34:16Z  mathjs#61  Clerk       done     no included source changes (non-source or excluded files only) → verdict
+12:34:16Z  mathjs#61  Referee     verdict  out of scope: no included source changes (non-source or excluded files only)
+12:34:28Z  mathjs#61  Gatekeeper  done     labelled "countersign: out of scope"
+12:34:28Z  mathjs#61  Gatekeeper  done     outcome: labelled only: no included source changes (non-source or excluded files only)

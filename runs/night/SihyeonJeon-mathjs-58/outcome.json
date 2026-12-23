@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 22,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/22",
+    "commit": "20d28b7c17acab2264d73fe5b410b6b7b5ab8942",
+    "title": "fix(sonar): resolve javascript:S7773 in src/plain/number/probability.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "eec9546395fcc2a8a6e171cfc1bee979748a7295"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "eec9546395fcc2a8a6e171cfc1bee979748a7295",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=58"
+  },
+  "mergeCommit": "5ad6cd8a02324b402006de7c362ddea6b6fe5814",
+  "comment": null,
+  "durationMs": 418605,
+  "tokens": {
+    "input": 395531,
+    "cached": 338816,
+    "output": 10938
+  },
+  "finishedAt": "2026-12-23T12:16:24.357Z",
+  "stateBytes": 179238
+}
