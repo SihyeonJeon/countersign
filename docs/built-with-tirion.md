@@ -1,6 +1,6 @@
 # Built with Tirion
 
-Tirion wrote the files of this repository, in the recorded sessions listed below. Claude Code (`claude-opus-5-6`), directed by a person and a second Claude session, wrote the prompts, started the sessions, read the changes, ran further checks, committed and pushed. It searched the record of its own session for edits by hand between Tirion's sessions and found none.
+Tirion wrote the files of this repository, in the recorded sessions listed below. Claude Code with Claude Opus 5.6 wrote the prompts given to Tirion, ran its sessions and the commands, read the changes, made the commits and pushed them. It searched the record of its own session for edits by hand between Tirion's sessions and found none. A separate Claude Opus 5.6 session wrote the acceptance checks before the build and tests each named commit from a fresh clone. Claude Fable 5.2 planned the entry and reviews each version.
 
 A few things came about in other ways:
 
@@ -46,30 +46,30 @@ Tirion also works inside the crew: the Pinner, the agent that writes the tests f
 
 ## Every session
 
-Times are Korean time (UTC+9) on 23 December 2026. Sessions with the same name continue one conversation; a dash means that no name was recorded. An empty "End" means that the session ended normally. The commit is the one the work went into, so several sessions can share one.
+Times are Korean time (UTC+9) on 23 December 2026. Sessions with the same name continue one conversation; "not named" means that no name was recorded. An empty "End" means that the session ended normally. The commit is the one the work went into, so several sessions can share one.
 
 ### First trials
 
 | Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
 |---|---|---|---|---|---|---|---|---|
-| 11:26 | 18 s | – | gpt-5.6-terra | 7 | does Tirion run without a screen |  | – | – |
-| 11:27 | 31 s | – | gpt-5.6-terra | 5 | does it run in its own screen |  | – | – |
-| 11:27 | 34 s | – | gpt-5.6-terra | 6 | second trial without a screen |  | – | – |
-| 11:29 | 2 s | – | claude-opus-5-6 | 0 | first try with the Claude model | error or limit | – | – |
-| 11:33 | 1 min 55 s | – | gpt-6.1-sol | 12 | trial: write tests for pull request 4 of a public fork |  | – | [pin-pr4.md](prompts/pin-pr4.md) |
-| 11:33 | 1 min 20 s | – | gpt-6.1-sol | 12 | the same for pull request 5 |  | – | [pin-pr5.md](prompts/pin-pr5.md) |
-| 11:35 | 1 min 37 s | – | gpt-6.1-sol | 11 | the same for pull request 25 |  | – | [pin-pr25.md](prompts/pin-pr25.md) |
-| 11:35 | 1 min 43 s | – | gpt-6.1-sol | 9 | the same for pull request 21 |  | – | [pin-pr21.md](prompts/pin-pr21.md) |
-| 14:00 | 14 s | – | claude-opus-5-6 | 4 | first working call to the Claude model |  | – | – |
-| 14:06 | 7 s | countersign-standins | claude-opus-5-6 | 1 | does the session go on with the new model |  | – | – |
+| 11:26 | 18 s | not named | gpt-5.6-terra | 7 | does Tirion run without a screen |  | none | not here |
+| 11:27 | 31 s | not named | gpt-5.6-terra | 5 | does it run in its own screen |  | none | not here |
+| 11:27 | 34 s | not named | gpt-5.6-terra | 6 | second trial without a screen |  | none | not here |
+| 11:29 | 2 s | not named | claude-opus-5-6 | 0 | first try with the Claude model | error or limit | none | not here |
+| 11:33 | 1 min 55 s | not named | gpt-6.1-sol | 12 | trial: write tests for pull request 4 of a public fork |  | none | [pin-pr4.md](prompts/pin-pr4.md) |
+| 11:33 | 1 min 20 s | not named | gpt-6.1-sol | 12 | the same for pull request 5 |  | none | [pin-pr5.md](prompts/pin-pr5.md) |
+| 11:35 | 1 min 37 s | not named | gpt-6.1-sol | 11 | the same for pull request 25 |  | none | [pin-pr25.md](prompts/pin-pr25.md) |
+| 11:35 | 1 min 43 s | not named | gpt-6.1-sol | 9 | the same for pull request 21 |  | none | [pin-pr21.md](prompts/pin-pr21.md) |
+| 14:00 | 14 s | not named | claude-opus-5-6 | 4 | first working call to the Claude model |  | none | not here |
+| 14:06 | 7 s | countersign-standins | claude-opus-5-6 | 1 | does the session go on with the new model |  | none | not here |
 
 ### Plan and first version
 
 | Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
 |---|---|---|---|---|---|---|---|---|
-| 11:44 | 9 min 00 s | – | gpt-6.1-sol | 83 | the plan; no files written |  | – | [01-plan.md](prompts/01-plan.md) |
-| 11:53 | 1 min 48 s | – | gpt-6.1-sol | 16 | start of the first version | stopped by us | [`63d0a0d`](https://github.com/SihyeonJeon/countersign/commit/63d0a0d) | [02-build-stage1.md](prompts/02-build-stage1.md) |
-| 11:55 | 2 min 50 s | – | gpt-6.1-sol | 13 | stricter rules for the evidence | error or limit | [`63d0a0d`](https://github.com/SihyeonJeon/countersign/commit/63d0a0d) | [03-build-stage1.md](prompts/03-build-stage1.md) |
+| 11:44 | 9 min 00 s | not named | gpt-6.1-sol | 83 | the plan; no files written |  | none | [01-plan.md](prompts/01-plan.md) |
+| 11:53 | 1 min 48 s | not named | gpt-6.1-sol | 16 | start of the first version | stopped by us | [`63d0a0d`](https://github.com/SihyeonJeon/countersign/commit/63d0a0d) | [02-build-stage1.md](prompts/02-build-stage1.md) |
+| 11:55 | 2 min 50 s | not named | gpt-6.1-sol | 13 | stricter rules for the evidence | error or limit | [`63d0a0d`](https://github.com/SihyeonJeon/countersign/commit/63d0a0d) | [03-build-stage1.md](prompts/03-build-stage1.md) |
 | 11:58 | 14 min 51 s | countersign-build | gpt-6.1-sol | 41 | tests on both sides, coverage, planted faults |  | [`63d0a0d`](https://github.com/SihyeonJeon/countersign/commit/63d0a0d) | [04-evidence.md](prompts/04-evidence.md) |
 
 ### Workflow
@@ -177,4 +177,4 @@ Times are Korean time (UTC+9) on 23 December 2026. Sessions with the same name c
 
 ## How this was cleaned
 
-In the prompts, local paths were replaced with `[local path cut]`; nothing else was changed. They still have their mistakes and their references to things a reader can't see. The first plan was typed into Tirion's own screen; its text is [`01-plan.md`](prompts/01-plan.md). There are 59 prompt files. The first trials have none here, except the four `pin-*`. The numbers in the names have gaps, such as 09, 14 and 17: the data has no session under those numbers alone.
+In the prompts, local paths were replaced with `[local path cut]`; nothing else was changed. They still have their mistakes and their references to things a reader can't see. The first plan was typed into Tirion's own screen; its text is [`01-plan.md`](prompts/01-plan.md). There are 59 prompt files. Six sessions of the first trials have none here: three tried whether Tirion runs with and without a screen, two were the first calls to the Claude model, and one checked whether a session goes on with the new model.

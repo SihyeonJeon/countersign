@@ -1,12 +1,33 @@
 # Countersign
 
-Agents open pull requests that promise to change nothing about behaviour: clean-ups, refactorings, fixes for analyser findings. Somebody has to find out whether that's so. Countersign does it overnight by running the old and the new code, and in the morning there's one report: what was merged, and what needs a person, with the inputs that show why.
+Agents open pull requests that promise unchanged behaviour. Overnight, Countersign's crew runs the old and the new code, merges what gives the same results, and reports what needs a person. Omega runs the crew and picks up after a crash, Tirion writes the tests, and SonarQube is the gate before a merge.
 
-One real result is [mathjs pull request 1](https://github.com/SihyeonJeon/mathjs/pull/1). It changes two lines of `src/expression/transform/bitAnd.transform.js`: `isNaN(condition1)` becomes `Number.isNaN(condition1)`, and `NaN` becomes `Number.NaN`. The change is the work of the account Atharva2026. Its listed tests passed, and its SonarQube gate was OK. [The original's description](https://github.com/Atharva2026/mathjs/pull/4) already asks for a check of one difference: "Inputs that are NaN only after coercion, such as a BigNumber NaN or a non-numeric string, now skip the early `Number.NaN` return and fall through to `bitAnd`."
+Made for the [Night Shift hackathon](https://www.wemakedevs.org/hackathons/nightshift) by WeMakeDevs with Sonar and Future AGI.
 
-The crew's run is that check carried out. Of 317 recorded results, 156 differ, 105 of them through the package's public entry. For example, `math.evaluate('sqrt(-4) & 3')` gave NaN before and throws a TypeError after. The report has the inputs, the crew's comment on the pull request shows the first ten, and the decision is left to a person.
+```sh
+npm ci && npm run plug-test
+```
 
-Anyone can check that result: this runs the recorded tests on the old and the new code again, in about half a minute, and compares with the saved verdict. It needs Node 22.18 or later, npm, Git, `ps` and a network, and no account; [`runs/`](runs/README.md) has the other records.
+This needs Node 22.18 or later, npm, Git and `ps`, but no accounts. It kills the crew four times during a shift against local stand-ins, restarts it each time, and checks that no finished work is lost or done twice.
+
+- **The night:** still running. Its log and morning report will be in `runs/night/`. <!-- night-links -->
+- **SonarQube:** [our project](https://sonarcloud.io/project/overview?id=SihyeonJeon_countersign); its gate on `main` passes.
+- **Omega:** [how it runs the crew](#how-omega-runs-the-crew)
+- **Tirion at run time:** [its work with SonarQube](#tirion-and-sonarqube-at-work)
+- **Tirion as builder:** [how it built this repository](docs/built-with-tirion.md)
+- **The plug test:** [what to look for](#pull-the-plug-yourself)
+- **A real result, checked again:** [`reproduce`](runs/README.md#check-a-result-yourself)
+<!-- film -->
+
+A ["kept" verdict](docs/how-it-works.md#what-a-verdict-means) covers the recorded inputs, not every input.
+
+## One real result
+
+[mathjs pull request 1](https://github.com/SihyeonJeon/mathjs/pull/1) changes two lines of `src/expression/transform/bitAnd.transform.js`: `isNaN(condition1)` becomes `Number.isNaN(condition1)`, and `NaN` becomes `Number.NaN`. It's the work of the account Atharva2026. Its listed tests and its SonarQube gate passed. [The original's description](https://github.com/Atharva2026/mathjs/pull/4) asks for a check of one difference: "Inputs that are NaN only after coercion, such as a BigNumber NaN or a non-numeric string, now skip the early `Number.NaN` return and fall through to `bitAnd`."
+
+The crew's run is that check carried out. Of 317 recorded results, 156 differ, [105 of them](runs/first-real/SihyeonJeon-mathjs-1/report.md) through the package's public entry. `math.evaluate('sqrt(-4) & 3')` gave NaN before and throws a TypeError after. [The report](runs/first-real/SihyeonJeon-mathjs-1/report.md) has the inputs; a person decides.
+
+This repeats the tests in about half a minute and compares with the saved verdict, using the same tools and a network.
 
 ```sh
 npm ci && node src/cli.ts reproduce runs/first-real/SihyeonJeon-mathjs-1
@@ -14,35 +35,33 @@ npm ci && node src/cli.ts reproduce runs/first-real/SihyeonJeon-mathjs-1
 
 ## The crew
 
-- **Clerk** pins the two versions, lists the changed lines and picks the small faults to plant. It also has Tirion sum up what the change claims to do.
+- **Clerk** pins the two versions, lists the changed lines, picks small faults to plant, and has Tirion sum up what the change claims.
 - **Pinner** has Tirion write tests that record what the old code does.
-- **Referee** runs these tests twice on the old code, checks that they reach every changed line and notice the planted faults, and then runs them on the new code. The verdict is **kept**, **changed**, **cannot tell** or **out of scope**.
-- **Gatekeeper** acts on the verdict. It adds the tests to a kept pull request, waits for SonarQube, and merges if the gate is OK and the merged result passes too. For the others it comments or labels, and leaves the branch alone.
-- **Reporter** writes the morning report, `runs/<run>/report.md` and `report.html`. It's plain code like the rest.
+- **Referee** runs them twice on the old code, checks that they reach every changed line and notice the planted faults, then runs them on the new code. The verdict is **kept**, **changed**, **cannot tell** or **out of scope**.
+- **Gatekeeper** adds the tests to a kept pull request, waits for SonarQube, and merges if the gate is OK for exactly that commit and the merged result passes too. The others get a label, most also a comment.
+- **Reporter** writes the morning report.
 
-Two of these are Omega agents that call Tirion: the Clerk's reading of the claim, and the Pinner. Everything else is plain code, so no model decides a verdict or a merge.
+### How Omega runs the crew
 
-[Omega](https://www.npmjs.com/package/@future-agi/omega-core) runs these parts:
+[Omega](https://www.npmjs.com/package/@future-agi/omega-core) handles:
 
-- **The order of the steps.** `defineWorkflow`, `toolStep` and `workflowEdge` make one graph per pull request. `workflowLoopEdge` leads from a failed check back to the Pinner, and from a repair for SonarQube back to the push.
+- **The order of the steps.** `defineWorkflow`, `toolStep` and `workflowEdge` make one graph per pull request. `workflowLoopEdge` leads from a failed check back to the Pinner, and from a repair for SonarQube back to the push, at most twice (so far seen only against stand-ins).
 - **Going on after a stop.** `createWorkflowCheckpointer` saves every step in SQLite, through `SqliteWorkflowRunStore`.
-- **Single test runs and planted faults.** `SqliteOmegaDurableTaskJournalStore` keeps each finished one, so a restart doesn't run it again.
-- **Calling Tirion.** `createOmega` holds the two agents. Their model provider starts Tirion through `CommandSubagentRunner`.
-
-[How it works](docs/how-it-works.md) goes through each step, and says exactly [what a verdict means](docs/how-it-works.md#what-a-verdict-means).
+- **Single test runs and planted faults.** `SqliteOmegaDurableTaskJournalStore` keeps each finished one, so a restart skips it.
+- **Calling Tirion.** `createOmega` holds two agents, the Clerk's reading of the claim and the Pinner; `CommandSubagentRunner` starts Tirion. The rest is plain code, so no model decides a verdict or a merge. [How it works](docs/how-it-works.md) has more.
 
 ## Tirion and SonarQube at work
 
-The only code the crew adds to a pull request is tests, and Tirion writes them. Nothing merges before SonarQube has passed exactly the commit that is merged.
+At run time Tirion writes every test the crew adds. Its model is `claude-opus-5-6` in every published call record (`runs/*/*/calls/`).
 
-**On this repository**, [SonarQube](https://sonarcloud.io/project/overview?id=SihyeonJeon_countersign) found 8 issues under three rules in the first version. Tirion fixed each rule in a commit of its own: [`7f34b42`](https://github.com/SihyeonJeon/countersign/commit/7f34b429c064072dd7097a0d58ddeecb0e3cb16f) (S2871), [`45ab72a`](https://github.com/SihyeonJeon/countersign/commit/45ab72a8394d510f8569cc4f535069d7a5372455) (S8786) and [`6bf9fd0`](https://github.com/SihyeonJeon/countersign/commit/6bf9fd022e51e528716ff8b400155a122b08b5ba) (S8707).
+**On this repository**, SonarQube found 8 issues under three rules in the first version. Tirion fixed each rule in its own commit: [`7f34b42`](https://github.com/SihyeonJeon/countersign/commit/7f34b429c064072dd7097a0d58ddeecb0e3cb16f) (S2871), [`45ab72a`](https://github.com/SihyeonJeon/countersign/commit/45ab72a8394d510f8569cc4f535069d7a5372455) (S8786) and [`6bf9fd0`](https://github.com/SihyeonJeon/countersign/commit/6bf9fd022e51e528716ff8b400155a122b08b5ba) (S8707).
 
 **On [mathjs pull request 2](https://github.com/SihyeonJeon/mathjs/pull/2)**, also by Atharva2026, it took two shifts:
 
-1. The change kept its behaviour, but SonarQube refused the commit with our tests: 31.1 % duplicated new lines, all of them in the 1,072 tests we had generated in 4,505 lines. The crew left it unmerged and gave that figure as the reason. It wrongly blamed the change itself. Now it asks SonarQube which files hold the duplicated lines.
-2. We changed how the Pinner writes tests. In the second shift Tirion wrote 144 tests in 239 lines, the gate was OK on `b9e9cc7`, and the crew merged it as `777ce05`.
+1. In the [first](runs/first-real/crew.log), the change kept its behaviour, but SonarQube refused `ebef6cf`, the commit with the tests: 31.1 % duplicated new lines, all in Tirion's 1,072 tests (4,505 lines). The crew left it unmerged and wrongly blamed the change. Now it asks SonarQube which files hold the duplicates.
+2. Between the two shifts we changed the Pinner's instructions to ask for tables ([`656bf8a`](https://github.com/SihyeonJeon/countersign/commit/656bf8ab2209ad32f0e93767161dbcb50e102da8)). In the [second](runs/second-real/crew.log), Tirion wrote 144 tests in 239 lines, the gate was OK on `b9e9cc7`, and the crew merged it as `777ce05`.
 
-The crew can also hand SonarQube's findings in its tests back to Tirion within one shift, at most twice. That is tested against stand-ins, and you can watch it in the next section, on pull request 1.
+The crew dates its test commits like the commit it reviewed, so `ebef6cf` and `b9e9cc7` carry 22 December (UTC).
 
 ## Pull the plug yourself
 
@@ -50,7 +69,7 @@ The crew can also hand SonarQube's findings in its tests back to Tirion within o
 npm ci && npm run plug-test
 ```
 
-You need Node **22.18+**, Git and `ps`. No accounts and no keys; after `npm ci`, no network. On GitHub's machines it passed in 55 seconds on Linux with Node 22.18.0, and in 2 min 46 s on macOS 15 (Intel) with Node 24.24.0. A machine that is busy with other work takes longer.
+After `npm ci` it needs no network. On GitHub's machines it passed in 55 seconds on Linux with Node 22.18.0, and in 2 min 46 s on macOS 15 (Intel) with Node 24.24.0. It's untried on Macs with Apple's processors: GitHub never gave us one; three jobs waited and were cancelled. A busy machine takes longer.
 
 A shift works through five small pull requests while the test kills the crew with `kill -9` four times: while Tirion is writing tests, and right after a push, a comment and a merge reached GitHub but before the crew heard back. Each time it starts the same command again. It ends with eight checks, each with what was seen, and `PASS` or `FAIL`. A kill that missed its moment counts as `FAIL`.
 
@@ -88,7 +107,7 @@ This shift has eight pull requests and takes four to five minutes, longer on a b
 
 **Where GitHub's record is.** `plug-test/run/github-record.log` is written by the GitHub stand-in, not by the crew: one line per push, comment, label and merge, so anything done twice would show there. The crew's log is `plug-test/run/runs/plug-test/crew.log`, and `report.md` beside it is what a person reads in the morning. For `npm run practice`, look in `plug-test/practice-run/` and `runs/practice/` in it.
 
-**The same drill on the real services:** [mathjs pull request 3](https://github.com/SihyeonJeon/mathjs/pull/3) was killed with `kill -9` while Tirion was writing its tests, and again while the crew waited for SonarQube. Each step finished once, the gate was OK on `43d946b`, and it was merged as `f69c314`.
+**The same drill on the real services:** [mathjs pull request 3](https://github.com/SihyeonJeon/mathjs/pull/3) was killed with `kill -9` while Tirion was writing its tests, and again while the crew waited for SonarQube ([log](runs/drill/crew.log)). Each step finished once, the gate was OK on `43d946b`, and it was merged as `f69c314`.
 
 ## Run a shift on your own fork
 
@@ -194,8 +213,6 @@ Each is presented as its author's work and names the original; [`intake/mathjs.j
 - **Claude Fable 5.2** planned the entry and reviews each version.
 - [Omega](https://www.npmjs.com/package/@future-agi/omega-core) runs the workflow and its checkpoints.
 - **GitHub Actions** runs the type check, [the tests](docs/how-it-works.md#tests) and the plug test on Linux. A [workflow of its own](.github/workflows/mac.yml) runs the plug test on a Mac.
-
-At run time the crew's two agents that use a model, the Clerk and the Pinner, call Tirion, and no other model.
 
 The film:
 
