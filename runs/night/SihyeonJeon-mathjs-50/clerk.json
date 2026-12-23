@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "787e95e8932631b77bfd028a10c57b59ee139276",
+  "message": "nighttrace(sonar-AaKYT-sc6lLNtZW8rvCM): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.\n\nCarried over from commit 57300c80bf7be4872214ab3bffdef157d746fcb2, pull request 34 of vitatAkhil/mathjs.",
+  "files": [
+    "src/utils/bignumber/bitwise.js"
+  ],
+  "lines": 14,
+  "faults": 14
+}

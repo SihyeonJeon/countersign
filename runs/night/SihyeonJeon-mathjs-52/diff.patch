@@ -1,0 +1,7 @@
+diff --git a/src/json/replacer.js b/src/json/replacer.js
+index 13568c42e..d2fdb5824 100644
+--- a/src/json/replacer.js
++++ b/src/json/replacer.js
+@@ -21 +21 @@ export const createReplacer = /* #__PURE__ */ factory(name, dependencies, () =>
+-    if (typeof value === 'number' && (!Number.isFinite(value) || isNaN(value))) {
++    if (typeof value === 'number' && (!Number.isFinite(value) || Number.isNaN(value))) {

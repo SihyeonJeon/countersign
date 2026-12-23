@@ -1,0 +1,321 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#48",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "1d4fa4e4eaaadbb2bbc50b98debc3a4d66dcebf6",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "ecf5fc2f090cfd7e3930b129ffad020bd697615977a59341f94b0d46df0655a0",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 2,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 108,
+      "assertions": 108,
+      "durationMs": 3103
+    },
+    "head": {
+      "ok": true,
+      "tests": 108,
+      "assertions": 108,
+      "durationMs": 3226
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 108,
+        "assertions": 108,
+        "durationMs": 3132
+      },
+      {
+        "ok": true,
+        "tests": 108,
+        "assertions": 108,
+        "durationMs": 3103
+      }
+    ],
+    "testNames": [
+      "public:math.unit(`5`).toNumeric()",
+      "public:math.unit(`5.`).toNumeric()",
+      "public:math.unit(`-.5`).toNumeric()",
+      "public:math.unit(`+.5`).toNumeric()",
+      "public:math.unit(`007`).toNumeric()",
+      "public:math.unit(`5E+3`).toNumeric()",
+      "public:math.unit(`5e-3 m`).toNumeric(`m`)",
+      "public:math.unit(` \\t5 \\t`).toNumeric()",
+      "public:math.unit(`0`).toNumeric()",
+      "public:math.unit(`-0 m`).toNumeric(`m`)",
+      "public:math.unit(`9007199254740993`).toNumeric()",
+      "public:math.unit(`0.1234567890123456789`).toNumeric()",
+      "public:math.unit(`1.7976931348623157e308`).toNumeric()",
+      "public:math.unit(`1.7976931348623159e308`).toNumeric()",
+      "public:math.unit(`-1e400 m`).toString()",
+      "public:math.unit(`3e-324`).toNumeric()",
+      "public:math.unit(`2e-324`).toNumeric()",
+      "public:math.unit(`-1e-400`).toNumeric()",
+      "public:math.unit(`1`.repeat(308)).toNumeric()",
+      "public:math.unit(`1`.repeat(400)).toNumeric()",
+      "public:math.unit(`5exabytes`).toNumeric()",
+      "public:math.unit(`4erg`).toString()",
+      "public:math.unit(`1/s`).toString()",
+      "public:math.unit(`2 * (m / s)`).toString()",
+      "public:math.unit(`2(m)`).toString()",
+      "public:math.unit(`20 degC`).toNumeric(`K`)",
+      "public:math.unit(`1e2 m^2`).toNumeric(`cm^2`)",
+      "public:math.unit(`5e`)",
+      "public:math.unit(`5e+m`)",
+      "public:math.unit(`1e5.5`)",
+      "public:math.unit(`1.2.3`)",
+      "public:math.unit(`0x10`)",
+      "public:math.unit(`1_000`)",
+      "public:math.unit(`5\\n`)",
+      "public:math.unit(`5*`)",
+      "public:math.unit(`5(`)",
+      "public:math.unit(`m`).value",
+      "public:math.unit(``).value",
+      "public:math.unit(`.`)",
+      "public:math.unit(`-m`)",
+      "public:math.unit(`+-5`)",
+      "public:math.unit(`Infinity`)",
+      "public:math.unit(`NaN`)",
+      "public:math.unit(`٥`)",
+      "public:math.Unit.parse(`5 m`).toString()",
+      "public:math.Unit.parse(`5`)",
+      "public:math.Unit.parse(`5`, { allowNoUnits: true }).toNumeric()",
+      "public:math.Unit.parse(5)",
+      "public:math.Unit.parse(new String(`5 m`))",
+      "public:math.unit(5, `2 cm`).toString()",
+      "public:math.unit(5, `2`)",
+      "public:math.Unit.fromJSON({ value: 3, unit: `2 m` }).toString()",
+      "public:math.unit(`5 cm`).to(`2 mm`)",
+      "public:math.to(math.unit(`5 cm`), `0 mm`)",
+      "public:math.unit(`5 cm`).to(`2 s`)",
+      "public:math.unit(`5 cm`).toNumber(`2 mm`)",
+      "public:math.unit(`5 cm`).splitUnit([`2 mm`])",
+      "public:math.toBest(math.unit(`5000 m`), [`2 km`]).toString()",
+      "public:{ math.createUnit(`aa`, `2.5 m`); return math.unit(`2 aa`).toNumeric(`m`) }",
+      "public:{ math.createUnit(`ab`, { definition: `.5 m`, prefixes: `long` }); return math.unit(`3 kiloab`).toNumeric(`m`) }",
+      "public:{ math.createUnit(`ac`, `1e400 m`); return math.unit(`2 ac`).toNumeric(`m`) }",
+      "public:{ math.createUnit(`ad`, `5`); return math.unit(`2 ad`).toNumeric() }",
+      "public:math.createUnit(`ae`, `5 foo`)",
+      "public:{ fractions.createUnit(`af`, `2e-1 m`); return fractions.unit(`3 af`).toNumeric(`m`) }",
+      "public:math.unit([`5 cm`, [`1e400`, `m`]]).toString()",
+      "public:math.unit(math.matrix([`5 cm`, `-.5`])).toString()",
+      "public:math.chain(`5 cm`).unit().toString()",
+      "public:math.evaluate(`unit(\"5.5 cm\")`).toString()",
+      "public:math.evaluate(`5.5 cm to \"2 mm\"`)",
+      "public:math.add(math.unit(`5 cm`), math.unit(`1e-3 m`)).toString()",
+      "public:fractions.unit(`1e0`).toNumeric()",
+      "public:fractions.unit(`5E-3`).toNumeric()",
+      "public:fractions.unit(`-5.e+3`).toNumeric()",
+      "public:fractions.unit(`.5e1`).toNumeric()",
+      "public:fractions.unit(`9007199254740993e0`).toNumeric()",
+      "public:fractions.unit(`-0e0`).toNumeric()",
+      "public:fractions.unit(`1e-400`).toNumeric()",
+      "public:fractions.unit(`-1e400`).toNumeric()",
+      "public:fractions.unit(`1e2 inch`).toNumeric(`m`)",
+      "public:fractions.unit(`1e2 degC`).toNumeric(`K`)",
+      "public:fractions.unit(`1e2 foo`)",
+      "public:fractions.unit(`1e2 m`).to(`1e2 cm`)",
+      "public:fractions.unit([`1e2`, `1.5`]).map(u => u.valueType())",
+      "public:fractions.add(fractions.unit(`1e2 m`), fractions.unit(`1.5 m`)).toString()",
+      "public:fractions.evaluate(`unit(\"1e-3 m\")`).toString()",
+      "public:fractions.unit(`0.1`).toNumeric()",
+      "public:fractions.unit(`5.`).toNumeric()",
+      "public:fractions.unit(`-0`).toNumeric()",
+      "public:fractions.unit(`5exabytes`).toString()",
+      "public:bignumbers.unit(`0.1`).valueType()",
+      "public:bignumbers.unit(`1e400 m`).toString()",
+      "public:bigints.unit(`5 m`).valueType()",
+      "public:bigints.unit(`9007199254740993`).toNumeric()",
+      "public:math.create({ number: `decimal` }).unit(`2.5`).valueType()",
+      "public:math.create({ number: undefined }).unit(`2.5`).valueType()",
+      "public:{ const m = math.create({}); m.config({ number: `Fraction` }); return [m.unit(`5`).valueType(), m.unit(`5e0`).valueType()] }",
+      "public:{ const m = math.create({ number: `BigNumber` }); m.config({ number: `number` }); return m.unit(`5`).valueType() }",
+      "direct:unitClass(`Fraction`).parse(`5.m`).toNumeric()",
+      "direct:unitClass(`Fraction`).parse(`-.5 m`).toNumeric()",
+      "direct:unitClass(`Fraction`).parse(`007 m`).toNumeric()",
+      "direct:unitClass(`Fraction`).parse(`-0 m`).toNumeric()",
+      "direct:unitClass(`Fraction`).parse(`9007199254740993 m`).toNumeric()",
+      "direct:unitClass(`Fraction`).parse(`1`.repeat(400) + ` m`).toNumeric()",
+      "direct:unitClass(`Fraction`).parse(`2.5`, { allowNoUnits: true }).toNumeric()",
+      "direct:unitClass(`Fraction`).parse(`2.5`)",
+      "direct:unitClass(`Fraction`).parse(`2.5 foo`)",
+      "direct:unitClass(`Fraction`).parse(`m`).value",
+      "direct:unitClass(`number`).parse(`2.5 m`).toNumeric()"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ftype%2Funit%2FUnit.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-48-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ftype%2Funit%2FUnit.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-48-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-48-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-48-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/type/unit/Unit.js",
+        "line": 298,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/unit/Unit.js",
+        "line": 301,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/unit/Unit.js",
+        "line": 298,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/unit/Unit.js",
+        "line": 301,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/type/unit/Unit.js",
+        "line": 298,
+        "original": "parseFloat(valueStr)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "{ fractions.createUnit(`af`, `2e-1 m`); return fractions.unit(`3 af`).toNumeric(`m`) }",
+            "level": "public",
+            "before": "Fraction { s: 1n, n: 3n, d: 5n }",
+            "after": "Fraction { s: 1n, n: 0n, d: 1n }"
+          },
+          {
+            "input": "fractions.unit(`1e0`).toNumeric()",
+            "level": "public",
+            "before": "1",
+            "after": "null"
+          },
+          {
+            "input": "fractions.unit(`5E-3`).toNumeric()",
+            "level": "public",
+            "before": "0.005",
+            "after": "null"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/unit/Unit.js",
+        "line": 301,
+        "original": "parseFloat(valueStr)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.unit(`5`).toNumeric()",
+            "level": "public",
+            "before": "5",
+            "after": "null"
+          },
+          {
+            "input": "math.unit(`5.`).toNumeric()",
+            "level": "public",
+            "before": "5",
+            "after": "null"
+          },
+          {
+            "input": "math.unit(`-.5`).toNumeric()",
+            "level": "public",
+            "before": "-0.5",
+            "after": "null"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/unit/Unit.js",
+        "line": 298,
+        "original": "Number.parseFloat(valueStr)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "{ fractions.createUnit(`af`, `2e-1 m`); return fractions.unit(`3 af`).toNumeric(`m`) }",
+            "level": "public",
+            "before": "Fraction { s: 1n, n: 3n, d: 5n }",
+            "after": "Fraction { s: 1n, n: 0n, d: 1n }"
+          },
+          {
+            "input": "fractions.unit(`1e0`).toNumeric()",
+            "level": "public",
+            "before": "1",
+            "after": "null"
+          },
+          {
+            "input": "fractions.unit(`5E-3`).toNumeric()",
+            "level": "public",
+            "before": "0.005",
+            "after": "null"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/unit/Unit.js",
+        "line": 301,
+        "original": "Number.parseFloat(valueStr)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.unit(`5`).toNumeric()",
+            "level": "public",
+            "before": "5",
+            "after": "null"
+          },
+          {
+            "input": "math.unit(`5.`).toNumeric()",
+            "level": "public",
+            "before": "5",
+            "after": "null"
+          },
+          {
+            "input": "math.unit(`-.5`).toNumeric()",
+            "level": "public",
+            "before": "-0.5",
+            "after": "null"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 32,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/32",
+    "commit": "055760b8856a285398337220923f1550be58dabb",
+    "title": "nighttrace(sonar-AaKYT-rX6lLNtZW8rvB6): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-48'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.parseFloat` over `parseFloat`\", by replacing `parseFloat(valueStr)` with `Number.parseFloat(valueStr)` in `src/type/unit/Unit.js`. It names the functions `parseFloat` and `Number.parseFloat`, with `createUnitClass` appearing as the surrounding context, and says it was carried over from commit 055760b8856a285398337220923f1550be58dabb, pull request 32 of vitatAkhil/mathjs."
+}

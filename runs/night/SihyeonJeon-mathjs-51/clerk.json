@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "246ac8ea9da707fec24d27bada1365912940a9f4",
+  "message": "fix(sonar): resolve javascript:S7773 in src/function/utils/hasNumericValue.js",
+  "files": [
+    "src/function/utils/hasNumericValue.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}

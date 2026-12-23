@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 191125,
+  "peakRssKb": 750492,
+  "requests": 8,
+  "inputTokens": 325734,
+  "cachedTokens": 281447,
+  "outputTokens": 13515,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_48591141ad1ad277\ntool: shell, cat src/json/replacer.js src/json/reviver.js src/defaultInstance.js test/unit-tests/json/replacer.test.js; ls test test/countersign; grep -n '\"type\"\\|\"test' package.json; node --version; git log --oneline | head -3; head -30 src/entry/mainAny.js; git status --short\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: grep, createReplacer|replacerDependencies|json/replacer|\\breplacer\\b\ntool: grep, prototype\\.toJSON = |toJSON \\(\ntool: shell, sed -n 690,1070p src/function/algebra/simplify.js; s"
+}
