@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/Atharva2026/mathjs.git",
+  "branch": "develop",
+  "install": ["npm", "install", "--omit=dev", "--ignore-scripts"],
+  "publicEntry": "src/defaultInstance.js",
+  "publicTest": "test/countersign-public.test.mjs",
+  "directTest": "test/countersign-direct.test.mjs",
+  "excluded": ["node_modules/", "lib/", "dist/", "test/", "examples/", "docs/"],
+  "maxLines": 300,
+  "maxFiles": 10,
+  "timeoutMs": 120000
+}

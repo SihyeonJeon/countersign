@@ -1,0 +1,117 @@
+export interface Target {
+  repository: string
+  branch: string
+  install: string[]
+  publicEntry: string
+  publicTest: string
+  directTest: string
+  excluded: string[]
+  maxLines: number
+  maxFiles: number
+  timeoutMs: number
+  agentTimeoutMs?: number
+  binaries?: Partial<Record<'git' | 'node' | 'tirion' | 'ps' | 'npm', string>>
+}
+export interface Fault {
+  id: string
+  file: string
+  line: number
+  start: number
+  end: number
+  replacement: string
+  original: string
+  description: string
+  side: 'base' | 'head'
+  alternatives?: string[]
+}
+export interface CodeLine { file: string; line: number; side: 'base' | 'head'; noFault?: string }
+export interface ClerkResult {
+  status: 'ready' | 'out of scope' | 'cannot tell'
+  reason?: string
+  base: string
+  head: string
+  diff: string
+  files: string[]
+  lines: CodeLine[]
+  faults: Fault[]
+  message: string
+}
+export interface CommandResult {
+  exitCode: number
+  stdout: string
+  stderr: string
+  timedOut?: boolean
+  durationMs: number
+  peakRssKb?: number
+}
+export type CommandKind = 'target' | 'tirion' | 'git'
+export interface Context {
+  root: string
+  state: string
+  artifacts: string
+  pinner: string
+  referee: string
+  mirror: string
+  pr: string
+  run: string
+  target: Target
+  managedTests?: boolean
+  reproduce?: string
+  exec: (argv: string[], cwd: string, kind?: CommandKind, stdin?: string) => Promise<CommandResult>
+  event: (role: string, message: string, next?: string, extra?: Record<string, unknown>) => void
+  activity: <T>(key: string, fn: () => Promise<T>) => Promise<T>
+}
+export interface CaseFailure {
+  input: string
+  level: 'public' | 'direct'
+  kind?: 'assertion' | 'load' | 'hang' | 'runner'
+  import?: string
+  before?: string
+  after?: string
+  error: string
+}
+export interface TestRun {
+  ok: boolean
+  assertions: number
+  tests: number
+  names: string[]
+  failures: CaseFailure[]
+  covered: Record<string, number[]>
+  output: string
+  durationMs: number
+  command?: string
+  coverageByLevel?: Partial<Record<'public' | 'direct', Record<string, number[]>>>
+}
+export interface FaultResult {
+  fault: Fault
+  status: 'noticed' | 'miss' | 'no value-changing fault possible'
+  attempts: { replacement: string; run: TestRun }[]
+}
+export interface Evidence {
+  ok: boolean
+  reason?: string
+  feedback: string
+  present: string[]
+  omitted: string[]
+  missing: CodeLine[]
+  survivors: Fault[]
+  base?: TestRun
+  head?: TestRun
+  baseRuns?: TestRun[]
+  faults?: FaultResult[]
+  noFault?: CodeLine[]
+  commands?: string[]
+  fingerprint?: string
+}
+export interface Verdict {
+  verdict: 'kept' | 'changed' | 'cannot tell' | 'out of scope'
+  reason?: string
+  pr: string
+  base: string
+  head: string
+  failures: CaseFailure[]
+  evidence: Evidence | null
+  noFault: CodeLine[]
+  reproduce: string
+  claim?: string
+}
