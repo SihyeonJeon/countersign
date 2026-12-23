@@ -1,0 +1,7 @@
+diff --git a/src/type/unit/physicalConstants.js b/src/type/unit/physicalConstants.js
+index 701aac13c..bbb026eb3 100644
+--- a/src/type/unit/physicalConstants.js
++++ b/src/type/unit/physicalConstants.js
+@@ -82 +82 @@ function unitFactory (name, valueStr, unitStr) {
+-      : parseFloat(valueStr)
++      : Number.parseFloat(valueStr)

@@ -1,0 +1,7 @@
+diff --git a/src/function/probability/gamma.js b/src/function/probability/gamma.js
+index 2fb37729b..4dfd7923d 100644
+--- a/src/function/probability/gamma.js
++++ b/src/function/probability/gamma.js
+@@ -86 +86 @@ export const createGamma = /* #__PURE__ */ factory(name, dependencies, ({ typed,
+-        return new BigNumber(n.isNegative() ? NaN : Infinity)
++        return new BigNumber(n.isNegative() ? Number.NaN : Infinity)

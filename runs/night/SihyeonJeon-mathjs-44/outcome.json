@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 29,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/29",
+    "commit": "fbfda179fe7a95e453da93b52c268dcbafb6fb55",
+    "title": "nighttrace(sonar-AaKYT-rY6lLNtZW8rvB8): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "how": "carried over"
+  },
+  "commits": [
+    "a4879b4838a9d24fb17b9ccec8ed90e7d9d5ab6f"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "a4879b4838a9d24fb17b9ccec8ed90e7d9d5ab6f",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=44"
+  },
+  "mergeCommit": "e25107989a4d59306f04dcd2dcd5188f7765ad9d",
+  "comment": null,
+  "durationMs": 337340,
+  "tokens": {
+    "input": 395049,
+    "cached": 330410,
+    "output": 12207
+  },
+  "finishedAt": "2026-12-23T10:40:58.006Z",
+  "stateBytes": 183158
+}

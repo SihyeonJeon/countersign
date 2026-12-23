@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "0703b34fbd87ea0a44f3ecdb65ed2b5da8726b04",
+  "message": "fix(sonar): resolve javascript:S7773 in src/function/special/erf.js",
+  "files": [
+    "src/function/special/erf.js"
+  ],
+  "lines": 4,
+  "faults": 4
+}

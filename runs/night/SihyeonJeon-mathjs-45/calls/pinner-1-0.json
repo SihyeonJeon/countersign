@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 174546,
+  "peakRssKb": 787912,
+  "requests": 9,
+  "inputTokens": 347722,
+  "cachedTokens": 305880,
+  "outputTokens": 11116,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_797e12ed7b51f3ab\ntool: read_slice, src/function/probability/gamma.js\ntool: grep, \\bgamma\\b|createGamma\\b\ntool: shell, cat src/function/probability/factorial.js test/unit-tests/function/probability/gamma.test.js src/defaultInstance.js; ls test test/countersign; git status --short; node --version; ls src/entry; cat package.json | grep -n '\"type\"\\|sideEff'\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: shell, cat src/function/special/zeta.js | sed -n 1,142p; cat test/countersign/pr-4-public.test.mjs test/countersign/p"
+}

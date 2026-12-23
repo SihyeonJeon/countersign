@@ -1,0 +1,16 @@
+diff --git a/src/function/special/zeta.js b/src/function/special/zeta.js
+index 303026601..0fba5f41f 100644
+--- a/src/function/special/zeta.js
++++ b/src/function/special/zeta.js
+@@ -58 +58 @@ export const createZeta = /* #__PURE__ */ factory(name, dependencies, ({ typed,
+-      return createValue(NaN)
++      return createValue(Number.NaN)
+@@ -61 +61 @@ export const createZeta = /* #__PURE__ */ factory(name, dependencies, ({ typed,
+-      return isNegative(s) ? createValue(NaN) : createValue(1)
++      return isNegative(s) ? createValue(Number.NaN) : createValue(1)
+@@ -76 +76 @@ export const createZeta = /* #__PURE__ */ factory(name, dependencies, ({ typed,
+-      return new Complex(NaN, NaN)
++      return new Complex(Number.NaN, Number.NaN)
+@@ -82 +82 @@ export const createZeta = /* #__PURE__ */ factory(name, dependencies, ({ typed,
+-      return new Complex(NaN, NaN)
++      return new Complex(Number.NaN, Number.NaN)

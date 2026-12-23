@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "5f79ec82b9416f22ccadc1ee2806f645a2cb053a",
+  "message": "nighttrace(sonar-AaKYT-rY6lLNtZW8rvB8): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.\n\nCarried over from commit fbfda179fe7a95e453da93b52c268dcbafb6fb55, pull request 29 of vitatAkhil/mathjs.",
+  "files": [
+    "src/type/unit/physicalConstants.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}
