@@ -19,7 +19,7 @@ This needs Node 22.18 or later, npm, Git and `ps`, but no accounts. It kills the
 - **A real result, checked again:** [`reproduce`](runs/README.md#check-a-result-yourself)
 <!-- film -->
 
-A ["kept" verdict](docs/how-it-works.md#what-a-verdict-means) covers the recorded inputs, not every input.
+A ["kept" verdict](docs/how-it-works.md#what-a-verdict-means) covers the recorded inputs, [not every input](docs/limits.md).
 
 ## One real result
 
