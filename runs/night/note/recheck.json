@@ -1,0 +1,721 @@
+{
+ "rules": "main at 2aa89d0",
+ "merges": [
+  {
+   "pullRequest": 5,
+   "original": "Atharva2026/mathjs 2",
+   "account": "Atharva2026",
+   "merged": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 6,
+   "original": "Atharva2026/mathjs 3",
+   "account": "Atharva2026",
+   "merged": "0fa7a588a23880c44337facbc7029beeddbbadbd",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/expression/parse.js",
+     "line": 1567,
+     "original": "16",
+     "planted": "17",
+     "result": "noticed",
+     "inputs": 58,
+     "asks": "no test notices when `16` is one more in `parseInt(unicode, 16)`"
+    },
+    {
+     "side": "head",
+     "file": "src/expression/parse.js",
+     "line": 1567,
+     "original": "16",
+     "planted": "17",
+     "result": "noticed",
+     "inputs": 58,
+     "asks": "no test notices when `16` is one more in `Number.parseInt(unicode, 16)`"
+    }
+   ]
+  },
+  {
+   "pullRequest": 8,
+   "original": "vitatAkhil/mathjs 2",
+   "account": "vitatAkhil",
+   "merged": "c078f77f9bf7c8f85769e119391ad7c2ace50632",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 12,
+   "original": "Atharva2026/mathjs 6",
+   "account": "Atharva2026",
+   "merged": "e53f9cb934965c1f5e56736c6c2ab57ab09a662c",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/expression/transform/print.transform.js",
+     "line": 19,
+     "original": "!isNaN(part) && part.length > 0",
+     "planted": "!isNaN(part)",
+     "result": "noticed",
+     "inputs": 7,
+     "asks": "`part.length > 0` never decided a result"
+    },
+    {
+     "side": "base",
+     "file": "src/expression/transform/print.transform.js",
+     "line": 19,
+     "original": "!isNaN(part)",
+     "planted": "true",
+     "result": "noticed",
+     "inputs": 23,
+     "asks": "`!isNaN(part)` being false never decided a result"
+    },
+    {
+     "side": "base",
+     "file": "src/expression/transform/print.transform.js",
+     "line": 20,
+     "original": "1",
+     "planted": "2",
+     "result": "noticed",
+     "inputs": 59,
+     "asks": "no test notices when `1` is one more in `parseInt(part) - 1`"
+    },
+    {
+     "side": "head",
+     "file": "src/expression/transform/print.transform.js",
+     "line": 19,
+     "original": "!Number.isNaN(Number(part)) && part.length > 0",
+     "planted": "!Number.isNaN(Number(part))",
+     "result": "noticed",
+     "inputs": 7,
+     "asks": "`part.length > 0` never decided a result"
+    },
+    {
+     "side": "head",
+     "file": "src/expression/transform/print.transform.js",
+     "line": 19,
+     "original": "!Number.isNaN(Number(part))",
+     "planted": "true",
+     "result": "noticed",
+     "inputs": 23,
+     "asks": "`!Number.isNaN(Number(part))` being false never decided a result"
+    },
+    {
+     "side": "head",
+     "file": "src/expression/transform/print.transform.js",
+     "line": 20,
+     "original": "1",
+     "planted": "2",
+     "result": "noticed",
+     "inputs": 59,
+     "asks": "no test notices when `1` is one more in `Number.parseInt(part) - 1`"
+    }
+   ]
+  },
+  {
+   "pullRequest": 14,
+   "original": "vitatAkhil/mathjs 6",
+   "account": "vitatAkhil",
+   "merged": "6dee4f4c04065f77178b522b662210802583f9ec",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/json/replacer.js",
+     "line": 21,
+     "original": "typeof value === 'number' && (!Number.isFinite(value) || isNaN(value))",
+     "planted": "typeof value === 'number'",
+     "result": "noticed",
+     "inputs": 16,
+     "asks": "`(!Number.isFinite(value) || isNaN(value))` never decided a result"
+    },
+    {
+     "side": "base",
+     "file": "src/json/replacer.js",
+     "line": 21,
+     "original": "!Number.isFinite(value) || isNaN(value)",
+     "planted": "!Number.isFinite(value)",
+     "result": "not noticed",
+     "inputs": 0,
+     "asks": "`isNaN(value)` never decided a result"
+    },
+    {
+     "side": "head",
+     "file": "src/json/replacer.js",
+     "line": 21,
+     "original": "typeof value === 'number' && (!Number.isFinite(value) || Number.isNaN(value))",
+     "planted": "typeof value === 'number'",
+     "result": "noticed",
+     "inputs": 16,
+     "asks": "`(!Number.isFinite(value) || Number.isNaN(value))` never decided a result"
+    },
+    {
+     "side": "head",
+     "file": "src/json/replacer.js",
+     "line": 21,
+     "original": "!Number.isFinite(value) || Number.isNaN(value)",
+     "planted": "!Number.isFinite(value)",
+     "result": "not noticed",
+     "inputs": 0,
+     "asks": "`Number.isNaN(value)` never decided a result"
+    }
+   ]
+  },
+  {
+   "pullRequest": 17,
+   "original": "Atharva2026/mathjs 7",
+   "account": "Atharva2026",
+   "merged": "7312b581f72976f0042ada1ef9b7aea1e36fd1c8",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/function/algebra/rationalize.js",
+     "line": 249,
+     "original": "node.args[1].type !== 'ConstantNode' || !isInteger(parseFloat(node.args[1].value))",
+     "planted": "node.args[1].type !== 'ConstantNode'",
+     "result": "noticed",
+     "inputs": 22,
+     "asks": "`!isInteger(parseFloat(node.args[1].value))` never decided a result"
+    },
+    {
+     "side": "head",
+     "file": "src/function/algebra/rationalize.js",
+     "line": 249,
+     "original": "node.args[1].type !== 'ConstantNode' || !isInteger(Number.parseFloat(node.args[1].value))",
+     "planted": "node.args[1].type !== 'ConstantNode'",
+     "result": "noticed",
+     "inputs": 22,
+     "asks": "`!isInteger(Number.parseFloat(node.args[1].value))` never decided a result"
+    }
+   ]
+  },
+  {
+   "pullRequest": 22,
+   "original": "vitatAkhil/mathjs 12",
+   "account": "vitatAkhil",
+   "merged": "d020b2247e2246372d484a4ea55de03daf67da47",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 23,
+   "original": "Atharva2026/mathjs 9",
+   "account": "Atharva2026",
+   "merged": "6de17122d77b4f9c94fa677765b9a1dd4e2467c7",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 28,
+   "original": "vitatAkhil/mathjs 16",
+   "account": "vitatAkhil",
+   "merged": "464e1e43c0de35a1649bfa11f4d49ebb4b096158",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/type/fraction/function/fraction.js",
+     "line": 55,
+     "original": "!Number.isFinite(x) || isNaN(x)",
+     "planted": "!Number.isFinite(x)",
+     "result": "not noticed",
+     "inputs": 0,
+     "asks": "`isNaN(x)` never decided a result"
+    },
+    {
+     "side": "head",
+     "file": "src/type/fraction/function/fraction.js",
+     "line": 55,
+     "original": "!Number.isFinite(x) || Number.isNaN(x)",
+     "planted": "!Number.isFinite(x)",
+     "result": "not noticed",
+     "inputs": 0,
+     "asks": "`Number.isNaN(x)` never decided a result"
+    }
+   ]
+  },
+  {
+   "pullRequest": 29,
+   "original": "Atharva2026/mathjs 11",
+   "account": "Atharva2026",
+   "merged": "5edfe89980cfeb8caad98ef44e633502f4b2eab9",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/function/arithmetic/norm.js",
+     "line": 171,
+     "original": "typeof p === 'number' && !isNaN(p)",
+     "planted": "typeof p === 'number'",
+     "result": "noticed",
+     "inputs": 11,
+     "asks": "`!isNaN(p)` never decided a result"
+    },
+    {
+     "side": "head",
+     "file": "src/function/arithmetic/norm.js",
+     "line": 171,
+     "original": "typeof p === 'number' && !Number.isNaN(p)",
+     "planted": "typeof p === 'number'",
+     "result": "noticed",
+     "inputs": 11,
+     "asks": "`!Number.isNaN(p)` never decided a result"
+    }
+   ]
+  },
+  {
+   "pullRequest": 30,
+   "original": "Atharva2026/mathjs 12",
+   "account": "Atharva2026",
+   "merged": "655a6c2e1a8eb69186f72159ffb1513aa0c6fa5a",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 33,
+   "original": "vitatAkhil/mathjs 19",
+   "account": "vitatAkhil",
+   "merged": "71df056c0bf7e93e27dbe20759536b49865cd124",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 36,
+   "original": "Atharva2026/mathjs 14",
+   "account": "Atharva2026",
+   "merged": "834acb28c6151c9358ee56b463610cb04defe4d8",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 38,
+   "original": "vitatAkhil/mathjs 25",
+   "account": "vitatAkhil",
+   "merged": "105de6a4efdeddddf45a87181789edcf8cf411ad",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/expression/parse.js",
+     "line": 1567,
+     "original": "16",
+     "planted": "17",
+     "result": "noticed",
+     "inputs": 51,
+     "asks": "no test notices when `16` is one more in `parseInt(unicode, 16)`"
+    },
+    {
+     "side": "head",
+     "file": "src/expression/parse.js",
+     "line": 1567,
+     "original": "16",
+     "planted": "17",
+     "result": "noticed",
+     "inputs": 51,
+     "asks": "no test notices when `16` is one more in `Number.parseInt(unicode, 16)`"
+    }
+   ]
+  },
+  {
+   "pullRequest": 39,
+   "original": "vitatAkhil/mathjs 26",
+   "account": "vitatAkhil",
+   "merged": "7b818b5f50e3f21da7abaa5f9d649a00284e3b28",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 41,
+   "original": "Atharva2026/mathjs 15",
+   "account": "Atharva2026",
+   "merged": "14f40e4cc7666616e18ec75dd65288f45a14230e",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 42,
+   "original": "Atharva2026/mathjs 16",
+   "account": "Atharva2026",
+   "merged": "ef0e0e4bda9cdcc967b2042032634f74ec9e29ff",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 43,
+   "original": "vitatAkhil/mathjs 28",
+   "account": "vitatAkhil",
+   "merged": "43d86fca2d1b10b3f530b74a90660186321619c5",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 44,
+   "original": "vitatAkhil/mathjs 29",
+   "account": "vitatAkhil",
+   "merged": "e25107989a4d59306f04dcd2dcd5188f7765ad9d",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 45,
+   "original": "vitatAkhil/mathjs 31",
+   "account": "vitatAkhil",
+   "merged": "b56273abe3a37875902af94500abbb45d18b1175",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 46,
+   "original": "Atharva2026/mathjs 17",
+   "account": "Atharva2026",
+   "merged": "094bd7e12152a1483ab9f2f7cc6311873ae9e67c",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/function/special/erf.js",
+     "line": 99,
+     "original": "16",
+     "planted": "17",
+     "result": "noticed",
+     "inputs": 14,
+     "asks": "no test notices when `16` is one more in `parseInt(y * 16) / 16`"
+    },
+    {
+     "side": "base",
+     "file": "src/function/special/erf.js",
+     "line": 125,
+     "original": "16",
+     "planted": "17",
+     "result": "not noticed",
+     "inputs": 0,
+     "asks": "no test notices when `16` is one more in `parseInt(y * 16) / 16`"
+    },
+    {
+     "side": "head",
+     "file": "src/function/special/erf.js",
+     "line": 99,
+     "original": "16",
+     "planted": "17",
+     "result": "noticed",
+     "inputs": 14,
+     "asks": "no test notices when `16` is one more in `Number.parseInt(y * 16) / 16`"
+    },
+    {
+     "side": "head",
+     "file": "src/function/special/erf.js",
+     "line": 125,
+     "original": "16",
+     "planted": "17",
+     "result": "not noticed",
+     "inputs": 0,
+     "asks": "no test notices when `16` is one more in `Number.parseInt(y * 16) / 16`"
+    }
+   ]
+  },
+  {
+   "pullRequest": 47,
+   "original": "Atharva2026/mathjs 18",
+   "account": "Atharva2026",
+   "merged": "69b9cfc3073797f1361b64957e802f486904a4e5",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 48,
+   "original": "vitatAkhil/mathjs 32",
+   "account": "vitatAkhil",
+   "merged": "c483f6d78238f3634fd863a111c6878bc50b9bc2",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 49,
+   "original": "vitatAkhil/mathjs 33",
+   "account": "vitatAkhil",
+   "merged": "c618c03fa5967cc0150b6374d455361ee9c1b6f1",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/function/algebra/rationalize.js",
+     "line": 249,
+     "original": "node.args[1].type !== 'ConstantNode' || !isInteger(parseFloat(node.args[1].value))",
+     "planted": "node.args[1].type !== 'ConstantNode'",
+     "result": "noticed",
+     "inputs": 23,
+     "asks": "`!isInteger(parseFloat(node.args[1].value))` never decided a result"
+    },
+    {
+     "side": "head",
+     "file": "src/function/algebra/rationalize.js",
+     "line": 249,
+     "original": "node.args[1].type !== 'ConstantNode' || !isInteger(Number.parseFloat(node.args[1].value))",
+     "planted": "node.args[1].type !== 'ConstantNode'",
+     "result": "noticed",
+     "inputs": 23,
+     "asks": "`!isInteger(Number.parseFloat(node.args[1].value))` never decided a result"
+    }
+   ]
+  },
+  {
+   "pullRequest": 50,
+   "original": "vitatAkhil/mathjs 34",
+   "account": "vitatAkhil",
+   "merged": "378d1a538deeb602b5b1c95827cd298bc7c140a0",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 51,
+   "original": "Atharva2026/mathjs 19",
+   "account": "Atharva2026",
+   "merged": "94232ff1bef93375fe3257531882e1e32e2f2bcb",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 52,
+   "original": "Atharva2026/mathjs 20",
+   "account": "Atharva2026",
+   "merged": "012b9891bae03af81819f324e55a486961785ee7",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/json/replacer.js",
+     "line": 21,
+     "original": "typeof value === 'number' && (!Number.isFinite(value) || isNaN(value))",
+     "planted": "typeof value === 'number'",
+     "result": "noticed",
+     "inputs": 19,
+     "asks": "`(!Number.isFinite(value) || isNaN(value))` never decided a result"
+    },
+    {
+     "side": "base",
+     "file": "src/json/replacer.js",
+     "line": 21,
+     "original": "!Number.isFinite(value) || isNaN(value)",
+     "planted": "!Number.isFinite(value)",
+     "result": "not noticed",
+     "inputs": 0,
+     "asks": "`isNaN(value)` never decided a result"
+    },
+    {
+     "side": "head",
+     "file": "src/json/replacer.js",
+     "line": 21,
+     "original": "typeof value === 'number' && (!Number.isFinite(value) || Number.isNaN(value))",
+     "planted": "typeof value === 'number'",
+     "result": "noticed",
+     "inputs": 19,
+     "asks": "`(!Number.isFinite(value) || Number.isNaN(value))` never decided a result"
+    },
+    {
+     "side": "head",
+     "file": "src/json/replacer.js",
+     "line": 21,
+     "original": "!Number.isFinite(value) || Number.isNaN(value)",
+     "planted": "!Number.isFinite(value)",
+     "result": "not noticed",
+     "inputs": 0,
+     "asks": "`Number.isNaN(value)` never decided a result"
+    }
+   ]
+  },
+  {
+   "pullRequest": 53,
+   "original": "vitatAkhil/mathjs 36",
+   "account": "vitatAkhil",
+   "merged": "2182cff40afa5bf18b0848b60485b57a6206379f",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/function/special/erf.js",
+     "line": 99,
+     "original": "16",
+     "planted": "17",
+     "result": "noticed",
+     "inputs": 8,
+     "asks": "no test notices when `16` is one more in `parseInt(y * 16) / 16`"
+    },
+    {
+     "side": "base",
+     "file": "src/function/special/erf.js",
+     "line": 125,
+     "original": "16",
+     "planted": "17",
+     "result": "not noticed",
+     "inputs": 0,
+     "asks": "no test notices when `16` is one more in `parseInt(y * 16) / 16`"
+    },
+    {
+     "side": "head",
+     "file": "src/function/special/erf.js",
+     "line": 99,
+     "original": "16",
+     "planted": "17",
+     "result": "noticed",
+     "inputs": 8,
+     "asks": "no test notices when `16` is one more in `Number.parseInt(y * 16) / 16`"
+    },
+    {
+     "side": "head",
+     "file": "src/function/special/erf.js",
+     "line": 125,
+     "original": "16",
+     "planted": "17",
+     "result": "not noticed",
+     "inputs": 0,
+     "asks": "no test notices when `16` is one more in `Number.parseInt(y * 16) / 16`"
+    }
+   ]
+  },
+  {
+   "pullRequest": 54,
+   "original": "vitatAkhil/mathjs 37",
+   "account": "vitatAkhil",
+   "merged": "18c8fb15187392bbfa3eec6e4a8f799c9bb8273c",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 56,
+   "original": "vitatAkhil/mathjs 39",
+   "account": "vitatAkhil",
+   "merged": "b7a4cb94712c92b7297a7e34a5ae88d3081283a6",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 58,
+   "original": "Atharva2026/mathjs 22",
+   "account": "Atharva2026",
+   "merged": "5ad6cd8a02324b402006de7c362ddea6b6fe5814",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 59,
+   "original": "vitatAkhil/mathjs 40",
+   "account": "vitatAkhil",
+   "merged": "a91199b601a5048d0050b9d635ad6f5658a03f2e",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 60,
+   "original": "vitatAkhil/mathjs 41",
+   "account": "vitatAkhil",
+   "merged": "2b97778a43c0c48ec89c843b74b42be53717d4c4",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 63,
+   "original": "Atharva2026/mathjs 23",
+   "account": "Atharva2026",
+   "merged": "ce8e5bcbfea9979fcda5a2067e92e73ac3d13ecf",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/type/boolean.js",
+     "line": 73,
+     "original": "x !== '' && !isNaN(num)",
+     "planted": "x !== ''",
+     "result": "noticed",
+     "inputs": 39,
+     "asks": "`!isNaN(num)` never decided a result"
+    },
+    {
+     "side": "head",
+     "file": "src/type/boolean.js",
+     "line": 73,
+     "original": "x !== '' && !Number.isNaN(num)",
+     "planted": "x !== ''",
+     "result": "noticed",
+     "inputs": 39,
+     "asks": "`!Number.isNaN(num)` never decided a result"
+    }
+   ]
+  },
+  {
+   "pullRequest": 64,
+   "original": "Atharva2026/mathjs 24",
+   "account": "Atharva2026",
+   "merged": "86c9e2bc41c5ed43f1a6e21f99e59ba256086a1d",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/type/fraction/function/fraction.js",
+     "line": 55,
+     "original": "!Number.isFinite(x) || isNaN(x)",
+     "planted": "!Number.isFinite(x)",
+     "result": "not noticed",
+     "inputs": 0,
+     "asks": "`isNaN(x)` never decided a result"
+    },
+    {
+     "side": "head",
+     "file": "src/type/fraction/function/fraction.js",
+     "line": 55,
+     "original": "!Number.isFinite(x) || Number.isNaN(x)",
+     "planted": "!Number.isFinite(x)",
+     "result": "not noticed",
+     "inputs": 0,
+     "asks": "`Number.isNaN(x)` never decided a result"
+    }
+   ]
+  },
+  {
+   "pullRequest": 69,
+   "original": "Atharva2026/mathjs 26",
+   "account": "Atharva2026",
+   "merged": "3e9c2ed26851edc7f1cc3ebc7ab2886ea05425f0",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 70,
+   "original": "Atharva2026/mathjs 27",
+   "account": "Atharva2026",
+   "merged": "f6e2e8745801685a345edc0becc9c67aeca7f868",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 72,
+   "original": "vitatAkhil/mathjs 49",
+   "account": "vitatAkhil",
+   "merged": "7c2015278698d2565b42a37692a47f063e5a0213",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 74,
+   "original": "vitatAkhil/mathjs 52",
+   "account": "vitatAkhil",
+   "merged": "d13b3c9988857a829db567535e86e1df0db8fc64",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 75,
+   "original": "Atharva2026/mathjs 28",
+   "account": "Atharva2026",
+   "merged": "e01c4aa46ef311123644b83b218e4da9a618676e",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 76,
+   "original": "Atharva2026/mathjs 30",
+   "account": "Atharva2026",
+   "merged": "8f2c8efc9f6ebdb313afcd1bdaecd9b30293823f",
+   "newFaults": []
+  },
+  {
+   "pullRequest": 85,
+   "original": "vitatAkhil/mathjs 60",
+   "account": "vitatAkhil",
+   "merged": "b54b0d6d95e6f9f27f24fa1a66f03b93d979efc0",
+   "newFaults": [
+    {
+     "side": "base",
+     "file": "src/expression/node/FunctionNode.js",
+     "line": 75,
+     "original": "2",
+     "planted": "3",
+     "result": "noticed",
+     "inputs": 4,
+     "asks": "no test notices when `2` is one more in `match[2]`"
+    }
+   ]
+  },
+  {
+   "pullRequest": 92,
+   "original": "vitatAkhil/mathjs 66",
+   "account": "vitatAkhil",
+   "merged": "d25fd9c34ebd125c46bcbc7bea9bd9d7a2b871be",
+   "newFaults": [
+    {
+     "side": "head",
+     "file": "src/function/statistics/cumsum.js",
+     "line": 46,
+     "original": "{\n    // sum([a, b, c, d, ...])\n    Array: _cumsum,\n    Matrix: function (matrix) {\n      return matrix.create(_cumsum(matrix.valueOf(), matrix.datatype()))\n    },\n\n    // sum([a, b, c, d, ...], dim)\n    'Array, number | BigNumber': function (array, dim) {\n      return _ncumSumDim(array, dim)\n    },\n    'Matrix, number | BigNumber': function (matrix, dim) {\n      return matrix.create(_ncumSumDim(matrix.valueOf(), dim), matrix.datatype())\n    },\n\n    // cumsum(a, b, c, d, ...)\n    '...': function (args) {\n      if (containsCollections(args)) {\n        throw new TypeError('All values expected to be scalar in function cumsum')\n      }\n\n      return _cumsum(args)\n    }\n  }",
+     "planted": "undefined",
+     "result": "noticed",
+     "inputs": 55,
+     "asks": null
+    }
+   ]
+  }
+ ]
+}
