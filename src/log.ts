@@ -22,6 +22,8 @@ export function relativeText(text: string, ctx: Pick<Context, 'root' | 'state' |
   }
   return text.replaceAll(userInfo().username, '<user>')
 }
+// Each run of whitespace is visited once; only runs that break the line are folded.
+export const oneLine = (text: string) => text.replaceAll(/\s+/g, run => run.includes('\n') ? ' ' : run)
 export function logger(ctx: Pick<Context, 'root' | 'state' | 'artifacts' | 'run' | 'pr'> & { target?: Target }, now: () => Date = () => new Date()) {
   const dir = path.dirname(ctx.artifacts)
   mkdirSync(dir, { recursive: true })
@@ -40,7 +42,7 @@ export function logger(ctx: Pick<Context, 'root' | 'state' | 'artifacts' | 'run'
       const date = safe.time.slice(0, 10)
       if (date !== day) { line += date + '\n'; day = date }
       const label = role === 'claim' ? 'Clerk' : role === 'pinner' ? 'Pinner' : role === 'recovery' ? 'crew' : role
-      const text = relativeText(String(human ?? safe.message), ctx).replaceAll(/\s*\n\s*/g, ' ')
+      const text = oneLine(relativeText(String(human ?? safe.message), ctx))
       const destination = humanNext ?? (typeof human === 'string' ? undefined : next)
       line += `${safe.time.slice(11, 19)}Z  ${safe.pr.split('/').at(-1).padEnd(9)}  ${label.padEnd(10)}${String(event).padEnd(9)}${text}${destination ? ` → ${destination}` : ''}\n`
     }

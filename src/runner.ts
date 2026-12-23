@@ -49,6 +49,18 @@ function coverage(text: string, cwd: string, included?: string[]): Record<string
   }
   return result
 }
+// The first quoted module whose own line goes on to say it was rejected. Both
+// scans only move forward, so a long diagnostic is read once.
+export function rejectedModule(diagnostic: string): string | undefined {
+  const marks = diagnostic.matchAll(/does not provide|not found|[\n\r\u2028\u2029]/g)
+  let mark = marks.next().value
+  for (const found of diagnostic.matchAll(/module ['"](?=([^'"]+)['"])/g)) {
+    const end = found.index + found[0].length + found[1]!.length + 1
+    while (mark && mark.index < end) mark = marks.next().value
+    if (mark && mark[0].length > 1) return found[1]
+  }
+  return undefined
+}
 const assertion = (error: any): any => error?.code === 'ERR_ASSERTION' ? error : error?.cause ? assertion(error.cause) : undefined
 
 export async function runTests(ctx: Context, cwd: string, files: string[], options: { coverage?: boolean; coverageFiles?: string[] } = {}): Promise<TestRun> {
@@ -90,9 +102,9 @@ export async function runTests(ctx: Context, cwd: string, files: string[], optio
       else if (!failures.length && run.code !== 0) {
         const diagnostic = events.filter(e => e.type === 'test:stderr').map(e => e.data.message ?? '').join('') + run.stderr
         // Node reports the unresolved URL (not necessarily the test's top-level import).
-        const missing = /Cannot find (?:module|package) ['"]([^'"]+)['"]/.exec(diagnostic)
-          ?? /(?:requested module|module) ['"]([^'"]+)['"].*(?:does not provide|not found)/.exec(diagnostic)
-        const imported = missing?.[1] ?? /^(file:\/\/[^\s]+?):\d+(?::\d+)?\s*$/m.exec(diagnostic)?.[1]
+        const imported = /Cannot find (?:module|package) ['"]([^'"]+)['"]/.exec(diagnostic)?.[1]
+          ?? rejectedModule(diagnostic)
+          ?? /^(file:\/\/[^\s]+?):\d+(?::\d+)?\s*$/m.exec(diagnostic)?.[1]
         const normalized = imported?.startsWith('file:') ? fileURLToPath(imported) : imported?.startsWith('.') ? path.resolve(cwd, path.dirname(file), imported) : imported
         const publicFailure = !!normalized && (path.resolve(cwd, normalized) === path.resolve(cwd, ctx.target.publicEntry))
         failures.push({ input: file, level: publicFailure ? 'public' : 'direct', kind: fileTests ? 'runner' : 'load', import: imported,

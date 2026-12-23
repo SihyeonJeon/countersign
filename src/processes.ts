@@ -1,11 +1,18 @@
 import { execFileSync } from 'node:child_process'
 export interface ProcessIdentity { pid: number; parent: number; group: number; start: string; command: string; rss: number }
+// pid, parent, group, start (weekday month day time year), rss; the command is the rest of the line.
+const columns = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\w+\s+\w+\s+\d+\s+\d+:\d+:\d+\s+\d+)\s+(\d+)\s/
+export function parseProcess(line: string): ProcessIdentity | undefined {
+  const m = columns.exec(line)
+  if (!m) return undefined
+  const command = line.slice(m[0].length).trimStart()
+  // A command that itself contains a line break is not a complete ps line.
+  if (/[\n\r\u2028\u2029]/.test(command)) return undefined
+  return { pid: +m[1]!, parent: +m[2]!, group: +m[3]!, start: m[4]!.replace(/\s+/g, ' '), rss: +m[5]!, command }
+}
 export function processes(ps: string): ProcessIdentity[] {
   const text = execFileSync(ps, ['-axo', 'pid=,ppid=,pgid=,lstart=,rss=,command='], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, env: { LC_ALL: 'C', TZ: 'UTC' } })
-  return text.split('\n').flatMap(line => {
-    const m = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\w+\s+\w+\s+\d+\s+\d+:\d+:\d+\s+\d+)\s+(\d+)\s+(.*)$/.exec(line)
-    return m ? [{ pid: +m[1]!, parent: +m[2]!, group: +m[3]!, start: m[4]!.replace(/\s+/g, ' '), rss: +m[5]!, command: m[6]! }] : []
-  })
+  return text.split('\n').flatMap(line => parseProcess(line) ?? [])
 }
 export const sameProcess = (a: ProcessIdentity, b: ProcessIdentity) => a.pid === b.pid && a.start === b.start && a.command === b.command
 export function family(all: ProcessIdentity[], roots: ProcessIdentity[]): ProcessIdentity[] {
