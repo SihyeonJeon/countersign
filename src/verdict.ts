@@ -10,7 +10,15 @@ export function verdict(ctx: Context, clerk: ClerkResult, evidence: Evidence | n
 }
 
 const firstLine = (text: string) => text.split(/\r?\n/)[0]!
-const cell = (text: unknown) => String(text ?? '').replaceAll('|', '\\|').replaceAll(/\r?\n/g, ' ')
+// Code in Markdown whose own backticks stay visible.
+export function fenced(line: string) {
+  const fence = '`'.repeat(1 + Math.max(0, ...(line.match(/`+/g) ?? []).map(run => run.length)))
+  return fence.length > 1 ? `${fence} ${line} ${fence}` : fence + line + fence
+}
+const cell = (text: unknown) => {
+  const line = String(text ?? '').replaceAll('|', '\\|').replaceAll(/\r?\n/g, ' ')
+  return line.includes('`') ? fenced(line) : line
+}
 export function report(_ctx: Context, result: Verdict): string {
   const e = result.evidence
   const lines = [`# ${result.verdict}`, '', ...(result.reason ? [firstLine(result.reason), ''] : []),

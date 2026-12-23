@@ -30,7 +30,7 @@ if (role === 'pinner' && !remembered) {
   const cases = (config.never || (config.repair && call === 1)) ? [['f(1)', '999']] : config.cases ?? [['f(1)', '2']]
   for (const [file, entry] of [['public.test.mjs', './index.js'], ...(config.direct ? [['direct.test.mjs', './module.js']] : [])]) {
     const text = `import { test } from 'node:test'\nimport assert from 'node:assert/strict'\nimport { inspect } from 'node:util'\nimport { f } from '${entry}'\nconst outcome = fn => { try { return inspect(fn()) } catch (e) { return 'throws ' + e.name + ': ' + e.message } }\n`
-      + cases.map(([input, expected]) => `test(${JSON.stringify(input)}, () => assert.equal(outcome(() => ${input}), ${JSON.stringify(expected)}))`).join('\n') + '\n'
+      + `const rows = [\n${cases.map(([input, expected]) => `  [() => ${input}, ${expected.includes('\\') ? 'String.raw' : ''}\`${expected}\`]`).join(',\n')}\n]\nfor (const [call, expected] of rows) test(String(call).replace('() => ', ''), () => assert.equal(outcome(call), expected))\n`
     await writeFile(file, text + "assert.equal(process.env.COUNTERSIGN_TEST_SECRET, undefined)\nassert.ok(process.env.HOME.includes('/homes/command-'))\n")
   }
 }

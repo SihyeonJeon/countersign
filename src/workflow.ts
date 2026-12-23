@@ -4,7 +4,8 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { clerk, checkout } from './clerk.ts'
 import { checkTests, emptyEvidence, runBase, runFaults, runHead, referee } from './referee.ts'
-import { claimPrompt, pinnerPrompt } from './prompts.ts'
+import { claimPrompt, copiesHelp, pinnerPrompt } from './prompts.ts'
+import { copiedLines } from './sonar.ts'
 import { Tirion } from './tirion.ts'
 import type { AgentAnswer } from './tirion.ts'
 import { report, verdict } from './verdict.ts'
@@ -168,7 +169,7 @@ export async function workflow(outer: Context, recovery: Recovery, id: string, p
       ctx.event('Pinner', 'repairing the tests for SonarQube', undefined, { event: 'start', findings, human: `repair ${round} of 2 for SonarQube: ${findings.join('; ').slice(0, 300)}` })
       try {
         // Counted apart from the three attempts: these calls are numbered from 101.
-        const answer = await pin(s, 100 + round, `${pinnerPrompt(ctx, s.clerk!)}\nThe tests you wrote are in the folder and correct. SonarQube repair ${round} of 2: it reports these findings in them. Change the test files so that the findings are gone and keep every input and every recorded result.\n${findings.join('\n')}\n`)
+        const answer = await pin(s, 100 + round, `${pinnerPrompt(ctx, s.clerk!)}\nThe tests you wrote are in the folder and correct. SonarQube repair ${round} of 2: it reports these findings in them. Change the test files so that the findings are gone and keep every input and every recorded result.\n${findings.join('\n')}\n${g.findings!.some(f => f.rule === copiedLines) ? copiesHelp + '\n' : ''}`)
         if (answer.rejected?.length) throw new Error(answer.rejected.join('; '))
         if (JSON.stringify(answer.files) === JSON.stringify(s.tests)) throw new Error('the test files did not change')
         await checkout(ctx, s.clerk!.base, ctx.pinner); await put(answer.files)
@@ -178,7 +179,7 @@ export async function workflow(outer: Context, recovery: Recovery, id: string, p
         ctx.event('Referee', 'repaired tests accepted', 'publish', { event: 'done', human: `repaired tests: ${evidence.base!.tests} passed on base and head; base: ${faultText(evidence, 'base')}; head: ${faultText(evidence, 'head')}`, humanNext: 'the push' })
       } catch (error) {
         recovery.controller.signal.throwIfAborted(); if (unavailable(error)) throw error
-        g.reason = `the repair of the tests for SonarQube failed: ${plainReason(error)}`
+        g.reason = `${g.about ?? 'SonarQube objects to the tests that Countersign added'}. The repair of these tests failed: ${plainReason(error)}`
         ctx.event('Referee', g.reason, 'comment', { event: 'done', human: g.reason })
       }
       g.repairs = round

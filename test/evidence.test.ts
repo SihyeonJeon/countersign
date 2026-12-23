@@ -70,6 +70,25 @@ test('a public difference reports every assertion with before/after and reproduc
   assert.equal(evidence.faults?.length, scope.faults.filter(f => f.side === 'base').length)
 })
 
+test('tests written as a table, the way the prompt asks, give the same evidence', async t => {
+  const table = (module: string) => `import { test } from 'node:test'\nimport assert from 'node:assert/strict'\nimport { inspect } from 'node:util'\nimport { f } from '${module}'\n${helper}`
+    + '// numbers\nconst numbers = [\n  [() => f(1), `2`]\n]\n// strings\nconst strings = [\n  [() => f(`a|b`), `\'a|b1\'`],\n  [() => f(`\\n`), String.raw`\'\\n1\'`],\n  [() => f(Symbol(`s`)), `throws TypeError: Cannot convert a Symbol value to a number`]\n]\n'
+    + "for (const [call, expected] of [...numbers, ...strings]) {\n  test(String(call).replace('() => ', ''), () => assert.equal(outcome(call), expected))\n}\n"
+  for (const [after, expected] of [['x + (3 - 2)', 'kept'], ['x + 2', 'changed']] as const) {
+    const { ctx, scope, add } = await fixture(t, original, original.replace('x + 1', after))
+    await add('public', table('./index.js')); await add('direct', table('./module.js'))
+    const e = await referee(ctx, scope), v = verdict(ctx, scope, e)
+    assert.equal(v.verdict, expected, e.feedback)
+    if (expected === 'kept') {
+      assert.ok(e.faults?.length); assert.ok(e.faults?.every(f => f.status === 'noticed'))
+      assert.deepEqual(e.base?.names.slice(0, 4), ['public:f(1)', 'public:f(`a|b`)', 'public:f(`\\n`)', 'public:f(Symbol(`s`))'])
+    } else {
+      assert.deepEqual(v.failures.filter(f => f.level === 'public').map(f => [f.input, f.before, f.after]), [['f(1)', '2', '3'], ['f(`a|b`)', "'a|b1'", "'a|b2'"], ['f(`\\n`)', "'\\n1'", "'\\n2'"]])
+      assert.ok(report(ctx, v).includes("| public | `` f(`a\\|b`) `` | 'a\\|b1' | 'a\\|b2' |"), report(ctx, v))
+    }
+  }
+})
+
 test('a direct-only difference does not become public evidence', async t => {
   const { ctx, scope, add } = await fixture(t, original, original.replace('+ 1', '+ 2'), { publicBase: 'export function f() { return 9 }\n' })
   await add('public', tests('./index.js', [['f(1)', '9']]))

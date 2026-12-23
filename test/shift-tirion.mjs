@@ -21,9 +21,11 @@ if (config.limits > 0) {
   finish(1, { error: 'You have reached your usage limit' })
 }
 if (config.hang === Number(number)) { writeFileSync(path.join(home, 'hanging'), 'x'); writeFileSync(path.join(home, 'tirion.json'), JSON.stringify({ ...config, hang: 0 })); setInterval(() => {}, 1000); await new Promise(() => {}) }
-const { cases, unused } = config.pulls[number], file = `test/countersign/pr-${number}-public.test.mjs`
+const { cases, unused, copies } = config.pulls[number], repair = copies !== 'stuck' && /SonarQube repair (\d) of 2/.exec(prompt)?.[1] || 0, text = value => (value.includes('\\') ? 'String.raw`' : '`') + value + '`', file = `test/countersign/pr-${number}-public.test.mjs`
 mkdirSync(path.dirname(file), { recursive: true })
 writeFileSync(file, `import { test } from 'node:test'\nimport assert from 'node:assert/strict'\nimport { inspect } from 'node:util'\nimport { a, b, c, h } from '../../index.js'\n${unused && !prompt.includes('javascript:S1481') ? 'const unused = 1\n' : ''}`
   + `const outcome = fn => { try { return inspect(fn()) } catch (e) { return 'throws ' + e.name + ': ' + e.message } }\nassert.equal(process.env.TEST_PREFIX_SEEN, undefined)\n`
-  + cases.map(([input, expected]) => `test(${JSON.stringify(input)}, () => assert.equal(outcome(() => ${input}), ${JSON.stringify(expected)}))\n`).join(''))
+  + (copies === 'always' || copies && !repair ? `// copied rows ${repair}\n` : '')
+  // The form the Pinner's prompt asks for.
+  + `// every kind of input\nconst rows = [\n${cases.map(([input, expected]) => `  [() => ${input}, ${text(expected)}]`).join(',\n')}\n]\nfor (const [call, expected] of rows) {\n  test(String(call).replace('() => ', ''), () => assert.equal(outcome(call), expected))\n}\n`)
 finish(0, { final_text: 'Recorded the public inputs.' })

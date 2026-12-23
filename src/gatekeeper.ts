@@ -7,8 +7,9 @@ import { checkout, git, install } from './clerk.ts'
 import { runTests } from './runner.ts'
 import { Forge } from './forge.ts'
 import type { Pull } from './forge.ts'
-import { missingProject, Sonar } from './sonar.ts'
-import type { Finding } from './sonar.ts'
+import { copiedLines, missingProject, Sonar } from './sonar.ts'
+import type { Finding, Range, Reading } from './sonar.ts'
+import { fenced } from './verdict.ts'
 import { networkFailure, plainReason, unavailable, Unavailable } from './outside.ts'
 import type { Context, Verdict } from './contracts.ts'
 import type { Recovery } from './recovery.ts'
@@ -23,6 +24,7 @@ export interface GateRuntime {
 export interface GateState {
   repairs: number; commits: string[]; commit?: string; testedBase?: string
   reason?: string; merged?: string; comment?: string; findings?: Finding[]
+  about?: string // with findings: whose lines SonarQube objects to, in words
   gate?: { status: string; commit: string; url: string; issues: number }
 }
 export const interruptibleSleep = (signal: AbortSignal) => (ms: number) => new Promise<void>((resolve, reject) => {
@@ -33,11 +35,10 @@ export const interruptibleSleep = (signal: AbortSignal) => (ms: number) => new P
 })
 const short = (sha: string) => sha.slice(0, 7)
 const oneLine = (text: string, max = 200) => { const line = text.replace(/\s*\r?\n\s*/g, ' ').trim(); return line.length > max ? line.slice(0, max - 1) + '…' : line }
-function code(text: string) {
-  const line = oneLine(text).replaceAll('|', '\\|') || ' '
-  const fence = '`'.repeat(1 + Math.max(0, ...(line.match(/`+/g) ?? []).map(run => run.length)))
-  return fence.length > 1 ? `${fence} ${line} ${fence}` : fence + line + fence
-}
+const code = (text: string) => fenced(oneLine(text).replaceAll('|', '\\|') || ' ')
+const list = (findings: Finding[]) => findings.slice(0, 10).map(f => `${f.component}:${f.line ?? '?'} ${f.rule ?? 'hotspot'}: ${f.message}`).join('; ')
+const copied = (component: string, ranges: Range[]): Finding => ({ component, rule: copiedLines, line: ranges[0]![0],
+  message: `${count(ranges.reduce((sum, [first, last]) => sum + last - first + 1, 0), 'duplicated line')}: ${ranges.map(([first, last]) => first === last ? first : `${first}-${last}`).join(', ')}` })
 
 // Acts on verdicts. Every effect outside is looked for before it is tried, so a
 // restart after "it happened, but we did not hear back" finds it and goes on.
@@ -104,6 +105,32 @@ export class Gatekeeper {
     adopt(); this.event('push', subject, `pushed ${count(files.length, 'test file')} as ${short(commit)}`, { commit, humanNext: 'SonarQube' })
   }
 
+  // Whose lines SonarQube objects to: our tests', the change's, or, in words, what is not known.
+  private async whose(v: Verdict, r: Reading, changed: string[]) {
+    const own = r.findings.filter(f => this.tests.includes(f.component)), change = r.findings.filter(f => changed.includes(f.component))
+    const unknown = r.findings.filter(f => !own.includes(f) && !change.includes(f)).map(f => `${list([f])} (not a file of this pull request)`)
+    const failed = r.conditions.filter(c => c.status !== 'OK')
+    for (const { metricKey } of failed) {
+      if (metricKey === copiedLines) {
+        let found = false
+        for (const [file, ranges] of Object.entries(r.copies)) {
+          if (!ranges) { unknown.push(`${metricKey}: SonarQube does not show the duplicated lines of ${file}`); continue }
+          if (!ranges.length) continue
+          if (this.tests.includes(file)) { own.push(copied(file, ranges)); found = true; continue }
+          // The gate counts new lines only; older copies in a changed file are not the change's.
+          const hunks = [...(await git(this.ctx, ['diff', '--no-ext-diff', '--no-renames', '--unified=0', v.base, v.head, '--', file])).matchAll(/^@@ -\S+ \+(\d+)(?:,(\d+))? @@/gm)].map(h => [Number(h[1]), Number(h[1]) + Number(h[2] ?? 1) - 1] as const)
+          const fresh = ranges.flatMap(([first, last]) => hunks.map(([from, to]): Range => [Math.max(first, from), Math.min(last, to)])).filter(([first, last]) => first <= last)
+          if (fresh.length) { change.push(copied(file, fresh)); found = true }
+        }
+        if (!found) unknown.push(`${metricKey}: whose lines these are is not known`)
+      } else {
+        const kind = /hotspot|security_review/.test(metricKey) ? r.findings.filter(f => !f.rule) : /violations|issues|bugs|vulnerabilities|code_smells|_rating$/.test(metricKey) ? r.findings.filter(f => f.rule) : []
+        if (!kind.length) unknown.push(`${metricKey}: SonarQube does not say whose files this is about`)
+      }
+    }
+    if (r.status !== 'OK' && !failed.length) unknown.push('it names no failed condition')
+    return { own, change, unknown, failed: failed.map(c => `${c.metricKey} is ${c.actualValue}, limit ${c.errorThreshold}`).join('; ') }
+  }
   async gate(v: Verdict, g: GateState) {
     if (!g.commit || g.reason) return
     const config = this.ctx.target.gate!, commit = g.commit, number = this.forge.number
@@ -114,23 +141,25 @@ export class Gatekeeper {
     let since = this.now()
     try { since = JSON.parse(await readFile(file, 'utf8')).since } catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; atomic(file, { since }) }
     const sonar = new Sonar(config, this.recovery.controller.signal, this.runtime.fetch)
+    const changed = (await git(this.ctx, ['diff', '--name-only', '-z', '--no-renames', '--diff-filter=d', v.base, v.head])).split('\0').filter(Boolean)
     for (;;) {
       let seen: string | undefined, why = `no SonarQube result for ${short(commit)} after ${count(config.waitMinutes, 'minute')}`
       try {
-        const answer = await sonar.read(number, commit)
+        const answer = await sonar.read(number, commit, [...this.accepted(v), ...changed])
         seen = answer.seen
         if (answer.reading) {
           const r = answer.reading
           g.gate = { status: r.status, commit, issues: r.issues, url: sonar.page(number) }
           this.event('gate', commit, `gate ${r.status} on ${short(commit)}, ${count(r.issues, 'new issue')}`, { commit, gate: r.status })
           if (r.truncated) return this.stop(g, 'SonarQube has more findings than it lists')
-          const own = r.findings.filter(f => this.tests.includes(f.component)), others = r.findings.filter(f => !own.includes(f))
-          g.findings = own
-          const list = (findings: Finding[]) => findings.slice(0, 10).map(f => `${f.component}:${f.line ?? '?'} ${f.rule ?? 'hotspot'}: ${f.message}`).join('; ')
-          if (own.length) { if (g.repairs >= 2) this.stop(g, `SonarQube still has findings on our tests after two repairs: ${list(own)}`); return }
-          if (r.status !== 'OK') {
-            const failed = (Array.isArray(r.conditions) ? r.conditions : []).filter((c: any) => c.status !== 'OK').map((c: any) => `${c.metricKey} is ${c.actualValue}, limit ${c.errorThreshold}`).join('; ')
-            this.stop(g, `SonarQube's gate is ${r.status} for the change itself: ${list(others) || failed || 'no finding named'}`)
+          const { own, change, unknown, failed } = await this.whose(v, r, changed)
+          g.findings = own; delete g.about
+          if (own.length) {
+            g.about = `SonarQube objects to the tests that Countersign added${change.length ? `, and to the change itself: ${list(change)}` : unknown.length ? `; whether it also objects to the change itself is not known: ${unknown.join('; ')}` : ', not to the change itself, which has no findings'}`
+            if (g.repairs >= 2) this.stop(g, `${g.about}. Left in the tests after two repairs: ${list(own)}`)
+          } else if (r.status !== 'OK') {
+            this.stop(g, change.length && !unknown.length ? `SonarQube's gate is ${r.status} for the change itself (${failed}): ${list(change)}`
+              : `SonarQube's gate is ${r.status}${failed && ` (${failed})`}. ${[...unknown, ...(change.length ? [`in the change itself: ${list(change)}`] : [])].join('; ')}`)
           }
           return
         }

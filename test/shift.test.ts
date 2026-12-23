@@ -65,6 +65,9 @@ test('a usage limit uses no attempt; killed after the comment landed, it is ther
   const { body } = forge.comments['1'][0]
   assert.doesNotMatch(body, /@|#\d|\/pull\/|\/home\/|github\.com/)
   assert.match(body, /\| `a\(1\)` \| `2` \| `3` \| the public entry \|/); assert.match(body, /node src\/cli\.ts reproduce 'runs\/night\/test-repo-1'/)
+  // A name with template literals is code in both tables, its backticks and backslashes visible.
+  assert.ok(body.includes("| `` a(`x\\n`) `` | `'x\\n1'` | `'x\\n2'` | the public entry |"), body)
+  assert.ok((await f.text('runs/night/test-repo-1/report.md')).includes("| public | `` a(`x\\n`) `` | 'x\\n1' | 'x\\n2' |"))
   assert.match(body, /<!-- countersign [a-f0-9]{32} -->/)
   assert.deepEqual(forge.labels['1'], ['countersign: changed'])
   assert.equal(outcome.action, 'commented'); assert.equal(outcome.comment, 'https://example.invalid/comment')
@@ -94,6 +97,25 @@ test('one folder for two pull requests: findings on our tests are repaired and m
   assert.equal(more.length, 0); assert.deepEqual((await readdir(path.join(f.state, 'targets', folder!))).filter(n => !n.endsWith('.owner')).sort(), ['pinner', 'referee', 'repository.git'])
   // The first review's commits outlive the second.
   assert.match((await exec(process.execPath, [cli, 'reproduce', 'runs/night/test-repo-1'], { cwd: f.root })).stdout, /1 test: the same results on base and head/)
+})
+
+test('duplicated lines: ours are repaired, or named as ours; the change is only blamed when its own new lines are among them', async t => {
+  const f = await shiftFixture(t, { 1: { change: 'a', copies: true }, 2: { change: 'c', copies: 'always' }, 3: { change: 'b' }, 4: { change: 'hNarrow' }, 5: { change: 'hOther' }, 6: { change: 'c', copies: true }, 7: { change: 'c', copies: 'stuck' } },
+    { sonar: { duplicated: { 3: { 'b.js': [[3, 10]] }, 5: { 'h.js': [[1, 1]] } }, uncovered: [4], closed: [6] } })
+  await finish(f)
+  const forge = await f.forge(), calls = await f.calls(1), body = (n: number) => forge.comments[n][0].body
+  assert.equal((await f.outcome(1)).action, 'merged'); assert.equal(calls.length, 2)
+  assert.match(calls[1].prompt, /pr-1-public\.test\.mjs:6 new_duplicated_lines_density: 26 duplicated lines: 6-11, 30-49\nWhat helps against duplicated lines: .*template literals/)
+  assert.equal((await f.calls(2)).length, 3); assert.equal((await f.outcome(2)).commits.length, 3)
+  assert.match(body(2), /Why it was not merged: SonarQube objects to the tests that Countersign added, not to the change itself, which has no findings\. Left in the tests after two repairs: test\/countersign\/pr-2-public\.test\.mjs:6 .*6-11, 30-49\./)
+  assert.match(body(3), /ERROR for the change itself \(new_duplicated_lines_density is 31\.1, limit 3\): b\.js:4 new_duplicated_lines_density: 1 duplicated line: 4\./)
+  assert.match(body(4), /\(new_coverage is 0\.0, limit 80\)\. new_coverage: SonarQube does not say whose files this is about/)
+  assert.match(body(5), /whose lines these are is not known/)
+  assert.match(body(6), /SonarQube does not show the duplicated lines of test\/countersign\/pr-6-public\.test\.mjs/)
+  assert.match(body(7), /not to the change itself, which has no findings\. The repair of these tests failed: the test files did not change\./)
+  for (const n of [2, 4, 5, 6, 7]) assert.doesNotMatch(body(n), /for the change itself/)
+  for (const n of [3, 4, 5, 6]) assert.equal((await f.calls(n)).length, 1)
+  assert.equal(count(await f.log(), 'for the change itself'), 2) // said once when it stops, once as the outcome
 })
 
 test('a merge conflict, a merged result that fails, and a moved branch are not merged', async t => {

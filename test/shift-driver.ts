@@ -30,12 +30,25 @@ const fake = async (input: string | URL | Request) => {
     const own = git('show', `${branch(number)}:${file}`).includes('const unused') ? [{ rule: 'javascript:S1481', component: `key:${file}`, line: 5, message: "Remove the unused 'unused' variable" }] : []
     return [...own, ...(sonar.findings?.[number] ?? [])]
   }
+  // Like the real answer: blocks refer to files by number, may overlap, and name the other copy too.
+  const duplicated = (file: string): number[][] => sonar.duplicated?.[number]?.[file]
+    ?? (file === `test/countersign/pr-${number}-public.test.mjs` && git('show', `${branch(number)}:${file}`).includes('// copied rows') ? [[30, 20], [6, 5], [8, 4]] : [])
+  const conditions = () => {
+    const failed = (metricKey: string, actualValue: string, errorThreshold: string) => ({ status: 'ERROR', metricKey, comparator: 'GT', errorThreshold, actualValue })
+    const files = [`test/countersign/pr-${number}-public.test.mjs`, ...Object.keys(sonar.duplicated?.[number] ?? {})]
+    return [...(findings().length ? [failed('new_violations', String(findings().length), '0')] : []), ...(files.some(f => duplicated(f).length) ? [failed('new_duplicated_lines_density', '31.1', '3')] : []), ...(sonar.uncovered?.includes(number) ? [failed('new_coverage', '0.0', '80')] : [])]
+  }
   const answers: Record<string, () => unknown> = {
     'project_pull_requests/list': () => ({ pullRequests: read('forge.json').pulls.filter((p: any) => !sonar.held?.includes(p.number)).map((p: any) => ({ key: String(p.number), commit: { sha: git('rev-parse', p.branch) } })) }),
-    'qualitygates/project_status': () => ({ projectStatus: { status: findings().length ? 'ERROR' : 'OK', conditions: [] } }),
+    'qualitygates/project_status': () => ({ projectStatus: { status: conditions().length ? 'ERROR' : 'OK', conditions: conditions() } }),
     'issues/search': () => ({ total: findings().length, issues: findings() }),
-    'hotspots/search': () => ({ hotspots: [] })
+    'hotspots/search': () => ({ hotspots: [] }),
+    'duplications/show': () => {
+      const key = url.searchParams.get('key')!, blocks = duplicated(key.replace('key:', ''))
+      return { duplications: blocks.map(([from, size]) => ({ blocks: [{ from, size, _ref: '1' }, { from: 900, size, _ref: '2' }] })), files: blocks.length ? { 1: { key, name: key }, 2: { key: 'key:elsewhere.js', name: 'elsewhere.js' } } : {} }
+    }
   }
+  if (url.pathname.endsWith('/duplications/show') && sonar.closed?.includes(number)) return new Response('{}', { status: 403 })
   return Response.json(answers[url.pathname.replace('/api/', '')]!())
 }
 const { free, ...options } = existsSync(path.join(root, 'driver.json')) ? read('driver.json') : {} as any

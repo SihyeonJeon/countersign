@@ -1,6 +1,8 @@
 import type { ClerkResult, Context, Evidence } from './contracts.ts'
 import { quote } from './runner.ts'
 
+export const copiesHelp = `What helps against duplicated lines: put the calls into rows of a table with one loop, as described above, and write the recorded texts, and the strings inside the calls, as template literals instead of quoted strings.`
+
 export function pinnerPrompt(ctx: Context, clerk: ClerkResult, feedback?: Evidence, attempt = 1): string {
   return `A pull request against this repository changes the lines in the diff below. This checkout is the code before that change.
 
@@ -11,7 +13,22 @@ Two files, using node:test, node:assert/strict and node:util:
 - ${ctx.target.directTest}: calling the changed module directly.
 If the changed lines cannot be reached one of these ways, leave that file out and say why.
 
-One test per input, named as the call a person would type, comparing outcome(() => call) with the recorded text. outcome() is a small function at the top of the file that returns util.inspect(value) or "throws Name: message"; each failing test becomes one line in a report with the input, the outcome before and the outcome after.
+At most 150 inputs in the two files together: one for each kind of input that can take another path or give another kind of result at the changed lines, plus the edges between kinds. Not ten numbers that behave alike, and no generated product of all combinations. ${ctx.target.directTest} only holds what the public entry cannot reach or does not show.
+
+Write the inputs as rows of one or a few arrays, with a comment that says what each group is. A row is the call, as an arrow function, and its recorded text. One short loop makes a test per row and takes its name from the call's own source, so that the call is written once, as a person would type it:
+
+// strings that hold a number
+const strings = [
+  [() => f(\`2\`), \`3\`],
+  [() => f(\`2\\n\`), String.raw\`'2\\n1'\`]
+]
+for (const [call, expected] of [...numbers, ...strings]) {
+  test(String(call).replace('() => ', ''), () => assert.equal(outcome(call), expected))
+}
+
+outcome() is a small function at the top of the file that returns util.inspect(value) or "throws Name: message"; each failing test becomes one line in a report with the input, the outcome before and the outcome after. Keep whatever runs the changed code inside the arrow functions: a file that fails while loading records nothing.
+
+SonarQube's duplicate detection reads every '…' or "…" string as the same token, so ten or more neighbouring rows that differ only in such strings count as copies; template literals and numbers keep their text. Write recorded texts as template literals (String.raw where there are backslashes), and in a group of more than a few rows also the strings inside the calls.
 
 The tests run restricted. They may read only this checkout; they may not read anything else (no home folder, no other process's environment), write files, or start processes or workers. A test that needs more fails with ERR_ACCESS_DENIED. Do not use the network either.
 
