@@ -84,6 +84,26 @@ With `publish`, the crew commits `runs/<run>/` to that branch at the start, ever
 
 If `intake/<target>.json` has an entry for a pull request, `report.md` and `outcome.json` name the original pull request, its author's account and its link.
 
+## Bring a queue in
+
+To review pull requests from somebody else's public repository, bring them into your own fork first. A person runs this once, before the night:
+
+```sh
+node src/cli.ts intake --target mathjs --from OWNER/REPO --dry-run
+node src/cli.ts intake --target mathjs --from OWNER/REPO --pulls 4,7-12
+```
+
+The target file needs `pullRequests` and `commitAs`. The source is read with Git only and nothing is sent to it. Each pull request becomes a branch `intake/OWNER/N` and a pull request against the target's `branch`:
+
+- **as it was**: the original commits, when a push would add only the pull request's own commits and no message contains a reference.
+- **carried over**: otherwise, one commit with the same change and the original author and date, committed by `commitAs`. If it doesn't apply cleanly, it is left out and the table says why.
+
+Titles, bodies and commit messages never contain `@`, `#n`, `GH-n` or links to pull requests, issues or commits, because GitHub would notify the people behind them. `harmless` in `src/intake.ts` turns these into plain words. An address in a `Co-authored-by` line counts too, so such a commit is carried over.
+
+Git shows neither whether a pull request is still open nor which account opened it. Closed ones are therefore taken in as well, unless the source's default branch already contains their commits; choose with `--pulls`. The recorded account is the owner of the source repository.
+
+`intake/<target>.json` records where each of our pull requests came from; commit it. Running the command again leaves existing branches and pull requests alone and finishes what was interrupted. `COUNTERSIGN_FORGE_PREFIX` puts words in front of the commands that go to our repository. The exit code is 1 when something failed, and 0 when pull requests were only left out.
+
 ## Continue after stopping
 
 Run **the same command again**. The pinned base and head stay fixed across a restart, even if the PR moves. A completed review prints its saved result without running its steps again. Use a different state folder for an intentionally fresh review.

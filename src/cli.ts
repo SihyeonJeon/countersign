@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { review } from './state.ts'
 import { reproduce } from './reproduce.ts'
 import { shift } from './shift.ts'
+import { intakeCommand } from './intake.ts'
 
 export async function main(argv = process.argv.slice(2)) {
   const command = argv.shift()
@@ -20,6 +21,7 @@ export async function main(argv = process.argv.slice(2)) {
     if (!options['--shift'] || !options['--run']) throw new Error('shift needs --shift and --run')
     await shift({ root: process.cwd(), state: options['--state'] ?? '.countersign', shift: options['--shift'], run: options['--run'] }); return
   }
+  if (command === 'intake') { await intakeCommand(argv); return }
   if (command !== 'review') throw new Error('usage: node src/cli.ts review --target TARGET [--state DIR] [--run NAME] owner/repository#number')
   let target = '', state = '.countersign', run = new Date().toISOString().slice(0, 10)
   const positional: string[] = [], seen = new Set<string>()
