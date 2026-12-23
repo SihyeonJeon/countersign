@@ -233,7 +233,7 @@ The newer rules that decide "kept" are in [`branches.ts`](../src/branches.ts), w
 | 23:55 | 4 min 39 s | countersign-built | claude-opus-5-6 | 19 | what the night did, in the README and the run folders; sessions and totals here | incomplete: a test that needs a local server failed in the sandbox, passed outside | [`9fa4cd4`](https://github.com/SihyeonJeon/countersign/commit/9fa4cd4) | [68-night-pages.md](prompts/68-night-pages.md) |
 | 00:05 | still running when this was written | countersign-built | claude-opus-5-6 | none counted | the film's address | still running | this one | [69-film.md](prompts/69-film.md) |
 
-One more short session, after `69-film`, replaced the address and length of the film in the README with those of the final film; it is not in the table or the totals. The prompt in `69-film.md` still names the earlier film, as it was given.
+Three more short sessions, after `69-film`, put the address and length of the final film in the README and wrote this paragraph; they are not in the table or the totals. The prompt in `69-film.md` still names the earlier film, as it was given.
 
 ## How this was cleaned
 
