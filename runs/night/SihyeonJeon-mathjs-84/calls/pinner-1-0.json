@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 207987,
+  "peakRssKb": 736600,
+  "requests": 12,
+  "inputTokens": 503247,
+  "cachedTokens": 450626,
+  "outputTokens": 13152,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_5d102ac994b01383\ntool: shell, cat tools/matrixmarket.js; ls test test/countersign tools; node --version; git status --short | head\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: grep, matrixmarket|MatrixMarket\npermission: shell, allowed once without asking\ntool: shell, ls lib lib/esm 2>&1 | head -30; ls -la tools/matrices; for f in $(find tools/matrices -type f); do echo \"== $f\"; head -c 300 \"$f\"; done; git check-ignore lib; cat package.json | grep -n '\"' | sed -n '90,190p'; cat test/countersign/pr-5-direct.test.mj"
+}

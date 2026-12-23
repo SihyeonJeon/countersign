@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "e4e952c071eb1ae423861928471a1952d5355887",
+  "message": "nighttrace(pkg-eslint-plugin-n): Update eslint-plugin-n from 16.6.2 to 17.24.0\n\nCarried over from commit 106f7899a8863414ac85a3a61fa5c2bf89ad048c, pull request 63 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

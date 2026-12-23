@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "7b34240df3aced833abf2892d1eaea56944101c5",
+  "message": "nighttrace(sonar-AaKYT-pr6lLNtZW8rvBl): Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided.\n\nCarried over from commit 097a9b761efa49b6566871a3c648a6013da8364c, pull request 66 of vitatAkhil/mathjs.",
+  "files": [
+    "src/function/statistics/cumsum.js"
+  ],
+  "lines": 3,
+  "faults": 3
+}

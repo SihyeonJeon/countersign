@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "03b8d2850231a8e8f5b1186adb29b2fae719e4fd",
+  "message": "nighttrace(sonar-AaKYT-2v6lLNtZW8rvJa): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.\n\nCarried over from commit fdf8854336050baccd352783b0c1c179f0acf212, pull request 59 of vitatAkhil/mathjs.",
+  "files": [
+    "tools/matrixmarket.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}

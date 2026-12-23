@@ -1,0 +1,10 @@
+diff --git a/tools/docgenerator.js b/tools/docgenerator.js
+index 50d272e68..127aa1c99 100644
+--- a/tools/docgenerator.js
++++ b/tools/docgenerator.js
+@@ -592 +592 @@ export function collectDocs (functionNames, inputPath) {
+-  const files = glob.sync(linuxInputPath).sort().map(normalizeWindowsPath)
++  const files = glob.sync(linuxInputPath).sort((a, b) => a.localeCompare(b)).map(normalizeWindowsPath)
+@@ -746 +746 @@ export function iteratePath (functionNames, inputPath, outputPath, outputRoot) {
+-      Object.keys(functions).sort().map(name => functionEntry(name, category)).join('\n') + '\n'
++      Object.keys(functions).sort((a, b) => a.localeCompare(b)).map(name => functionEntry(name, category)).join('\n') + '\n'

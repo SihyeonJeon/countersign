@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 60,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/60",
+    "commit": "e713d48c0c38d12c109a32f9d3e355d05acda043",
+    "title": "nighttrace(sonar-AaKYT-q_6lLNtZW8rvB4): Fix SonarQube BUG (MAJOR): Correct one of the identical sub-expressions on both sides of operator \"&&\"",
+    "how": "carried over"
+  },
+  "commits": [
+    "51c82afdfc8f2ef0dfa16f893b11b957d200a1f7"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "51c82afdfc8f2ef0dfa16f893b11b957d200a1f7",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=85"
+  },
+  "mergeCommit": "b54b0d6d95e6f9f27f24fa1a66f03b93d979efc0",
+  "comment": null,
+  "durationMs": 411402,
+  "tokens": {
+    "input": 360231,
+    "cached": 297284,
+    "output": 12923
+  },
+  "finishedAt": "2026-12-23T14:29:41.911Z",
+  "stateBytes": 204660
+}

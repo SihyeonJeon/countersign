@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "7b5b39389bb7ded853f83a794e2f12d5c0e0508c",
+  "message": "nighttrace(sonar-AaKYT-1l6lLNtZW8rvJE): Fix SonarQube VULNERABILITY (MINOR): This framework implicitly discloses version information by default. Make sure it is safe here.\n\nCarried over from commit ba26b53cd93952d8a6e6288a9118e9c2c3c8426e, pull request 62 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

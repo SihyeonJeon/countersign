@@ -1,0 +1,9 @@
+diff --git a/src/function/statistics/cumsum.js b/src/function/statistics/cumsum.js
+index 89823d097..a61d3a53e 100644
+--- a/src/function/statistics/cumsum.js
++++ b/src/function/statistics/cumsum.js
+@@ -46 +46,3 @@ export const createCumSum = /* #__PURE__ */ factory(name, dependencies, ({ typed
+-    'Array, number | BigNumber': _ncumSumDim,
++    'Array, number | BigNumber': function (array, dim) {
++      return _ncumSumDim(array, dim)
++    },

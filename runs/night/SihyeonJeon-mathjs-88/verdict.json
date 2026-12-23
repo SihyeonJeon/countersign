@@ -1,0 +1,137 @@
+{
+  "verdict": "cannot tell",
+  "reason": "test/countersign/pr-88-direct.test.mjs: direct file must import a changed module",
+  "pr": "SihyeonJeon/mathjs#88",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "b7ab8c1c59c807fc68868658b52fd67afb2f9c50",
+  "failures": [],
+  "evidence": {
+    "ok": false,
+    "reason": "test/countersign/pr-88-direct.test.mjs: direct file must import a changed module",
+    "feedback": "test/countersign/pr-88-direct.test.mjs: direct file must import a changed module",
+    "present": [
+      "direct"
+    ],
+    "omitted": [
+      "public"
+    ],
+    "lines": {
+      "base": 8,
+      "head": 8
+    },
+    "baseRuns": [],
+    "testNames": [],
+    "commands": [],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 90,
+        "executed": false
+      },
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 91,
+        "executed": false
+      },
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 92,
+        "executed": false
+      },
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 101,
+        "executed": false
+      },
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 102,
+        "executed": false
+      },
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 114,
+        "executed": false
+      },
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 133,
+        "executed": false
+      },
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 134,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 90,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 91,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 92,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 101,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 102,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 114,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 133,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 134,
+        "executed": false
+      }
+    ],
+    "faults": []
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 34,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/34",
+    "commit": "b7ab8c1c59c807fc68868658b52fd67afb2f9c50",
+    "title": "fix(sonar): resolve javascript:S7773 in tools/matrixmarket.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-88'",
+  "claim": "The change claims to resolve the Sonar issue `javascript:S7773` in `tools/matrixmarket.js` by replacing the global `parseInt` and `parseFloat` with `Number.parseInt` and `Number.parseFloat`. The function it names as the location of these changes is `_importFromStream`."
+}

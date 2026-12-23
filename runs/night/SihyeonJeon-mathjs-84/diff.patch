@@ -1,0 +1,7 @@
+diff --git a/tools/matrixmarket.js b/tools/matrixmarket.js
+index b2d66239c..50680ec89 100644
+--- a/tools/matrixmarket.js
++++ b/tools/matrixmarket.js
+@@ -10 +10 @@ const _importFromStream = function (stream) {
+-    const headerRegex = /%%MatrixMarket ([a-zA-Z]+) ([a-zA-Z]+) ([a-zA-Z]+) ([a-zA-Z]+)/
++    const headerRegex = /%%MatrixMarket (matrix) (coordinate|array) (real|pattern) (general|symmetric)/

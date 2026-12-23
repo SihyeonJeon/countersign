@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 2,
+  "retry": 0,
+  "wallMs": 45297,
+  "peakRssKb": 853056,
+  "requests": 4,
+  "inputTokens": 257406,
+  "cachedTokens": 200215,
+  "outputTokens": 3642,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_16eb1cbb1ba4b7ec\ntool: apply_patch, test/countersign/pr-88-direct.test.mjs\npermission: shell, allowed once without asking\ntool: shell, node --permission --no-experimental-sqlite --freeze-flags-after-init --allow-fs-read=\"$PWD\" --test --experimental-test-isolation=none --experimental-test-coverage --test-coverage-include=tools/matrixmarket.js 'test/countersign/pr-88-direct.test.mjs' > <tmp>/cov.txt 2>&1; echo \"coverage run exit $?\"; tail -20 <tmp>/cov.txt; node --permission --no-experimental-sqlite --freeze-flags-after-init --allow-fs-read=\"$PWD\" --test --experimental-test-isolation=none 'test/countersign/pr-88-direct.test.mjs' > <tmp>/run.txt 2>&1; echo \"exit $?\"; tail -9 <tmp>/run.txt; echo \"--- static import:\"; node --input-type=module -e \"import { marketImport } from './tools/matrixmarket.js'\" 2>&1 | grep Error; git status --short\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` "
+}

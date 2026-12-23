@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 193449,
+  "peakRssKb": 895008,
+  "requests": 7,
+  "inputTokens": 344938,
+  "cachedTokens": 288414,
+  "outputTokens": 12744,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_60314e5123493616\ntool: read_slice, src/expression/node/FunctionNode.js\ntool: shell, cat src/utils/is.js | grep -n -A6 'isNode\\b'; cat src/utils/customs.js; cat src/defaultInstance.js; ls test test/countersign; git log --oneline | head -3; node --version; grep -rn \"FunctionNode\" src --include=*.js -l; cat src/utils/string.js | sed -n '/export function format/,/^}/p'\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: grep, toTex\ntool: grep, toTex|latex|LaTeX\ntool: shell, grep -n 'args\\[[0-9]*\\]\\|^export const latexFuncti"
+}

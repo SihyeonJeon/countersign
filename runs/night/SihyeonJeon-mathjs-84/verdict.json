@@ -1,0 +1,53 @@
+{
+  "verdict": "cannot tell",
+  "reason": "test/countersign/pr-84-direct.test.mjs: direct file must import a changed module",
+  "pr": "SihyeonJeon/mathjs#84",
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "03b8d2850231a8e8f5b1186adb29b2fae719e4fd",
+  "failures": [],
+  "evidence": {
+    "ok": false,
+    "reason": "test/countersign/pr-84-direct.test.mjs: direct file must import a changed module",
+    "feedback": "test/countersign/pr-84-direct.test.mjs: direct file must import a changed module",
+    "present": [
+      "direct"
+    ],
+    "omitted": [
+      "public"
+    ],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "baseRuns": [],
+    "testNames": [],
+    "commands": [],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "tools/matrixmarket.js",
+        "line": 10,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/matrixmarket.js",
+        "line": 10,
+        "executed": false
+      }
+    ],
+    "faults": []
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 59,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/59",
+    "commit": "fdf8854336050baccd352783b0c1c179f0acf212",
+    "title": "nighttrace(sonar-AaKYT-2v6lLNtZW8rvJa): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-84'",
+  "claim": "The change claims to fix a SonarQube MAJOR code smell by simplifying a regular expression to reduce its runtime, which it says is super-linear because of backtracking; it also says it is carried over from commit fdf8854336050baccd352783b0c1c179f0acf212, pull request 59 of vitatAkhil/mathjs. The commit message names no functions; the only one named in the diff is `_importFromStream` in `tools/matrixmarket.js`, where `headerRegex` is defined."
+}

@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "10d80b23ed1459cd606b5be88a2e0924dc323f5d",
+  "message": "fix(sonar): resolve javascript:S7773 in tools/approx.js",
+  "files": [
+    "tools/approx.js"
+  ],
+  "lines": 2,
+  "faults": 4
+}

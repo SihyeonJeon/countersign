@@ -1536,3 +1536,159 @@
 14:17:28Z  mathjs#83  Gatekeeper  done     commented the result
 14:17:35Z  mathjs#83  Gatekeeper  done     labelled "countersign: changed"
 14:17:35Z  mathjs#83  Gatekeeper  done     outcome: commented: 23 results differ on head
+14:17:47Z  mathjs#84  Clerk       start    reading the pull request
+14:17:48Z  mathjs#84  Clerk       done     1 file, 1 changed line on base and 1 on head, 2 faults to plant → Clerk (claim)
+14:17:48Z  mathjs#84  Clerk       start    reading the change’s claim
+14:17:55Z  mathjs#84  Clerk       done     claims: "The change claims to fix a SonarQube MAJOR code smell by simplifying a regular expression to reduce its runtime, which it says is super-linear because of backtracking; it also says it is carried over from commit fdf8854336050baccd352783b0c1c179f0acf212, pull request 59 of vitatAkhil/mathjs. The commit message names no functions; the only one named in the diff is `_importFromStream` in `tools/matrixmarket.js`, where `headerRegex` is defined." (Tirion, 6.8 s, 15,342 tokens in, 165 out) → Pinner
+14:17:55Z  mathjs#84  Pinner      start    attempt 1 of 3: writing tests on base b32a9ad
+14:21:23Z  mathjs#84  Pinner      done     Tirion answered (208.0 s, 503,247 tokens in, 13,152 out)
+14:21:23Z  mathjs#84  Pinner      done     1 test file written → Referee
+14:21:23Z  mathjs#84  Referee     start    checking the test files
+14:21:23Z  mathjs#84  Referee     retry    test/countersign/pr-84-direct.test.mjs: direct file must import a changed module → Pinner, attempt 2 of 3
+14:21:23Z  mathjs#84  Pinner      start    attempt 2 of 3: writing tests on base b32a9ad
+14:22:01Z  mathjs#84  Pinner      done     Tirion answered (37.1 s, 128,670 tokens in, 3,245 out)
+14:22:01Z  mathjs#84  Pinner      done     1 test file written → Referee
+14:22:01Z  mathjs#84  Referee     start    checking the test files
+14:22:01Z  mathjs#84  Referee     retry    test/countersign/pr-84-direct.test.mjs: direct file must import a changed module → Pinner, attempt 3 of 3
+14:22:01Z  mathjs#84  Pinner      start    attempt 3 of 3: writing tests on base b32a9ad
+14:22:37Z  mathjs#84  Pinner      done     Tirion answered (35.2 s, 140,041 tokens in, 2,884 out)
+14:22:37Z  mathjs#84  Pinner      done     1 test file written → Referee
+14:22:37Z  mathjs#84  Referee     start    checking the test files
+14:22:37Z  mathjs#84  Referee     done     test/countersign/pr-84-direct.test.mjs: direct file must import a changed module → verdict
+14:22:37Z  mathjs#84  Referee     verdict  cannot tell: test/countersign/pr-84-direct.test.mjs: direct file must import a changed module
+14:22:43Z  mathjs#84  Gatekeeper  done     commented the result
+14:22:50Z  mathjs#84  Gatekeeper  done     labelled "countersign: cannot tell"
+14:22:50Z  mathjs#84  Gatekeeper  done     outcome: commented: test/countersign/pr-84-direct.test.mjs: direct file must import a changed module
+14:22:50Z  mathjs#85  Clerk       start    reading the pull request
+14:22:52Z  mathjs#85  Clerk       done     1 file, 1 changed line on base and 1 on head, 4 faults to plant → Clerk (claim)
+14:22:52Z  mathjs#85  Clerk       start    reading the change’s claim
+14:22:59Z  mathjs#85  Clerk       done     claims: "The change claims to fix a SonarQube MAJOR bug by correcting one of the identical sub-expressions on both sides of the `&&` operator, carried over from commit e713d48c0c38d12c109a32f9d3e355d05acda043, pull request 60 of vitatAkhil/mathjs. The functions it names are `createFunctionNode` (in `src/expression/node/FunctionNode.js`) and `isNode`, whose argument changes from `property[match[2]] && property[match[2]]` to `property[match[2]]`." (Tirion, 6.9 s, 15,293 tokens in, 179 out) → Pinner
+14:22:59Z  mathjs#85  Pinner      start    attempt 1 of 3: writing tests on base b32a9ad
+14:26:13Z  mathjs#85  Pinner      done     Tirion answered (193.4 s, 344,938 tokens in, 12,744 out)
+14:26:13Z  mathjs#85  Pinner      done     2 test files written → Referee
+14:26:13Z  mathjs#85  Referee     start    checking the test files
+14:26:14Z  mathjs#85  Referee     done     test files accepted → base runs
+14:26:14Z  mathjs#85  Referee     start    running tests twice on base
+14:26:23Z  mathjs#85  Referee     done     base: 88 tests passed twice, every changed line executed → faults on base
+14:26:23Z  mathjs#85  Referee     start    planting faults on base
+14:26:28Z  mathjs#85  Referee     done     base: 2 planted faults noticed → tests on head
+14:26:28Z  mathjs#85  Referee     start    running tests on head
+14:26:33Z  mathjs#85  Referee     done     head: 88 tests, 0 differences → faults on head
+14:26:33Z  mathjs#85  Referee     start    planting faults on head
+14:26:39Z  mathjs#85  Referee     done     head: 2 planted faults noticed → verdict
+14:26:39Z  mathjs#85  Referee     verdict  kept
+14:26:44Z  mathjs#85  Gatekeeper  start    pushing 2 test files as 51c82af
+14:26:50Z  mathjs#85  Gatekeeper  done     pushed 2 test files as 51c82af → SonarQube
+14:27:48Z  mathjs#85  Gatekeeper  done     gate OK on 51c82af, 0 new issues
+14:29:17Z  mathjs#85  Gatekeeper  done     merged with develop at 8f2c8ef: 4673 tests in 83 files passed
+14:29:26Z  mathjs#85  Gatekeeper  start    merging 51c82af
+14:29:32Z  mathjs#85  Gatekeeper  done     merged as b54b0d6
+14:29:41Z  mathjs#85  Gatekeeper  done     labelled "countersign: kept"
+14:29:41Z  mathjs#85  Gatekeeper  done     outcome: merged
+14:29:42Z  mathjs#86  Clerk       start    reading the pull request
+14:29:43Z  mathjs#86  Clerk       done     no included source changes (non-source or excluded files only) → verdict
+14:29:43Z  mathjs#86  Referee     verdict  out of scope: no included source changes (non-source or excluded files only)
+14:29:52Z  mathjs#86  Gatekeeper  done     labelled "countersign: out of scope"
+14:29:52Z  mathjs#86  Gatekeeper  done     outcome: labelled only: no included source changes (non-source or excluded files only)
+14:29:53Z  mathjs#87  Clerk       start    reading the pull request
+14:29:54Z  mathjs#87  Clerk       done     1 file, 1 changed line on base and 1 on head, 4 faults to plant → Clerk (claim)
+14:29:54Z  mathjs#87  Clerk       start    reading the change’s claim
+14:30:01Z  mathjs#87  Clerk       done     claims: "The change claims to fix the Sonar finding `javascript:S7773` in `tools/approx.js` by replacing `isNaN(a)` with `Number.isNaN(a)`. The functions it names are `approxEqual(a, b, epsilon)`, `isNaN` and `Number.isNaN`." (Tirion, 6.9 s, 15,135 tokens in, 103 out) → Pinner
+14:30:01Z  mathjs#87  Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+14:32:52Z  mathjs#87  Pinner      done     Tirion answered (170.7 s, 215,053 tokens in, 11,420 out)
+14:32:52Z  mathjs#87  Pinner      done     1 test file written → Referee
+14:32:52Z  mathjs#87  Referee     start    checking the test files
+14:32:53Z  mathjs#87  Referee     done     test files accepted → base runs
+14:32:53Z  mathjs#87  Referee     start    running tests twice on base
+14:32:55Z  mathjs#87  Referee     done     base: 72 tests passed twice, every changed line executed → faults on base
+14:32:55Z  mathjs#87  Referee     start    planting faults on base
+14:32:57Z  mathjs#87  Referee     done     base: 2 planted faults noticed → tests on head
+14:32:57Z  mathjs#87  Referee     start    running tests on head
+14:32:58Z  mathjs#87  Referee     done     head: 72 tests, 22 differences → verdict
+14:32:58Z  mathjs#87  Referee     verdict  changed: 22 of 72 tests differ on head, 0 through the public entry
+14:33:04Z  mathjs#87  Gatekeeper  done     commented the result
+14:33:10Z  mathjs#87  Gatekeeper  done     labelled "countersign: changed"
+14:33:10Z  mathjs#87  Gatekeeper  done     outcome: commented: 22 results differ on head
+14:33:11Z  mathjs#88  Clerk       start    reading the pull request
+14:33:12Z  mathjs#88  Clerk       done     1 file, 8 changed lines on base and 8 on head, 16 faults to plant → Clerk (claim)
+14:33:12Z  mathjs#88  Clerk       start    reading the change’s claim
+14:33:20Z  mathjs#88  Clerk       done     claims: "The change claims to resolve the Sonar issue `javascript:S7773` in `tools/matrixmarket.js` by replacing the global `parseInt` and `parseFloat` with `Number.parseInt` and `Number.parseFloat`. The function it names as the location of these changes is `_importFromStream`." (Tirion, 7.2 s, 15,528 tokens in, 103 out) → Pinner
+14:33:20Z  mathjs#88  Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+14:36:04Z  mathjs#88  Pinner      done     Tirion answered (164.4 s, 270,165 tokens in, 20,005 out)
+14:36:04Z  mathjs#88  Pinner      done     1 test file written → Referee
+14:36:04Z  mathjs#88  Referee     start    checking the test files
+14:36:05Z  mathjs#88  Referee     retry    test/countersign/pr-88-direct.test.mjs: direct file must import a changed module → Pinner, attempt 2 of 3
+14:36:05Z  mathjs#88  Pinner      start    attempt 2 of 3: writing tests on base b4e83be
+14:36:50Z  mathjs#88  Pinner      done     Tirion answered (45.3 s, 257,406 tokens in, 3,642 out)
+14:36:50Z  mathjs#88  Pinner      done     1 test file written → Referee
+14:36:50Z  mathjs#88  Referee     start    checking the test files
+14:36:51Z  mathjs#88  Referee     retry    test/countersign/pr-88-direct.test.mjs: direct file must import a changed module → Pinner, attempt 3 of 3
+14:36:51Z  mathjs#88  Pinner      start    attempt 3 of 3: writing tests on base b4e83be
+14:37:30Z  mathjs#88  Pinner      done     Tirion answered (38.8 s, 138,501 tokens in, 3,370 out)
+14:37:30Z  mathjs#88  Pinner      done     1 test file written → Referee
+14:37:30Z  mathjs#88  Referee     start    checking the test files
+14:37:30Z  mathjs#88  Referee     done     test/countersign/pr-88-direct.test.mjs: direct file must import a changed module → verdict
+14:37:30Z  mathjs#88  Referee     verdict  cannot tell: test/countersign/pr-88-direct.test.mjs: direct file must import a changed module
+14:37:36Z  mathjs#88  Gatekeeper  done     commented the result
+14:37:43Z  mathjs#88  Gatekeeper  done     labelled "countersign: cannot tell"
+14:37:43Z  mathjs#88  Gatekeeper  done     outcome: commented: test/countersign/pr-88-direct.test.mjs: direct file must import a changed module
+14:37:43Z  mathjs#89  Clerk       start    reading the pull request
+14:37:44Z  mathjs#89  Clerk       done     no included source changes (non-source or excluded files only) → verdict
+14:37:44Z  mathjs#89  Referee     verdict  out of scope: no included source changes (non-source or excluded files only)
+14:37:53Z  mathjs#89  Gatekeeper  done     labelled "countersign: out of scope"
+14:37:53Z  mathjs#89  Gatekeeper  done     outcome: labelled only: no included source changes (non-source or excluded files only)
+14:37:53Z  mathjs#90  Clerk       start    reading the pull request
+14:37:54Z  mathjs#90  Clerk       done     no included source changes (non-source or excluded files only) → verdict
+14:37:54Z  mathjs#90  Referee     verdict  out of scope: no included source changes (non-source or excluded files only)
+14:38:03Z  mathjs#90  Gatekeeper  done     labelled "countersign: out of scope"
+14:38:03Z  mathjs#90  Gatekeeper  done     outcome: labelled only: no included source changes (non-source or excluded files only)
+14:38:03Z  mathjs#91  Clerk       start    reading the pull request
+14:38:04Z  mathjs#91  Clerk       done     1 file, 0 changed lines on base and 2 on head, 2 faults to plant → Clerk (claim)
+14:38:04Z  mathjs#91  Clerk       start    reading the change’s claim
+14:38:11Z  mathjs#91  Clerk       done     claims: "The change claims to fix a critical SonarQube bug by providing a compare function that depends on `String.localeCompare`, so that elements are reliably sorted alphabetically. It names the functions `collectDocs` and `iteratePath` in `tools/docgenerator.js`, and says it is carried over from commit e40a52d9b3d03b4a32c316ed026bcfc7d4af54d2, pull request 65 of vitatAkhil/mathjs." (Tirion, 7.0 s, 15,457 tokens in, 152 out) → Pinner
+14:38:11Z  mathjs#91  Pinner      start    attempt 1 of 3: writing tests on base b32a9ad
+14:40:47Z  mathjs#91  Pinner      done     Tirion answered (155.3 s, 237,425 tokens in, 15,663 out)
+14:40:47Z  mathjs#91  Pinner      done     1 test file written → Referee
+14:40:47Z  mathjs#91  Referee     start    checking the test files
+14:40:48Z  mathjs#91  Referee     retry    test/countersign/pr-91-direct.test.mjs: direct file must import a changed module → Pinner, attempt 2 of 3
+14:40:48Z  mathjs#91  Pinner      start    attempt 2 of 3: writing tests on base b32a9ad
+14:41:57Z  mathjs#91  Pinner      done     Tirion answered (69.2 s, 181,984 tokens in, 5,896 out)
+14:41:57Z  mathjs#91  Pinner      done     1 test file written → Referee
+14:41:57Z  mathjs#91  Referee     start    checking the test files
+14:41:58Z  mathjs#91  Referee     retry    test/countersign/pr-91-direct.test.mjs: direct file must import a changed module → Pinner, attempt 3 of 3
+14:41:58Z  mathjs#91  Pinner      start    attempt 3 of 3: writing tests on base b32a9ad
+14:42:27Z  mathjs#91  Pinner      done     Tirion answered (28.8 s, 127,639 tokens in, 2,120 out)
+14:42:27Z  mathjs#91  Pinner      done     1 test file written → Referee
+14:42:27Z  mathjs#91  Referee     start    checking the test files
+14:42:27Z  mathjs#91  Referee     done     test/countersign/pr-91-direct.test.mjs: direct file must import a changed module → verdict
+14:42:27Z  mathjs#91  Referee     verdict  cannot tell: test/countersign/pr-91-direct.test.mjs: direct file must import a changed module
+14:42:33Z  mathjs#91  Gatekeeper  done     commented the result
+14:42:40Z  mathjs#91  Gatekeeper  done     labelled "countersign: cannot tell"
+14:42:40Z  mathjs#91  Gatekeeper  done     outcome: commented: test/countersign/pr-91-direct.test.mjs: direct file must import a changed module
+14:42:40Z  mathjs#92  Clerk       start    reading the pull request
+14:42:42Z  mathjs#92  Clerk       done     1 file, 1 changed line on base and 2 on head, 3 faults to plant → Clerk (claim)
+14:42:42Z  mathjs#92  Clerk       start    reading the change’s claim
+14:42:48Z  mathjs#92  Clerk       done     claims: "The change claims to fix a critical SonarQube bug, \"This function expects 1 argument, but 2 were provided,\" and says it is carried over from commit 097a9b761efa49b6566871a3c648a6013da8364c, pull request 66 of vitatAkhil/mathjs. It names `_ncumSumDim`, which the `'Array, number | BigNumber'` signature in `createCumSum` now calls through a `function (array, dim)` wrapper instead of referencing directly." (Tirion, 6.8 s, 15,309 tokens in, 160 out) → Pinner
+14:42:48Z  mathjs#92  Pinner      start    attempt 1 of 3: writing tests on base b32a9ad
+14:46:56Z  mathjs#92  crew        retry    waiting 1 minute: Tirion cannot work: tirion: session sess_a7bf919918e607bc
+14:48:19Z  mathjs#92  Pinner      done     Tirion answered (22.2 s, 212,500 tokens in, 1,531 out)
+14:48:19Z  mathjs#92  Pinner      done     2 test files written → Referee
+14:48:19Z  mathjs#92  Referee     start    checking the test files
+14:48:20Z  mathjs#92  Referee     done     test files accepted → base runs
+14:48:20Z  mathjs#92  Referee     start    running tests twice on base
+14:48:24Z  mathjs#92  Referee     done     base: 123 tests passed twice, every changed line executed → faults on base
+14:48:24Z  mathjs#92  Referee     start    planting faults on base
+14:48:26Z  mathjs#92  Referee     done     base: 1 planted fault noticed → tests on head
+14:48:26Z  mathjs#92  Referee     start    running tests on head
+14:48:28Z  mathjs#92  Referee     done     head: 123 tests, 0 differences → faults on head
+14:48:28Z  mathjs#92  Referee     start    planting faults on head
+14:48:31Z  mathjs#92  Referee     done     head: 2 planted faults noticed → verdict
+14:48:31Z  mathjs#92  Referee     verdict  kept
+14:48:37Z  mathjs#92  Gatekeeper  start    pushing 2 test files as 4f59937
+14:48:42Z  mathjs#92  Gatekeeper  done     pushed 2 test files as 4f59937 → SonarQube
+14:49:42Z  mathjs#92  Gatekeeper  done     gate OK on 4f59937, 0 new issues
+14:51:11Z  mathjs#92  Gatekeeper  done     merged with develop at b54b0d6: 4796 tests in 85 files passed
+14:51:20Z  mathjs#92  Gatekeeper  start    merging 4f59937
+14:51:25Z  mathjs#92  Gatekeeper  done     merged as d25fd9c
+14:51:35Z  mathjs#92  Gatekeeper  done     labelled "countersign: kept"
+14:51:35Z  mathjs#92  Gatekeeper  done     outcome: merged

@@ -1,0 +1,53 @@
+{
+  "verdict": "cannot tell",
+  "reason": "test/countersign/pr-91-direct.test.mjs: direct file must import a changed module",
+  "pr": "SihyeonJeon/mathjs#91",
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "d3cbbd9a78b6eec4b4b2fdc788288b705acc07ed",
+  "failures": [],
+  "evidence": {
+    "ok": false,
+    "reason": "test/countersign/pr-91-direct.test.mjs: direct file must import a changed module",
+    "feedback": "test/countersign/pr-91-direct.test.mjs: direct file must import a changed module",
+    "present": [
+      "direct"
+    ],
+    "omitted": [
+      "public"
+    ],
+    "lines": {
+      "base": 0,
+      "head": 2
+    },
+    "baseRuns": [],
+    "testNames": [],
+    "commands": [],
+    "coverage": [
+      {
+        "side": "head",
+        "file": "tools/docgenerator.js",
+        "line": 592,
+        "executed": false
+      },
+      {
+        "side": "head",
+        "file": "tools/docgenerator.js",
+        "line": 746,
+        "executed": false
+      }
+    ],
+    "faults": []
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 65,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/65",
+    "commit": "e40a52d9b3d03b4a32c316ed026bcfc7d4af54d2",
+    "title": "nighttrace(sonar-AaKYT-2d6lLNtZW8rvJZ): Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-91'",
+  "claim": "The change claims to fix a critical SonarQube bug by providing a compare function that depends on `String.localeCompare`, so that elements are reliably sorted alphabetically. It names the functions `collectDocs` and `iteratePath` in `tools/docgenerator.js`, and says it is carried over from commit e40a52d9b3d03b4a32c316ed026bcfc7d4af54d2, pull request 65 of vitatAkhil/mathjs."
+}

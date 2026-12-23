@@ -1,0 +1,289 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#85",
+  "base": "b32a9adf5665c2e41f08f7e0eb1f56fab1172ce9",
+  "head": "272180c9a221a690a0a98e30c1334719442de54b",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "2596bddc9464c63a70a769de9511f01f075cbb75f4519309e0cb5c94b3b704bc",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 88,
+      "assertions": 88,
+      "durationMs": 4538
+    },
+    "head": {
+      "ok": true,
+      "tests": 88,
+      "assertions": 88,
+      "durationMs": 4496
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 88,
+        "assertions": 88,
+        "durationMs": 4462
+      },
+      {
+        "ok": true,
+        "tests": 88,
+        "assertions": 88,
+        "durationMs": 4538
+      }
+    ],
+    "testNames": [
+      "public:tex(`sqrt(x)`)",
+      "public:tex(`log(x)`)",
+      "public:tex(`log(x, 10)`)",
+      "public:tex(`fix(2.5)`)",
+      "public:tex(`matrix([1], \"dense\")`)",
+      "public:tex(`log2(8)`)",
+      "public:tex(`log2(8, 3)`)",
+      "public:tex(`log2()`)",
+      "public:tex(`1 + expm1()`)",
+      "public:tex(`sqrt(\"a\")`)",
+      "public:tex(`sqrt(0)`)",
+      "public:tex(`sqrt(null)`)",
+      "public:tex(`sqrt(false)`)",
+      "public:tex(`sqrt(x + 1)`)",
+      "public:tex(`sqrt((x))`)",
+      "public:tex(`sqrt(abs(x))`)",
+      "public:tex(`sqrt([1, 2])`)",
+      "public:tex(`sqrt(1:3)`)",
+      "public:tex(`sqrt(a[2])`)",
+      "public:tex(`sqrt({a: 1})`)",
+      "public:tex(`sqrt(x ? 1 : 2)`)",
+      "public:tex(`sqrt(1 < x < 3)`)",
+      "public:tex(`sqrt(x = 2)`)",
+      "public:tex(`sqrt(g(x) = x)`)",
+      "public:new math.FunctionNode(`sqrt`, [math.parse(`1; 2`)]).toTex()",
+      "public:new math.FunctionNode(`sqrt`, [math.parse(`a[1, 2]`).index]).toTex()",
+      "public:math.derivative(`sin(x)`, `x`).toTex()",
+      "public:math.simplify(`sqrt(x + x)`).toTex()",
+      "public:tex(`sqrt((x))`, { parenthesis: `auto` })",
+      "public:tex(`sqrt(1 + 2 + 3)`, { parenthesis: `all` })",
+      "public:tex(`sqrt(x)`, { handler: node => node.isSymbolNode ? `X` : undefined })",
+      "public:tex(`sqrt(x)`, { handler: node => node.isSymbolNode ? 5 : undefined })",
+      "public:tex(`sqrt(x)`, { handler: node => node.isSymbolNode ? null : undefined })",
+      "public:tex(`sqrt(abs(x))`, { handler: { abs: () => `A` } })",
+      "public:custom(`\\${args[1]} f \\${args[0]}`, `f(1, 2)`)",
+      "public:custom(`\\${args[0]}\\${args[0]}$$`, `f(1)`)",
+      "public:custom({ 2: `\\${args[2]}` }, `f(1, 2)`)",
+      "public:custom(`\\${args[0]}`, `f()`)",
+      "public:custom(`\\${args[10]}`, `f(0,1,2,3,4,5,6,7,8,9,x)`)",
+      "public:custom(`\\${args[00]}`, `f(1)`)",
+      "public:custom(`\\${args[99999999999999999999]}`, `f(1)`)",
+      "public:custom(`\\${args[5]} \\${args[6]}`, `f(1)`)",
+      "public:custom(`\\${args[-1]} \\${args[]} \\${args[ 0 ]}`, `f(1)`)",
+      "public:custom(`\\${name[0]}`, `f(1)`)",
+      "public:custom(`\\${name[9]}`, `f(1)`)",
+      "public:custom(`\\${fn[0]}`, `f(1)`)",
+      "public:custom(`\\${isNode[0]}`, `f(1)`)",
+      "public:custom(`\\${toTex[0]}`, `f(1)`)",
+      "public:custom(`\\${optional[0]}`, `f(1)`)",
+      "public:custom(`\\${missing[0]}`, `f(1)`)",
+      "public:custom(`\\${ARGS[0]}`, `f(1)`)",
+      "public:custom(`\\${extra[7]}`, `f(1)`, { extra: { 7: math.parse(`x`) } })",
+      "public:custom(`\\${extra[0]}`, `f(1)`, { extra: Object.create([math.parse(`x`)]) })",
+      "public:custom(`\\${extra[0]}`, `f(1)`, { extra: { get 0 () { return math.parse(`x`) } } })",
+      "public:custom(`\\${extra[0]}`, `f(1)`, { extra: new Map([[0, math.parse(`x`)]]) })",
+      "public:new math.FunctionNode(`sqrt`, new Array(1)).toTex()",
+      "public:custom(`\\${args[0]}`, `f(1)`, { args: [] })",
+      "public:custom(`\\${args[0]}`, `f(1)`, { args: [{ toTex: () => `t` }] })",
+      "public:custom(`\\${args[0]}`, `f(1)`, { args: [{ isNode: true, toTex: () => `t` }] })",
+      "public:extra(undefined)",
+      "public:extra(null)",
+      "public:extra(false)",
+      "public:extra(0)",
+      "public:extra(NaN)",
+      "public:extra(0n)",
+      "public:extra(``)",
+      "public:extra(true)",
+      "public:extra(1)",
+      "public:extra(`x`)",
+      "public:extra(Symbol(`x`))",
+      "public:extra([math.parse(`x`)])",
+      "public:extra(math.SymbolNode)",
+      "public:extra(math.bignumber(2))",
+      "public:extra(Object.create(null))",
+      "public:extra(Object.assign(Object.create(null), { isNode: true }))",
+      "public:extra(math.create().parse(`x`))",
+      "public:extra(new TexNode())",
+      "public:extra(new PlainNode())",
+      "public:extra(duck({ toTex: () => `d` }))",
+      "public:extra(duck({ toTex: () => undefined }))",
+      "public:extra(duck({ toTex: () => { throw new RangeError(`no`) } }))",
+      "public:extra(duck({}))",
+      "public:extra(duck({ isNode: 1, toTex: () => `d` }))",
+      "direct:tex({}, `sqrt`, [new SymbolNode(`x`)])",
+      "direct:tex({}, `sqrt`, [new SymbolNode(`x`)], { a: 1 })",
+      "direct:tex({}, `log2`, [])",
+      "direct:tex({ k: { toTex: `<\\${args[0]}>` } }, `k`, [new SymbolNode(`x`)])",
+      "direct:tex({ k: { toTex: `<\\${args[1]}>` } }, `k`, [new SymbolNode(`x`)])"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fexpression%2Fnode%2FFunctionNode.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-85-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Fexpression%2Fnode%2FFunctionNode.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-85-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-85-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-85-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/expression/node/FunctionNode.js",
+        "line": 75,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/expression/node/FunctionNode.js",
+        "line": 75,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/expression/node/FunctionNode.js",
+        "line": 75,
+        "original": "isNode(property[match[2]] && property[match[2]])",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "tex(`log2()`)",
+            "level": "public",
+            "before": "throws TypeError: Template: args[0] is not a Node.",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'toTex')"
+          },
+          {
+            "input": "tex(`1 + expm1()`)",
+            "level": "public",
+            "before": "throws TypeError: Template: args[0] is not a Node.",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'toTex')"
+          },
+          {
+            "input": "custom({ 2: `\\${args[2]}` }, `f(1, 2)`)",
+            "level": "public",
+            "before": "throws TypeError: Template: args[2] is not a Node.",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'toTex')"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/expression/node/FunctionNode.js",
+        "line": 75,
+        "original": "isNode(property[match[2]] && property[match[2]])",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "extra(Object.assign(Object.create(null), { isNode: true }))",
+            "level": "public",
+            "before": "throws TypeError: Cannot read properties of undefined (reading 'prototype')",
+            "after": "throws TypeError: Template: extra[0] is not a Node."
+          },
+          {
+            "input": "extra(new PlainNode())",
+            "level": "public",
+            "before": "throws Error: _toTex not implemented for PlainNode",
+            "after": "throws TypeError: Template: extra[0] is not a Node."
+          },
+          {
+            "input": "extra(duck({ toTex: () => { throw new RangeError(`no`) } }))",
+            "level": "public",
+            "before": "throws RangeError: no",
+            "after": "throws TypeError: Template: extra[0] is not a Node."
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/expression/node/FunctionNode.js",
+        "line": 75,
+        "original": "isNode(property[match[2]])",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "tex(`log2()`)",
+            "level": "public",
+            "before": "throws TypeError: Template: args[0] is not a Node.",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'toTex')"
+          },
+          {
+            "input": "tex(`1 + expm1()`)",
+            "level": "public",
+            "before": "throws TypeError: Template: args[0] is not a Node.",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'toTex')"
+          },
+          {
+            "input": "custom({ 2: `\\${args[2]}` }, `f(1, 2)`)",
+            "level": "public",
+            "before": "throws TypeError: Template: args[2] is not a Node.",
+            "after": "throws TypeError: Cannot read properties of undefined (reading 'toTex')"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/expression/node/FunctionNode.js",
+        "line": 75,
+        "original": "isNode(property[match[2]])",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "extra(Object.assign(Object.create(null), { isNode: true }))",
+            "level": "public",
+            "before": "throws TypeError: Cannot read properties of undefined (reading 'prototype')",
+            "after": "throws TypeError: Template: extra[0] is not a Node."
+          },
+          {
+            "input": "extra(new PlainNode())",
+            "level": "public",
+            "before": "throws Error: _toTex not implemented for PlainNode",
+            "after": "throws TypeError: Template: extra[0] is not a Node."
+          },
+          {
+            "input": "extra(duck({ toTex: () => { throw new RangeError(`no`) } }))",
+            "level": "public",
+            "before": "throws RangeError: no",
+            "after": "throws TypeError: Template: extra[0] is not a Node."
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 60,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/60",
+    "commit": "e713d48c0c38d12c109a32f9d3e355d05acda043",
+    "title": "nighttrace(sonar-AaKYT-q_6lLNtZW8rvB4): Fix SonarQube BUG (MAJOR): Correct one of the identical sub-expressions on both sides of operator \"&&\"",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-85'",
+  "claim": "The change claims to fix a SonarQube MAJOR bug by correcting one of the identical sub-expressions on both sides of the `&&` operator, carried over from commit e713d48c0c38d12c109a32f9d3e355d05acda043, pull request 60 of vitatAkhil/mathjs. The functions it names are `createFunctionNode` (in `src/expression/node/FunctionNode.js`) and `isNode`, whose argument changes from `property[match[2]] && property[match[2]]` to `property[match[2]]`."
+}
