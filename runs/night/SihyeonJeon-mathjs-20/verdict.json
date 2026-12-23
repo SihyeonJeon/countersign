@@ -1,0 +1,20 @@
+{
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "pr": "SihyeonJeon/mathjs#20",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "f030d1854f46c194190d4b6ed2bb709bc22f2ffb",
+  "failures": [],
+  "evidence": null,
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 10,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/10",
+    "commit": "4b4ff4cdc63e370a0b6e284ba8b51f6bee5e819d",
+    "title": "nighttrace(pkg-fraction-js): Update fraction.js from 5.2.1 to 5.3.4",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-20'"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "7540d27d5d40d5a70fc65f05b56bbd13d06330b6",
+  "message": "nighttrace(pkg-eslint-config-prettier): Update eslint-config-prettier from 10.1.8 to 10.2.0\n\nCarried over from commit faf3cff44b750e90b7ba43bcb69f5ef320bee13b, pull request 8 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

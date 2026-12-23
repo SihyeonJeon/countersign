@@ -1,0 +1,7 @@
+diff --git a/src/function/arithmetic/mod.js b/src/function/arithmetic/mod.js
+index 0356a9520..c026f88a4 100644
+--- a/src/function/arithmetic/mod.js
++++ b/src/function/arithmetic/mod.js
+@@ -132 +132 @@ export const createMod = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
+-    return m !== 0n && (m < 0n) !== (y < 0n) ? m + y : m
++    return (m < 0n && y > 0n) || (m > 0n && y < 0n) ? m + y : m

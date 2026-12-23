@@ -1,0 +1,10 @@
+diff --git a/src/function/algebra/simplifyConstant.js b/src/function/algebra/simplifyConstant.js
+index f7a241780..0091740e8 100644
+--- a/src/function/algebra/simplifyConstant.js
++++ b/src/function/algebra/simplifyConstant.js
+@@ -178 +178 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
+-        const n = parseFloat(s)
++        const n = Number.parseFloat(s)
+@@ -365 +365 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
+-            if (!isNaN(node.value)) return _toNumber(node.value, options)
++            if (!Number.isNaN(Number(node.value))) return _toNumber(node.value, options)

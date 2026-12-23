@@ -1,0 +1,21 @@
+diff --git a/package-lock.json b/package-lock.json
+index 003f2c80d..3b8425c48 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -67 +67 @@
+-        "ndarray": "1.0.19",
++        "ndarray": "^1.1.1",
+@@ -9511,3 +9511,3 @@
+-      "version": "1.0.19",
+-      "resolved": "https://registry.npmjs.org/ndarray/-/ndarray-1.0.19.tgz",
+-      "integrity": "sha512-B4JHA4vdyZU30ELBw3g7/p9bZupyew5a7tX1Y/gGeF2hafrPaQZhgrGQfsvgfYbgdFZjYwuEcnaobeM/WMW+HQ==",
++      "version": "1.1.1",
++      "resolved": "https://registry.npmjs.org/ndarray/-/ndarray-1.1.1.tgz",
++      "integrity": "sha512-AsE8w/M2MS+0pD3nP5qbRRtJFeJJJaJ+qXZaZr0XjVGXhy6LIj2TERTlkpdK2AI3WufoOP+pwPk3q2ilAJcZ9g==",
+diff --git a/package.json b/package.json
+index f2452b430..fb507946f 100644
+--- a/package.json
++++ b/package.json
+@@ -80 +80 @@
+-    "ndarray": "1.0.19",
++    "ndarray": "^1.1.1",

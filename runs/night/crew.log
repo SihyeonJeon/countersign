@@ -169,3 +169,185 @@
 08:49:48Z  mathjs#14  Gatekeeper  done     merged as 6dee4f4
 08:49:57Z  mathjs#14  Gatekeeper  done     labelled "countersign: kept"
 08:49:58Z  mathjs#14  Gatekeeper  done     outcome: merged
+08:50:09Z  mathjs#15  Clerk       start    reading the pull request
+08:50:10Z  mathjs#15  Clerk       done     no included source changes (non-source or excluded files only) → verdict
+08:50:10Z  mathjs#15  Referee     verdict  out of scope: no included source changes (non-source or excluded files only)
+08:50:19Z  mathjs#15  Gatekeeper  done     labelled "countersign: out of scope"
+08:50:19Z  mathjs#15  Gatekeeper  done     outcome: labelled only: no included source changes (non-source or excluded files only)
+08:50:19Z  mathjs#16  Clerk       start    reading the pull request
+08:50:20Z  mathjs#16  Clerk       done     no included source changes (non-source or excluded files only) → verdict
+08:50:20Z  mathjs#16  Referee     verdict  out of scope: no included source changes (non-source or excluded files only)
+08:50:30Z  mathjs#16  Gatekeeper  done     labelled "countersign: out of scope"
+08:50:30Z  mathjs#16  Gatekeeper  done     outcome: labelled only: no included source changes (non-source or excluded files only)
+08:50:30Z  mathjs#17  Clerk       start    reading the pull request
+08:50:32Z  mathjs#17  Clerk       done     1 file, 3 changed lines on base and 3 on head, 8 faults to plant → Clerk (claim)
+08:50:32Z  mathjs#17  Clerk       start    reading the change’s claim
+08:50:39Z  mathjs#17  Clerk       done     claims: "The change claims to resolve the Sonar issue `javascript:S7773` in `src/function/algebra/rationalize.js`. It names the functions `parseFloat` and `Number.parseFloat`, replacing the former with the latter, and `createRationalize` and `isInteger` also appear by name." (Tirion, 7.6 s, 15,408 tokens in, 99 out) → Pinner
+08:50:39Z  mathjs#17  Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+08:54:10Z  mathjs#17  Pinner      done     Tirion answered (210.8 s, 412,331 tokens in, 13,887 out)
+08:54:10Z  mathjs#17  Pinner      done     2 test files written → Referee
+08:54:10Z  mathjs#17  Referee     start    checking the test files
+08:54:12Z  mathjs#17  Referee     done     test files accepted → base runs
+08:54:12Z  mathjs#17  Referee     start    running tests twice on base
+08:54:22Z  mathjs#17  Referee     done     base: 147 tests passed twice, every changed line executed → faults on base
+08:54:22Z  mathjs#17  Referee     start    planting faults on base
+08:54:37Z  mathjs#17  Referee     done     base: 4 planted faults noticed → tests on head
+08:54:37Z  mathjs#17  Referee     start    running tests on head
+08:54:43Z  mathjs#17  Referee     done     head: 147 tests, 0 differences → faults on head
+08:54:43Z  mathjs#17  Referee     start    planting faults on head
+08:54:57Z  mathjs#17  Referee     done     head: 4 planted faults noticed → verdict
+08:54:57Z  mathjs#17  Referee     verdict  kept
+08:55:04Z  mathjs#17  Gatekeeper  start    pushing 2 test files as 0ea53a3
+08:55:09Z  mathjs#17  Gatekeeper  done     pushed 2 test files as 0ea53a3 → SonarQube
+08:56:25Z  mathjs#17  Gatekeeper  done     gate OK on 0ea53a3, 0 new issues
+08:56:49Z  mathjs#17  Gatekeeper  done     merged with develop at 6dee4f4: 983 tests in 15 files passed
+08:56:58Z  mathjs#17  Gatekeeper  start    merging 0ea53a3
+08:57:03Z  mathjs#17  Gatekeeper  done     merged as 7312b58
+08:57:13Z  mathjs#17  Gatekeeper  done     labelled "countersign: kept"
+08:57:13Z  mathjs#17  Gatekeeper  done     outcome: merged
+08:57:13Z  mathjs#18  Clerk       start    reading the pull request
+08:57:15Z  mathjs#18  Clerk       done     1 file, 2 changed lines on base and 2 on head, 6 faults to plant → Clerk (claim)
+08:57:15Z  mathjs#18  Clerk       start    reading the change’s claim
+08:57:21Z  mathjs#18  Clerk       done     claims: "The change claims to resolve the Sonar issue `javascript:S7773` in `src/function/algebra/simplifyConstant.js`. It names `createSimplifyConstant`, replacing `parseFloat(s)` with `Number.parseFloat(s)` and `isNaN(node.value)` with `Number.isNaN(Number(node.value))`, the latter guarding a call to `_toNumber`." (Tirion, 6.0 s, 15,301 tokens in, 136 out) → Pinner
+08:57:21Z  mathjs#18  Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+09:01:08Z  mathjs#18  Pinner      done     Tirion answered (227.5 s, 371,849 tokens in, 16,099 out)
+09:01:08Z  mathjs#18  Pinner      done     2 test files written → Referee
+09:01:09Z  mathjs#18  Referee     start    checking the test files
+09:01:10Z  mathjs#18  Referee     done     test files accepted → base runs
+09:01:10Z  mathjs#18  Referee     start    running tests twice on base
+09:01:15Z  mathjs#18  Referee     done     base: 139 tests passed twice, every changed line executed → faults on base
+09:01:15Z  mathjs#18  Referee     start    planting faults on base
+09:01:24Z  mathjs#18  Referee     done     base: 3 planted faults noticed → tests on head
+09:01:24Z  mathjs#18  Referee     start    running tests on head
+09:01:26Z  mathjs#18  Referee     done     head: 139 tests, 4 differences → verdict
+09:01:26Z  mathjs#18  Referee     verdict  changed: 4 of 139 tests differ on head, 4 through the public entry
+09:01:32Z  mathjs#18  Gatekeeper  done     commented the result
+09:01:39Z  mathjs#18  Gatekeeper  done     labelled "countersign: changed"
+09:01:39Z  mathjs#18  Gatekeeper  done     outcome: commented: 4 results differ on head
+09:01:39Z  mathjs#19  Clerk       start    reading the pull request
+09:01:40Z  mathjs#19  Clerk       done     no included source changes (non-source or excluded files only) → verdict
+09:01:40Z  mathjs#19  Referee     verdict  out of scope: no included source changes (non-source or excluded files only)
+09:01:49Z  mathjs#19  Gatekeeper  done     labelled "countersign: out of scope"
+09:01:49Z  mathjs#19  Gatekeeper  done     outcome: labelled only: no included source changes (non-source or excluded files only)
+09:01:49Z  mathjs#20  Clerk       start    reading the pull request
+09:01:51Z  mathjs#20  Clerk       done     no included source changes (non-source or excluded files only) → verdict
+09:01:51Z  mathjs#20  Referee     verdict  out of scope: no included source changes (non-source or excluded files only)
+09:02:00Z  mathjs#20  Gatekeeper  done     labelled "countersign: out of scope"
+09:02:00Z  mathjs#20  Gatekeeper  done     outcome: labelled only: no included source changes (non-source or excluded files only)
+09:02:00Z  mathjs#21  Clerk       start    reading the pull request
+09:02:01Z  mathjs#21  Clerk       done     no included source changes (non-source or excluded files only) → verdict
+09:02:01Z  mathjs#21  Referee     verdict  out of scope: no included source changes (non-source or excluded files only)
+09:02:11Z  mathjs#21  Gatekeeper  done     labelled "countersign: out of scope"
+09:02:11Z  mathjs#21  Gatekeeper  done     outcome: labelled only: no included source changes (non-source or excluded files only)
+09:02:11Z  mathjs#22  Clerk       start    reading the pull request
+09:02:12Z  mathjs#22  Clerk       done     1 file, 2 changed lines on base and 2 on head, 4 faults to plant → Clerk (claim)
+09:02:12Z  mathjs#22  Clerk       start    reading the change’s claim
+09:02:19Z  mathjs#22  Clerk       done     claims: "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.NaN` over `NaN`\", and says it is carried over from commit 64ad00ebbb5b2d605798c96b9888920d786a4c44, pull request 12 of vitatAkhil/mathjs. The functions it names are `gammaNumber` and `lgammaNumber`, in `src/plain/number/probability.js`." (Tirion, 7.2 s, 15,328 tokens in, 139 out) → Pinner
+09:02:19Z  mathjs#22  Pinner      start    attempt 1 of 3: writing tests on base 777ce05
+09:05:42Z  mathjs#22  Pinner      done     Tirion answered (202.5 s, 470,616 tokens in, 14,486 out)
+09:05:42Z  mathjs#22  Pinner      done     2 test files written → Referee
+09:05:42Z  mathjs#22  Referee     start    checking the test files
+09:05:43Z  mathjs#22  Referee     done     test files accepted → base runs
+09:05:44Z  mathjs#22  Referee     start    running tests twice on base
+09:05:48Z  mathjs#22  Referee     done     base: 108 tests passed twice, every changed line executed → faults on base
+09:05:48Z  mathjs#22  Referee     start    planting faults on base
+09:05:52Z  mathjs#22  Referee     done     base: 2 planted faults noticed → tests on head
+09:05:52Z  mathjs#22  Referee     start    running tests on head
+09:05:54Z  mathjs#22  Referee     done     head: 108 tests, 0 differences → faults on head
+09:05:54Z  mathjs#22  Referee     start    planting faults on head
+09:05:58Z  mathjs#22  Referee     done     head: 2 planted faults noticed → verdict
+09:05:58Z  mathjs#22  Referee     verdict  kept
+09:06:04Z  mathjs#22  Gatekeeper  start    pushing 2 test files as a242c1f
+09:06:09Z  mathjs#22  Gatekeeper  done     pushed 2 test files as a242c1f → SonarQube
+09:07:08Z  mathjs#22  Gatekeeper  done     gate OK on a242c1f, 0 new issues
+09:07:31Z  mathjs#22  Gatekeeper  done     merged with develop at 7312b58: 1091 tests in 17 files passed
+09:07:39Z  mathjs#22  Gatekeeper  start    merging a242c1f
+09:07:45Z  mathjs#22  Gatekeeper  done     merged as d020b22
+09:07:54Z  mathjs#22  Gatekeeper  done     labelled "countersign: kept"
+09:07:54Z  mathjs#22  Gatekeeper  done     outcome: merged
+09:07:54Z  mathjs#23  Clerk       start    reading the pull request
+09:07:56Z  mathjs#23  Clerk       done     1 file, 2 changed lines on base and 2 on head, 4 faults to plant → Clerk (claim)
+09:07:56Z  mathjs#23  Clerk       start    reading the change’s claim
+09:08:03Z  mathjs#23  Clerk       done     claims: "The change claims to fix the SonarQube issue `javascript:S7773` in `src/function/arithmetic/invmod.js`, where `NaN` is replaced with `Number.NaN` in two return statements. The functions it names are `createInvmod` (the enclosing factory export), `factory`, `isZero` and `equalScalar`." (Tirion, 6.6 s, 15,333 tokens in, 112 out) → Pinner
+09:08:03Z  mathjs#23  Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+09:11:13Z  mathjs#23  Pinner      done     Tirion answered (190.2 s, 269,528 tokens in, 13,313 out)
+09:11:13Z  mathjs#23  Pinner      done     2 test files written → Referee
+09:11:13Z  mathjs#23  Referee     start    checking the test files
+09:11:14Z  mathjs#23  Referee     done     test files accepted → base runs
+09:11:14Z  mathjs#23  Referee     start    running tests twice on base
+09:11:19Z  mathjs#23  Referee     done     base: 138 tests passed twice, every changed line executed → faults on base
+09:11:19Z  mathjs#23  Referee     start    planting faults on base
+09:11:24Z  mathjs#23  Referee     done     base: 2 planted faults noticed → tests on head
+09:11:24Z  mathjs#23  Referee     start    running tests on head
+09:11:27Z  mathjs#23  Referee     done     head: 138 tests, 0 differences → faults on head
+09:11:27Z  mathjs#23  Referee     start    planting faults on head
+09:11:32Z  mathjs#23  Referee     done     head: 2 planted faults noticed → verdict
+09:11:32Z  mathjs#23  Referee     verdict  kept
+09:11:38Z  mathjs#23  Gatekeeper  start    pushing 2 test files as 02dad31
+09:11:43Z  mathjs#23  Gatekeeper  done     pushed 2 test files as 02dad31 → SonarQube
+09:12:58Z  mathjs#23  Gatekeeper  done     gate OK on 02dad31, 0 new issues
+09:13:25Z  mathjs#23  Gatekeeper  done     merged with develop at d020b22: 1229 tests in 19 files passed
+09:13:34Z  mathjs#23  Gatekeeper  start    merging 02dad31
+09:13:39Z  mathjs#23  Gatekeeper  done     merged as 6de1712
+09:13:51Z  mathjs#23  Gatekeeper  done     labelled "countersign: kept"
+09:13:51Z  mathjs#23  Gatekeeper  done     outcome: merged
+09:13:51Z  mathjs#24  Clerk       start    reading the pull request
+09:13:53Z  mathjs#24  Clerk       done     1 file, 1 changed line on base and 1 on head, 4 faults to plant → Clerk (claim)
+09:13:53Z  mathjs#24  Clerk       start    reading the change’s claim
+09:14:02Z  mathjs#24  Clerk       done     claims: "The change claims to fix the Sonar issue `javascript:S3403` in `src/function/arithmetic/mod.js`. The only function it names is `createMod`, where the condition for returning `m + y` instead of `m` is now written as explicit opposite-sign comparisons of `m` and `y`." (Tirion, 8.5 s, 15,222 tokens in, 99 out) → Pinner
+09:14:02Z  mathjs#24  Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+09:17:57Z  mathjs#24  Pinner      done     Tirion answered (235.0 s, 493,039 tokens in, 17,858 out)
+09:17:57Z  mathjs#24  Pinner      done     2 test files written → Referee
+09:17:57Z  mathjs#24  Referee     start    checking the test files
+09:17:58Z  mathjs#24  Referee     done     test files accepted → base runs
+09:17:58Z  mathjs#24  Referee     start    running tests twice on base
+09:18:02Z  mathjs#24  Referee     done     base: 116 tests passed twice, every changed line executed → faults on base
+09:18:02Z  mathjs#24  Referee     start    planting faults on base
+09:18:06Z  mathjs#24  Referee     done     base: 2 planted faults noticed → tests on head
+09:18:06Z  mathjs#24  Referee     start    running tests on head
+09:18:08Z  mathjs#24  Referee     done     head: 116 tests, 4 differences → verdict
+09:18:08Z  mathjs#24  Referee     verdict  changed: 4 of 116 tests differ on head, 4 through the public entry
+09:18:14Z  mathjs#24  Gatekeeper  done     commented the result
+09:18:20Z  mathjs#24  Gatekeeper  done     labelled "countersign: changed"
+09:18:21Z  mathjs#24  Gatekeeper  done     outcome: commented: 4 results differ on head
+09:18:21Z  mathjs#25  Clerk       start    reading the pull request
+09:18:21Z  mathjs#25  Clerk       done     no included source changes (non-source or excluded files only) → verdict
+09:18:21Z  mathjs#25  Referee     verdict  out of scope: no included source changes (non-source or excluded files only)
+09:18:31Z  mathjs#25  Gatekeeper  done     labelled "countersign: out of scope"
+09:18:31Z  mathjs#25  Gatekeeper  done     outcome: labelled only: no included source changes (non-source or excluded files only)
+09:18:31Z  mathjs#26  Clerk       start    reading the pull request
+09:18:32Z  mathjs#26  Clerk       done     no included source changes (non-source or excluded files only) → verdict
+09:18:32Z  mathjs#26  Referee     verdict  out of scope: no included source changes (non-source or excluded files only)
+09:18:41Z  mathjs#26  Gatekeeper  done     labelled "countersign: out of scope"
+09:18:41Z  mathjs#26  Gatekeeper  done     outcome: labelled only: no included source changes (non-source or excluded files only)
+09:18:41Z  mathjs#27  Clerk       start    reading the pull request
+09:18:42Z  mathjs#27  Clerk       done     no included source changes (non-source or excluded files only) → verdict
+09:18:42Z  mathjs#27  Referee     verdict  out of scope: no included source changes (non-source or excluded files only)
+09:18:52Z  mathjs#27  Gatekeeper  done     labelled "countersign: out of scope"
+09:18:52Z  mathjs#27  Gatekeeper  done     outcome: labelled only: no included source changes (non-source or excluded files only)
+09:18:52Z  mathjs#28  Clerk       start    reading the pull request
+09:18:53Z  mathjs#28  Clerk       done     1 file, 1 changed line on base and 1 on head, 4 faults to plant → Clerk (claim)
+09:18:53Z  mathjs#28  Clerk       start    reading the change’s claim
+09:19:00Z  mathjs#28  Clerk       done     claims: "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.isNaN` over `isNaN`\", by replacing `isNaN(x)` with `Number.isNaN(x)` in a check inside `createFraction` in `src/type/fraction/function/fraction.js`. The functions it names are `Number.isNaN`, `isNaN`, `Number.isFinite` and `createFraction`, and the message says it was carried over from commit f73d1508f38419038ce39a5177c3201082273da2, pull request 16 of vitatAkhil/mathjs." (Tirion, 6.7 s, 15,305 tokens in, 194 out) → Pinner
+09:19:00Z  mathjs#28  Pinner      start    attempt 1 of 3: writing tests on base f69c314
+09:22:55Z  mathjs#28  Pinner      done     Tirion answered (235.1 s, 378,123 tokens in, 13,206 out)
+09:22:55Z  mathjs#28  Pinner      done     2 test files written → Referee
+09:22:55Z  mathjs#28  Referee     start    checking the test files
+09:22:57Z  mathjs#28  Referee     done     test files accepted → base runs
+09:22:57Z  mathjs#28  Referee     start    running tests twice on base
+09:23:06Z  mathjs#28  Referee     done     base: 93 tests passed twice, every changed line executed → faults on base
+09:23:06Z  mathjs#28  Referee     start    planting faults on base
+09:23:11Z  mathjs#28  Referee     done     base: 2 planted faults noticed → tests on head
+09:23:11Z  mathjs#28  Referee     start    running tests on head
+09:23:16Z  mathjs#28  Referee     done     head: 93 tests, 0 differences → faults on head
+09:23:16Z  mathjs#28  Referee     start    planting faults on head
+09:23:20Z  mathjs#28  Referee     done     head: 2 planted faults noticed → verdict
+09:23:20Z  mathjs#28  Referee     verdict  kept
+09:23:26Z  mathjs#28  Gatekeeper  start    pushing 2 test files as 0ceceaf
+09:23:31Z  mathjs#28  Gatekeeper  done     pushed 2 test files as 0ceceaf → SonarQube
+09:24:28Z  mathjs#28  Gatekeeper  done     gate OK on 0ceceaf, 0 new issues
+09:24:57Z  mathjs#28  Gatekeeper  done     merged with develop at 6de1712: 1322 tests in 21 files passed
+09:25:05Z  mathjs#28  Gatekeeper  start    merging 0ceceaf
+09:25:10Z  mathjs#28  Gatekeeper  done     merged as 464e1e4
+09:25:19Z  mathjs#28  Gatekeeper  done     labelled "countersign: kept"
+09:25:20Z  mathjs#28  Gatekeeper  done     outcome: merged

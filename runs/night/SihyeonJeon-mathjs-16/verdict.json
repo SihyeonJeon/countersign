@@ -1,0 +1,20 @@
+{
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "pr": "SihyeonJeon/mathjs#16",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "7540d27d5d40d5a70fc65f05b56bbd13d06330b6",
+  "failures": [],
+  "evidence": null,
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 8,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/8",
+    "commit": "faf3cff44b750e90b7ba43bcb69f5ef320bee13b",
+    "title": "nighttrace(pkg-eslint-config-prettier): Update eslint-config-prettier from 10.1.8 to 10.2.0",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-16'"
+}

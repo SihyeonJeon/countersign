@@ -1,0 +1,32 @@
+✖ constant(Object(2n))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function unnamed (expected: number or Complex or BigNumber or bigint or Fraction or string or Array or Matrix or boolean, actual: any, index: 0)'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-18-public.test.mjs:234:57)
+✖ constant(math.chain(2n))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function unnamed (expected: number or Complex or BigNumber or bigint or Fraction or string or Array or Matrix or boolean, actual: Chain, index: 0)'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-18-public.test.mjs:234:57)
+✖ constant({ valueOf: () => 4n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function unnamed (expected: number or Complex or BigNumber or bigint or Fraction or string or Array or Matrix or boolean, actual: Object, index: 0)'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-18-public.test.mjs:234:57)
+✖ constant({ [Symbol.toPrimitive]: () => 4n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function unnamed (expected: number or Complex or BigNumber or bigint or Fraction or string or Array or Matrix or boolean, actual: Object, index: 0)'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-18-public.test.mjs:234:57)

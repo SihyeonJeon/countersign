@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "f030d1854f46c194190d4b6ed2bb709bc22f2ffb",
+  "message": "nighttrace(pkg-fraction-js): Update fraction.js from 5.2.1 to 5.3.4\n\nCarried over from commit 4b4ff4cdc63e370a0b6e284ba8b51f6bee5e819d, pull request 10 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}

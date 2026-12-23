@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "96cc280c2d3314dc02aa6fa702b04e0ab4d4696c",
+  "message": "fix(sonar): resolve javascript:S7773 in src/function/algebra/rationalize.js",
+  "files": [
+    "src/function/algebra/rationalize.js"
+  ],
+  "lines": 6,
+  "faults": 8
+}

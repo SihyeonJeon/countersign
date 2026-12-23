@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "5766b38cf231dddafe8c462249017eea5b07a370",
+  "message": "fix(sonar): resolve javascript:S3403 in src/function/arithmetic/mod.js",
+  "files": [
+    "src/function/arithmetic/mod.js"
+  ],
+  "lines": 2,
+  "faults": 4
+}

@@ -1,0 +1,20 @@
+{
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "pr": "SihyeonJeon/mathjs#19",
+  "base": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "head": "9edae25c68dd0dfbaa3a2ed72ffe130e2b2fd069",
+  "failures": [],
+  "evidence": null,
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 9,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/9",
+    "commit": "bb8edb28984d416b0ade585c7bde2629f211d122",
+    "title": "nighttrace(pkg-expect-type): Update expect-type from 1.3.0 to 1.4.0",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-19'"
+}

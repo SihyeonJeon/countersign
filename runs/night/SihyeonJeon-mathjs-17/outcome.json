@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 7,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/7",
+    "commit": "96cc280c2d3314dc02aa6fa702b04e0ab4d4696c",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/algebra/rationalize.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "0ea53a38fe5affa213d0c5a646e30f1c818e8a05"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "0ea53a38fe5affa213d0c5a646e30f1c818e8a05",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=17"
+  },
+  "mergeCommit": "7312b581f72976f0042ada1ef9b7aea1e36fd1c8",
+  "comment": null,
+  "durationMs": 402739,
+  "tokens": {
+    "input": 427739,
+    "cached": 357682,
+    "output": 13986
+  },
+  "finishedAt": "2026-12-23T08:57:13.349Z",
+  "stateBytes": 293279
+}

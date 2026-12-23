@@ -1,0 +1,10 @@
+diff --git a/src/plain/number/probability.js b/src/plain/number/probability.js
+index fb15bd3f3..2c1f82c10 100644
+--- a/src/plain/number/probability.js
++++ b/src/plain/number/probability.js
+@@ -11 +11 @@ export function gammaNumber (n) {
+-      return Number.isFinite(n) ? Infinity : NaN
++      return Number.isFinite(n) ? Infinity : Number.NaN
+@@ -92 +92 @@ export function lgammaNumber (n) {
+-  if (n < 0) return NaN
++  if (n < 0) return Number.NaN
