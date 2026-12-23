@@ -10,9 +10,10 @@ import { Recovery } from './recovery.ts'
 import { atomic, count, logger, relativeText } from './log.ts'
 import { plainReason, unavailable } from './outside.ts'
 import { workflowVersion } from './workflow.ts'
+import type { OwnCommit } from './own-commit.ts'
 import type { CaseFailure, Context, Refusal, Target, Verdict, TestRun } from './contracts.ts'
 
-interface Replay { id: string; version: string; state: string; root: string; tests: Record<string, string>; base: string; head: string }
+interface Replay { id: string; version: string; state: string; root: string; tests: Record<string, string>; base: string; head: string; countersign?: OwnCommit }
 // verdict.json: the list of differing results, and long values in it, may be shortened.
 type SavedVerdict = Verdict & { failuresNotListed?: number; evidence: { refused?: (Refusal & { run: string })[] } | null }
 const noTests = 'This review accepted no tests, so there is nothing to run again.'
@@ -46,8 +47,30 @@ function table(previous: Verdict, head: TestRun, now: (saved: CaseFailure) => Ca
 const kept = (base: TestRun) => `${count(base.tests, 'test')}: the same results on base and head.`
 const baseFails = (base: TestRun) => `frozen tests no longer pass on base: ${base.failures.map(f => f.error).join('; ')}`
 
-// same: whether this run gave the results of the saved verdict.
-export interface Reproduced { text: string; same: boolean; why?: string }
+// ---- which Countersign made the record ----
+const commitName = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/
+// The commit in which the shift first published its log. It's one of the log's branch, not
+// the one of the code, but it's all that an older record has.
+async function publishedLog(artifacts: string): Promise<string | undefined> {
+  const log = await readFile(path.join(path.dirname(artifacts), 'events.jsonl'), 'utf8').catch(() => '')
+  for (const line of log.split('\n').filter(line => line.includes('"published '))) {
+    try {
+      const { role, message, data } = JSON.parse(line)
+      if (role === 'crew' && String(message).startsWith('published ') && commitName.test(data?.commit)) return data.commit
+    } catch { /* a line cut off by a stop */ }
+  }
+  return undefined
+}
+async function madeBy(artifacts: string, { countersign, version }: Replay): Promise<string> {
+  if (commitName.test(countersign?.commit ?? '')) return `this record was made by Countersign at commit ${countersign!.commit}${countersign!.changes ? ', with uncommitted changes' : ''}`
+  const log = await publishedLog(artifacts)
+  if (log) return `this record doesn't name the commit of Countersign that made it; the branch with its shift's log began with commit ${log}`
+  return `this record doesn't name the commit of Countersign that made it, only its format, ${version ?? 'without a version'}`
+}
+const rulesNote = async (artifacts: string, replay: Replay) => `Planted faults aren't tried again here, so today's rules for them might decide otherwise; ${await madeBy(artifacts, replay)}.`
+
+// same: whether this run gave the results of the saved verdict. note: the last sentence.
+export interface Reproduced { text: string; same: boolean; why?: string; note?: string }
 export async function reproduce(folder: string, print: (line: string) => void = () => {}): Promise<Reproduced> {
   const artifacts = path.resolve(folder)
   const saved = await readJSON<Replay>(path.join(artifacts, 'replay.json'))
@@ -61,15 +84,16 @@ export async function reproduce(folder: string, print: (line: string) => void = 
   const files = await frozenTests(artifacts, saved.tests)
   const recovery = new Recovery(state, request.bins, request.pr, request.run)
   const ctx = makeContext(root, state, request, recovery); ctx.artifacts = artifacts
+  const note = await rulesNote(artifacts, saved)
   return supervised(ctx, recovery, async () => {
     if (!Object.keys(files).length) return { text: noTests, same: true }
     const folders = ['base', 'head'].map(side => path.join(state, 'reproductions', saved.id, side)) as [string, string]
     const base = await runOn(ctx, saved.base, folders[0], files), head = await runOn(ctx, saved.head, folders[1], files)
     if (!base.ok) throw new Error(baseFails(base))
-    if (!previous.failures.length) return { same: head.ok, text: relativeText(head.ok ? kept(base) : `Differs from the saved verdict, head now fails: ${head.failures.map(f => `${f.input}: ${f.error.split('\n')[0]}`).join('; ')}`, ctx) }
+    if (!previous.failures.length) return { note, same: head.ok, text: relativeText(head.ok ? kept(base) : `Differs from the saved verdict, head now fails: ${head.failures.map(f => `${f.input}: ${f.error.split('\n')[0]}`).join('; ')}`, ctx) }
     // The saved texts name the Referee's checkout where these name their own.
     const { differences } = compare(previous, base, head, text => plainSaved(relativeText(folders.reduce((text, folder) => text.replaceAll(folder, ctx.referee), text), ctx)))
-    return { same: !differences.length, text: relativeText(table(previous, head, before => head.failures.find(f => f.input === before.input && f.level === before.level)), ctx),
+    return { note, same: !differences.length, text: relativeText(table(previous, head, before => head.failures.find(f => f.input === before.input && f.level === before.level)), ctx),
       ...(differences.length ? { why: relativeText(conclusion(previous, base, head, differences), ctx) } : {}) }
   })
 }
@@ -82,7 +106,6 @@ async function supervised(ctx: Context, recovery: Recovery, work: () => Promise<
 }
 
 // ---- without the state folder of the review, as in a fresh clone ----
-const commitName = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/
 const minutes = (n: number) => n * 60000
 
 // What a published run folder has to say. Its version doesn't matter, its fields do.
@@ -134,6 +157,7 @@ async function fromRecords(artifacts: string, print: (line: string) => void): Pr
   // Somebody else's connection may be slow, and nobody waits for the next pull request.
   const exec = ctx.exec
   ctx.exec = (argv, cwd, kind, stdin) => argv === target.install || argv[1] === 'fetch' ? recovery.exec(argv, cwd, kind, stdin, minutes(15)) : exec(argv, cwd, kind, stdin)
+  const note = await rulesNote(artifacts, replay)
   try {
     return await supervised(ctx, recovery, async () => {
       await fetchCommits(ctx, number, [replay.base, replay.head])
@@ -142,7 +166,7 @@ async function fromRecords(artifacts: string, print: (line: string) => void): Pr
       const { now, differences } = compare(verdict, base, head, text => relativeText(text.replaceAll(cwd, checkoutMark), ctx))
       atomic(path.join(ctx.artifacts, 'reproduced.json'), { pr: verdict.pr, base, head, differences })
       const shown = verdict.failures.length ? table(verdict, head, now) : base.ok && head.ok ? kept(base) : `${count(base.tests, 'test')}: ${count(base.failures.length, 'failure')} on base, ${count(head.failures.length, 'failure')} on head.`
-      return { same: !differences.length, text: relativeText(`${shown}\n\n${conclusion(verdict, base, head, differences)}`, ctx) }
+      return { note, same: !differences.length, text: relativeText(`${shown}\n\n${conclusion(verdict, base, head, differences)}`, ctx) }
     })
   } catch (error) {
     if (unavailable(error)) throw new Error(`Couldn't get what the tests need: ${plainReason(error)}. The same command tries again.`)

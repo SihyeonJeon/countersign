@@ -3,6 +3,7 @@ import { mkdir, readFile, statfs } from 'node:fs/promises'
 import path from 'node:path'
 import { binaries } from './binaries.ts'
 import { Recovery } from './recovery.ts'
+import { crewCommit } from './own-commit.ts'
 import { Forge } from './forge.ts'
 import { answeredEarlier, atomic, logger, relativeText, stepName } from './log.ts'
 import { review, readJSON } from './state.ts'
@@ -80,6 +81,7 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
   const current = () => s.active && s.queue.find(e => e.target === s.active!.target && e.number === s.active!.number)
 
   const recovery = new Recovery(state, await binaries(s.targets[0]!, root), s.active ? pr(s.active) : 'shift', options.run)
+  await crewCommit(recovery.bins.git) // now, not at the first pull request
   const ctx: Context = { root, state, artifacts: path.join(root, 'runs', options.run, 'shift'), run: options.run, pr: s.active ? pr(s.active) : 'shift', target: s.targets[s.active?.target ?? 0]!,
     pinner: '', referee: '', mirror: '', exec: recovery.exec, event: () => {}, activity: (_key, fn) => fn() }
   const log = logger(ctx, () => new Date(now())); ctx.event = log.event; recovery.event = log.event

@@ -22,6 +22,6 @@ npm ci
 node src/cli.ts reproduce runs/first-real/SihyeonJeon-mathjs-1
 ```
 
-This fetches the two versions from the public fork, installs mathjs' dependencies, runs the recorded tests on both, and says whether the results are the ones in the saved verdict. The exit code is 0 if they are and 1 if not. The same works for the folder of every pull request here that has accepted tests.
+This fetches the two versions from the public fork, installs mathjs' dependencies, runs the recorded tests on both, and says whether the results are the ones in the saved verdict. The exit code is 0 if they are and 1 if not. It doesn't try planted faults again, so its last sentence says that today's rules for them might decide otherwise, and what the record tells about the Countersign that made it. The same works for the folder of every pull request here that has accepted tests.
 
 It needs Node 22.18 or later, npm, Git, `ps` and a network. It doesn't need Tirion, `gh` or any account. In a fresh clone it took 21 seconds for pull request 1 in `first-real`, 15 for pull request 2 in `second-real` and 18 for pull request 3 in `drill`, after 4 seconds for `npm ci`. A second one takes about 10 seconds, because the download is kept in `.countersign/reproduce/`. That folder can be deleted.

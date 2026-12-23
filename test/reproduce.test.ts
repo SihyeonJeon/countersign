@@ -11,6 +11,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { program } from '../plug-test/programs.mjs'
 import { makeContext } from '../src/state.ts'
+import { ownCommit } from '../src/own-commit.ts'
 import { report } from '../src/verdict.ts'
 
 const cli = fileURLToPath(new URL('../src/cli.ts', import.meta.url)), long = 'x'.repeat(100)
@@ -63,7 +64,7 @@ test('a published run is run again without its state folder, and leaves the reco
   assert.equal(changed.status, 0, changed.stderr)
   assert.match(changed.stdout, /^Fetching me\/lib#1 .*4 recorded tests.*about half a minute.*\n\nlevel \| input \| base \| head\n/)
   assert.match(changed.stdout, /\npublic \| f\(2\) \| 2 \| 2!\n/); assert.doesNotMatch(changed.stdout, /not observed/)
-  assert.match(changed.stdout, /\nThe same results as recorded with the verdict "changed": 3 of 4 tests differ, 3 of them through the public entry\.\n$/)
+  assert.match(changed.stdout, /\nThe same results as recorded with the verdict "changed": 3 of 4 tests differ, 3 of them through the public entry\.\n\nPlanted faults aren't tried again here, .* only its format, countersign-shift-v2\.\n$/)
   const kept = f.reproduce(two)
   assert.equal(kept.status, 0, kept.stderr)
   assert.match(kept.stdout, /\n4 tests: the same results on base and head\.\n\nThe same results as recorded with the verdict "kept": all 4 tests pass/)
@@ -75,7 +76,7 @@ test('what differs from the saved verdict is said, and the command ends with 1',
   const f = await clone(t)
   const other = f.reproduce(await f.record(1, f.changed, { verdict: 'changed', failures: [difference('f(1)', '1', '9'), difference('f(2)', '2', '3'), ...differing.slice(1)] }))
   assert.equal(other.status, 1, other.stderr)
-  assert.match(other.stdout, /\nNot the same as the saved verdict, changed:\n- f\(2\): recorded 2 → 3, now 2 → 2!\n- f\(1\): recorded as different on head \(9\), now it isn't\n$/)
+  assert.match(other.stdout, /\nNot the same as the saved verdict, changed:\n- f\(2\): recorded 2 → 3, now 2 → 2!\n- f\(1\): recorded as different on head \(9\), now it isn't\n\nPlanted faults aren't tried again here[^\n]*\n$/)
   const kept = f.reproduce(await f.record(1, f.changed, { verdict: 'kept' }))
   assert.equal(kept.status, 1); assert.match(kept.stdout, /Not the same as the saved verdict, kept:\n- f\(2\): not recorded as different, now 2 → 2!\n/)
   // A shortened list: the number of the others is all there is to compare.
@@ -83,10 +84,37 @@ test('what differs from the saved verdict is said, and the command ends with 1',
   const all = await shortened(2)
   assert.equal(all.status, 0); assert.match(all.stdout, /3 of 4 tests differ.*The record lists 1 of them/); assert.doesNotMatch(all.stdout, /Not the same|not recorded/)
   const fewer = await shortened(5)
-  assert.equal(fewer.status, 1); assert.match(fewer.stdout, /:\n- 6 results were recorded as different, now 3 are\n$/)
+  assert.equal(fewer.status, 1); assert.match(fewer.stdout, /:\n- 6 results were recorded as different, now 3 are\n\nPlanted[^\n]*\n$/)
   // A listed one is gone: that is said, and not that 3 became 3.
   const gone = await shortened(2, difference('f(1)', '1', '9'))
-  assert.equal(gone.status, 1); assert.match(gone.stdout, /:\n- f\(1\): recorded as different on head \(9\), now it isn't\n$/)
+  assert.equal(gone.status, 1); assert.match(gone.stdout, /:\n- f\(1\): recorded as different on head \(9\), now it isn't\n\nPlanted[^\n]*\n$/)
+})
+
+test('the last sentence names the Countersign that made the record, as far as the record does', async t => {
+  const f = await clone(t), sha = 'a'.repeat(40), log = 'b'.repeat(40), good = { verdict: 'kept' }
+  const last = async (replay: Json) => { const r = f.reproduce(await f.record(2, f.same, good, replay)); assert.equal(r.status, 0, r.stderr); return r.stdout.trimEnd().split('\n').at(-1)! }
+  assert.match(await last({ countersign: { commit: sha } }), /might decide otherwise; this record was made by Countersign at commit a{40}\.$/)
+  assert.match(await last({ countersign: { commit: sha, changes: 'uncommitted' } }), /commit a{40}, with uncommitted changes\.$/)
+  assert.match(await last({}), /only its format, countersign-shift-v2\.$/)
+  // The Gatekeeper's "publish" steps are something else, and a stop may have cut a line.
+  await writeFile(path.join(f.crew, 'runs/first/events.jsonl'), [JSON.stringify({ role: 'Gatekeeper', message: 'publish done', data: { commit: sha } }), '{"role":"crew","message":"published ', JSON.stringify({ role: 'crew', message: `published ${log}`, data: { commit: log } })].join('\n'))
+  assert.match(await last({}), /doesn't name the commit of Countersign that made it; the branch with its shift's log began with commit b{40}\.$/)
+})
+
+test('the commit of Countersign is that of its own folder, with a word for changes, and none without Git', async t => {
+  const root = await mkdtemp(path.join(tmpdir(), 'countersign-own-')), git = program('git')
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const run = (...args: string[]) => execFileSync(git, ['-c', 'user.name=T', '-c', 'user.email=t@example.invalid', ...args], { cwd: root, encoding: 'utf8' }).trim()
+  assert.equal(await ownCommit(git, root), undefined)
+  run('init', '-q'); await writeFile(path.join(root, 'a.ts'), '1'); run('add', '.'); run('commit', '-qm', 'a')
+  const commit = run('rev-parse', 'HEAD')
+  await mkdir(path.join(root, 'runs')); await writeFile(path.join(root, 'runs/crew.log'), 'x') // the crew's own writing
+  assert.deepEqual(await ownCommit(git, root), { commit })
+  await writeFile(path.join(root, 'a.ts'), '2')
+  assert.deepEqual(await ownCommit(git, root), { commit, changes: 'uncommitted' })
+  assert.equal(await ownCommit(path.join(root, 'no-git'), root), undefined)
+  // An unpacked archive inside another repository: that one's commit isn't ours.
+  await mkdir(path.join(root, 'archive')); assert.equal(await ownCommit(git, path.join(root, 'archive')), undefined)
 })
 
 test('records that lack something are refused in a sentence, before anything is fetched', async t => {

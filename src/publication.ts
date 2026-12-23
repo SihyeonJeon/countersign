@@ -7,6 +7,7 @@ import { groupFailures, refusals } from './verdict.ts'
 import { SqliteWorkflowRunStore } from './omega.ts'
 import { mark } from './runner.ts'
 import { valueChange } from './referee.ts'
+import type { OwnCommit } from './own-commit.ts'
 
 export interface Origin { repository: string; number: number; account: string; url: string; commit: string; title: string }
 const digest = (text: string) => createHash('sha256').update(text).digest('hex')
@@ -55,7 +56,7 @@ export function failureOutput(output: string, clean = (text: string) => text): s
 }
 
 // Freezes the accepted tests beside the verdict, for `reproduce`.
-export async function writeReplay(ctx: Context, result: Verdict, version: string) {
+export async function writeReplay(ctx: Context, result: Verdict, version: string, countersign?: OwnCommit) {
   const tests: Record<string, string> = {}
   for (const [level, name] of [['public', ctx.target.publicTest], ['direct', ctx.target.directTest]] as const) {
     if (!result.evidence?.fingerprint || !result.evidence.present.includes(level)) continue
@@ -63,7 +64,7 @@ export async function writeReplay(ctx: Context, result: Verdict, version: string
     atomic(path.join(ctx.artifacts, name), text, true)
     tests[name] = digest(text)
   }
-  atomic(path.join(ctx.artifacts, 'replay.json'), { id: ctx.reviewId, version, state: path.relative(ctx.artifacts, ctx.state), root: path.relative(ctx.artifacts, ctx.root), tests, base: result.base, head: result.head })
+  atomic(path.join(ctx.artifacts, 'replay.json'), { id: ctx.reviewId, version, countersign, state: path.relative(ctx.artifacts, ctx.state), root: path.relative(ctx.artifacts, ctx.root), tests, base: result.base, head: result.head })
 }
 
 async function treeBytes(dir: string): Promise<number> {

@@ -7,6 +7,7 @@ import { binaries } from './binaries.ts'
 import type { Binaries } from './binaries.ts'
 import { atomic, logger, relativeText } from './log.ts'
 import { Recovery } from './recovery.ts'
+import { crewCommit } from './own-commit.ts'
 import { workflow, workflowVersion } from './workflow.ts'
 import { cleanup, cutText, failureOutput, writeReplay } from './publication.ts'
 import type { Origin } from './publication.ts'
@@ -67,7 +68,8 @@ export async function review(options: ReviewOptions, hooks: ReviewHooks = {}): P
     }
     const ctx = makeContext(root, state, request, recovery)
     ctx.forcedReason = hooks.failureReason
-    ctx.freeze = result => writeReplay(ctx, result, workflowVersion)
+    const countersign = await crewCommit(bins.git)
+    ctx.freeze = result => writeReplay(ctx, result, workflowVersion, countersign)
     const log = logger(ctx); ctx.event = log.event; recovery.event = log.event
     const intake = `intake/${path.basename(config, '.json')}.json`
     try { ctx.origin = (await readJSON<Record<string, Origin>>(path.join(root, intake)))?.[number] }

@@ -142,7 +142,8 @@ runs/<run>/<owner>-<repo>-<number>/
   failures/                        output of head and of failed base runs, cut
   merge-check.json                 shift only: tests on the merged result
   calls/                           per-call result, timing, usage and model
-  replay.json                      relative state locator and test hashes
+  replay.json                      relative state locator, test hashes and the
+                                   commit of Countersign that made the record
 .countersign/                      checkouts, sessions, process identities,
                                    frozen requests, content-addressed evidence
                                    objects and compact Omega SQLite checkpoints
@@ -158,10 +159,10 @@ To rerun the frozen tests on base and head and print differing inputs side by si
 node src/cli.ts reproduce runs/<run>/<owner>-<repo>-<number>
 ```
 
-Modified published tests are refused by their recorded hashes. The exit code is 0 when the results are those of the saved verdict, and 1 when they aren't or the tests couldn't be run.
+Modified published tests are refused by their recorded hashes. The exit code is 0 when the results are those of the saved verdict, and 1 when they aren't or the tests couldn't be run. Planted faults aren't tried again, so the last sentence says that today's rules for them might decide otherwise, and which commit of Countersign made the record, as far as the record tells.
 
 - **With the state folder of the review**, it uses the pinned Git objects and the frozen settings there, takes the state lock, and notes its work in the run's log.
-- **With the run folder alone**, as in a fresh clone, it takes the pull request, the commits, the tests and the verdict from `replay.json` and `verdict.json`, and the rest from the file in `targets/` for that repository. It fetches the two commits through the pull request's ref, or by name where the ref no longer leads to them, and accepts only exactly these. It installs the dependencies as they are published now. It needs Node, npm, Git, `ps` and a network, but no Tirion, no `gh` and no account. It works in `.countersign/reproduce/`, which can be deleted afterwards, and changes neither the run folder nor a crew's state. Records of earlier versions work too, as long as they have these fields. At the end it compares with the saved verdict: the number of tests, the number of differing results, and every listed result with its values before and after. A long list is shortened in `verdict.json`; of the results left out only the number can be compared. Coverage and planted faults aren't measured again.
+- **With the run folder alone**, as in a fresh clone, it takes the pull request, the commits, the tests and the verdict from `replay.json` and `verdict.json`, and the rest from the file in `targets/` for that repository. It fetches the two commits through the pull request's ref, or by name where the ref no longer leads to them, and accepts only exactly these. It installs the dependencies as they are published now. It needs Node, npm, Git, `ps` and a network, but no Tirion, no `gh` and no account. It works in `.countersign/reproduce/`, which can be deleted afterwards, and changes neither the run folder nor a crew's state. Records of earlier versions work too, as long as they have these fields. At the end it compares with the saved verdict: the number of tests, the number of differing results, and every listed result with its values before and after. A long list is shortened in `verdict.json`; of the results left out only the number can be compared. Coverage isn't measured again.
 
 ## Bringing a queue in
 

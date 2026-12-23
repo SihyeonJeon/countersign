@@ -12,9 +12,10 @@ export async function main(argv = process.argv.slice(2)) {
   const command = argv.shift()
   if (command === 'reproduce') {
     if (argv.length !== 1) throw new Error('usage: node src/cli.ts reproduce runs/<run>/<pr>')
-    const { text, same, why } = await reproduce(argv[0]!, line => console.log(`${line}\n`))
+    const { text, same, why, note } = await reproduce(argv[0]!, line => console.log(`${line}\n`))
     console.log(text)
     if (why) console.error(why)
+    if (note) console.log(`\n${note}`)
     if (!same) process.exitCode = 1
     return
   }

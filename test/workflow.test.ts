@@ -8,6 +8,7 @@ import { fixture, until, cli } from './workflow-fixture.ts'
 import { processes, sameProcess } from '../src/processes.ts'
 import { homedir, userInfo } from 'node:os'
 import { SqliteWorkflowRunStore } from '../src/omega.ts'
+import { ownCommit } from '../src/own-commit.ts'
 const exec = promisify(execFile)
 const starts = (events: any[], step: string) => events.filter(e => e.event === 'start' && e.step === step && e.message === `${step} started`).length
 // One new start and one continued one, told apart by the event alone, and the line people read.
@@ -83,6 +84,10 @@ test('real provider and Omega workflow reach changed, publish portable evidence,
   assert.ok(!report.includes(homedir())); assert.ok(!report.includes(userInfo().username))
   const reproduced = await exec(process.execPath, [cli, 'reproduce', f.artifacts], { cwd: f.root })
   assert.match(reproduced.stdout, /f\(1\) \| 2 \| 3/)
+  const { countersign } = JSON.parse(await readFile(path.join(f.artifacts, 'replay.json'), 'utf8')), own = await ownCommit('/usr/bin/git', path.dirname(path.dirname(cli)))
+  assert.equal(countersign?.commit, own?.commit); assert.notEqual(countersign?.commit, await f.git('rev-parse', 'HEAD'))
+  assert.match(reproduced.stdout, /\n\nPlanted faults aren't tried again here, [^\n]*\n$/)
+  if (own) assert.ok(reproduced.stdout.includes(`made by Countersign at commit ${own.commit}`))
   // Another saved result: the same table, the difference beside it, and exit code 1.
   const file = path.join(f.artifacts, 'verdict.json'), saved = await readFile(file, 'utf8'), other = JSON.parse(saved)
   other.failures.find((x: { input: string }) => x.input === 'f(1)').after = '4'
