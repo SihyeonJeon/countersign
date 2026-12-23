@@ -16,7 +16,7 @@ export function atomic(file, text) {
 }
 const identity = pid => {
   try {
-    const text = execFileSync(program('ps'), ['-p', String(pid), '-o', 'lstart=', '-o', 'stat='], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    const text = execFileSync(program('ps'), ['-p', String(pid), '-o', 'lstart=', '-o', 'stat='], { encoding: 'utf8', env: { LC_ALL: 'C', TZ: 'UTC' }, stdio: ['ignore', 'pipe', 'ignore'] }).trim()
     // R/S changes are scheduling state, not a different owner. Zombies are dead.
     const state = text.lastIndexOf(' ') + 1
     return text.startsWith('Z', state) ? '' : text.slice(0, state).trimEnd()

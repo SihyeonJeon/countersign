@@ -101,7 +101,8 @@ export function harmless(text: string): string {
 // both patterns take a mark they meet as one piece and never leave half of it.
 function withoutPaths(text: string, roots: string[]): string {
   text = text.replace(/file:\/\/(?:\[local path\]|[^\s<>"'`])*/gi, '[local path]')
-  for (const root of [...roots, homedir(), tmpdir()].filter(root => root.length > 1).sort((a, b) => b.length - a.length)) text = text.replaceAll(root, '[local path]')
+  // On a Mac /tmp and /var are links into /private, and programs print either form.
+  for (const root of [...roots, homedir(), tmpdir()].filter(root => root.length > 1).flatMap(root => [root, `/private${root}`]).sort((a, b) => b.length - a.length)) text = text.replaceAll(root, '[local path]')
   return text.replace(/(?:\b[A-Za-z]:\\|(?<![\w.])\/(?:home|Users|root|tmp|var|private|mnt|opt|workspace|usr|srv)\/)(?:\[local path\]|[^\s<>"'`|)])*/g, '[local path]')
 }
 // Cleans quoted text for GitHub. One removal can uncover another, so repeat.

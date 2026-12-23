@@ -12,7 +12,8 @@ export function parseProcess(line: string): ProcessIdentity | undefined {
   return { pid: +m[1]!, parent: +m[2]!, group: +m[3]!, start: m[4]!.replace(/\s+/g, ' '), rss: +m[5]!, command }
 }
 export function processes(ps: string): ProcessIdentity[] {
-  const text = execFileSync(ps, ['-axo', 'pid=,ppid=,pgid=,lstart=,rss=,command='], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, env: { LC_ALL: 'C', TZ: 'UTC' } })
+  // -ww: whole command lines on every system, however wide ps believes its output is.
+  const text = execFileSync(ps, ['-axww', '-o', 'pid=,ppid=,pgid=,lstart=,rss=,command='], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, env: { LC_ALL: 'C', TZ: 'UTC' } })
   return text.split('\n').flatMap(line => parseProcess(line) ?? [])
 }
 // A forge call's command line begins with the credential prefix, which is never
@@ -26,6 +27,8 @@ export function family(all: ProcessIdentity[], roots: ProcessIdentity[]): Proces
   return all.filter(p => ids.has(p.pid))
 }
 export const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
+// Nobody there to signal. macOS says EPERM, not ESRCH, for a group in which only zombies are left.
+export const nobody = (error: unknown) => { const { code } = error as NodeJS.ErrnoException; return code === 'ESRCH' || code === 'EPERM' && process.platform === 'darwin' }
 export function signal(pid: number, name: NodeJS.Signals) {
-  try { process.kill(pid, name) } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error }
+  try { process.kill(pid, name) } catch (error) { if (!nobody(error)) throw error }
 }

@@ -115,7 +115,7 @@ async function execute(argv: string[], cwd: string, timeout: number, home: strin
     let stdout = '', stderr = '', timedOut = false
     child.stdout.on('data', data => { stdout += data })
     child.stderr.on('data', data => { stderr += data })
-    const kill = () => { if (child.pid) { try { process.kill(-child.pid, 'SIGKILL') } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error } } }
+    const kill = () => { if (child.pid) { try { process.kill(-child.pid, 'SIGKILL') } catch (error) { const { code } = error as NodeJS.ErrnoException; if (code !== 'ESRCH' && !(code === 'EPERM' && process.platform === 'darwin')) throw error } } } // as `nobody` in processes.ts
     const timer = setTimeout(() => { timedOut = true; kill() }, timeout)
     child.once('error', error => { clearTimeout(timer); reject(error) })
     child.once('close', code => { clearTimeout(timer); kill(); resolve({ code: code ?? -1, stdout, stderr, timedOut, duration: Date.now() - start }) })

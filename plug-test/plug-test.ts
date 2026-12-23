@@ -1,7 +1,7 @@
 // npm run plug-test: a shift over five practice pull requests whose plug is pulled four
 // times, each time at a moment this script can prove. Then it checks the records.
 import type { ChildProcess } from 'node:child_process'
-import { existsSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { checks, killsWanted } from './checks.ts'
 import type { Expected, Kill, Records } from './checks.ts'
@@ -51,19 +51,20 @@ if (moments.map(m => `${m.step} ${m.pull}`).join() !== killsWanted.join()) throw
 
 const mark = (words: string) => { tail.print(); console.log(`\n── ${words} ──\n`) }
 const gone = (child: ChildProcess) => child.exitCode !== null || child.signalCode !== null
+// Gives up when the crew's log stands still, not when a slow machine takes its time.
 async function until(what: string, there: () => unknown, crew: ChildProcess, seconds = 90) {
-  for (const end = Date.now() + seconds * 1000; !there();) {
+  for (let end = Date.now() + seconds * 1000; !there();) {
     if (gone(crew)) throw new Error(`the crew ended by itself (${crew.signalCode ?? crew.exitCode}) before this moment: ${what}\n${text(desk.errors).trim()}`)
-    if (Date.now() > end) throw new Error(`this moment didn't come within ${seconds} seconds: ${what}`)
+    if (Date.now() > end) throw new Error(`this moment didn't come, and the crew's log stood still for ${seconds} seconds: ${what}`)
     await pause(20)
-    tail.print()
+    if (tail.print()) end = Date.now() + seconds * 1000
   }
 }
-const program = (p: ProcessIdentity) => p.command.split(' ').slice(0, 2).map(word => path.basename(word)).join(' ')
+const program = (p: ProcessIdentity) => p.command.replace(process.execPath, 'node').split(' ').slice(0, 2).map(word => path.basename(word)).join(' ')
 
 async function pullThePlug(moment: Moment, crew: ChildProcess): Promise<Kill> {
   await until(moment.words, moment.proof, crew)
-  const all = allProcesses(), children = family(all, all.filter(p => p.pid === crew.pid)).filter(p => p.pid !== crew.pid && !p.command.startsWith('/bin/ps') && !p.command.includes('ps -axo'))
+  const all = allProcesses(), children = family(all, all.filter(p => p.pid === crew.pid)).filter(p => p.pid !== crew.pid && path.basename(p.command.split(' ')[0]!) !== 'ps')
   crew.kill('SIGKILL') // the crew alone; what it started goes on
   while (!gone(crew)) await pause(5)
   // Looked at again now that it is dead: it can't have heard anything since.
@@ -99,13 +100,14 @@ async function run(): Promise<boolean> {
   mark(`started the crew (process ${crew.pid}): node src/cli.ts shift, pull requests ${expected.map(e => e.pull).join(', ')}`)
   for (const moment of moments) {
     kills.push(await pullThePlug(moment, crew))
+    desk.write('test-records.json', { kills }) // for a run that doesn't reach its end
     crew = desk.startCrew()
     mark(`started the same command again (process ${crew.pid})`)
     if (kills.length !== 2) continue
     await until('the crew goes on', () => crewEvents(desk).some(e => e.event === 'crash' && e.data.pid === kills[1]!.pid), crew)
     second = await startSecond(crew)
   }
-  await until('the end of the shift', () => crew.exitCode === 0, crew, 180)
+  await until('the end of the shift', () => crew.exitCode === 0, crew)
   tail.print()
 
   const records = await readRecords(desk, expected, kills, second)

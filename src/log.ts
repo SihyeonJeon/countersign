@@ -25,9 +25,13 @@ export function relativeText(text: string, ctx: Pick<Context, 'root' | 'state' |
   const programs = Object.values(ctx.target?.binaries ?? {}).filter((p): p is string => !!p).map(p => [p, path.basename(p)])
   const code = fileURLToPath(new URL('../', import.meta.url))
   for (const [from, to] of [...programs, [ctx.artifacts, path.relative(ctx.root, ctx.artifacts)], [ctx.state, path.relative(ctx.root, ctx.state)], [code, ''], [ctx.root, '.'], [homedir(), '<home>'], [tmpdir(), '<tmp>']]) {
-    if (from) text = text.replaceAll(from, to ?? '.')
+    // On a Mac /tmp and /var are links into /private, and programs print either form.
+    if (from) text = text.replaceAll(`/private${from}`, to ?? '.').replaceAll(from, to ?? '.')
   }
-  return text.replaceAll(userInfo().username, '<user>')
+  // As a word of its own: a user called ted must not turn "started" into something else.
+  // In JSON a line break is \n, whose n belongs to no word.
+  const user = userInfo().username.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)
+  return text.replace(new RegExp(String.raw`(?:(?<=\\[nrt])|(?<![A-Za-z0-9]))${user}(?![A-Za-z0-9])`, 'g'), '<user>')
 }
 // Each run of whitespace is visited once; only runs that break the line are folded.
 export const oneLine = (text: string) => text.replaceAll(/\s+/g, run => run.includes('\n') ? ' ' : run)

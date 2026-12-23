@@ -63,7 +63,9 @@ export async function main(argv = process.argv.slice(2)) {
   } })
   console.log(`${result.verdict}${result.claim ? `\n${result.claim}` : ''}\n${result.reproduce}${found ? `\n${found}` : ''}`)
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// By name, not by path: Node resolves links in one of the two and not in the other, and on
+// a Mac everything under /tmp is reached through one.
+if (path.basename(process.argv[1] ?? '') === path.basename(fileURLToPath(import.meta.url))) {
   process.on('SIGUSR1', () => {}) // else this signal opens our inspector, also to pull-request code
   main().catch(error => {
     if (unavailable(error)) { console.error(`${plainReason(error)}. This says nothing about the pull request, so no verdict was saved; the same command continues.`); process.exitCode = 75; return }

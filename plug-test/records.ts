@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { program } from './programs.mjs'
-import { readJSON } from './desk.ts'
+import { plainGit, readJSON } from './desk.ts'
 import type { Desk } from './desk.ts'
 import type { CrewEvent, Effect, Expected, Kill, Records } from './checks.ts'
 
@@ -18,7 +18,7 @@ export const effects = (desk: Desk): Effect[] => whole(desk.record).map(line => 
 })
 
 export async function readRecords(desk: Desk, expected: Expected[], kills: Kill[], second: Records['second']): Promise<Omit<Records, 'running'>> {
-  const git = (...args: string[]) => execFileSync(program('git'), ['--git-dir', desk.file('github.git'), ...args], { encoding: 'utf8' }).trim().split('\n').filter(Boolean)
+  const git = (...args: string[]) => execFileSync(program('git'), ['--git-dir', desk.file('github.git'), ...args], { encoding: 'utf8', env: { ...process.env, ...plainGit } }).trim().split('\n').filter(Boolean)
   const github = readJSON(desk.file('github.json')), events = crewEvents(desk)
   const answer = await (await fetch(`${desk.url}/api/project_pull_requests/list?project=parcel`)).json() as { pullRequests: { key: string; commit: { sha: string }; status: { qualityGateStatus: string } }[] }
   const outcome = (pull: number) => { const file = desk.file('runs', desk.run, `practice-parcel-${pull}`, 'outcome.json'); return existsSync(file) ? readJSON(file) : undefined }
