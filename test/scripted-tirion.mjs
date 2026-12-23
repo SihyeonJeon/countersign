@@ -20,7 +20,9 @@ if (oldPid) {
   if (status && !status.startsWith('Z')) throw new Error(`Session ${arg('--session-id')} runs in another Tirion process`)
 }
 await writeFile(lock, String(process.pid))
-await appendFile(callsFile, JSON.stringify({ role, cwd: process.cwd(), pid: process.pid, session: arg('--session-id'), prompt, env: Object.keys(process.env).sort() }) + '\n')
+// Compare code units, not localeCompare: the order must not depend on the machine's locale.
+const env = Object.keys(process.env).sort((a, b) => Number(a > b) - Number(a < b))
+await appendFile(callsFile, JSON.stringify({ role, cwd: process.cwd(), pid: process.pid, session: arg('--session-id'), prompt, env }) + '\n')
 const call = previous.filter(p => p.role === role).length + 1
 const remembered = role === 'pinner' && config.rememberWork && call > 1
 if (remembered && !prompt.includes('was interrupted')) throw new Error('Resumed session was not told about the interruption')
