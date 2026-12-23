@@ -1,0 +1,206 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#70",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "6b112615cdfe359d4dd7eca7c64b1f65cd2b521d",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "746ca186badbd4c9c938e37a0ce7df5fd18569d356e796cfab54bed928f79160",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 65,
+      "assertions": 65,
+      "durationMs": 4973
+    },
+    "head": {
+      "ok": true,
+      "tests": 65,
+      "assertions": 65,
+      "durationMs": 6987
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 65,
+        "assertions": 65,
+        "durationMs": 4106
+      },
+      {
+        "ok": true,
+        "tests": 65,
+        "assertions": 65,
+        "durationMs": 4973
+      }
+    ],
+    "testNames": [
+      "public:parts(math.speedOfLight)",
+      "public:parts(math.gravity)",
+      "public:parts(math.gasConstant)",
+      "public:parts(math.molarVolume)",
+      "public:parts(math.rydberg)",
+      "public:parts(math.magneticConstant)",
+      "public:parts(math.atomicMass)",
+      "public:parts(math.reducedPlanckConstant)",
+      "public:parts(math.molarMassC12)",
+      "public:parts(math.planckTime)",
+      "public:parts(math.coulomb)",
+      "public:parts(math.avogadro)",
+      "public:parts(math.planckTemperature)",
+      "public:parts(math.fermiCoupling)",
+      "public:math.josephson",
+      "public:parts(withNumber(`number`).speedOfLight)",
+      "public:parts(withNumber(`BigNumber`).speedOfLight)",
+      "public:parts(withNumber(`BigNumber`).fermiCoupling)",
+      "public:parts(math.create({ number: `BigNumber`, precision: 4 }).gravity)",
+      "public:parts(withNumber(`bigint`).speedOfLight)",
+      "public:parts(withNumber(`bigint`).gravity)",
+      "public:parts(math.create({ number: `bigint`, numberFallback: `BigNumber` }).gravity)",
+      "public:parts(withNumber(`Fraction`).speedOfLight)",
+      "public:parts(withNumber(`Fraction`).planckTime)",
+      "public:parts(withNumber(`bignumber`).speedOfLight)",
+      "public:parts(withNumber(undefined).speedOfLight)",
+      "public:parts(withNumber(null).speedOfLight)",
+      "public:parts(switched(`number`, `BigNumber`))",
+      "public:parts(switched(`BigNumber`, `number`))",
+      "public:parts(switched(`BigNumber`, `Fraction`))",
+      "public:parts(readThenSwitched(`number`, `BigNumber`))",
+      "public:parts(readThenSwitched(`BigNumber`, `number`))",
+      "public:parts(math.evaluate(`speedOfLight`))",
+      "public:math.evaluate(`speedOfLight to km/hour`).toString()",
+      "public:math.evaluate(`2 * planckConstant * speedOfLight`).toString()",
+      "public:math.evaluate(`gravity * 80 kg to N`).toString()",
+      "public:math.evaluate(`speedOfLight + 1`)",
+      "public:math.evaluate(`avogadro`, { avogadro: 6 })",
+      "public:withNumber(`BigNumber`).evaluate(`speedOfLight * 3`).toString()",
+      "public:withNumber(`Fraction`).evaluate(`speedOfLight * 1/3`).toString()",
+      "public:withNumber(`Fraction`).evaluate(`gravity * 0.5`).toString()",
+      "public:withNumber(`bigint`).evaluate(`speedOfLight * 2`).toString()",
+      "public:math.speedOfLight.toNumber(`km/s`)",
+      "public:math.speedOfLight === math.speedOfLight",
+      "public:math.multiply(math.electronMass, math.square(math.speedOfLight)).to(`J`).toString()",
+      "public:math.sqrt(math.gravity).toString()",
+      "public:math.format(math.gasConstant, 3)",
+      "public:JSON.stringify(math.speedOfLight)",
+      "public:JSON.stringify(withNumber(`BigNumber`).speedOfLight)",
+      "direct:passed(createJosephson, { number: `number` })",
+      "direct:passed(createJosephson, { number: `Fraction` })",
+      "direct:passed(createJosephson, { number: `bigint` })",
+      "direct:passed(createJosephson, { number: `BigNumber` })",
+      "direct:createJosephson({ config: { number: `number` }, Unit, BigNumber }).toString()",
+      "direct:passed(createFermiCoupling, { number: `number` })",
+      "direct:passed(createFermiCoupling, { number: `BigNumber` })",
+      "direct:passed(createSpeedOfLight, {})",
+      "direct:passed(createSpeedOfLight, `BigNumber`)",
+      "direct:passed(createSpeedOfLight, { number: BigNumber })",
+      "direct:passed(createSpeedOfLight, null)",
+      "direct:passed(createSpeedOfLight, undefined)",
+      "direct:createSpeedOfLight({ config: { number: `number` }, Unit })",
+      "direct:createSpeedOfLight({ config: { number: `number` }, Unit, BigNumber: null }).toString()",
+      "direct:createSpeedOfLight({ config: { number: `BigNumber` }, Unit, BigNumber: null })",
+      "direct:createSpeedOfLight({ config: { number: `number` }, Unit: null, BigNumber })"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ftype%2Funit%2FphysicalConstants.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-70-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ftype%2Funit%2FphysicalConstants.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-70-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-70-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-70-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/type/unit/physicalConstants.js",
+        "line": 82,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/unit/physicalConstants.js",
+        "line": 82,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/type/unit/physicalConstants.js",
+        "line": 82,
+        "original": "parseFloat(valueStr)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "parts(math.speedOfLight)",
+            "level": "public",
+            "before": "[ 'number', 299792458, '2.99792458e+8 m / s', true ]",
+            "after": "[ 'undefined', undefined, 'undefined m / s', true ]"
+          },
+          {
+            "input": "parts(math.gravity)",
+            "level": "public",
+            "before": "[ 'number', 9.80665, '9.80665 m / s^2', true ]",
+            "after": "[ 'undefined', undefined, 'undefined m / s^2', true ]"
+          },
+          {
+            "input": "parts(math.gasConstant)",
+            "level": "public",
+            "before": "[ 'number', 8.31446261815324, '8.31446261815324 J / (K mol)', true ]",
+            "after": "[ 'undefined', undefined, 'undefined J / (K mol)', true ]"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/unit/physicalConstants.js",
+        "line": 82,
+        "original": "Number.parseFloat(valueStr)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "parts(math.speedOfLight)",
+            "level": "public",
+            "before": "[ 'number', 299792458, '2.99792458e+8 m / s', true ]",
+            "after": "[ 'undefined', undefined, 'undefined m / s', true ]"
+          },
+          {
+            "input": "parts(math.gravity)",
+            "level": "public",
+            "before": "[ 'number', 9.80665, '9.80665 m / s^2', true ]",
+            "after": "[ 'undefined', undefined, 'undefined m / s^2', true ]"
+          },
+          {
+            "input": "parts(math.gasConstant)",
+            "level": "public",
+            "before": "[ 'number', 8.31446261815324, '8.31446261815324 J / (K mol)', true ]",
+            "after": "[ 'undefined', undefined, 'undefined J / (K mol)', true ]"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 27,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/27",
+    "commit": "6b112615cdfe359d4dd7eca7c64b1f65cd2b521d",
+    "title": "fix(sonar): resolve javascript:S7773 in src/type/unit/physicalConstants.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-70'",
+  "claim": "The change claims to resolve the Sonar issue `javascript:S7773` in `src/type/unit/physicalConstants.js` by replacing `parseFloat(valueStr)` with `Number.parseFloat(valueStr)`. The functions it names are `unitFactory`, `parseFloat` and `Number.parseFloat`."
+}

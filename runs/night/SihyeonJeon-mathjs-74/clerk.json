@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "3fda6306cf06000766dfb13c0a66103a53145ef5",
+  "message": "nighttrace(sonar-AaKYT-nn6lLNtZW8rvBS): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.\n\nCarried over from commit 24f966d9ef9b423fbefa6f615424b51460b5a2c1, pull request 52 of vitatAkhil/mathjs.",
+  "files": [
+    "src/function/probability/lgamma.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}

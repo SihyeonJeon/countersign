@@ -1,0 +1,413 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#71",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "40ebc6b3850ee7d64f24ec7b7edad2e4fe375279",
+  "failures": [
+    {
+      "input": "math.gamma(big(`1.7976931348623159e308`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: still multiplying, stopped by the test",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.gamma(big(`1e400`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: still multiplying, stopped by the test",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.gamma(big(`1e9000000000000000`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: still multiplying, stopped by the test",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "digits1.gamma(digits1.bignumber(`1.7e308`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: still multiplying, stopped by the test",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "digits500.gamma(digits500.bignumber(`1e400`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: still multiplying, stopped by the test",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "configured(1e9).gamma(big(`1e400`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: still multiplying, stopped by the test",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "configured(0).gamma(big(`1e400`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: [DecimalError] Invalid argument: precision: 0",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "configured(-2).gamma(big(`1e400`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: [DecimalError] Invalid argument: precision: -2",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "configured(2.5).gamma(big(`1e400`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: [DecimalError] Invalid argument: precision: 2.5",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "configured(`5`).gamma(big(`1e400`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: [DecimalError] Invalid argument: precision: 50",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: 5Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "configured(null).gamma(big(`1e400`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: [DecimalError] Invalid argument: precision: 0",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.factorial(big(`1e400`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: still multiplying, stopped by the test",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.factorial(math.matrix([big(`1e400`)]))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: still multiplying, stopped by the test",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.permutations(big(`1e400`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: still multiplying, stopped by the test",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "bigs.zeta(big(`-1e400`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: still multiplying, stopped by the test",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "bigs.evaluate(`gamma(1e400)`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws Error: still multiplying, stopped by the test",
+      "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "6d08a768bd38d5f0511d4585012355adefc8da2a54e93d17889cc15d089a19b9",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 95,
+      "assertions": 95,
+      "durationMs": 5527
+    },
+    "head": {
+      "ok": false,
+      "tests": 95,
+      "assertions": 79,
+      "durationMs": 4270
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 95,
+        "assertions": 95,
+        "durationMs": 5479
+      },
+      {
+        "ok": true,
+        "tests": 95,
+        "assertions": 95,
+        "durationMs": 5527
+      }
+    ],
+    "testNames": [
+      "public:math.gamma(big(8))",
+      "public:math.gamma(big(9))",
+      "public:math.gamma(big(10))",
+      "public:math.gamma(big(21))",
+      "public:math.gamma(big(22))",
+      "public:math.gamma(big(149))",
+      "public:math.gamma(big(150))",
+      "public:math.gamma(big(1001))",
+      "public:math.gamma(big(`1e5`))",
+      "public:digits1.gamma(digits1.bignumber(9))",
+      "public:digits1.gamma(digits1.bignumber(10))",
+      "public:digits1.gamma(digits1.bignumber(16))",
+      "public:digits1.gamma(digits1.bignumber(31))",
+      "public:digits2.gamma(digits2.bignumber(10))",
+      "public:digits2.gamma(digits2.bignumber(22))",
+      "public:digits2.gamma(digits2.bignumber(151))",
+      "public:digits5.gamma(digits5.bignumber(16))",
+      "public:digits5.gamma(digits5.bignumber(61))",
+      "public:digits20.gamma(digits20.bignumber(61))",
+      "public:digits200.gamma(digits200.bignumber(61))",
+      "public:digits5.gamma(big(31))",
+      "public:math.gamma(digits5.bignumber(31))",
+      "public:math.gamma(big(`1e16`))",
+      "public:math.gamma(big(`1.7976931348623158e308`))",
+      "public:math.gamma(big(`1.7976931348623159e308`))",
+      "public:math.gamma(big(`1e400`))",
+      "public:math.gamma(big(`1e9000000000000000`))",
+      "public:digits1.gamma(digits1.bignumber(`1.7e308`))",
+      "public:digits2.gamma(digits2.bignumber(`1.7e308`))",
+      "public:digits500.gamma(digits500.bignumber(`1e400`))",
+      "public:math.gamma(big(0))",
+      "public:math.gamma(big(-20))",
+      "public:math.gamma(big(`-1e400`))",
+      "public:math.gamma(big(Infinity))",
+      "public:math.gamma(big(-Infinity))",
+      "public:math.gamma(big(NaN))",
+      "public:math.gamma(big(20.5))",
+      "public:configured(5).gamma(big(31))",
+      "public:configured(1e9).gamma(big(8))",
+      "public:configured(1e9).gamma(big(9))",
+      "public:configured(1e9).gamma(big(`1e400`))",
+      "public:configured(undefined).gamma(big(8))",
+      "public:configured(undefined).gamma(big(9))",
+      "public:configured(undefined).gamma(big(`1e400`))",
+      "public:configured(0).gamma(big(9))",
+      "public:configured(0).gamma(big(31))",
+      "public:configured(0).gamma(big(`1e400`))",
+      "public:configured(-2).gamma(big(9))",
+      "public:configured(-2).gamma(big(31))",
+      "public:configured(-2).gamma(big(`1e400`))",
+      "public:configured(2.5).gamma(big(9))",
+      "public:configured(2.5).gamma(big(`1e400`))",
+      "public:configured(`5`).gamma(big(9))",
+      "public:configured(`5`).gamma(big(`1e400`))",
+      "public:configured(null).gamma(big(31))",
+      "public:configured(null).gamma(big(`1e400`))",
+      "public:configured(Infinity).gamma(big(9))",
+      "public:configured(Infinity).gamma(big(`1e400`))",
+      "public:configured(NaN).gamma(big(9))",
+      "public:math.factorial(big(7))",
+      "public:math.factorial(big(8))",
+      "public:math.factorial(big(`1e400`))",
+      "public:math.factorial(big(-20))",
+      "public:math.factorial(big(20.5))",
+      "public:math.factorial([big(8), [big(20)]])",
+      "public:math.factorial(math.matrix([big(`1e400`)]))",
+      "public:math.map([big(9), big(21)], math.gamma)",
+      "public:math.permutations(big(20))",
+      "public:math.permutations(big(`1e400`))",
+      "public:math.stirlingS2(big(20), big(18))",
+      "public:bigs.zeta(big(-9))",
+      "public:bigs.zeta(big(`-1e400`))",
+      "public:bigs.evaluate(`20!`)",
+      "public:bigs.evaluate(`gamma(1e400)`)",
+      "public:bigints.evaluate(`20!`)",
+      "public:math.evaluate(`gamma(1e400)`)",
+      "public:math.gamma(21)",
+      "public:math.gamma(21n)",
+      "public:math.gamma(2n ** 60n)",
+      "public:math.gamma(`10`)",
+      "public:math.gamma(true)",
+      "public:math.gamma(math.complex(10, 0))",
+      "public:math.gamma(math.fraction(10))",
+      "public:math.gamma([big(20)])",
+      "direct:gamma(20, 5)",
+      "direct:gamma(21, 5)",
+      "direct:gamma(22, 5)",
+      "direct:gamma(55, 5)",
+      "direct:gamma(56, 5)",
+      "direct:gamma(149, 5)",
+      "direct:gamma(150, 5)",
+      "direct:gamma(404, 5)",
+      "direct:gamma(405, 5)",
+      "direct:gamma(9, 1)",
+      "direct:gamma(31, 1)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fprobability%2Fgamma.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-71-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fprobability%2Fgamma.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-71-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-71-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-71-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/probability/gamma.js",
+        "line": 103,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/probability/gamma.js",
+        "line": 103,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/probability/gamma.js",
+        "line": 103,
+        "original": "Math.log(n.toNumber()) | 0",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.gamma(big(`1e16`))",
+            "level": "public",
+            "before": "throws Error: still multiplying, stopped by the test",
+            "after": "throws Error: [DecimalError] Invalid argument: precision: NaN"
+          },
+          {
+            "input": "math.gamma(big(`1.7976931348623158e308`))",
+            "level": "public",
+            "before": "throws Error: still multiplying, stopped by the test",
+            "after": "throws Error: [DecimalError] Invalid argument: precision: NaN"
+          },
+          {
+            "input": "math.gamma(big(`1.7976931348623159e308`))",
+            "level": "public",
+            "before": "throws Error: still multiplying, stopped by the test",
+            "after": "throws Error: [DecimalError] Invalid argument: precision: NaN"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 48,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/48",
+    "commit": "66508900bc24d802c167c2864d452208ab9775c3",
+    "title": "nighttrace(sonar-AaKYT-nk6lLNtZW8rvBR): Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-71'",
+  "claim": "The change claims to fix a SonarQube MAJOR code smell by using `Math.trunc` instead of `| 0`, applied to the `precision` calculation in `createGamma` (`src/function/probability/gamma.js`). It names the functions `Math.trunc`, `Math.log`, `n.toNumber`, `createGamma` and `factory`, and says it is carried over from commit 66508900bc24d802c167c2864d452208ab9775c3, pull request 48 of vitatAkhil/mathjs.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 11,
+        "public": 11,
+        "examples": [
+          {
+            "input": "math.gamma(big(`1e400`))",
+            "level": "public",
+            "before": "throws Error: still multiplying, stopped by the test",
+            "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity"
+          },
+          {
+            "input": "math.gamma(big(`1e9000000000000000`))",
+            "level": "public",
+            "before": "throws Error: still multiplying, stopped by the test",
+            "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 2,
+        "examples": [
+          {
+            "input": "configured(0).gamma(big(`1e400`))",
+            "level": "public",
+            "before": "throws Error: [DecimalError] Invalid argument: precision: 0",
+            "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity"
+          },
+          {
+            "input": "configured(null).gamma(big(`1e400`))",
+            "level": "public",
+            "before": "throws Error: [DecimalError] Invalid argument: precision: 0",
+            "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "configured(-2).gamma(big(`1e400`))",
+            "level": "public",
+            "before": "throws Error: [DecimalError] Invalid argument: precision: -2",
+            "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "configured(2.5).gamma(big(`1e400`))",
+            "level": "public",
+            "before": "throws Error: [DecimalError] Invalid argument: precision: 2.5",
+            "after": "throws Error: [DecimalError] Invalid argument: precision: Infinity"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "configured(`5`).gamma(big(`1e400`))",
+            "level": "public",
+            "before": "throws Error: [DecimalError] Invalid argument: precision: 50",
+            "after": "throws Error: [DecimalError] Invalid argument: precision: 5Infinity"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 0,
+    "otherResults": 0
+  }
+}

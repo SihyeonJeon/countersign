@@ -1,0 +1,257 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#72",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "fa0e648784a30b24b995232961cdd3775dd66f90",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "40dba8f3d27d443176a1e638c8eff36d583ddcf864e2dd08f18e178d29253fb5",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 116,
+      "assertions": 116,
+      "durationMs": 11747
+    },
+    "head": {
+      "ok": true,
+      "tests": 116,
+      "assertions": 116,
+      "durationMs": 12300
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 116,
+        "assertions": 116,
+        "durationMs": 12633
+      },
+      {
+        "ok": true,
+        "tests": 116,
+        "assertions": 116,
+        "durationMs": 11747
+      }
+    ],
+    "testNames": [
+      "public:solveODE(grow, [0, 1], [1])",
+      "public:typed(solveODE(grow, [0, 1], [1]).y)",
+      "public:end(solveODE(grow, [0, 1], 1))",
+      "public:end(solveODE(grow, [0, 1], [1, -2, 0]))",
+      "public:end(solveODE(grow, [1, 0], [1]))",
+      "public:end(solveODE(grow, [0, 1], [1], { method: 'RK23', tol: 0.01 }))",
+      "public:end(solveODE(grow, [0, 1], [1], { maxStep: 0.25, minStep: 0.125, firstStep: 0.5 }))",
+      "public:typed(solveODE(grow, [bignumber(0), 1], [1]).t)",
+      "public:end(solveODE(grow, [bignumber(0), 1], [1]))",
+      "public:end(solveODE(grow, [0, bignumber(1)], [1]))",
+      "public:end(solveODE(grow, [0, 1], bignumber(1)))",
+      "public:end(solveODE(grow, [0, 1], [bignumber(1), 2]))",
+      "public:end(solveODE(grow, [0, 1], [1, 2, bignumber(3)]))",
+      "public:end(solveODE(grow, [0, 1], [1], { maxStep: bignumber(0.5) }))",
+      "public:end(solveODE(grow, [0, 1], [1], { maxStep: bignumber(100) }))",
+      "public:end(solveODE(grow, [0, 1], [1], { minStep: bignumber(0.5) }))",
+      "public:end(solveODE(grow, [0, 1], [1], { minStep: bignumber(0) }))",
+      "public:end(solveODE(grow, [0, 1], [1], { firstStep: bignumber(0.5) }))",
+      "public:end(solveODE(grow, [0, 1], [bignumber(1)], { firstStep: bignumber(0.5) }))",
+      "public:typed(solveODE(grow, bignumber([0, 1]), bignumber([1])).y)",
+      "public:end(solveODE(grow, bignumber([1, 0]), bignumber([1])))",
+      "public:end(solveODE(grow, bignumber([0, 1]), bignumber([1]), { method: 'RK23', tol: 0.01 }))",
+      "public:end(solveODE(grow, [0, 1], [big.bignumber(1)]))",
+      "public:end(big.solveODE(grow, [0, 1], [big.bignumber(1)]))",
+      "public:end(big.solveODE(grow, [0, 1], [1]))",
+      "public:end(solveODE(grow, [0, 1], [1 / 3]))",
+      "public:end(solveODE(grow, [0, 1], [1 / 3, bignumber(1)]))",
+      "public:end(solveODE(grow, [1 / 3, bignumber(1)], [1]))",
+      "public:end(solveODE(grow, [0, 1], [NaN], { maxIter: 5 }))",
+      "public:end(solveODE(grow, [0, 1], [bignumber(NaN)], { maxIter: 5 }))",
+      "public:end(solveODE(grow, [0, 1], [Infinity], { maxIter: 5 }))",
+      "public:end(solveODE(grow, [0, 1], [bignumber(Infinity)], { maxIter: 5 }))",
+      "public:end(solveODE(grow, [bignumber(NaN), 1], [1]))",
+      "public:typed(solveODE(grow, [2, 2], [1]).y)",
+      "public:typed(solveODE(grow, [2, 2], [bignumber(1)]).y)",
+      "public:solveODE(grow, [0, 1], [])",
+      "public:solveODE(grow, [0, bignumber(1)], [])",
+      "public:solveODE(grow, [2, 2], [])",
+      "public:typed(solveODE(grow, matrix([0, 1]), matrix([1])).y)",
+      "public:end(solveODE(grow, matrix([0, 1]), matrix([1, bignumber(2)])))",
+      "public:end(solveODE(grow, matrix([0, bignumber(1)]), 1))",
+      "public:end(solveODE(grow, matrix([0, 1]), bignumber(1), { maxStep: 0.5 }))",
+      "public:end(solveODE(grow, matrix([0, 1]), matrix([[1, 2]])))",
+      "public:solveODE(grow, matrix([0, 1]), math.sparse([[1], [2]]))",
+      "public:solveODE(grow, matrix([0, 1]), [bignumber(1)])",
+      "public:end(solveODE(growPerSecond, [unit(0, `s`), unit(1, `s`)], [unit(1, `m`)]))",
+      "public:end(solveODE(growPerSecond, [unit(0, `s`), unit(1, `s`)], unit(1, `m`)))",
+      "public:end(solveODE(growPerSecond, [unit(0, `s`), unit(1, `s`)], [2]))",
+      "public:end(solveODE(growPerSecond, [unit(0, `s`), unit(1, `s`)], [bignumber(2)]))",
+      "public:end(solveODE(growPerSecond, [unit(0, `s`), unit(1, `s`)], [unit(1, `m`), bignumber(2)]))",
+      "public:end(solveODE(growPerSecond, [unit(bignumber(0), `s`), unit(bignumber(1), `s`)], [unit(bignumber(1), `m`)]))",
+      "public:end(solveODE(growPerSecond, [unit(0, `s`), unit(1, `s`)], [unit(1, `m`)], { maxStep: unit(bignumber(0.5), `s`) }))",
+      "public:end(solveODE(grow, [0, 1], [unit(1, `m`)]))",
+      "public:end(solveODE(grow, [0, bignumber(1)], [unit(1, `m`)]))",
+      "public:end(solveODE(grow, [0, 1], [math.complex(1, 2)]))",
+      "public:end(solveODE(grow, [0, bignumber(1)], [math.complex(1, 2)]))",
+      "public:end(solveODE(grow, [0, 1], [math.fraction(1, 2)]))",
+      "public:end(solveODE(grow, [0, bignumber(1)], [math.fraction(1, 2)]))",
+      "public:end(solveODE(grow, [0, 1], [1n]))",
+      "public:end(solveODE(grow, [0, bignumber(1)], [1n]))",
+      "public:end(solveODE(grow, [0, 1], [true]))",
+      "public:end(solveODE(grow, [0, bignumber(1)], [true]))",
+      "public:end(solveODE(grow, [0, 1], [`3`]))",
+      "public:end(solveODE(grow, [0, bignumber(1)], [`3`]))",
+      "public:solveODE(grow, [0, 1], [`three`])",
+      "public:solveODE(grow, [0, 1], [null])",
+      "public:solveODE(grow, [0, bignumber(1)], [null])",
+      "public:solveODE(grow, [0, 1], [undefined])",
+      "public:solveODE(grow, [0, 1], new Array(1))",
+      "public:solveODE(grow, [0, 1], [{ isBigNumber: true }])",
+      "public:solveODE(grow, [0, bignumber(1)], [{}])",
+      "public:end(solveODE(grow, [0, 1], [[1, 2]]))",
+      "public:end(solveODE(grow, [0, 1], [[bignumber(1), bignumber(2)]]))",
+      "public:end(solveODE(grow, [0, bignumber(1)], [[1, 2]]))",
+      "public:solveODE(grow, [0, 1], [matrix([bignumber(1)])])",
+      "public:end(solveODE(grow, [0, 1], 5n))",
+      "public:end(solveODE(grow, [0, 1], `5`))",
+      "public:end(solveODE(grow, [0, bignumber(1)], false))",
+      "public:solveODE(grow, [0, 1], math.complex(1, 2))",
+      "public:solveODE(grow, [0, 1], math.fraction(1, 2))",
+      "public:solveODE(grow, [0, 1], null)",
+      "public:end(solveODE(() => [bignumber(1)], [0, 1], [1]))",
+      "public:end(solveODE(() => [1], [0, 1], [bignumber(1)]))",
+      "public:end(solveODE((t, y) => [math.typeOf(t) === `BigNumber` ? 2 : 1], [0, 1], [bignumber(1)]))",
+      "public:solveODE(grow, [0n, 1n], [bignumber(1)])",
+      "public:solveODE(grow, [bignumber(0), unit(1, `s`)], [1])",
+      "public:solveODE(grow, [0, 1], [1], { maxStep: bignumber(-1) })",
+      "public:solveODE(grow, [0, 1], [1], { minStep: bignumber(-1) })",
+      "public:solveODE(grow, [0, 1], [bignumber(1)], { minStep: null })",
+      "public:solveODE(grow, [0, 1], [bignumber(1)], { maxStep: `0.5` })",
+      "public:solveODE(grow, [0, 1], [bignumber(1)], { maxIter: 1 })",
+      "public:end(math.evaluate(`f(t, y) = y; solveODE(f, [0, 1], [1])`).entries[0])",
+      "public:end(math.evaluate(`f(t, y) = y; solveODE(f, [0, 1], [1, bignumber(2)])`).entries[0])",
+      "public:end(math.evaluate(`f(t, y) = y; solveODE(f, [0, 1], 1, { maxStep: bignumber(0.5) })`).entries[0])",
+      "public:end(big.evaluate(`f(t, y) = y; solveODE(f, [0, 1], 1)`).entries[0])",
+      "public:end(arrays.evaluate(`f(t, y) = y; solveODE(f, [0, bignumber(1)], [1])`).entries[0])",
+      "public:end(math.chain(grow).solveODE([0, 1], bignumber(1)).done())",
+      "direct:converted([1, 1], [2])",
+      "direct:converted([bignumber(1), 1], [2])",
+      "direct:converted([1, bignumber(1)], [2])",
+      "direct:converted([1, 1], [2, bignumber(3)])",
+      "direct:converted([1, 1], [2], { maxStep: bignumber(4) })",
+      "direct:converted([1, 1], [2], { minStep: bignumber(5) })",
+      "direct:converted([1, 1], [2], { firstStep: bignumber(6) })",
+      "direct:converted([1, 1], [bignumber(2)], { method: `RK23` })",
+      "direct:converted([1, 1], [[bignumber(1)]])",
+      "direct:converted([1, 1], [unit(bignumber(1), `m`)])",
+      "direct:converted([1, 1], [null, undefined, `1`, 1n, true, Symbol(`1`)])",
+      "direct:converted([1, 1], new Array(2))",
+      "direct:converted([1, 1], [new Marked()])",
+      "direct:converted([1, 1], [new Checked()])",
+      "direct:converted([1, 1], [new Truthy()])",
+      "direct:converted([1, 1], [{ isBigNumber: true }])",
+      "direct:converted([1, 1], [Object.create(null)])",
+      "direct:converted([1, 1], [new Failing()])",
+      "direct:converted([1, 1], [bignumber(1), new Failing()])"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fnumeric%2FsolveODE.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-72-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fnumeric%2FsolveODE.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-72-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-72-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-72-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/numeric/solveODE.js",
+        "line": 128,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/numeric/solveODE.js",
+        "line": 128,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/numeric/solveODE.js",
+        "line": 128,
+        "original": "isBigNumber",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "end(solveODE(grow, [0, 1], [1], { firstStep: bignumber(0.5) }))",
+            "level": "public",
+            "before": "throws TypeError: Cannot implicitly convert a number with >15 significant digits to BigNumber (value: 0.9777777777777777). Use function bignumber(x) to convert to BigNumber.",
+            "after": "throws TypeError: undefined is not a function"
+          },
+          {
+            "input": "end(solveODE(grow, [0, 1], [1 / 3, bignumber(1)]))",
+            "level": "public",
+            "before": "throws TypeError: Cannot implicitly convert a number with >15 significant digits to BigNumber (value: 0.3333333333333333). Use function bignumber(x) to convert to BigNumber.",
+            "after": "throws TypeError: undefined is not a function"
+          },
+          {
+            "input": "end(solveODE(grow, [0, 1], [NaN], { maxIter: 5 }))",
+            "level": "public",
+            "before": "throws Error: Maximum number of iterations reached, try changing options",
+            "after": "throws TypeError: undefined is not a function"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/numeric/solveODE.js",
+        "line": 128,
+        "original": "[t0, tf, ...y0, maxStep, minStep].some(x => isBigNumber(x))",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "end(solveODE(grow, [0, 1], [1 / 3, bignumber(1)]))",
+            "level": "public",
+            "before": "throws TypeError: Cannot implicitly convert a number with >15 significant digits to BigNumber (value: 0.3333333333333333). Use function bignumber(x) to convert to BigNumber.",
+            "after": "throws TypeError: Cannot implicitly convert a number with >15 significant digits to BigNumber (value: 0.9777777777777777). Use function bignumber(x) to convert to BigNumber."
+          },
+          {
+            "input": "end(solveODE(grow, [0, 1], [bignumber(NaN)], { maxIter: 5 }))",
+            "level": "public",
+            "before": "throws Error: Maximum number of iterations reached, try changing options",
+            "after": "throws TypeError: Cannot implicitly convert a number with >15 significant digits to BigNumber (value: 0.9777777777777777). Use function bignumber(x) to convert to BigNumber."
+          },
+          {
+            "input": "end(solveODE(grow, [0, 1], [bignumber(Infinity)], { maxIter: 5 }))",
+            "level": "public",
+            "before": "throws Error: Maximum number of iterations reached, try changing options",
+            "after": "throws TypeError: Cannot implicitly convert a number with >15 significant digits to BigNumber (value: 0.9777777777777777). Use function bignumber(x) to convert to BigNumber."
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 49,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/49",
+    "commit": "aeb95bf2e894df79fe9782142de8650026eeb139",
+    "title": "nighttrace(sonar-AaKYT-pw6lLNtZW8rvBm): Fix SonarQube BUG (MAJOR): Do not pass function `isBigNumber` directly to `.some(…)`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-72'",
+  "claim": "The change claims to fix a SonarQube MAJOR bug, \"Do not pass function `isBigNumber` directly to `.some(…)`\", by calling `isBigNumber` through an arrow function (`x => isBigNumber(x)`) in the `hasBigNumbers` check in `createSolveODE` (`src/function/numeric/solveODE.js`). It names the functions `isBigNumber` and `.some(…)`, and says it is carried over from commit aeb95bf2e894df79fe9782142de8650026eeb139, pull request 49 of vitatAkhil/mathjs."
+}

@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 198997,
+  "peakRssKb": 887368,
+  "requests": 9,
+  "inputTokens": 351368,
+  "cachedTokens": 304659,
+  "outputTokens": 12996,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_ddf2db26c473a056\ntool: read_slice, src/type/unit/physicalConstants.js\ntool: grep, physicalConstants|createSpeedOfLight\\b|parseFloat\ntool: shell, cat src/defaultInstance.js; ls test test/countersign; node -v; git status --short; git log --oneline | head -3; ls test/node-tests test/unit-tests/type/unit; sed -n 1,80p test/unit-tests/type/unit/physicalConstants.test.js; cat src/core/config.js\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: shell, cat src/utils/factory.js | head -60; grep -n \"config\\b\\|on(\" src/core/crea"
+}

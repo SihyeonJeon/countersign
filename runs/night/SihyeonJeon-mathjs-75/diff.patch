@@ -1,0 +1,10 @@
+diff --git a/src/type/unit/Unit.js b/src/type/unit/Unit.js
+index 37dfe17b5..8d5adda2f 100644
+--- a/src/type/unit/Unit.js
++++ b/src/type/unit/Unit.js
+@@ -298 +298 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
+-          value = parseFloat(valueStr)
++          value = Number.parseFloat(valueStr)
+@@ -301 +301 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
+-        value = parseFloat(valueStr)
++        value = Number.parseFloat(valueStr)

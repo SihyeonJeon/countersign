@@ -1,0 +1,10 @@
+{
+  "status": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "314886a0f1f21bb2bef4f006114d4db07b04a801",
+  "message": "nighttrace(sonar-AaKYT-1p6lLNtZW8rvJF): Fix SonarQube BUG (MAJOR): This number literal will lose precision at runtime.\n\nCarried over from commit 6f777bf950860d0341c73e2e5dd4dd8ac59ac134, pull request 50 of vitatAkhil/mathjs.",
+  "files": [],
+  "lines": 0,
+  "faults": 0
+}
