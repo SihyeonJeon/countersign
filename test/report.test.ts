@@ -186,8 +186,8 @@ describe('the real crew over the practice repository', () => {
     await mkdir(path.join(dir, 'intake')); await writeFile(path.join(dir, 'intake/parcel.json'), JSON.stringify(Object.fromEntries([2, 3, 4, 6].map(n => [n, original(n)]))))
     const run = (...args: string[]) => {
       const child = spawn(process.execPath, [cli, ...args], { cwd: dir, env: { ...process.env, TIRION_HOME: dir, COUNTERSIGN_PRACTICE: dir, NODE_TEST_CONTEXT: undefined }, stdio: ['ignore', 'pipe', 'pipe'] })
-      let output = ''; child.stdout.on('data', d => { output += d }); child.stderr.on('data', d => { output += d })
-      return { child, finished: new Promise<{ code: number | null; output: string }>(resolve => child.once('close', code => resolve({ code, output }))) }
+      let output = '', stdout = ''; child.stdout.on('data', d => { output += d; stdout += d }); child.stderr.on('data', d => { output += d })
+      return { child, finished: new Promise<{ code: number | null; output: string; stdout: string }>(resolve => child.once('close', code => resolve({ code, output, stdout }))) }
     }
     const shift = ['shift', '--shift', desk.shiftFile, '--run', 'practice'], text = (name: string) => readFile(path.join(dir, 'runs/practice', name), 'utf8').catch(() => '')
     const crew = run(...shift); await until(() => text('events.jsonl'), log => log.includes('parcel#2","role":"Pinner"')); crew.child.kill('SIGKILL'); await crew.finished
@@ -197,7 +197,7 @@ describe('the real crew over the practice repository', () => {
     assert.match(section(md, 'Needs a person'), /`invalidWeight\('heavy'\)` \| `true` \| `false`/); assert.match(section(md, 'Merged'), /\[#3\]/)
     assert.match(section(md, 'What went wrong'), /\[#2\]\(.*\): the crew was stopped without warning while writing tests/); assert.match(section(md, 'What went wrong'), /\[#6\]\(.*\): the tests were sent back twice/)
     assert.match(section(md, 'Every pull request'), /\[#4\].*out of scope/)
-    const written = await run('report', '--run', 'practice').finished; assert.equal(written.output, 'runs/practice/report.md\nruns/practice/report.html\n'); assert.equal(await text('report.md'), md)
+    const written = await run('report', '--run', 'practice').finished; assert.equal(written.stdout, 'runs/practice/report.md\nruns/practice/report.html\n'); assert.equal(await text('report.md'), md)
     assert.notEqual((await run('report').finished).code, 0); assert.match((await run('report', '--run', 'none').finished).output, /there is no folder runs\/none/)
   })
 })

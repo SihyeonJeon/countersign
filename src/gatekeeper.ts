@@ -48,7 +48,7 @@ export function earlierLines(comment: Comment): string[] {
   const words = lines.find(line => /\bresults? differs?\b/.test(line))?.split(' ') ?? [], at = words.findIndex(word => word.startsWith('differ'))
   const said = why ? `not merged, ${why}` : missing ? `the tests could not tell, ${missing}` : at > 1 ? `behaviour changed, ${words.slice(at - 2, at).join(' ')} differed`
     : (lines.find(line => line.startsWith('**')) ?? 'an earlier result').replaceAll('**', '').replace(/\.$/, '')
-  const time = new Date(comment.updatedAt ?? comment.createdAt ?? NaN)
+  const time = new Date(comment.updatedAt ?? comment.createdAt ?? Number.NaN)
   const when = Number.isNaN(time.getTime()) ? '' : `, ${time.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} ${time.toISOString().slice(11, 16)} UTC`
   return [...kept, `Earlier${when}: ${oneLine(said, 500)}.`]
 }

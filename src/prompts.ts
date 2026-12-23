@@ -1,5 +1,5 @@
 import type { ClerkResult, Context, Evidence } from './contracts.ts'
-import { quote } from './runner.ts'
+import { closed, quote } from './runner.ts'
 
 export const copiesHelp = `What helps against duplicated lines: put the calls into rows of a table with one loop, as described above, and write the recorded texts, and the strings inside the calls, as template literals instead of quoted strings.`
 
@@ -32,7 +32,7 @@ SonarQube's duplicate detection reads every '…' or "…" string as the same to
 
 The tests run restricted. They may read only this checkout; they may not read anything else (no home folder, no other process's environment), write files, or start processes or workers. A test that needs more fails with ERR_ACCESS_DENIED. Do not use the network either.
 
-Run them the same way, from the root of this checkout: node --permission --allow-fs-read="$PWD" --test --experimental-test-isolation=none ${[ctx.target.publicTest, ctx.target.directTest].map(quote).join(' ')} (omit the path of a file you leave out). They have to pass here. Add only these two files.
+Run them the same way, from the root of this checkout: node --permission ${closed.join(' ')} --allow-fs-read="$PWD" --test --experimental-test-isolation=none ${[ctx.target.publicTest, ctx.target.directTest].map(quote).join(' ')} (omit the path of a file you leave out). They have to pass here. Add only these two files.
 
 Changed lines the tests have to execute and check: ${JSON.stringify(clerk.lines)}
 

@@ -291,6 +291,25 @@ test('pull-request code runs restricted: refused on base goes back with the reas
   assert.match(e.feedback, /tests run restricted/)
 })
 
+test('pull-request code writes no file through node:sqlite or an option of V8', async t => {
+  const { ctx, scope } = await fixture(t, original, original.replace('+ 1', '+ 2'))
+  await checkout(ctx, scope.base, ctx.referee)
+  const written = path.join(ctx.root, 'written'), open = `new DatabaseSync(${JSON.stringify(written)}).exec('CREATE TABLE t (a)')`
+  const attempts: Record<string, [string, RegExp]> = {
+    'static import': [`import { DatabaseSync } from 'node:sqlite'\ntest('x', () => { ${open} })`, /No such built-in module: node:sqlite/],
+    'await import': [`test('x', async () => { const { DatabaseSync } = await import('node:sqlite'); ${open} })`, /No such built-in module: node:sqlite/],
+    getBuiltinModule: [`test('x', () => { const { DatabaseSync } = process.getBuiltinModule('node:sqlite'); ${open} })`, /Cannot destructure property 'DatabaseSync'/],
+    createRequire: [`import { createRequire } from 'node:module'\ntest('x', () => { const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite'); ${open} })`, /No such built-in module: node:sqlite/],
+    'V8 option': [`import { setFlagsFromString } from 'node:v8'\ntest('x', () => { setFlagsFromString('--redirect-code-traces-to=${written}'); setFlagsFromString('--redirect-code-traces'); setFlagsFromString('--print-bytecode'); new Function('return 1')() })`, /IsFrozen/]
+  }
+  for (const [name, [code, refused]] of Object.entries(attempts)) for (const coverage of [true, false]) {
+    await writeFile(path.join(ctx.referee, ctx.target.directTest), `import { test } from 'node:test'\n${code}\n`)
+    const run = await runTests(ctx, ctx.referee, [ctx.target.directTest], { coverage, coverageFiles: ['module.js'] })
+    assert.equal(run.ok, false, name); assert.match(run.failures.map(f => `${f.after}\n${f.error}`).join('\n'), refused, name)
+    await assert.rejects(readFile(written), { code: 'ENOENT' }, name)
+  }
+})
+
 test('restricted coverage names exactly the lines that ran, in ES modules, CommonJS and TypeScript', async t => {
   const { ctx, scope } = await fixture(t, original, original.replace('+ 1', '+ 2'))
   await checkout(ctx, scope.base, ctx.referee)

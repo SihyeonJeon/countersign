@@ -6,7 +6,6 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { inspect } from 'node:util'
-import { setFlagsFromString } from 'node:v8'
 import vm from 'node:vm'
 import type { CaseFailure, Command, Context, TestRun } from './contracts.ts'
 
@@ -38,17 +37,14 @@ export default async function* reporter(events: AsyncIterable<any>) {
 
 // Coverage inside the restricted process. --permission takes away the inspector, and
 // with it Node's own coverage and NODE_V8_COVERAGE. V8's collector behind them is also
-// reachable through its runtime functions. This opens nothing: --permission leaves
-// v8.setFlagsFromString to every program. The syntax is on only while this compiles.
+// reachable through its runtime functions; `restricted` switches their syntax on.
 const noCoverage = 'countersign: this Node version offers no coverage under --permission'
 function collector(step: 'start' | 'take'): any {
-  setFlagsFromString('--allow-natives-syntax')
   try {
     const script = step === 'start' ? new vm.Script('%DebugTogglePreciseCoverage(true); %DebugToggleBlockCoverage(true)') : new vm.Script('%DebugCollectCoverage()')
     return script.runInThisContext()
   }
   catch (error) { throw new Error(noCoverage, { cause: error }) }
-  finally { setFlagsFromString('--no-allow-natives-syntax') }
 }
 interface Measured { path: string; text: string; loaded: string }
 let measured: Measured[] | undefined
@@ -82,10 +78,13 @@ function takeCoverage(files: Measured[]): { path: string; lines: number[] }[] {
     return [{ path, lines }]
   })
 }
+// --permission alone leaves two ways to write any file: node:sqlite, and V8 options set
+// while running, such as --redirect-code-traces-to. The README lists what stays open.
+export const closed = ['--no-experimental-sqlite', '--freeze-flags-after-init']
 function restricted(node: string, checkout: string, measure: string[]): string[] {
   const start = `import { startCoverage } from ${JSON.stringify(import.meta.url)}; startCoverage(${JSON.stringify(measure.map(file => path.join(checkout, file)))})`
-  return [node, '--permission', `--allow-fs-read=${checkout}`, `--allow-fs-read=${fileURLToPath(import.meta.url)}`,
-    ...(measure.length ? ['--import', `data:text/javascript,${encodeURIComponent(start)}`] : [])]
+  return [node, '--permission', ...closed, `--allow-fs-read=${checkout}`, `--allow-fs-read=${fileURLToPath(import.meta.url)}`,
+    ...(measure.length ? ['--allow-natives-syntax', '--import', `data:text/javascript,${encodeURIComponent(start)}`] : [])]
 }
 // --permission follows symbolic links, so one committed (or installed) in the
 // checkout would open whatever it points at.

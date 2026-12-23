@@ -164,7 +164,8 @@ export class Recovery {
     this.event('command', `start ${path.basename(program)}`, undefined, { event: 'start', kind })
     try {
       return await new Promise<CommandResult>((resolve, reject) => {
-        const child = spawn(this.bins.node, [guardProgram, token], { cwd: path.dirname(file), detached: true, stdio: ['pipe', 'pipe', 'pipe'], env })
+        // Pull-request code can signal its parent; SIGUSR1 would open the guard's inspector to it.
+        const child = spawn(this.bins.node, ['--disable-sigusr1', guardProgram, token], { cwd: path.dirname(file), detached: true, stdio: ['pipe', 'pipe', 'pipe'], env })
         let stdout = '', stderr = '', timedOut = false, peakRssKb = 0, cleanup: Promise<unknown> | undefined
         const end = () => cleanup ??= this.endLaunch(file, child.pid)
         const sample = async () => {

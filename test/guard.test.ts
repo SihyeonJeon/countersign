@@ -64,7 +64,7 @@ test('the crew starts its guard in processes/ with only the token, and the comma
     const result = await recovery.exec(['node', '-e', script], root)
     assert.equal(result.exitCode, 0, result.stderr)
     const [file] = await readdir(path.join(state, 'processes'))
-    assert.deepEqual(result.stdout.trim().split('\n'), [root, path.join(state, 'processes'), `${process.execPath} ${guard} ${path.basename(file!, '.json')}`])
+    assert.deepEqual(result.stdout.trim().split('\n'), [root, path.join(state, 'processes'), `${process.execPath} --disable-sigusr1 ${guard} ${path.basename(file!, '.json')}`])
   } finally { await recovery.close() }
 })
 
