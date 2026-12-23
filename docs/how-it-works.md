@@ -1,6 +1,6 @@
 # How Countersign works
 
-The details behind the [README](../README.md): the steps of a review, how it goes on after a stop, what a shift and the Gatekeeper do, what a test run may do, and where the evidence is.
+The details behind the [README](../README.md): the steps of a review, how it goes on after a stop, the commands and their options, what a shift and the Gatekeeper do, the morning report, what a test run may do, where the evidence is, and how a queue is brought in.
 
 ## What a verdict means
 
@@ -26,6 +26,12 @@ One crew owns a state folder. A second start names the live owner and exits. A d
 
 ## Command options
 
+One review on its own, without a shift. Its result is in `runs/<date>/<owner>-<repo>-<number>/report.md`:
+
+```sh
+node src/cli.ts review --target mathjs SihyeonJeon/mathjs#1
+```
+
 The target file `targets/mathjs.json` defines the repository, base branch, dependency installation, public entry, permitted test paths, scope and limits. `--target path/to/target.json` also works. A repository can be a local path or `file:` URL with `refs/heads/<branch>` and `refs/pull/<number>/head`; this works without GitHub.
 
 ```sh
@@ -37,6 +43,8 @@ Typed after the first example, this second one says that the review is already f
 `--run` defaults to the UTC date. `--state` defaults to `.countersign/`. The first invocation freezes the target settings and resolved executables for that review. `target.binaries` can override `git`, `node`, `npm`, `ps` and `tirion`; `COUNTERSIGN_TIRION` selects a different Tirion unless the target overrides it. Executables are resolved once to absolute paths. `timeoutMs` bounds each target command/test file; a test file that hits it runs once more alone with twice the limit, and only a second timeout counts as a hang; optional `agentTimeoutMs` bounds a Tirion call (default 15 minutes).
 
 ## A shift
+
+A shift works through its queue one pull request at a time. The README has [a target file, a shift file and the command](../README.md#run-a-shift-on-your-own-fork); `--state DIR` chooses another state folder.
 
 - **Queue.** `pulls` is `"open"` (open pull requests into the target's branch) or a list of numbers. The list is saved, and read again when the queue is empty; new pull requests join at the end. With `"open"`, a pull request that already has a `countersign: …` label from an earlier shift is not taken in, and the log says so once. To have one reviewed again, remove the label. A list of numbers reviews what it names, labelled or not. After `hours` no new one is started. With `hours: 0` the shift ends when the queue is empty. The log ends with one line per pull request.
 - **Disk.** Under `minFreeMb` no new pull request is started; the crew looks again every five minutes.
@@ -70,7 +78,21 @@ Calls to GitHub get the crew's full environment. `COUNTERSIGN_FORGE_PREFIX` puts
 
 ## The published log
 
-With `publish`, the crew commits `runs/<run>/` to that branch at the start, every `everyMinutes` between pull requests, and at the end. It works in a clone of its own under the state folder. Before each commit it scans the files for credentials and for this machine's home folder, user name and host name. A hit stops publishing, not the shift; the log names the file and the kind of thing. A failed push is tried again at the next interval.
+`publish` is an optional field of the shift file:
+
+```json
+"publish": { "repository": "OWNER/REPO", "branch": "night", "everyMinutes": 30 }
+```
+
+With it, the crew commits `runs/<run>/` to that branch at the start, every `everyMinutes` between pull requests, and at the end. It works in a clone of its own under the state folder. Before each commit it scans the files for credentials and for this machine's home folder, user name and host name. A hit stops publishing, not the shift; the log names the file and the kind of thing. A failed push is tried again at the next interval.
+
+## The morning report
+
+```sh
+node src/cli.ts report --run NAME [--published-list FILE] [--state DIR]
+```
+
+writes `runs/NAME/report.md` and `report.html`: what needs a person, what was merged, what went wrong and what it cost. A shift writes both at its end. During the shift the command says up to which moment the report counts; a missing record is named in it. `--published-list` sets authors' own lists of pull requests that changed results beside the verdicts.
 
 ## Whose pull requests these are
 
@@ -127,6 +149,13 @@ Keep the state folder as well as the report directory: reproduction needs the pi
 
 ## Bringing a queue in
 
+To review pull requests from somebody else's public repository, bring them into your own fork first. A person runs this once, before the night:
+
+```sh
+node src/cli.ts intake --target mathjs --from OWNER/REPO --dry-run
+node src/cli.ts intake --target mathjs --from OWNER/REPO --pulls 4,7-12
+```
+
 The target file needs `pullRequests` and `commitAs`. The source is read with Git only and nothing is sent to it. Each pull request becomes a branch `intake/OWNER/N` and a pull request against the target's `branch`:
 
 - **as it was**: the original commits, when a push would add only the pull request's own commits and no message contains a reference.
@@ -141,11 +170,11 @@ Git shows neither whether a pull request is still open nor which account opened 
 ## Tests
 
 ```sh
-npx tsc --noEmit
+npm run typecheck
 npm test
 ```
 
-The offline suite creates small temporary Git repositories and handwritten test cases. A scripted executable in `test/scripted-tirion.mjs` goes through the **real Omega agents and CommandSubagentRunner provider**; verdicts, coverage and fault results still come from the real code. Tests cover all outcomes, repairs, scope/import violations, load failures, timeouts/child cleanup, competing crews, SIGTERM, and deterministic SIGKILL/restart barriers during Tirion and between faults. The shift tests use small fakes of GitHub and SonarQube over real Git repositories: crews killed after the push, the comment and the merge landed and at the done line of every step, tools that fail, gate repairs, conflicts, moved branches, parked pull requests, usage limits, and a planted token. `test/standins.test.ts` runs the crew against the stand-ins in `plug-test/`. Test files run side by side, and independent cases in them overlap. The suite also checks preserved interrupted work, report size, changed-file-only coverage, checkpoints below 100 KB, crew RSS below 450 MiB and checkpoint pauses below a second.
+Both run offline, and on GitHub with Node 22.18.0 and 24. The suite creates small temporary Git repositories and handwritten test cases. A scripted executable in `test/scripted-tirion.mjs` goes through the **real Omega agents and CommandSubagentRunner provider**; verdicts, coverage and fault results still come from the real code. Tests cover all outcomes, repairs, scope/import violations, load failures, timeouts/child cleanup, competing crews, SIGTERM, and deterministic SIGKILL/restart barriers during Tirion and between faults. The shift tests use small fakes of GitHub and SonarQube over real Git repositories: crews killed after the push, the comment and the merge landed and at the done line of every step, tools that fail, gate repairs, conflicts, moved branches, parked pull requests, usage limits, and a planted token. `test/standins.test.ts` runs the crew against the stand-ins in `plug-test/`. Test files run side by side, and independent cases in them overlap. The suite also checks preserved interrupted work, report size, changed-file-only coverage, checkpoints below 100 KB, crew RSS below 450 MiB and checkpoint pauses below a second.
 
 An explicit **online**, plain-code Clerk smoke check fetches our mathjs pull request 1 and inventories its diff, lines and faults without Tirion and without running a review:
 

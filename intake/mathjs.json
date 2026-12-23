@@ -7,5 +7,878 @@
     "commit": "df5ef2a91c42156dd74fb3e3026c1c91316ac999",
     "title": "fix(sonar): resolve javascript:S7773 in src/expression/transform/bitAnd.transform.js",
     "how": "as it was"
+  },
+  "2": {
+    "repository": "Atharva2026/mathjs",
+    "number": 25,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/25",
+    "commit": "79990d94ad75d94865257f197a1f0660b7265f74",
+    "title": "fix(sonar): resolve javascript:S7773 in src/type/matrix/Range.js",
+    "how": "as it was"
+  },
+  "3": {
+    "repository": "Atharva2026/mathjs",
+    "number": 1,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/1",
+    "commit": "87c8af466a4d85fbfa43b80e786c4a1753bfffa1",
+    "title": "fix(sonar): resolve javascript:S7773 in src/constants.js",
+    "how": "as it was"
+  },
+  "4": {
+    "repository": "Atharva2026/mathjs",
+    "number": 29,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/29",
+    "commit": "25ec0a1453856f52209e85124496203048ab0b46",
+    "title": "fix(sonar): resolve javascript:S7773 in src/utils/bigint.js",
+    "how": "as it was"
+  },
+  "5": {
+    "repository": "Atharva2026/mathjs",
+    "number": 2,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/2",
+    "commit": "de0e6d1476b822d441a0b752213673db7719801a",
+    "title": "fix(sonar): resolve javascript:S7773 in src/core/function/typed.js",
+    "how": "as it was"
+  },
+  "6": {
+    "repository": "Atharva2026/mathjs",
+    "number": 3,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/3",
+    "commit": "f541b739eafc0ca3e146f6087c8d3f9acddaab16",
+    "title": "fix(sonar): resolve javascript:S7773 in src/expression/parse.js",
+    "how": "as it was"
+  },
+  "7": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 1,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/1",
+    "commit": "a9b879e7825abba95a04e30db5c740a628124f2a",
+    "title": "nighttrace(pkg-webpack): Update webpack from 5.105.0 to 5.114.1",
+    "how": "carried over"
+  },
+  "8": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 2,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/2",
+    "commit": "f73a5e711f8fb763fe39de9859533c186f787357",
+    "title": "nighttrace(sonar-AaKYT-mc6lLNtZW8rvBL): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "9": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 3,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/3",
+    "commit": "5e380d626bc9ba7619e158130083dd71f2cdc80a",
+    "title": "nighttrace(pkg--babel-plugin-transform-object-assign): Update babel/plugin-transform-object-assign from 7.27.1 to 7.29.7",
+    "how": "carried over"
+  },
+  "10": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 4,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/4",
+    "commit": "03644f3d35acc7df0b96845b48d916e6101259e7",
+    "title": "nighttrace(pkg--typescript-eslint-parser): Update typescript-eslint/parser from 8.73.0 to 8.76.0",
+    "how": "carried over"
+  },
+  "11": {
+    "repository": "Atharva2026/mathjs",
+    "number": 5,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/5",
+    "commit": "018b04b1b4161036fb935e28c50a74577eae1a49",
+    "title": "fix(sonar): resolve javascript:S7773 in src/expression/transform/bitOr.transform.js",
+    "how": "as it was"
+  },
+  "12": {
+    "repository": "Atharva2026/mathjs",
+    "number": 6,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/6",
+    "commit": "ba0c49d301c919a232a6e1a284eedeca5be1e9f2",
+    "title": "fix(sonar): resolve javascript:S7773 in src/expression/transform/print.transform.js",
+    "how": "as it was"
+  },
+  "13": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 5,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/5",
+    "commit": "41d8ca31f0bfcb735b7476693517df17de295f1b",
+    "title": "nighttrace(pkg-babel-loader): Update babel-loader from 10.0.0 to 10.1.1",
+    "how": "carried over"
+  },
+  "14": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 6,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/6",
+    "commit": "66e9ee86e70f3bf1a9e65287584c1dc0e993fbd2",
+    "title": "nighttrace(sonar-AaKYT-sv6lLNtZW8rvCq): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "how": "carried over"
+  },
+  "15": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 7,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/7",
+    "commit": "988d2b9e5aaf0335b8cd5eca362fe3270c2a2542",
+    "title": "nighttrace(pkg-es-check): Update es-check from 9.9.0 to 9.9.2",
+    "how": "carried over"
+  },
+  "16": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 8,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/8",
+    "commit": "faf3cff44b750e90b7ba43bcb69f5ef320bee13b",
+    "title": "nighttrace(pkg-eslint-config-prettier): Update eslint-config-prettier from 10.1.8 to 10.2.0",
+    "how": "carried over"
+  },
+  "17": {
+    "repository": "Atharva2026/mathjs",
+    "number": 7,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/7",
+    "commit": "96cc280c2d3314dc02aa6fa702b04e0ab4d4696c",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/algebra/rationalize.js",
+    "how": "as it was"
+  },
+  "18": {
+    "repository": "Atharva2026/mathjs",
+    "number": 8,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/8",
+    "commit": "075f9515ecf8b65c045d3ad89dabd1b78a6bfb0e",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/algebra/simplifyConstant.js",
+    "how": "as it was"
+  },
+  "19": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 9,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/9",
+    "commit": "bb8edb28984d416b0ade585c7bde2629f211d122",
+    "title": "nighttrace(pkg-expect-type): Update expect-type from 1.3.0 to 1.4.0",
+    "how": "carried over"
+  },
+  "20": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 10,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/10",
+    "commit": "4b4ff4cdc63e370a0b6e284ba8b51f6bee5e819d",
+    "title": "nighttrace(pkg-fraction-js): Update fraction.js from 5.2.1 to 5.3.4",
+    "how": "carried over"
+  },
+  "21": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 11,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/11",
+    "commit": "eea5a195590333cc2339b441c24576ec4ed0f212",
+    "title": "nighttrace(pkg-gulp-babel): Update gulp-babel from 8.0.0 to 8.1.0",
+    "how": "carried over"
+  },
+  "22": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 12,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/12",
+    "commit": "64ad00ebbb5b2d605798c96b9888920d786a4c44",
+    "title": "nighttrace(sonar-AaKYT-sq6lLNtZW8rvCn): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "23": {
+    "repository": "Atharva2026/mathjs",
+    "number": 9,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/9",
+    "commit": "1cb9895b091e80169726ff551a1c1ce384163201",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/arithmetic/invmod.js",
+    "how": "as it was"
+  },
+  "24": {
+    "repository": "Atharva2026/mathjs",
+    "number": 10,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/10",
+    "commit": "5766b38cf231dddafe8c462249017eea5b07a370",
+    "title": "fix(sonar): resolve javascript:S3403 in src/function/arithmetic/mod.js",
+    "how": "as it was"
+  },
+  "25": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 13,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/13",
+    "commit": "d364a599a1b436d0b7b9f5e71df48f96cbf4a9a6",
+    "title": "nighttrace(pkg-karma-spec-reporter): Update karma-spec-reporter from 0.0.36 to 0.0.37",
+    "how": "carried over"
+  },
+  "26": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 14,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/14",
+    "commit": "7dcad6cee5cf4fee824634652a570f1fafb84cf4",
+    "title": "nighttrace(pkg-ndarray): Update ndarray from 1.0.19 to 1.1.1",
+    "how": "carried over"
+  },
+  "27": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 15,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/15",
+    "commit": "c832d20c96719b8a6b8ebf2aa86b10f53e10feb9",
+    "title": "nighttrace(pkg-prettier): Update prettier from 3.10.1 to 3.10.3",
+    "how": "carried over"
+  },
+  "28": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 16,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/16",
+    "commit": "f73d1508f38419038ce39a5177c3201082273da2",
+    "title": "nighttrace(sonar-AaKYT-sV6lLNtZW8rvCJ): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "how": "carried over"
+  },
+  "29": {
+    "repository": "Atharva2026/mathjs",
+    "number": 11,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/11",
+    "commit": "fc80942bc163949c9edff2d1fbb15e59268f5ac2",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/arithmetic/norm.js",
+    "how": "as it was"
+  },
+  "30": {
+    "repository": "Atharva2026/mathjs",
+    "number": 12,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/12",
+    "commit": "f0048d2948604249501584b97fbda87be7cc0b6e",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/arithmetic/pow.js",
+    "how": "as it was"
+  },
+  "31": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 17,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/17",
+    "commit": "836806beb22bcf0a04ed8543d5f32f8ce65920ca",
+    "title": "nighttrace(sonar-AaKYT-sk6lLNtZW8rvCd): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "how": "carried over"
+  },
+  "32": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 18,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/18",
+    "commit": "b7fb7c86fb168c8727932723954e4265c9c1e105",
+    "title": "nighttrace(sonar-AaKYT-0O6lLNtZW8rvIo): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "33": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 19,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/19",
+    "commit": "818d6c78dd514d3fee4d1f7aa2d3bf37333f2de0",
+    "title": "nighttrace(sonar-AaKYT-sf6lLNtZW8rvCV): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "34": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 20,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/20",
+    "commit": "07587e32b32500976beb5b158a1f467e8a2a58f7",
+    "title": "nighttrace(sonar-AaKYT-qz6lLNtZW8rvBw): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "how": "carried over"
+  },
+  "35": {
+    "repository": "Atharva2026/mathjs",
+    "number": 13,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/13",
+    "commit": "e09bb8c6edd0a34957911df7420b42d76b5c9d46",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/arithmetic/sqrt.js",
+    "how": "as it was"
+  },
+  "36": {
+    "repository": "Atharva2026/mathjs",
+    "number": 14,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/14",
+    "commit": "0477f357453cb08c9ebf0f74cd95939f4b3be8f0",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/matrix/range.js",
+    "how": "as it was"
+  },
+  "37": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 21,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/21",
+    "commit": "b81e184bc8ea6eaf7fbef2ba2941314c099b0f15",
+    "title": "nighttrace(sonar-AaKYT-q26lLNtZW8rvBy): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "how": "carried over"
+  },
+  "38": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 25,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/25",
+    "commit": "20c11f84a5b32429477a776de7ab067a64b8b85a",
+    "title": "nighttrace(sonar-AaKYT-rI6lLNtZW8rvB5): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "how": "carried over"
+  },
+  "39": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 26,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/26",
+    "commit": "3ecd456a15be75cd8f52587f263b0939aac7ca50",
+    "title": "nighttrace(sonar-AaKYT-qH6lLNtZW8rvBq): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "40": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 27,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/27",
+    "commit": "cd07c26e04fed34b9718e2cc7f84432e0e4f418e",
+    "title": "nighttrace(sonar-AaKYT-pR6lLNtZW8rvBf): Fix SonarQube CODE_SMELL (MINOR): Do not use an object literal as default for parameter `options`.",
+    "how": "carried over"
+  },
+  "41": {
+    "repository": "Atharva2026/mathjs",
+    "number": 15,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/15",
+    "commit": "4281f3953afa363048bed140f94a7fad2479fbd9",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/probability/gamma.js",
+    "how": "as it was"
+  },
+  "42": {
+    "repository": "Atharva2026/mathjs",
+    "number": 16,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/16",
+    "commit": "0b4af905c4efe419a5e2c903dbea384b3c62f7d7",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/probability/lgamma.js",
+    "how": "as it was"
+  },
+  "43": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 28,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/28",
+    "commit": "be139e921ef11be926cf118c33a6d7a298144f9f",
+    "title": "nighttrace(sonar-AaKYT-rh6lLNtZW8rvCD): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "how": "carried over"
+  },
+  "44": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 29,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/29",
+    "commit": "fbfda179fe7a95e453da93b52c268dcbafb6fb55",
+    "title": "nighttrace(sonar-AaKYT-rY6lLNtZW8rvB8): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "how": "carried over"
+  },
+  "45": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 31,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/31",
+    "commit": "0df2ee8d237cf6376b8fab08844db4f12621ab1f",
+    "title": "nighttrace(sonar-AaKYT-nk6lLNtZW8rvBQ): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "46": {
+    "repository": "Atharva2026/mathjs",
+    "number": 17,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/17",
+    "commit": "0703b34fbd87ea0a44f3ecdb65ed2b5da8726b04",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/special/erf.js",
+    "how": "as it was"
+  },
+  "47": {
+    "repository": "Atharva2026/mathjs",
+    "number": 18,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/18",
+    "commit": "79f02e43f3566020e0f426d4c178c64f013005a6",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/special/zeta.js",
+    "how": "as it was"
+  },
+  "48": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 32,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/32",
+    "commit": "055760b8856a285398337220923f1550be58dabb",
+    "title": "nighttrace(sonar-AaKYT-rX6lLNtZW8rvB6): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "how": "carried over"
+  },
+  "49": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 33,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/33",
+    "commit": "29633724619cc5a5ac4780564f27688dfc500001",
+    "title": "nighttrace(sonar-AaKYT-pU6lLNtZW8rvBg): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "how": "carried over"
+  },
+  "50": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 34,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/34",
+    "commit": "57300c80bf7be4872214ab3bffdef157d746fcb2",
+    "title": "nighttrace(sonar-AaKYT-sc6lLNtZW8rvCM): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "51": {
+    "repository": "Atharva2026/mathjs",
+    "number": 19,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/19",
+    "commit": "246ac8ea9da707fec24d27bada1365912940a9f4",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/utils/hasNumericValue.js",
+    "how": "as it was"
+  },
+  "52": {
+    "repository": "Atharva2026/mathjs",
+    "number": 20,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/20",
+    "commit": "131ed5b51688a85f4973c40f1d92e21d681121e8",
+    "title": "fix(sonar): resolve javascript:S7773 in src/json/replacer.js",
+    "how": "as it was"
+  },
+  "53": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 36,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/36",
+    "commit": "9cd41def2cda7401b434fb861a83b02bb24f6fe3",
+    "title": "nighttrace(sonar-AaKYT-qG6lLNtZW8rvBo): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "how": "carried over"
+  },
+  "54": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 37,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/37",
+    "commit": "168c39391b85ce1449ace4cd9607d912b85a8107",
+    "title": "nighttrace(sonar-AaKYT-sk6lLNtZW8rvCa): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "how": "carried over"
+  },
+  "55": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 38,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/38",
+    "commit": "21c123a3490dec7d1d0fe382011c00b1604dfe04",
+    "title": "nighttrace(sonar-AaKYT-2v6lLNtZW8rvJk): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "how": "carried over"
+  },
+  "56": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 39,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/39",
+    "commit": "cf67424f06c492aac963c377983019feb1cd8590",
+    "title": "nighttrace(sonar-AaKYT-sc6lLNtZW8rvCO): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "how": "carried over"
+  },
+  "57": {
+    "repository": "Atharva2026/mathjs",
+    "number": 21,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/21",
+    "commit": "306546f29a705b626cad410a445e0156823bc728",
+    "title": "fix(sonar): resolve javascript:S7773 in src/plain/number/arithmetic.js",
+    "how": "as it was"
+  },
+  "58": {
+    "repository": "Atharva2026/mathjs",
+    "number": 22,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/22",
+    "commit": "20d28b7c17acab2264d73fe5b410b6b7b5ab8942",
+    "title": "fix(sonar): resolve javascript:S7773 in src/plain/number/probability.js",
+    "how": "as it was"
+  },
+  "59": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 40,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/40",
+    "commit": "fcc08a7064261bbb1bdf6372e5b8851634941ecd",
+    "title": "nighttrace(sonar-AaKYT-nd6lLNtZW8rvBP): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "60": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 41,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/41",
+    "commit": "d58f027d8daf535c2a070e1000f70ac2b5cdf645",
+    "title": "nighttrace(sonar-AaKYT-216lLNtZW8rvJo): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "61": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 42,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/42",
+    "commit": "25149ca7b93319578737912ccb5398fc8ef85db0",
+    "title": "nighttrace(sonar-AaKYT-zp6lLNtZW8rvIe): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "62": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 43,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/43",
+    "commit": "dbc286fdc435153088661735f8c31b8240e494ce",
+    "title": "nighttrace(pkg-sinon): Update sinon from 21.0.1 to 22.1.0",
+    "how": "carried over"
+  },
+  "63": {
+    "repository": "Atharva2026/mathjs",
+    "number": 23,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/23",
+    "commit": "b279ae329ab17d6717548949166765b73f8cb389",
+    "title": "fix(sonar): resolve javascript:S7773 in src/type/boolean.js",
+    "how": "as it was"
+  },
+  "64": {
+    "repository": "Atharva2026/mathjs",
+    "number": 24,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/24",
+    "commit": "50509844521dc5f214f3f75d74cc4aa576772706",
+    "title": "fix(sonar): resolve javascript:S7773 in src/type/fraction/function/fraction.js",
+    "how": "as it was"
+  },
+  "65": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 44,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/44",
+    "commit": "c8ef6ce1025ac4c7bccd0672ebb4e624a72d03b6",
+    "title": "nighttrace(sonar-AaKYT-oq6lLNtZW8rvBY): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "66": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 45,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/45",
+    "commit": "d61a0b00b6e4c046aa4803f5cff8541b7187f0c0",
+    "title": "nighttrace(sonar-AaKYT-sk6lLNtZW8rvCZ): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "67": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 46,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/46",
+    "commit": "124269ec408dcec80e81e7d322a5c5d3260ace41",
+    "title": "nighttrace(sonar-AaKYT-n86lLNtZW8rvBU): Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.",
+    "how": "carried over"
+  },
+  "68": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 47,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/47",
+    "commit": "065d97de90340384197d2d652e0c79c7f3d3773a",
+    "title": "nighttrace(sonar-AaKYT-pC6lLNtZW8rvBd): Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.",
+    "how": "carried over"
+  },
+  "69": {
+    "repository": "Atharva2026/mathjs",
+    "number": 26,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/26",
+    "commit": "919277af4a0670763b3830b13a3e17bbae9142be",
+    "title": "fix(sonar): resolve javascript:S7773 in src/type/number.js",
+    "how": "as it was"
+  },
+  "70": {
+    "repository": "Atharva2026/mathjs",
+    "number": 27,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/27",
+    "commit": "6b112615cdfe359d4dd7eca7c64b1f65cd2b521d",
+    "title": "fix(sonar): resolve javascript:S7773 in src/type/unit/physicalConstants.js",
+    "how": "as it was"
+  },
+  "71": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 48,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/48",
+    "commit": "66508900bc24d802c167c2864d452208ab9775c3",
+    "title": "nighttrace(sonar-AaKYT-nk6lLNtZW8rvBR): Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.",
+    "how": "carried over"
+  },
+  "72": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 49,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/49",
+    "commit": "aeb95bf2e894df79fe9782142de8650026eeb139",
+    "title": "nighttrace(sonar-AaKYT-pw6lLNtZW8rvBm): Fix SonarQube BUG (MAJOR): Do not pass function `isBigNumber` directly to `.some(…)`.",
+    "how": "carried over"
+  },
+  "73": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 50,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/50",
+    "commit": "6f777bf950860d0341c73e2e5dd4dd8ac59ac134",
+    "title": "nighttrace(sonar-AaKYT-1p6lLNtZW8rvJF): Fix SonarQube BUG (MAJOR): This number literal will lose precision at runtime.",
+    "how": "carried over"
+  },
+  "74": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 52,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/52",
+    "commit": "24f966d9ef9b423fbefa6f615424b51460b5a2c1",
+    "title": "nighttrace(sonar-AaKYT-nn6lLNtZW8rvBS): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "75": {
+    "repository": "Atharva2026/mathjs",
+    "number": 28,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/28",
+    "commit": "5d016bda14af8f240196b0abde81997f04468c43",
+    "title": "fix(sonar): resolve javascript:S7773 in src/type/unit/Unit.js",
+    "how": "as it was"
+  },
+  "76": {
+    "repository": "Atharva2026/mathjs",
+    "number": 30,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/30",
+    "commit": "fa6ae9043d37205ad11373bcf3ea6a9acec2e18d",
+    "title": "fix(sonar): resolve javascript:S7773 in src/utils/bignumber/bitwise.js",
+    "how": "as it was"
+  },
+  "77": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 53,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/53",
+    "commit": "e7d9aef569e0f55f1f846d9dc142bdc198a5f7f4",
+    "title": "nighttrace(pkg-glob): Update glob from 14.0.6 to 14.0.9",
+    "how": "carried over"
+  },
+  "78": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 55,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/55",
+    "commit": "1c2a7a79623ae09c7cd7f42657c1388890b50710",
+    "title": "nighttrace(pkg--babel-plugin-transform-runtime): Update babel/plugin-transform-runtime from 7.29.0 to 7.29.20",
+    "how": "carried over"
+  },
+  "79": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 56,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/56",
+    "commit": "d014bffac3630a07ae367360ca4d36c36ef585b2",
+    "title": "nighttrace(pkg--babel-register): Update babel/register from 7.28.6 to 7.29.17",
+    "how": "carried over"
+  },
+  "80": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 57,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/57",
+    "commit": "2c8911cea0df162b30b55fc6c524e1d15ca5230a",
+    "title": "nighttrace(sonar-AaKYT-sg6lLNtZW8rvCW): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "81": {
+    "repository": "Atharva2026/mathjs",
+    "number": 31,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/31",
+    "commit": "9facb05f2ae42095a34e07afbbb4490d890d8fb0",
+    "title": "fix(sonar): resolve javascript:S7773 in src/utils/number.js",
+    "how": "as it was"
+  },
+  "82": {
+    "repository": "Atharva2026/mathjs",
+    "number": 32,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/32",
+    "commit": "38ea9c65e4a3e81950457d523d6753c937d029dd",
+    "title": "fix(sonar): resolve typescript:S7773 in test/typescript-tests/testTypes.ts",
+    "how": "as it was"
+  },
+  "83": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 58,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/58",
+    "commit": "c07938b451ab89cb00e6fde362e2bf0caf17103b",
+    "title": "nighttrace(sonar-AaKYT-2Z6lLNtZW8rvJS): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "84": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 59,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/59",
+    "commit": "fdf8854336050baccd352783b0c1c179f0acf212",
+    "title": "nighttrace(sonar-AaKYT-2v6lLNtZW8rvJa): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "how": "carried over"
+  },
+  "85": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 60,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/60",
+    "commit": "e713d48c0c38d12c109a32f9d3e355d05acda043",
+    "title": "nighttrace(sonar-AaKYT-q_6lLNtZW8rvB4): Fix SonarQube BUG (MAJOR): Correct one of the identical sub-expressions on both sides of operator \"&&\"",
+    "how": "carried over"
+  },
+  "86": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 61,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/61",
+    "commit": "40926064042e134a6ce8a4beda4683b1c5500c87",
+    "title": "nighttrace(sonar-AaKYT-zi6lLNtZW8rvIZ): Fix SonarQube BUG (MAJOR): Add \"lang\" and/or \"xml:lang\" attributes to the \"<html>\" or \"<body>\" element",
+    "how": "carried over"
+  },
+  "87": {
+    "repository": "Atharva2026/mathjs",
+    "number": 33,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/33",
+    "commit": "10d80b23ed1459cd606b5be88a2e0924dc323f5d",
+    "title": "fix(sonar): resolve javascript:S7773 in tools/approx.js",
+    "how": "as it was"
+  },
+  "88": {
+    "repository": "Atharva2026/mathjs",
+    "number": 34,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/34",
+    "commit": "b7ab8c1c59c807fc68868658b52fd67afb2f9c50",
+    "title": "fix(sonar): resolve javascript:S7773 in tools/matrixmarket.js",
+    "how": "as it was"
+  },
+  "89": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 62,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/62",
+    "commit": "ba26b53cd93952d8a6e6288a9118e9c2c3c8426e",
+    "title": "nighttrace(sonar-AaKYT-1l6lLNtZW8rvJE): Fix SonarQube VULNERABILITY (MINOR): This framework implicitly discloses version information by default. Make sure it is safe here.",
+    "how": "carried over"
+  },
+  "90": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 63,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/63",
+    "commit": "106f7899a8863414ac85a3a61fa5c2bf89ad048c",
+    "title": "nighttrace(pkg-eslint-plugin-n): Update eslint-plugin-n from 16.6.2 to 17.24.0",
+    "how": "carried over"
+  },
+  "91": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 65,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/65",
+    "commit": "e40a52d9b3d03b4a32c316ed026bcfc7d4af54d2",
+    "title": "nighttrace(sonar-AaKYT-2d6lLNtZW8rvJZ): Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+    "how": "carried over"
+  },
+  "92": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 66,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/66",
+    "commit": "097a9b761efa49b6566871a3c648a6013da8364c",
+    "title": "nighttrace(sonar-AaKYT-pr6lLNtZW8rvBl): Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided.",
+    "how": "carried over"
+  },
+  "93": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 67,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/67",
+    "commit": "514e109979ca4cf079ce6feee0dd7e97683c0139",
+    "title": "nighttrace(sonar-AaKYT-os6lLNtZW8rvBZ): Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided.",
+    "how": "carried over"
+  },
+  "94": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 68,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/68",
+    "commit": "631d1742a08b5374b7f27de33ea25b787d41db5e",
+    "title": "nighttrace(pkg--babel-runtime): Update babel/runtime from 7.28.6 to 8.1.8",
+    "how": "carried over"
+  },
+  "95": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 69,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/69",
+    "commit": "8dc21c0a28c87359efef64ce018433bcfd271eb1",
+    "title": "nighttrace(sonar-AaKYT-sd6lLNtZW8rvCU): Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+    "how": "carried over"
+  },
+  "96": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 70,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/70",
+    "commit": "732e18682294adcbfcda5c8bf22d8a6b219c8b61",
+    "title": "nighttrace(sonar-AaKYT-2x6lLNtZW8rvJm): Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+    "how": "carried over"
+  },
+  "97": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 71,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/71",
+    "commit": "819252fb6cbcb4f440b72612e320aa7dac356341",
+    "title": "nighttrace(sonar-AaKYT-zh6lLNtZW8rvIY): Fix SonarQube CODE_SMELL (BLOCKER): Add some tests to this file or delete it.",
+    "how": "carried over"
+  },
+  "98": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 72,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/72",
+    "commit": "751c66818be84a5fe56570847c60dea7655872ca",
+    "title": "nighttrace(sonar-AaKYT-0V6lLNtZW8rvIz): Fix SonarQube VULNERABILITY (CRITICAL): Verify the origin of the received message.",
+    "how": "carried over"
   }
 }
