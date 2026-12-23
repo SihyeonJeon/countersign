@@ -48,7 +48,7 @@ function alike(a: string[], inputA: string, b: string[], inputB: string) {
   return a.length === b.length && a.every((token, i) => token === b[i] || repeats(token, inputA) && repeats(b[i]!, inputB))
 }
 // Ordinary values first, then edge values, then objects and functions, then what is made to misbehave.
-const oddness = (input: string) => /\bSymbol\b|\bthrow\b|\bProxy\b|\bvalueOf\b|\btoString\b|toPrimitive/.test(input) ? 3 : /=>|\bfunction\b|\bnew\b|\bObject\b|[{;]/.test(input) ? 2 : /\b(?:NaN|Infinity|undefined|null|true|false)\b|-0\b|''|""|``/.test(input) ? 1 : 0
+export const oddness = (input: string) => /\bSymbol\b|\bthrow\b|\bProxy\b|\bvalueOf\b|\btoString\b|toPrimitive/.test(input) ? 3 : /=>|\bfunction\b|\bnew\b|\bObject\b|[{;]/.test(input) ? 2 : /\b(?:NaN|Infinity|undefined|null|true|false)\b|-0\b|''|""|``/.test(input) ? 1 : 0
 
 // Results that differ in the same way are one group: the same kind before and the same
 // kind after. For the comment, report.md and, through verdict.json, later readers.

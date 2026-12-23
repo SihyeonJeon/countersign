@@ -5,27 +5,32 @@ import { answeredEarlier, atomic, count, clip as oneLine, relativeText } from '.
 import { page } from './report-page.ts'
 import type { Origin } from './publication.ts'
 import type { CaseFailure } from './contracts.ts'
+import { groupFailures, oddness } from './verdict.ts'
+import type { Example, GroupedFailures } from './verdict.ts'
+import { copiedLines } from './sonar.ts'
 
 // The report is written once, as blocks; report.md and report.html are two views of it.
 export type Inline = string | { code: string } | { text: string; href: string }
 export type Rich = Inline[]
 export interface Change { input: string; before: string; after: string; note?: string }
+// Results that differ in one way; each list holds one or two examples, equal ones once.
+export interface ChangeRow { input: Rich[]; before: Rich[]; after: Rich[]; numbers: [name: string, value: string][] }
 export type Block =
   | { kind: 'heading'; text: string }
   | { kind: 'paragraph'; text: Rich; quiet?: boolean }
   | { kind: 'entry'; title: Rich; blocks: Block[] }
-  | { kind: 'changes'; rows: Change[] }
-  | { kind: 'table'; head: string[]; rows: Rich[][] }
+  | { kind: 'changes'; rows: ChangeRow[] }
+  | { kind: 'table'; head: string[]; rows: Rich[][]; inputs?: boolean } // inputs: the second column holds code
   | { kind: 'command'; text: string }
   | { kind: 'fold'; summary: string; blocks: Block[] }
-export interface Page { title: string; blocks: Block[] }
+export interface Page { title: string; note: string; blocks: Block[] }
 export interface ReportOptions { root: string; run: string; state?: string; shift?: string; publishedList?: string }
 
 // ---- the records, as the crew writes them ----
 interface Event { time: string; at: number; pr: string; role: string; step: string; attempt: number; event: string; message: string; data: Record<string, any> }
 interface Outcome { action: string; verdict: string; reason?: string; original?: Origin | null; commits?: string[]; gate?: { status: string; commit: string; url: string; issues: number } | null; mergeCommit?: string | null; durationMs?: number; tokens?: { input: number; cached: number; output: number }; finishedAt?: string | null }
 interface Evidence { ok: boolean; reason?: string; present?: string[]; omitted?: string[]; base?: { tests: number }; head?: { tests: number }; coverage?: { executed: boolean }[]; faults?: { result: string }[] }
-interface PublicVerdict { verdict: string; reason?: string; pr: string; head?: string; failures: CaseFailure[]; failuresNotListed?: number; evidence?: Evidence | null; reproduce?: string; claim?: string; origin?: Origin }
+interface PublicVerdict { verdict: string; reason?: string; pr: string; head?: string; failures: CaseFailure[]; failuresNotListed?: number; grouped?: GroupedFailures; evidence?: Evidence | null; reproduce?: string; claim?: string; origin?: Origin }
 interface Call { role: string; attempt: number; retry: number; wallMs?: number; peakRssKb?: number; inputTokens?: number | null; cachedTokens?: number | null; outputTokens?: number | null; model?: string | null; status?: string; error?: any }
 interface QueueEntry { target: number; number: number; verdict?: string; action?: string; parked?: { reason: string }; deferred?: number }
 interface Queue { config: { targets: { target: string }[] }; targets: { pullRequests?: { repository: string } }[]; queue: QueueEntry[]; active?: { target: number; number: number } }
@@ -34,6 +39,7 @@ interface Pull {
   key: string; repository: string; number: number; folder: string; kind: Kind
   verdict?: PublicVerdict; outcome?: Outcome; clerk?: { message?: string }; mergeCheck?: { ok: boolean; tests: number }
   calls: Call[]; origin?: Origin; queued?: QueueEntry; last?: Event; waiting: boolean
+  added?: { change: number; tests: number } // new lines in the commit SonarQube read, when duplicated lines failed it
 }
 interface Night { run: string; pulls: Pull[]; events: Event[]; hasLog: boolean; ended: boolean; missing: string[]; several: boolean }
 
@@ -41,7 +47,8 @@ const minute = 60000
 const digest = (text: string) => createHash('sha256').update(text).digest('hex')
 const short = (sha: string) => sha.slice(0, 7)
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-const day = (at: number) => { const d = new Date(at); return `${d.getUTCDate()} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}` }
+const date = (at: number) => { const d = new Date(at); return `${d.getUTCDate()} ${months[d.getUTCMonth()]}` }
+const day = (at: number) => `${date(at)} ${new Date(at).getUTCFullYear()}`
 const clock = (at: number, seconds = false) => new Date(at).toISOString().slice(11, seconds ? 19 : 16)
 export function duration(ms: number): string {
   if (ms < 950) return `${Math.max(0, Math.round(ms / 100) / 10)} s`
@@ -116,6 +123,24 @@ async function load(options: ReportOptions): Promise<Night & { list?: Set<string
   const intake = new Map<string, Record<string, Origin> | undefined>()
   for (const name of new Set(target.values())) intake.set(name, await json(path.join(root, 'intake', `${name}.json`)))
 
+  // How many of the new lines are the change's and how many our tests'. Not known when a record is cut.
+  const addedLines = async (dir: string): Promise<Pull['added']> => {
+    const patch = await read(path.join(dir, 'diff.patch')), replay = await json<{ tests?: Record<string, string> }>(path.join(dir, 'replay.json')), files = Object.keys(replay?.tests ?? {})
+    if (patch === undefined || patch.includes('\n[full diff: ') || !files.length || files.some(file => path.isAbsolute(file) || file.split('/').includes('..'))) return undefined
+    let change = 0, tests = 0, inHunk = false
+    for (const line of patch.split('\n')) {
+      if (line.startsWith('diff --git')) inHunk = false
+      else if (line.startsWith('@@ ')) inHunk = true
+      else if (inHunk && line.startsWith('+')) change++
+    }
+    for (const file of files) {
+      const text = await read(path.join(dir, file))
+      if (text === undefined) return undefined
+      tests += text.split('\n').length - (text.endsWith('\n') ? 1 : 0)
+    }
+    return { change, tests }
+  }
+
   const lastEnd = night.findLastIndex(e => e.role === 'crew' && e.message.startsWith('end of the shift'))
   const ended = lastEnd >= 0 && !night.slice(lastEnd + 1).some(e => ['start', 'resume', 'crash', 'retry'].includes(e.event))
   const pulls: Pull[] = []
@@ -130,7 +155,8 @@ async function load(options: ReportOptions): Promise<Night & { list?: Set<string
       origin: verdict?.origin ?? outcome?.original ?? origins?.[digits] }
     p.waiting = outcome ? outcome.action.startsWith('kept, waiting') : !!queued?.parked
     const said = verdict?.verdict ?? outcome?.verdict ?? queued?.verdict, inHand = !ended && !queued?.verdict && !outcome && !!last && last.event !== 'verdict'
-    if (said === 'changed') p.kind = !verdict || verdict.failures.some(f => f.level === 'public') ? 'public' : 'direct'
+    if (outcome?.reason?.includes(copiedLines)) p.added = await addedLines(dir)
+    if (said === 'changed') p.kind = !verdict || verdict.failures.some(f => f.level === 'public') || verdict.grouped?.groups.some(g => g.public) ? 'public' : 'direct'
     else if (said === 'cannot tell' || said === 'out of scope') p.kind = said
     else if (said === 'kept') p.kind = outcome?.action === 'merged' || !outcome && queued?.action === 'merged' ? 'merged' : inHand && !p.waiting ? 'working' : 'kept'
     else if (own.length) p.kind = 'working'
@@ -162,11 +188,10 @@ export function publishedList(text: string): Set<string> {
 
 // ---- what to show of a difference ----
 const firstLine = (text: string) => text.split(/\r?\n/)[0]!
-export function change(f: CaseFailure): Change {
-  const input = f.input.length > 200 ? f.input.slice(0, 199) + '…' : f.input
-  if (f.kind === 'load' || f.kind === 'hang') return { input, before: f.kind === 'load' ? 'loads' : 'finishes', after: oneLine(f.error, 200) }
-  const value = (text: string | undefined, otherwise: string) => text === undefined ? otherwise : text.startsWith('throws ') ? firstLine(text) : text
-  let before = value(f.before, 'passes'), after = value(f.after, firstLine(f.error))
+export function change(x: Pick<Example, 'input' | 'before' | 'after'>): Change {
+  const input = x.input.length > 200 ? x.input.slice(0, 199) + '…' : x.input
+  const value = (text: string) => text.startsWith('throws ') ? firstLine(text) : text
+  let before = value(x.before), after = value(x.after)
   const same = before === after, max = 160
   if (!same && Math.max(before.length, after.length) > max) {
     let i = 0; while (before[i] === after[i]) i++ // the difference must stay visible
@@ -175,40 +200,84 @@ export function change(f: CaseFailure): Change {
   const cut = (text: string) => text.length > max ? text.slice(0, max - 1) + '…' : text
   return { input, before: cut(before), after: cut(after), ...(same ? { note: before.endsWith('…') ? 'the record is cut before the difference' : 'prints the same, but is not equal' } : {}) }
 }
-// Lower is clearer to somebody who doesn't know the code.
-export function clarity(f: CaseFailure): number {
-  if (f.kind === 'load' || f.kind === 'hang') return -50
-  const before = f.before ?? '', after = f.after ?? '', throws = [before, after].filter(t => t.startsWith('throws ')).length
-  return (/Symbol|valueOf|toString|toPrimitive|toJSON|Proxy|Reflect|defineProperty|Object\.|Object\(|__proto__|prototype|=>|\bfunction\b|\bclass\b|\bnew\b|\bthrow|\bget \w|Promise|\bscope\b|withConfig|Array\(/.test(f.input) ? 100 : 0)
-    + (f.input.includes('…') ? 60 : 0) + (f.input.includes('\\') ? 10 : 0) + (before === after ? 50 : 0) + (throws === 2 ? 40 : throws * 10)
-    + (/undefined|null|NaN|Infinity|\{|-0\b/.test(f.input) ? 15 : 0) + (/\dn\b|bigint/i.test(f.input) ? 12 : 0)
-    + ((before + after).includes('…') ? 15 : 0) + f.input.length / 4 + (before.length + after.length) / 10
-}
-// Clear first, each input once, and different effects before more of the same.
-export function clearest(failures: CaseFailure[], max: number): CaseFailure[] {
-  const left = failures.map(f => ({ f, score: clarity(f) })), chosen: CaseFailure[] = []
-  const effect = (f: CaseFailure) => `${f.before} ${f.after}`.replace(/"[^"]*"|'[^']*'/g, '""').replace(/\d+/g, '0')
-  const cost = (x: { f: CaseFailure; score: number }) => x.score + (chosen.some(c => effect(c) === effect(x.f)) ? 25 : 0)
-  while (chosen.length < max) {
-    const open = left.filter(x => !chosen.some(c => c.input === x.f.input))
-    if (!open.length) break
-    chosen.push(open.reduce((a, b) => cost(b) < cost(a) ? b : a, open[0]!).f)
-  }
-  return chosen
-}
-const shown = (p: Pull, max: number) => clearest((p.verdict?.failures ?? []).filter(f => p.kind === 'direct' || f.level === 'public'), max)
 const total = (v: PublicVerdict) => v.failures.length + (v.failuresNotListed ?? 0)
-function told(f: CaseFailure): Rich {
-  const c = change(f)
-  if (f.kind === 'load') return ['the test file ', { code: c.input }, ' loads before the change and does not load with it: ', { code: c.after }]
-  if (f.kind === 'hang') return ['the test file ', { code: c.input }, ' finishes before the change and runs out of time with it']
+// Older records have no groups; theirs count only the results the record lists.
+const grouped = (v: PublicVerdict): GroupedFailures => v.grouped ?? groupFailures(v.failures)
+// The plainest input of the largest group; of the largest one users can see, if there is one.
+function finding(p: Pull): { example: Example; results: number } | undefined {
+  if (!p.verdict) return undefined
+  const { groups } = grouped(p.verdict), direct = groups[0]
+  if (p.kind === 'direct') return direct && { example: direct.examples[0]!, results: direct.results }
+  for (const g of [...groups].sort((a, b) => b.public - a.public)) {
+    const example = g.examples.find(x => x.level === 'public')
+    if (example) return { example, results: g.results }
+  }
+  const seen = groupFailures(p.verdict.failures.filter(f => f.level === 'public')).groups[0]
+  return seen && { example: seen.examples[0]!, results: seen.results }
+}
+const ordinary = (p: Pull) => !!p.verdict && grouped(p.verdict).groups.some(g => g.examples.some(x => x.level === 'public' && !oddness(x.input)))
+// Ordinary inputs first, then the ones with more results.
+function clearFirst(pulls: Pull[]): Pull[] {
+  const rank = (p: Pull) => { const found = finding(p); return [found ? 0 : 1, Number(!ordinary(p)), found ? oddness(found.example.input) : 0, -(found?.results ?? 0)] }
+  return pulls.map(p => ({ p, r: rank(p) })).sort((a, b) => a.r.map((n, i) => n - b.r[i]!).find(Boolean) ?? 0).map(x => x.p)
+}
+function changeRows(v: PublicVerdict, max: number, share: boolean): ChangeRow[] {
+  return grouped(v).groups.slice(0, max).map(g => {
+    const examples = g.examples.map(change), once = (texts: string[]): Rich[] => [...new Set(texts)].map(code => [{ code }])
+    const after = once(examples.map(x => x.after)), note = examples.find(x => x.note)?.note
+    return { input: once(examples.map(x => x.input)), before: once(examples.map(x => x.before)), after: note ? [...after, [`(${note})`]] : after,
+      numbers: [['Results', String(g.results)], ...(share ? [['Through the public entry', String(g.public)] as [string, string]] : [])] }
+  })
+}
+function told(x: Example): Rich {
+  const c = change(x)
+  if (x.before === 'the test file runs') return ['the test file ', { code: c.input }, ' ran before; with the change: ', { code: c.after }]
   const say = (value: string, gives: string, throws: string): Rich => value.startsWith('throws ') ? [` ${throws} `, { code: value.slice(7) }] : [` ${gives} `, { code: value }]
   return [{ code: c.input }, ...say(c.before, 'gave', 'threw'), ' before and', ...say(c.after, 'gives', 'throws'), ' with the change', ...(c.note ? [` (${c.note})`] : [])]
 }
 
+// ---- what SonarQube counted, in words ----
+const grade = (value: string) => 'ABCDE'[Number(value) - 1] ?? value
+const conditionWords: Record<string, (is: string, limit: string) => string> = {
+  [copiedLines]: (is, limit) => `SonarQube counted ${is} % of the new lines as duplicated; the limit is ${limit} %`,
+  new_coverage: (is, limit) => `SonarQube counted ${is} % of the new lines as covered by tests; the minimum is ${limit} %`,
+  new_violations: (is, limit) => `SonarQube counted ${count(Number(is), 'new issue')}; the limit is ${limit}`,
+  new_security_hotspots_reviewed: (is, limit) => `${is} % of the new security hotspots are reviewed; the minimum is ${limit} %`,
+  new_reliability_rating: (is, limit) => `SonarQube rated the reliability of the new code ${grade(is)}; it has to be ${grade(limit)}`,
+  new_security_rating: (is, limit) => `SonarQube rated the security of the new code ${grade(is)}; it has to be ${grade(limit)}`,
+  new_maintainability_rating: (is, limit) => `SonarQube rated the maintainability of the new code ${grade(is)}; it has to be ${grade(limit)}`
+}
+const conditions = (reason: string) => [...reason.matchAll(/\b(\w+) is ([\w.]+), limit ([\w.]+)/g)].map(m => ({ name: m[1]!, is: m[2]!, limit: m[3]!.replace(/\.$/, '') }))
+const conditionText = (reason: string): Rich => conditions(reason).flatMap(({ name, is, limit }, i) => [`${i ? ' ' : ''}${conditionWords[name]?.(is, limit) ?? `SonarQube measured ${is}; the limit is ${limit}`} (condition `, { code: name }, ').'])
+// The gate counts new lines. When far more of them are duplicated than the change adds, they are our tests'.
+function ourCopies(reason: string, p: Pull): string | undefined {
+  const share = Number(conditions(reason).find(c => c.name === copiedLines)?.is), { change, tests } = p.added ?? { change: 0, tests: 0 }
+  const lines = Math.round(share * (change + tests) / 100)
+  if (!(lines > change)) return undefined
+  return `The commit has ${count(change, 'new line')} from the change and ${number(tests)} from the crew's own tests, so the duplicated lines are in the tests: of about ${number(lines)}, at most ${change} can be the change's.`
+}
+const objects = 'SonarQube objects to the tests that Countersign added'
+const ownTests = (reason: string, p: Pull) => reason.includes(objects) || ourCopies(reason, p) !== undefined
+// Why SonarQube's gate kept a pull request from being merged: the number first, then whose lines.
+function gateReason(reason: string, p: Pull): Rich {
+  const words = conditionText(reason)
+  if (!words.length || reason.includes(objects)) return [sentence(reason, 700)]
+  const whose = reason.includes('for the change itself (') ? `This is about the change itself: ${reason.slice(reason.indexOf('): ') + 3)}` : reason.includes('). ') ? reason.slice(reason.indexOf('). ') + 3) : ''
+  const text = ourCopies(reason, p) ?? (whose && sentence(whose))
+  return [...words, ...(text ? [` ${text}`] : [])]
+}
+
+// ---- times: with the day when the shift crossed midnight ----
+interface Times { when: (at: number) => string; span: (from: number, to?: number) => string }
+function times(first: number, last: number): Times {
+  const crossed = day(first) !== day(last), when = (at: number) => clock(at, true) + (crossed ? ` on ${date(at)}` : '')
+  return { when, span: (from, to) => to === undefined || to - from < 1000 ? when(from) : `${day(from) === day(to) ? clock(from, true) : when(from)} to ${when(to)}, ${duration(to - from)}` }
+}
+
 // ---- what went wrong ----
-export interface Incident { at: number; end?: number; cost: number; title: Rich; text: Rich[]; stop?: { wentOn: boolean } }
-function incidents(night: Night, name: (key: string) => Rich): Incident[] {
+// own: what the crew's own tests got wrong
+export interface Incident { at: number; end?: number; cost: number; title: Rich; text: Rich[]; stop?: { wentOn: boolean }; own?: boolean }
+function incidents(night: Night, name: (key: string) => Rich, { when }: Times): Incident[] {
   const { events, pulls } = night, found: Incident[] = []
   const about = (e: Event, text: string): Rich => /#\d+$/.test(e.pr) ? [...name(e.pr), `: ${text}`] : [text.charAt(0).toUpperCase() + text.slice(1)]
   const signal = (e: Event) => /^(SIG\w+); ending children/.exec(e.message)?.[1]
@@ -225,7 +294,7 @@ function incidents(night: Night, name: (key: string) => Rich): Incident[] {
     const rest = events.slice(i + 1), next = rest.find(x => x.event === 'start' && x.role !== 'command'), another = rest.findIndex(x => vanished(x) || signal(x))
     const wentOn = !!next && (another < 0 || rest.indexOf(next) < another), end = by ? start < 0 ? undefined : returned!.at : wentOn ? e.at : undefined
     const cutOff = events.slice(i, i + 40).some(x => x.role === 'Tirion' && x.event === 'crash' && x.at - e.at < 5000 || x.data.interrupted)
-    const text: Rich[] = [[by ? `It was told to stop (${by}) at ${clock(e.at, true)}.` : `The last record before it is from ${clock(from.at, true)}; the next crew started at ${clock(e.at, true)}.`,
+    const text: Rich[] = [[by ? `It was told to stop (${by}) at ${when(e.at)}.` : `The last record before it is from ${when(from.at)}; the next crew started at ${when(e.at)}.`,
       ...(wentOn ? [' It went on with ', ...name(next!.pr), `: ${doing(next!.step)}${next!.attempt && next!.step === 'pinner' ? `, attempt ${next!.attempt}` : ''}.`] : [end ? ' It came back, and stopped again before the next step.' : ' It has not gone on since.']),
       ...(cutOff ? [' A Tirion call was cut off, and its tokens are not in the records.'] : [])]]
     found.push({ at: from.at, end, cost: (end ?? from.at) - from.at, title: about(e, `the crew was stopped${by ? '' : ' without warning'} while ${doing(crashed ?? e.step)}`), text, stop: { wentOn } })
@@ -246,20 +315,30 @@ function incidents(night: Night, name: (key: string) => Rich): Incident[] {
     row.incident.text = [[sentence(row.reason), ` The crew tried again ${row.times === 1 ? 'once' : `${row.times} times`}.${broken ? ' The last wait was cut short by a stop and is not in the total.' : ''}`]]
   }
 
-  // Repairs of the tests, one entry for each pull request.
+  // What our own tests got wrong: sent back by the Referee, refused by SonarQube.
   const within = (from: number, to: number) => found.filter(x => x.at >= from && x.at <= to).reduce((sum, x) => sum + x.cost, 0)
   for (const p of pulls) {
     const own = events.filter(e => e.pr === p.key), repairs = own.filter(e => e.role === 'Referee' && e.event === 'retry')
     if (repairs.length) {
       const from = repairs[0]!.at, end = own.find(e => e.at >= repairs.at(-1)!.at && e.event === 'verdict')
-      found.push({ at: from, end: end?.at, cost: end ? Math.max(0, end.at - from - within(from, end.at)) : 0, title: about(repairs[0]!, `the tests were sent back ${repairs.length === 1 ? 'once' : repairs.length === 2 ? 'twice' : `${repairs.length} times`}`),
-        text: [...repairs.map(e => [`At ${clock(e.at, true)}, after ${doing(e.step)}: ${sentence(sides(e.message.replace(/^[\w-]+ done: /, '')), 240)}`]),
-          [!end ? 'No verdict is recorded after that yet.' : end.data.verdict === 'cannot tell' ? 'They were still not good enough after the last attempt, so the crew could not tell.' : 'The next tests were good enough for a verdict.']] })
+      found.push({ own: true, at: from, end: end?.at, cost: end ? Math.max(0, end.at - from - within(from, end.at)) : 0, title: about(repairs[0]!, `the crew's tests were sent back ${repairs.length === 1 ? 'once' : repairs.length === 2 ? 'twice' : `${repairs.length} times`}`),
+        text: [...repairs.map(e => [`${repairs.length === 1 ? 'After' : `At ${when(e.at)}, after`} ${doing(e.step)}: ${sentence(sides(e.message.replace(/^[\w-]+ done: /, '')), 240)}`]),
+          [!end ? 'No verdict is recorded after that yet.' : end.data.verdict === 'cannot tell' ? 'They were still not good enough after the last attempt, so the crew could not tell.' : `The next tests were good enough for a verdict${end.data.verdict ? `: ${end.data.verdict}` : ''}.`]] })
     }
+    const finish = p.kind === 'merged' ? ' The pull request was merged.' : p.kind === 'kept' && !p.waiting ? ' The pull request was not merged.' : ''
+    let told = 0 // a crew that was stopped says the start of a repair again
     for (const e of own.filter(e => e.step === 'sonar-repair' && e.event === 'start' && Array.isArray(e.data.findings))) {
+      if (e.at < told) continue
       const end = own.find(x => x.at >= e.at && x.event === 'done' && (x.message === 'repaired tests accepted' || x.message.includes('The repair of these tests failed: ')))
-      found.push({ at: e.at, end: end?.at, cost: end ? Math.max(0, end.at - e.at - within(e.at, end.at)) : 0, title: about(e, 'SonarQube had findings on our own tests'),
-        text: [[sentence(e.data.findings.join('; '), 300)], [!end ? 'The repair is not finished in the records.' : end.message === 'repaired tests accepted' ? 'The tests were repaired and gave the same results on the old and the new code.' : sentence(end.message)]] })
+      told = end?.at ?? Infinity
+      found.push({ own: true, at: e.at, end: end?.at, cost: end ? Math.max(0, end.at - e.at - within(e.at, end.at)) : 0, title: about(e, "SonarQube refused the crew's own tests"),
+        text: [[sentence(e.data.findings.join('; '), 300)], [!end ? 'The repair is not finished in the records.' : (end.message === 'repaired tests accepted' ? 'The tests were repaired and gave the same results on the old and the new code.' : `The repair failed: ${sentence(end.message.slice(end.message.indexOf('failed: ') + 8))}`) + finish]] })
+    }
+    const refused = own.find(e => e.message.startsWith('not merging: ') && ownTests(e.message, p))
+    if (refused) {
+      const from = own.findLast(e => e.at <= refused.at && e.step === 'gate' && e.event === 'start') ?? refused
+      found.push({ own: true, at: from.at, end: refused.at, cost: Math.max(0, refused.at - from.at - within(from.at, refused.at)), title: about(refused, "SonarQube refused the crew's own tests"),
+        text: [gateReason(refused.message.slice('not merging: '.length), p), [`Nothing was repaired after that.${finish}`]] })
     }
     const parked = own.find(e => e.role === 'crew' && e.message.includes('; it stays waiting'))
     if (parked) {
@@ -317,60 +396,93 @@ export function compose(night: Night & { list?: Set<string> }): Page {
     return `${all >= n ? `${n} of ${count(all, 'result')}` : count(n, 'result')} ${n === 1 ? 'differs' : 'differ'}`
   }
   const same = (p: Pull) => {
-    const e = p.verdict?.evidence, lines = e?.coverage ?? [], faults = e?.faults ?? [], n = tests(p)
+    const e = p.verdict?.evidence, lines = e?.coverage ?? [], faults = e?.faults ?? [], n = tests(p), left = faults.filter(f => f.result.startsWith('left out')).length
     if (!e || n === undefined) return 'The measurements are not recorded.'
-    return `${count(n, 'test')} gave the same results before and after. ${lines.filter(l => l.executed).length} of ${count(lines.length, 'changed line')} ran, and ${faults.filter(f => f.result === 'noticed').length} of ${count(faults.length, 'planted fault')} ${faults.length === 1 ? 'was' : 'were'} noticed.${e.omitted?.length ? ` There was no test ${e.omitted.map(l => l === 'public' ? 'through the public entry' : 'that calls the changed code directly').join(' and none ')}.` : ''}`
+    return `${count(n, 'test')} gave the same results before and after. ${lines.filter(l => l.executed).length} of ${count(lines.length, 'changed line')} ran, and ${faults.filter(f => f.result === 'noticed').length} of ${count(faults.length, 'planted fault')} ${faults.length === 1 ? 'was' : 'were'} noticed${left ? `; ${left} left out, because the code then only throws or hangs` : ''}.${e.omitted?.length ? ` There was no test ${e.omitted.map(l => l === 'public' ? 'through the public entry' : 'that calls the changed code directly').join(' and none ')}.` : ''}`
   }
-  const wrong = incidents(night, name), stops = wrong.filter(x => x.stop), first = events[0], last = events.at(-1)
-  const seen = of('public'), direct = of('direct'), unclear = of('cannot tell'), merged = of('merged'), kept = of('kept'), scope = of('out of scope'), working = of('working'), unreached = of('not reached')
+  const first = events[0], last = events.at(-1), { when, span } = times(first?.at ?? 0, last?.at ?? 0)
+  const wrong = incidents(night, name, { when, span }), stops = wrong.filter(x => x.stop)
+  const seen = clearFirst(of('public')), direct = of('direct'), unclear = of('cannot tell'), merged = of('merged'), kept = of('kept'), scope = of('out of scope'), working = of('working'), unreached = of('not reached')
 
   // 1. The night in a paragraph
   heading('The night in a paragraph')
-  const period = first && last ? `from ${clock(first.at)}${day(first.at) === day(last.at) ? '' : ` on ${day(first.at)}`} to ${clock(last.at)} UTC on ${day(last.at)}, ${duration(last.at - first.at)}` : undefined
   const parts = ([[scope.length, 'out of scope'], [working.length, 'not finished'], [unreached.length, 'not reached']] as const).filter(([n]) => n).map(([n, what]) => `${n} ${n === 1 ? 'is' : 'are'} ${what}`)
-  const text: Rich = [pulls.length ? `The queue had ${count(pulls.length, 'pull request')}${period ? `, and the log runs ${period}` : ''}. ` : `The queue was empty${period ? `; the log runs ${period}` : ''}. `]
+  const text: Rich = [pulls.length ? `The queue had ${count(pulls.length, 'pull request')}. ` : 'The queue was empty. ']
   if (pulls.length) {
-    const changed = seen.length + direct.length, some = (n: number) => n || 'None'
-    text.push(`${some(merged.length)} ${merged.length > 1 ? 'were' : 'was'} merged. ${some(changed)} changed behaviour${!seen.length ? changed ? ', and none of these needs a person for something users can see. ' : ', so none needs a person for that. '
-      : `, and ${seen.length === changed ? changed === 1 ? 'it needs' : 'all of them need' : `${seen.length} of them ${seen.length === 1 ? 'needs' : 'need'}`} a person, because the change shows through the public entry. `}`,
+    const changed = seen.length + direct.length
+    text.push(...(merged.length ? [`${merged.length} ${merged.length > 1 ? 'were' : 'was'} merged. `] : []), ...(changed ? [`${changed} changed behaviour${!seen.length ? '. '
+      : `, and ${seen.length === changed ? changed === 1 ? 'it needs' : 'all of them need' : `${seen.length} of them ${seen.length === 1 ? 'needs' : 'need'}`} a person, because the change shows through the public entry. `}`] : []),
       ...(unclear.length ? [`For ${unclear.length} the crew could not tell. `] : []), ...(kept.length ? [`${kept.length} kept behaviour but ${kept.length === 1 ? 'was' : 'were'} not merged. `] : []), ...(parts.length ? [`Of the others, ${parts.join(', ')}. `] : []))
   }
   const continued = stops.filter(x => x.stop!.wentOn).length
   if (night.hasLog) text.push(!stops.length ? 'The crew was not stopped.' : `The crew was stopped ${stops.length === 1 ? 'once' : stops.length === 2 ? 'twice' : `${stops.length} times`} and ${continued === stops.length ? `went on ${stops.length === 1 ? 'from there' : stops.length === 2 ? 'both times' : 'every time'}` : continued ? `went on ${continued === 1 ? 'once' : `${continued} times`}` : 'has not gone on since'}.`)
   say(...text)
-  const best = (list: Pull[]) => list.flatMap(p => shown(p, 1).map(f => ({ p, f }))).sort((a, b) => clarity(a.f) - clarity(b.f))
-  for (const { p, f } of [...best(seen), ...best(direct)].slice(0, 2)) say('In ', ours(p), ' (', ...original(p), '), ', ...told(f), p.kind === 'direct' ? ', on a direct call.' : '.')
+  // Sections with nothing in them are left out; one sentence says so.
+  if (pulls.length) {
+    const none = [...(!seen.length && !direct.length ? ['no change was found to alter a result'] : !seen.length ? ['no change showed through the public entry'] : !direct.length ? ['no change showed on direct calls only'] : []),
+      ...(!unclear.length ? ["there was nothing the crew couldn't tell"] : []),
+      ...(!merged.length ? [kept.length ? 'nothing was merged' : 'no change was found to keep its behaviour'] : !kept.length ? [`${merged.length === 1 ? 'the one change' : 'every change'} that kept its behaviour was merged`] : [])]
+    const line = none.length > 2 ? `${none.slice(0, -1).join(', ')}, and ${none.at(-1)}` : none.join(', and ')
+    if (line) say(night.ended ? `${line.charAt(0).toUpperCase()}${line.slice(1)}.` : `So far ${line}.`)
+  }
+  // The two findings most worth reading; the second one shows another effect if there is one.
+  const found = [...seen, ...direct].flatMap(p => { const f = finding(p); return f ? [{ p, ...f }] : [] }), effect = (x: Example) => `${firstLine(x.before)} ${firstLine(x.after)}`
+  const second = found.slice(1).find(x => x.p.kind === found[0]!.p.kind && effect(x.example) !== effect(found[0]!.example)) ?? found[1]
+  for (const { p, example, results } of [...found.slice(0, 1), ...(second ? [second] : [])]) {
+    const n = total(p.verdict!), least = p.verdict!.failuresNotListed && !p.verdict!.grouped ? 'At least ' : ''
+    say('In ', ours(p), ' (', ...original(p), '), ', ...told(example), example.level === 'direct' ? ', on a direct call.' : '.', ...(n > 1 ? [` ${least}${results} of its ${n} differing results ${results === 1 ? 'is' : 'are'} of this kind.`] : []))
+  }
   if (!night.ended && last) say(`The end of the shift is not in the log. Everything here counts up to ${clock(last.at, true)} UTC on ${day(last.at)}, the last record.`)
   if (night.missing.length) say('Missing records: ', night.missing.join(' '))
 
   // 2. and 3. Changed
-  heading('Needs a person: behaviour changed where users can see it')
-  if (!seen.length) say('None.')
-  for (const p of seen) {
+  // On a night with many of them, the ones without an ordinary input get one compact entry each.
+  const many = seen.length + direct.length > 10, full = seen.filter(p => !many || !p.verdict || ordinary(p)), rest = seen.filter(p => !full.includes(p))
+  const kinds = (p: Pull, max: number, share: boolean): Block[] => {
+    const v = p.verdict!, { groups, otherGroups, otherResults } = grouped(v), hidden = groups.slice(max), n = total(v)
+    const more = hidden.length + otherGroups, results = otherResults + hidden.reduce((sum, g) => sum + g.results, 0), open = !v.grouped && !!v.failuresNotListed
+    const seen = Math.max(groups.reduce((sum, g) => sum + g.public, 0), v.failures.filter(f => f.level === 'public').length), least = open || otherGroups > 0 && groups.at(-1)!.public > 0
+    const text = [...(more ? [`${count(more, 'smaller kind')} ${more === 1 ? 'holds' : 'hold'} ${results === 1 ? 'one more result' : `the other ${results} results`}. `] : []),
+      ...(share ? [seen === n ? `${n === 1 ? 'It shows' : `All ${n} show`} through the public entry. ` : `${least ? 'At least ' : ''}${seen} of the ${n} differences ${seen === 1 ? 'shows' : 'show'} through the public entry. `] : [])]
+    return [{ kind: 'changes', rows: changeRows(v, max, share) }, { kind: 'paragraph', text: [...text, record(p, 'verdict.json'), v.failuresNotListed ? ` lists the first ${v.failures.length} of the ${n}${open ? ', and only these are counted by kind' : ''}.` : n === 1 ? ' has the record.' : ' lists every one.'] }]
+  }
+  const noPublicTest = (p: Pull) => p.verdict?.evidence?.omitted?.includes('public') ? [' No test went through the public entry here, so nothing is known about its users.'] : []
+  const compact = (p: Pull): Block => {
+    const f = finding(p), more = p.verdict ? grouped(p.verdict).groups.length + grouped(p.verdict).otherGroups - 1 : 0
+    return { kind: 'entry', title: heads(p, differ(p)), blocks: [credit(p), { kind: 'paragraph', text: [...(f ? [...told(f.example), '. '] : []), ...(more > 0 ? [`${count(more, 'other kind')} of difference ${more === 1 ? 'is' : 'are'} in `, record(p, 'verdict.json'), '. '] : []), ...(p.verdict?.reproduce ? ['Reproduce: ', { code: p.verdict.reproduce }] : []), ...(p.kind === 'direct' ? noPublicTest(p) : [])] }] }
+  }
+  if (seen.length) heading('Needs a person: behaviour changed where users can see it')
+  if (many && seen.length) {
+    say(`One line for each of the ${seen.length}, the ones that show with ordinary inputs first. ${rest.length ? full.length ? `Below, the first ${full.length} have a full entry and the other ${rest.length} a short one.` : 'Below, each has a short entry.' : 'Below, each has a full entry.'}`)
+    blocks.push({ kind: 'table', inputs: true, head: ['Pull request', 'Input', 'Before', 'After'], rows: seen.map(p => {
+      const f = finding(p), c = f && change(f.example)
+      return [[ours(p), ` ${title(p)}`], ...(c ? [c.input, c.before, c.after].map((code): Rich => [{ code }]) : [['not recorded'], ['not recorded'], ['not recorded']])]
+    }) })
+  }
+  for (const p of full) {
     const v = p.verdict, inner: Block[] = [credit(p)]
     if (v) {
-      const claim = claimSentence(v.claim), rows = shown(p, 3), n = total(v), listed = v.failures.filter(f => f.level === 'public').length
-      inner.push({ kind: 'paragraph', text: claim ? prose(claim) : ['The claim was not recorded.'] })
-      inner.push({ kind: 'changes', rows: rows.map(change) })
-      const least = v.failuresNotListed ? 'At least ' : ''
-      if (n > rows.length) inner.push({ kind: 'paragraph', text: [`${least}${listed} of the ${n} differences ${listed === 1 ? 'shows' : 'show'} through the public entry. `, record(p, 'verdict.json'), v.failuresNotListed ? ` lists the first ${v.failures.length}.` : ' lists them all.'] })
+      const claim = claimSentence(v.claim)
+      inner.push({ kind: 'paragraph', text: claim ? prose(claim) : ['The claim was not recorded.'] }, ...kinds(p, many ? 3 : 6, true))
       if (v.reproduce) inner.push({ kind: 'command', text: v.reproduce })
     } else inner.push({ kind: 'paragraph', text: [`${sentence(p.outcome?.reason ?? 'results differ')} The inputs, and whether they go through the public entry, are not known: verdict.json is missing.`] })
     blocks.push({ kind: 'entry', title: heads(p, differ(p)), blocks: inner })
   }
-  heading('Changed on direct calls only')
-  if (!direct.length) say('None.')
-  else say('Users of the public entry did not see a difference with the inputs that were tested. Code that calls the changed module directly does.')
+  blocks.push(...rest.map(compact))
+  if (direct.length) {
+    heading('Changed on direct calls only')
+    say('Users of the public entry did not see a difference with the inputs that were tested. Code that calls the changed module directly does.')
+  }
   for (const p of direct) {
-    const f = shown(p, 1)[0], inner: Block[] = [credit(p)]
-    if (f) inner.push({ kind: 'paragraph', text: [...told(f), '.', ...(p.verdict!.evidence?.omitted?.includes('public') ? [' No test went through the public entry here, so nothing is known about its users.'] : [])] })
+    if (many) { blocks.push(compact(p)); continue }
+    const inner = [credit(p), ...kinds(p, 3, false)], none = noPublicTest(p)
+    if (none.length) inner.push({ kind: 'paragraph', text: [none[0]!.trim()] })
     if (p.verdict?.reproduce) inner.push({ kind: 'command', text: p.verdict.reproduce })
     blocks.push({ kind: 'entry', title: heads(p, differ(p)), blocks: inner })
   }
 
   // 4. Couldn't tell
-  heading("Couldn't tell")
-  if (!unclear.length) say('None.')
+  if (unclear.length) heading("Couldn't tell")
   const groups = new Map<string, Pull[]>()
   const reasonOf = (p: Pull) => p.verdict?.reason ?? p.outcome?.reason ?? 'no reason is recorded'
   for (const p of unclear) { const group = unclearGroup(reasonOf(p)); groups.set(group, [...groups.get(group) ?? [], p]) }
@@ -380,9 +492,8 @@ export function compose(night: Night & { list?: Set<string> }): Page {
   }
 
   // 5. Merged
-  heading('Merged')
-  if (!merged.length) say('None.')
-  else {
+  if (merged.length) {
+    heading('Merged')
     const odd = merged.filter(p => p.outcome && (p.outcome.gate?.status !== 'OK' || p.outcome.gate.commit !== p.outcome.commits?.at(-1)))
     say(`Before a merge the same tests gave the same results on the old and the new code, every changed line ran, the tests noticed a planted fault on each of them, and SonarQube's gate was OK for exactly the commit that was merged. This covers the tested inputs, not every input.`)
     if (odd.length) say('The records do not show an OK gate on the last commit for ', ...odd.flatMap((p, i) => [...(i ? [', '] : []), ours(p)]), '.')
@@ -397,12 +508,12 @@ export function compose(night: Night & { list?: Set<string> }): Page {
   }
 
   // 6. Kept but not merged
-  heading('Kept but not merged')
-  if (!kept.length) say('None.')
+  if (kept.length) heading('Kept but not merged')
   for (const p of kept) {
     const reason = p.outcome?.reason ?? p.queued?.parked?.reason, g = p.outcome?.gate
-    blocks.push({ kind: 'entry', title: heads(p, p.waiting ? 'waiting for SonarQube' : reason ? keptGroup(reason) : 'the reason is not recorded'), blocks: [credit(p),
-      { kind: 'paragraph', text: [reason ? sentence(reason) : 'outcome.json is missing, so the reason is not known.', ...(g ? [' The gate was ', link(g.status, g.url), ` on ${short(g.commit)}, which holds the change and the tests the crew added.`] : []), ` ${same(p)}`] }] })
+    blocks.push({ kind: 'entry', title: heads(p, p.waiting ? 'waiting for SonarQube' : reason ? ownTests(reason, p) ? "SonarQube refused the crew's own tests" : keptGroup(reason) : 'the reason is not recorded'), blocks: [credit(p),
+      { kind: 'paragraph', text: !reason ? ['outcome.json is missing, so the reason is not known.'] : reason.startsWith('merge conflict with ') ? [`Git cannot combine this change with ${reason.slice('merge conflict with '.length)} by itself (merge conflict).`] : gateReason(reason, p) },
+      { kind: 'paragraph', text: [...(g ? ['The gate was ', link(g.status, g.url), ` on ${short(g.commit)}, which holds the change and the tests the crew added. `] : []), same(p)] }] })
   }
 
   // 7. What went wrong
@@ -410,32 +521,36 @@ export function compose(night: Night & { list?: Set<string> }): Page {
   const most = wrong.reduce<Incident | undefined>((a, b) => b.cost > (a?.cost ?? 0) ? b : a, undefined)
   if (!night.hasLog) say('Not known: events.jsonl is missing.')
   else if (!wrong.length) say('Nothing.')
-  const long = !!first && !!last && last.at - first.at >= 24 * 60 * minute, when = (at: number) => (long ? `${day(at).replace(/ \d+$/, '')} ` : '') + clock(at, true)
-  for (const x of most ? [most, ...wrong.filter(x => x !== most)] : wrong) blocks.push({ kind: 'entry', title: x.title, blocks: [
-    { kind: 'paragraph', quiet: true, text: [`${when(x.at)}${x.end !== undefined && x.end - x.at >= 1000 ? ` to ${when(x.end)}, ${duration(x.end - x.at)}` : ''}${x === most ? wrong.length > 1 ? '. This cost the most time.' : '' : ''}`] },
+  // Many corrections of our own tests read better as one table, after the rest.
+  const own = wrong.filter(x => x.own && x !== most), listed = own.length > 6 ? own : []
+  for (const x of [...(most ? [most] : []), ...wrong.filter(x => x !== most && !listed.includes(x))]) blocks.push({ kind: 'entry', title: x.title, blocks: [
+    { kind: 'paragraph', quiet: true, text: [`${span(x.at, x.end)}${x === most && wrong.length > 1 ? '. This cost the most time.' : ''}`] },
     ...x.text.map((text): Block => ({ kind: 'paragraph', text }))] })
+  if (listed.length) {
+    say(`The crew's own tests had to be corrected or were refused ${listed.length}${most?.own ? ' more' : ''} times. This took ${duration(listed.reduce((sum, x) => sum + x.cost, 0))} in all.`)
+    blocks.push({ kind: 'table', head: ['What happened', 'When', 'Why, and what came of it'], rows: listed.map(x => [x.title, [span(x.at, x.end)], x.text.flatMap((text, i): Rich => [...(i ? [' '] : []), ...text])]) })
+  }
 
   // 8. The whole queue
-  heading('Every pull request in the queue')
+  if (pulls.length) heading('Every pull request in the queue')
   const result = (p: Pull): string => ({ public: 'changed, seen through the public entry', direct: 'changed, on direct calls only', 'cannot tell': 'cannot tell', merged: 'kept, merged', kept: p.waiting ? 'kept, waiting for SonarQube' : 'kept, not merged',
-    'out of scope': `out of scope: ${oneLine(p.verdict?.reason ?? p.outcome?.reason ?? 'no reason is recorded', 160)}`, working: `${p.verdict ? `${p.verdict.verdict}, ` : ''}not finished${p.last ? `: last seen ${doing(p.last.step)}, ${clock(p.last.at)}` : ''}`, 'not reached': p.queued?.deferred ? 'not finished: a service did not answer' : 'not reached' })[p.kind]
-  if (!pulls.length) say('The queue was empty.')
-  else blocks.push({ kind: 'fold', summary: `${pulls.length === 1 ? 'The one pull request' : pulls.length === 2 ? 'Both pull requests' : `All ${pulls.length} pull requests`}, in the order of the queue`, blocks: [{ kind: 'table', head: ['Pull request', 'Original', 'Result'], rows: pulls.map(p => [[ours(p), ` ${title(p)}`], original(p), [result(p)]]) }] })
+    'out of scope': `out of scope: ${oneLine(p.verdict?.reason ?? p.outcome?.reason ?? 'no reason is recorded', 160)}`, working: `${p.verdict ? `${p.verdict.verdict}, ` : ''}not finished${p.last ? `: last seen ${doing(p.last.step)}, ${when(p.last.at)}` : ''}`, 'not reached': p.queued?.deferred ? 'not finished: a service did not answer' : 'not reached' })[p.kind]
+  if (pulls.length) blocks.push({ kind: 'fold', summary: `${pulls.length === 1 ? 'The one pull request' : pulls.length === 2 ? 'Both pull requests' : `All ${pulls.length} pull requests`}, in the order of the queue`, blocks: [{ kind: 'table', head: ['Pull request', 'Original', 'Result'], rows: pulls.map(p => [[ours(p), ` ${title(p)}`], original(p), [result(p)]]) }] })
 
   // 9. What it cost
   heading('What it cost')
   const made: Call[] = night.hasLog ? events.filter(e => ['claim', 'pinner'].includes(e.role) && e.data.status).map(e => e.data as Call) : pulls.flatMap(p => p.calls)
   const cut = events.filter(e => e.role === 'Tirion' && e.event === 'crash' || e.data.interrupted).length, silent = made.filter(c => typeof c.inputTokens !== 'number').length
   const sum = (key: 'inputTokens' | 'cachedTokens' | 'outputTokens') => made.some(c => typeof c[key] === 'number') ? number(made.reduce((n, c) => n + (c[key] ?? 0), 0)) : 'not recorded'
-  const times = pulls.flatMap(p => p.outcome?.finishedAt && p.outcome.durationMs !== undefined ? [{ p, ms: p.outcome.durationMs }] : []).sort((a, b) => a.ms - b.ms), middle = times.length / 2
-  const median = times.length ? (times[Math.ceil(middle) - 1]!.ms + times[Math.floor(middle)]!.ms) / 2 : undefined
+  const spent = pulls.flatMap(p => p.outcome?.finishedAt && p.outcome.durationMs !== undefined ? [{ p, ms: p.outcome.durationMs }] : []).sort((a, b) => a.ms - b.ms), middle = spent.length / 2
+  const median = spent.length ? (spent[Math.ceil(middle) - 1]!.ms + spent[Math.floor(middle)]!.ms) / 2 : undefined
   const models = new Map<string, number>(); for (const c of made) if (c.model) models.set(c.model, (models.get(c.model) ?? 0) + 1)
   const memory = Math.max(0, ...events.map(e => e.data.peakRssKb ?? 0), ...pulls.flatMap(p => p.calls.map(c => c.peakRssKb ?? 0)))
   const down = stops.reduce((n, x) => n + x.cost, 0), idle = events.reduce((n, e, i) => n + (e.message.startsWith('the queue is empty') && events[i + 1] ? events[i + 1]!.at - e.at : 0), 0)
   const extra = [...(down ? [`the crew was down for ${duration(down)} of it`] : []), ...(idle ? [`the queue was empty for ${duration(idle)}`] : [])]
   const cost: Rich[][] = [
     [['Time'], [first && last ? `${duration(last.at - first.at)}${extra.length ? `; ${extra.join(', ')}` : ''}` : 'not recorded']],
-    [['Time per finished pull request'], times.length ? [`median ${duration(median!)}, longest ${duration(times.at(-1)!.ms)} (`, ours(times.at(-1)!.p), `)${stops.length ? '. Time before a stop is not in these numbers' : ''}`] : ['none is finished']],
+    [['Time per finished pull request'], spent.length ? [`median ${duration(median!)}, longest ${duration(spent.at(-1)!.ms)} (`, ours(spent.at(-1)!.p), `)${stops.length ? '. Time before a stop is not in these numbers' : ''}`] : ['none is finished']],
     [['Tirion calls'], [`${made.length + cut}${cut ? `, ${cut} of them cut off by a stop without a record of tokens` : ''}${silent ? `; ${silent} did not report tokens` : ''}`]],
     [['Tokens in'], [sum('inputTokens')]], [['Tokens cached'], [sum('cachedTokens')]], [['Tokens out'], [sum('outputTokens')]],
     [['Model'], models.size ? [...models].flatMap(([model, n], i): Rich => [...(i ? [', '] : []), { code: model }, ...(models.size > 1 ? [` (${count(n, 'call')})`] : [])]) : ['not recorded']],
@@ -452,7 +567,7 @@ export function compose(night: Night & { list?: Set<string> }): Page {
     heading("Beside the authors' own lists")
     say(`Some authors published which of their own pull requests they later named as changing results. Their list has ${count(list.size, 'pull request')}, ${outside} of them not in this queue. ${count(compared.length, 'pull request')} in this queue ${compared.length === 1 ? 'is' : 'are'} by these authors. "Differs" means that a result is not the same as before, which can be intended.`)
     const measured = (p: Pull): Rich => {
-      if (changed(p)) { const f = shown(p, 1)[0]; return [sentence(differ(p)), ...(f ? [' For example, ', ...told(f), p.kind === 'direct' ? ', on a direct call.' : '.'] : [])] }
+      if (changed(p)) { const f = finding(p)?.example; return [sentence(differ(p)), ...(f ? [' For example, ', ...told(f), f.level === 'direct' ? ', on a direct call.' : '.'] : [])] }
       if (p.kind === 'merged' || p.kind === 'kept' || p.verdict?.verdict === 'kept') return [same(p)]
       return [p.kind === 'cannot tell' ? `No verdict: ${sentence(sides(reasonOf(p)), 300)}` : sentence(result(p))]
     }
@@ -463,7 +578,11 @@ export function compose(night: Night & { list?: Set<string> }): Page {
     }
     side('Both say it differs', both, false); side('Only they say it differs', they, true); side('Only we say it differs', we, true)
   }
-  return { title: `Morning report: ${night.run}`, blocks }
+  if (!first || !last) return { title: 'Night shift, date not recorded', note: `Run ${night.run}`, blocks }
+  const a = new Date(first.at), b = new Date(last.at), sameYear = a.getUTCFullYear() === b.getUTCFullYear(), crossed = day(first.at) !== day(last.at)
+  const from = !sameYear ? day(first.at) : a.getUTCMonth() === b.getUTCMonth() ? String(a.getUTCDate()) : date(first.at)
+  return { title: `Night shift of ${crossed ? `${from} to ` : ''}${day(last.at)}`, blocks,
+    note: `Run ${night.run}, ${clock(first.at)}${crossed ? ` on ${date(first.at)}` : ''} to ${clock(last.at)}${crossed ? ` on ${date(last.at)}` : ''} UTC, ${duration(last.at - first.at)}` }
 }
 
 export function claimSentence(claim: string | undefined): string | undefined {
@@ -479,7 +598,7 @@ const unclearGroup = (reason: string) => reason.startsWith('the crew failed') ? 
   : /^waited twice/.test(reason) ? 'A service did not answer'
   : /^tests did not execute/.test(reason) ? 'The tests did not reach every changed line'
   : /^fault not noticed/.test(reason) ? 'The tests did not notice a planted fault'
-  : /no value-changing fault possible|only .*throw/.test(reason) ? 'On a changed line every possible fault throws, so nothing shows that the tests check its value'
+  : /no value-changing fault possible|only throws|only hangs/.test(reason) ? 'On a changed line every possible fault throws, so nothing shows that the tests check its value'
   : /^base (?:run|test)/.test(reason) ? 'The tests did not give steady results on the old code'
   : /^head /.test(reason) ? 'The run on the new code could not be compared'
   : /Tirion/.test(reason) ? 'A Tirion call failed' : 'Another reason'
@@ -506,12 +625,12 @@ export function markdown(page: Page): string {
     if (b.kind === 'heading') return `## ${b.text}`
     if (b.kind === 'paragraph') return md(b.text)
     if (b.kind === 'entry') return [`### ${md(b.title)}`, ...b.blocks.map(block)].join('\n\n')
-    if (b.kind === 'changes') return table(['Input', 'Before', 'After'], b.rows.map(r => [md([{ code: r.input }], true), md([{ code: r.before }], true), md([{ code: r.after }, ...(r.note ? [` (${r.note})`] : [])], true)]))
+    if (b.kind === 'changes') return table(['Input', 'Before', 'After', ...b.rows[0]?.numbers.map(([name]) => name) ?? []], b.rows.map(r => [...[r.input, r.before, r.after].map(lines => lines.map(x => md(x, true)).join(', ')), ...r.numbers.map(([, value]) => value)]))
     if (b.kind === 'table') return table(b.head, b.rows.map(r => r.map(cell => md(cell, true))))
     if (b.kind === 'command') return '```sh\n' + visible(b.text) + '\n```'
     return b.blocks.map(block).join('\n\n')
   }
-  return [`# ${md([page.title])}`, ...page.blocks.map(block)].join('\n\n') + '\n'
+  return [`# ${md([page.title])}`, md([page.note]), ...page.blocks.map(block)].join('\n\n') + '\n'
 }
 
 export async function writeReport(options: ReportOptions): Promise<string[]> {

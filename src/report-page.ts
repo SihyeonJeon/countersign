@@ -8,7 +8,8 @@ body{margin:0;background:#ffffff;color:#1f2328;font:400 16px/25.6px ui-sans-seri
 main{max-width:721px;margin:0 auto;padding:64px 32px 96px}
 h1{font-size:32px;line-height:40px;font-weight:600;margin:0}
 h2{font-size:24px;line-height:30px;font-weight:600;margin:96px 0 16px}
-h1+h2{margin-top:48px}
+h1+.quiet{margin:8px 0 0}
+h1+.quiet+h2{margin-top:48px}
 p{margin:0 0 24px}
 h3{font-size:16px;line-height:25.6px;font-weight:600;color:#191034;margin:0 0 8px}
 article{margin:0 0 56px}
@@ -28,6 +29,12 @@ tbody tr:nth-child(even){background:#f6f8fa}
 td code{font-size:14px}
 summary{font-size:16px;font-weight:600;cursor:pointer;padding:4px 0}
 details[open]>summary{margin-bottom:16px}
+table+article{margin-top:56px}
+@media (min-width:641px){
+.changes td:first-child{min-width:290px}
+.inputs td:nth-child(2){min-width:225px}
+.inputs td:last-child{min-width:225px}
+}
 @media (max-width:640px){
 main{padding:32px 16px 64px}
 h1{font-size:26px;line-height:33px}
@@ -37,13 +44,16 @@ thead,tbody{display:block}
 .changes tr{display:grid;grid-template-columns:1fr 1fr}
 .changes th,.changes td{margin:0 -1px -1px 0}
 .changes th:first-child,.changes td:first-child{grid-column:1/-1}
+.changes th:nth-child(n+4){display:none}
+.changes td:nth-child(4):last-child{grid-column:1/-1}
+.changes td[data-name]::before{content:attr(data-name) ": ";color:#59636e}
 .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .stack tr{display:block;border:1px solid #d1d9e0;margin-bottom:-1px;padding:6px 13px}
 .stack td{display:block;border:0;padding:2px 0}
 .stack td[data-name]::before{content:attr(data-name) ": ";color:#59636e}
 }
 @media print{
-body,h3,.quiet,a,summary,.stack td[data-name]::before{color:#000}
+body,h3,.quiet,a,summary,td[data-name]::before{color:#000}
 body,pre,tbody tr:nth-child(even){background:#fff}
 main{max-width:none;padding:0}
 pre{border:1px solid #000}
@@ -59,16 +69,17 @@ details::details-content{display:block;content-visibility:visible;block-size:aut
 const escape = (text: string) => visible(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;')
 const html = (rich: Rich): string => rich.map(item => typeof item === 'string' ? escape(item)
   : 'href' in item ? `<a href="${escape(item.href)}">${escape(item.text)}</a>` : item.code ? `<code>${escape(item.code)}</code>` : '(empty)').join('')
+// From column `named` on, a narrow screen repeats the column's name before the value.
 // The roles keep a table a table where a narrow screen lays it out as blocks.
-const table = (kind: string, head: string[], rows: string[][], named: boolean) => `<table class="${kind}" role="table"><thead role="rowgroup"><tr role="row">${head.map(h => `<th role="columnheader" scope="col">${escape(h)}</th>`).join('')}</tr></thead><tbody role="rowgroup">
-${rows.map(cells => `<tr role="row">${cells.map((cell, i) => `<td role="cell"${named && i ? ` data-name="${escape(head[i]!)}"` : ''}>${cell}</td>`).join('')}</tr>`).join('\n')}
+const table = (kind: string, head: string[], rows: string[][], named: number) => `<table class="${kind}" role="table"><thead role="rowgroup"><tr role="row">${head.map(h => `<th role="columnheader" scope="col">${escape(h)}</th>`).join('')}</tr></thead><tbody role="rowgroup">
+${rows.map(cells => `<tr role="row">${cells.map((cell, i) => `<td role="cell"${i >= named ? ` data-name="${escape(head[i]!)}"` : ''}>${cell}</td>`).join('')}</tr>`).join('\n')}
 </tbody></table>`
 function block(b: Block): string {
   if (b.kind === 'heading') return `<h2>${escape(b.text)}</h2>`
   if (b.kind === 'paragraph') return `<p${b.quiet ? ' class="quiet"' : ''}>${html(b.text)}</p>`
   if (b.kind === 'entry') return `<article>\n<h3>${html(b.title)}</h3>\n${b.blocks.map(block).join('\n')}\n</article>`
-  if (b.kind === 'changes') return table('changes', ['Input', 'Before', 'After'], b.rows.map(r => [html([{ code: r.input }]), html([{ code: r.before }]), html([{ code: r.after }, ...(r.note ? [` (${r.note})`] : [])])]), false)
-  if (b.kind === 'table') return table('stack', b.head, b.rows.map(cells => cells.map(html)), b.head.length > 2)
+  if (b.kind === 'changes') return table('changes', ['Input', 'Before', 'After', ...b.rows[0]?.numbers.map(([name]) => name) ?? []], b.rows.map(r => [...[r.input, r.before, r.after].map(lines => lines.map(html).join('<br>')), ...r.numbers.map(([, value]) => escape(value))]), 3)
+  if (b.kind === 'table') return table(b.inputs ? 'stack inputs' : 'stack', b.head, b.rows.map(cells => cells.map(html)), b.head.length > 2 ? 1 : Infinity)
   if (b.kind === 'command') return `<pre><code>${escape(b.text)}</code></pre>`
   return `<details>\n<summary>${escape(b.summary)}</summary>\n${b.blocks.map(block).join('\n')}\n</details>`
 }
@@ -86,6 +97,7 @@ export function page(document: Page): string {
 <body>
 <main>
 <h1>${escape(document.title)}</h1>
+<p class="quiet">${escape(document.note)}</p>
 ${document.blocks.map(block).join('\n')}
 </main>
 </body>

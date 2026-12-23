@@ -50,6 +50,12 @@ works through a queue of pull requests, one at a time, and acts on the verdicts.
 - **Errors in the crew** are logged, tried once more, and recorded as "cannot tell: the crew failed on this one".
 - **Folders.** All reviews of a target share one mirror, one Pinner checkout and one Referee checkout. Each step puts its checkout into the right state first. The commits of each review stay in the mirror under `refs/countersign/<review>/`.
 
+### The morning report
+
+`node src/cli.ts report --run NAME [--published-list FILE] [--state DIR]` writes `runs/NAME/report.md` and `report.html`: what needs a person, what was merged, what went wrong and what it cost.
+A shift writes both at its end. During the shift the command says up to which moment the report counts; a missing record is named in it.
+`--published-list` sets authors' own lists of pull requests that changed results beside the verdicts.
+
 ### What the Gatekeeper does
 
 Plain code, in the same workflow after the verdict, with a checkpoint after each step:
