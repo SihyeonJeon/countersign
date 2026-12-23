@@ -1,6 +1,10 @@
 // GitHub for the shift tests: `node fake-forge.mjs FOLDER api|git ...`. State is in
 // forge.json, the repository is real Git. `stop` hangs a call after its effect
-// landed and before it answers, which is where the tests kill the crew.
+// landed and before it answers, which is where the tests kill the crew. `refuse`
+// gives a kind of call its status every time; `broken` lists kinds of calls that
+// answer null once each. `lost` lists effects whose answer is null,
+// `next` what is broken once an effect has landed. `gone`: somebody else removes the
+// label just before the call that would.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
@@ -16,6 +20,15 @@ const answer = p => ({ number: p.number, title: p.title, body: '', state: p.merg
 const us = 'night-crew[bot]' // a GitHub App: it writes comments and has no account to ask for
 let effect, output = ''
 db.calls.push([process.env.TEST_PREFIX_SEEN ?? '', mode, ...args.slice(0, 5)].join(' ').trim())
+const take = (list, kind) => { const at = (list ?? []).indexOf(kind); if (at >= 0) list.splice(at, 1); return at >= 0 }
+const target = args.find(a => a.startsWith('repos/test/repo/')) ?? '', last = target.split('/').at(-1)
+const kind = args.includes('DELETE') ? 'unlabel' : { comments: 'comment', labels: 'label', merge: 'merge' }[last] ?? (/^\d+$/.test(last) && target.includes('/pulls/') ? 'pull' : '')
+const status = db.refuse?.[kind], broken = take(db.broken, kind)
+if (status || broken) {
+  writeFileSync(file, JSON.stringify(db))
+  console.log(broken ? 'null' : JSON.stringify({ message: status === 422 ? 'Validation Failed' : 'Not Found', status: String(status) }))
+  process.exit(broken ? 0 : 1)
+}
 if (mode === 'git') {
   if (!['push', 'ls-remote', 'fetch'].includes(args[0])) throw new Error(`unexpected git call ${args}`)
   output = execFileSync(program('git'), args, { encoding: 'utf8' }).trimEnd()
@@ -31,7 +44,13 @@ if (mode === 'git') {
   const endpoint = args.find(a => a.startsWith('repos/test/repo/')).replace('repos/test/repo/', ''), n = /^(?:pulls|issues)\/(\d+)/.exec(endpoint)?.[1]
   let body
   if (args.includes('--input')) { let text = ''; for await (const chunk of process.stdin) text += chunk; body = JSON.parse(text) }
-  if (args.includes('PATCH')) {
+  if (args.includes('DELETE')) {
+    const label = decodeURIComponent(last), rest = db.labels[n].filter(name => name !== label), somebody = db.gone
+    if (rest.length === db.labels[n].length) throw new Error(`no label ${label} to remove`)
+    db.labels[n] = rest; delete db.gone
+    if (somebody) { writeFileSync(file, JSON.stringify(db)); console.log(JSON.stringify({ message: 'Label does not exist', status: '404' })); process.exit(1) }
+    output = rest.map(name => ({ name })); (db.unlabelled ??= []).push(n); effect = 'unlabel'
+  } else if (args.includes('PATCH')) {
     const [number, list] = Object.entries(db.comments).find(([, list]) => list.some(c => `issues/comments/${c.id}` === endpoint))
     output = list.find(c => `issues/comments/${c.id}` === endpoint); output.body = body.body; output.updated_at = new Date().toISOString(); db.effects.push(`update ${number}`); effect = 'update'
   } else if (endpoint.startsWith('pulls?')) output = db.pulls.filter(p => !p.merged).map(answer)
@@ -42,7 +61,7 @@ if (mode === 'git') {
   } else if (endpoint.endsWith('/comments')) {
     db.comments[n] ??= []
     output = { id: 100 * n + db.comments[n].length, body: body.body, html_url: 'https://example.invalid/comment', user: { login: us }, created_at: '2026-12-23T05:57:12Z' }; db.comments[n].push(output); db.effects.push(`comment ${n}`); effect = 'comment'
-  } else if (endpoint.endsWith('/labels')) { db.labels[n] = [...new Set([...(db.labels[n] ?? []), ...body.labels])]; output = db.labels[n].map(name => ({ name })); effect = 'label' }
+  } else if (endpoint.endsWith('/labels')) { db.labels[n] = [...new Set([...(db.labels[n] ?? []), ...body.labels])]; output = db.labels[n].map(name => ({ name })); (db.labelled ??= []).push(n); effect = 'label' }
   else if (endpoint.endsWith('/merge')) {
     const p = find(n)
     if (git('rev-parse', p.branch) !== body.sha) { console.log(JSON.stringify({ message: 'head moved', status: '409' })); process.exit(1) }
@@ -54,6 +73,8 @@ if (mode === 'git') {
 }
 const hang = effect && db.stop.indexOf(effect) + 1
 if (hang) db.stop.splice(hang - 1, 1)
+if (take(db.lost, effect)) output = 'null'
+if (effect && db.next?.[effect]) { db.broken = db.next[effect]; delete db.next[effect] }
 writeFileSync(file, JSON.stringify(db))
 if (hang) { writeFileSync(path.join(folder, `stopped-${effect}`), 'now'); setInterval(() => {}, 1000); await new Promise(() => {}) }
 console.log(typeof output === 'string' ? output : JSON.stringify(output))

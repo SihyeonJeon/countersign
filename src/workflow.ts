@@ -122,6 +122,13 @@ export async function workflow(outer: Context, recovery: Recovery, id: string, p
   })
   const bodies: Record<string, (s: Review) => Promise<Review>> = {
     clerk: async s => {
+      // A verdict that was reached stays; only the last word about it is left to say.
+      const reached = ctx.forcedReason && loadArtifact<Review | undefined>(ctx, (await app.getWorkflowState(ctx.reviewId!, { checkpointer }))?.values?.review)
+      if (reached && reached.gate) {
+        keeper!.reach('merge', decision(reached), reached.gate)
+        await keeper!.lastWord(reached.gate, ctx.forcedReason!)
+        return reached
+      }
       s.clerk = ctx.forcedReason ? { status: 'cannot tell', reason: ctx.forcedReason, base: '', head: '', diff: '', files: [], lines: [], faults: [], message: '' } : await ctx.activity('clerk', () => clerk(ctx))
       return s
     },
@@ -159,19 +166,27 @@ export async function workflow(outer: Context, recovery: Recovery, id: string, p
     verdict: async s => {
       const result = await write(s)
       ctx.event('Referee', `${result.verdict}${result.reason ? ': ' + result.reason : ''}`, undefined, { event: 'verdict', verdict: result.verdict, claim: s.claim, human: verdictText(result, s.evidence?.head?.tests ?? 0) })
+      if (keeper) s.gate = { repairs: 0, commits: [] } // from here on the verdict stands
       return s
     }
   }
   if (keeper) {
     for (const name of ['publish', 'gate', 'merge-check', 'merge', 'comment', 'label', 'outcome']) bodies[name] = async s => {
-      s.gate ??= { repairs: 0, commits: [] }
-      const g = s.gate, v = decision(s)
+      const g = s.gate!, v = decision(s)
       if (name === 'publish') await keeper.publish(v, g)
       if (name === 'gate') await keeper.gate(v, g)
       if (name === 'merge-check') await keeper.mergeCheck(v, g)
       if (name === 'merge') await keeper.merge(v, g)
-      if (name === 'comment') await keeper.comment(v, g)
-      if (name === 'label') await keeper.label(v, g)
+      if (name === 'comment' || name === 'label') {
+        try { await (name === 'comment' ? keeper.comment(v, g) : keeper.label(v)) } catch (error) {
+          recovery.controller.signal.throwIfAborted()
+          // GitHub is waited for. An error in the crew must not keep the rest of the last word back.
+          if (!ctx.forcedReason || unavailable(error)) throw error
+          const text = `no ${name} on GitHub: ${plainReason(error)}`
+          ctx.event('Gatekeeper', text, undefined, { event: 'done' })
+          g.reason = [g.reason, text].filter(Boolean).join('; ')
+        }
+      }
       if (name === 'outcome') { await write(s); await keeper.outcome(v, g) } // a repair may have replaced the tests
       return s
     }
@@ -200,9 +215,11 @@ export async function workflow(outer: Context, recovery: Recovery, id: string, p
   let repeated = !!options.quiet // the first step of a repeated visit was announced before
   const names = ['clerk', 'claim', 'pinner', ...checks, 'verdict', ...(keeper ? gateSteps : [])]
   const run = async (name: string, s: Review, attempt: number) => {
+    if (gateSteps.includes(name)) keeper?.reach(name, decision(s), s.gate ??= { repairs: 0, commits: [] })
     const next = await bodies[name]!(s)
     let route = names[names.indexOf(name) + 1] ?? 'done'
     if (name === 'clerk' && next.clerk!.status !== 'ready') route = 'verdict'
+    if (name === 'clerk' && next.gate) route = 'comment'
     if (checks.includes(name)) {
       if (next.evidence?.ok) route = 'verdict'
       else if (next.evidence?.reason) route = next.attempt < 3 ? 'pinner' : 'verdict'
@@ -220,7 +237,7 @@ export async function workflow(outer: Context, recovery: Recovery, id: string, p
     const toPinner = route === 'pinner' && checks.includes(name)
     // As text: the journal would otherwise load the references back in full.
     return { review: JSON.stringify(review), route, attempt: next.attempt, message: `${name} done${next.evidence?.reason ? ': ' + next.evidence.feedback : ''}`, word: toPinner ? 'retry' : 'done',
-      text: doneText(name, next), to: toPinner ? `Pinner, attempt ${next.attempt + 1} of 3` : route === 'done' ? null : phase(route),
+      text: name === 'clerk' && next.gate ? `the verdict stays: ${decision(next).verdict}; ${ctx.forcedReason}` : doneText(name, next), to: toPinner ? `Pinner, attempt ${next.attempt + 1} of 3` : route === 'done' ? null : phase(route),
       // For a step without a line of its own, what a later "already done" says.
       was: name === 'verdict' ? `the verdict, ${verdictText(decision(next), next.evidence?.head?.tests ?? 0)}` : stepName(name) }
   }
@@ -233,16 +250,21 @@ export async function workflow(outer: Context, recovery: Recovery, id: string, p
       const key = `step:${id}:${name}:${attempt}:${s.gate?.repairs ?? 0}`, before = await outer.known?.(key)
       // The journal has "started" before the log does, so a second start of a step that
       // isn't marked as continued can only be one that had finished.
-      const continued = before === 'started'
+      // The last word after an error in the crew has a journal of its own: a step the review had
+      // begun goes on there, and one it had finished isn't said to start again.
+      const inReview = ctx.forcedReason ? await outer.known?.(`step:${ctx.reviewId}:${name}:${attempt}:${s.gate?.repairs ?? 0}`) : undefined
+      const continued = before === 'started' || inReview === 'started'
       let begun = false, fresh = false
       left = undefined
       begin = () => {
         if (begun) return
-        begun = true; outer.event(role(name), `${name} ${continued ? 'continued' : 'started'}`, undefined, { event: 'start', step: name, attempt, human: !repeated && startText(name, s, attempt, continued ? left : undefined),
+        begun = true
+        if (inReview === 'succeeded') return
+        outer.event(role(name), `${name} ${continued ? 'continued' : 'started'}`, undefined, { event: 'start', step: name, attempt, human: !repeated && !ctx.forcedReason && startText(name, s, attempt, continued ? left : undefined),
           ...(continued ? { continued, ...(name === 'pinner' ? { left } : {}) } : {}) }); repeated = false
       }
       // A step begun before says so again only when work is left to do in it.
-      const atOnce = !continued || !['clerk', 'claim', 'pinner', 'base', 'base-faults', 'head', 'head-faults'].includes(name)
+      const atOnce = !continued || !!ctx.forcedReason || !['clerk', 'claim', 'pinner', 'base', 'base-faults', 'head', 'head-faults'].includes(name)
       let done: Awaited<ReturnType<typeof run>>
       try { done = await outer.activity(key, () => { fresh = true; if (atOnce) begin(); return run(name, s, attempt) }) }
       catch (error) { flush(); throw error }
@@ -263,6 +285,7 @@ export async function workflow(outer: Context, recovery: Recovery, id: string, p
     for (const [from, to] of [['gate', 'merge-check'], ['gate', 'comment'], ['publish', 'comment'], ['sonar-repair', 'comment']]) edges.push(workflowEdge(from!, to!, { condition: { path: 'output.route', equals: to! } }))
     edges.push(workflowLoopEdge('sonar-repair', 'publish', { maxPasses: 3, until: { path: 'output.route', equals: 'publish', not: true } }))
   }
+  if (keeper && ctx.forcedReason) edges.push(workflowEdge('clerk', 'comment', { condition: { path: 'output.route', equals: 'comment' } }))
   const finalNode = keeper ? 'outcome' : 'verdict'
   const graph = defineWorkflow({ id: `review-${id}`, name: 'Countersign review', version: workflowVersion, steps, edges,
     entryNodeIds: ['clerk'], outputNodeId: finalNode, state: { channels: { route: { reducer: 'last', default: 'clerk' }, review: { reducer: 'last', default: json({ attempt: 0, clerk: null, claim: null, evidence: null, tests: {} }) } } } })

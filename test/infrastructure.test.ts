@@ -15,6 +15,8 @@ import { retryDelay } from '../src/shift.ts'
 import { failureOutput } from '../src/publication.ts'
 import { groupFailures, groupTable } from '../src/verdict.ts'
 import { Forge } from '../src/forge.ts'
+import { clerk } from '../src/clerk.ts'
+import { Sonar } from '../src/sonar.ts'
 import { earlierLines } from '../src/gatekeeper.ts'
 import type { Context } from '../src/contracts.ts'
 
@@ -25,7 +27,36 @@ test('an error of a GraphQL answer is a failure of GitHub, not an empty list of 
   for (const code of [0, 1]) await assert.rejects(ask({ ...none, errors: [{ type: 'RATE_LIMITED', message: 'too many' }] }, code), /INFRASTRUCTURE: GitHub: too many/)
   await assert.rejects(ask({ message: 'Bad credentials', status: '401' }, 1), /INFRASTRUCTURE: GitHub: Bad credentials/)
   for (const value of [none, '']) await assert.rejects(ask(value), /INFRASTRUCTURE: GitHub/)
-  await assert.rejects(ask({ ...none, errors: [{ type: 'NOT_FOUND', message: 'no such pull request' }] }, 1), /^Error: GitHub: no such pull request$/)
+  await assert.rejects(ask({ ...none, errors: [{ type: 'NOT_FOUND', message: 'no such pull request' }] }, 1), /^Error: UNCLEAR INFRASTRUCTURE: GitHub: no such pull request$/)
+})
+
+test('a fetch that GitHub refuses is waited for a little, one without a connection longer, a missing pull request not', async t => {
+  const root = await mkdtemp(path.join(tmpdir(), 'countersign-fetch-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const url = "fatal: unable to access 'https://github.com/o/r/': "
+  for (const [stderr, start] of [
+    ['remote: Repository not found.\nfatal: repository not found', 'UNCLEAR INFRASTRUCTURE: '], ...[401, 403, 404].map(status => [`${url}The requested URL returned error: ${status}`, 'UNCLEAR INFRASTRUCTURE: ']),
+    ["fatal: could not read Username for 'https://github.com': terminal prompts disabled", 'UNCLEAR INFRASTRUCTURE: '], ["fatal: Authentication failed for 'https://github.com/o/r/'", 'UNCLEAR INFRASTRUCTURE: '],
+    [`${url}The requested URL returned error: 503`, 'INFRASTRUCTURE: '], [`${url}Could not resolve host: github.com`, 'INFRASTRUCTURE: '],
+    ["fatal: couldn't find remote ref refs/pull/1/head", '']
+  ]) {
+    const ctx = { root, pr: 'o/r#1', artifacts: path.join(root, 'run'), mirror: path.join(root, 'mirror'), target: { repository: 'x', branch: 'main' },
+      exec: async (argv: string[]) => ({ exitCode: argv[1] === 'fetch' ? 128 : 0, stdout: '', stderr, durationMs: 1 }) } as unknown as Context
+    await assert.rejects(clerk(ctx), error => String(error).startsWith(`Error: ${start}can't fetch the pull request: `), stderr)
+  }
+})
+
+test('an answer of SonarQube without its fields is unreadable, and only OK and ERROR are results of the gate', async () => {
+  const complete: Record<string, unknown> = { 'project_pull_requests/list': { pullRequests: [{ key: '1', commit: { sha: 'abc' } }] }, 'qualitygates/project_status': { projectStatus: { status: 'ERROR', conditions: [{ status: 'ERROR', metricKey: 'new_duplicated_lines_density' }] } },
+    'issues/search': { total: 0, issues: [] }, 'hotspots/search': { hotspots: [] }, 'duplications/show': { duplications: [], files: {} } }
+  const read = (more: Record<string, unknown>) => new Sonar({ url: 'https://sonar.invalid', project: 'key', pollSeconds: 1, waitMinutes: 1 }, new AbortController().signal,
+    (async (url: string) => Response.json({ ...complete, ...more }[new URL(url).pathname.replace('/api/', '')])) as typeof fetch).read(1, 'abc', ['a.js'])
+  assert.equal((await read({})).reading?.status, 'ERROR')
+  for (const endpoint of Object.keys(complete)) for (const answer of [{}, null, []]) await assert.rejects(read({ [endpoint]: answer }), /^Error: SonarQube sent an unreadable answer$/, `${endpoint} ${JSON.stringify(answer)}`)
+  for (const more of [{ 'issues/search': { total: 1, issues: [null] } }, { 'issues/search': { issues: [] } }, { 'duplications/show': { duplications: [{}] } }, { 'qualitygates/project_status': { projectStatus: { status: 'ERROR', conditions: [{}] } } }])
+    await assert.rejects(read(more), /^Error: SonarQube sent an unreadable answer$/, JSON.stringify(more))
+  for (const [status, none] of [['NONE', 'NONE'], ['WARN', 'WARN'], ['', 'nothing'], [undefined, 'nothing'], [null, 'nothing']])
+    assert.deepEqual(await read({ 'qualitygates/project_status': { projectStatus: { status } } }), { seen: 'abc', none })
 })
 
 test('an earlier comment is read in the wording of today and in the one before', () => {

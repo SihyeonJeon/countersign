@@ -2,7 +2,7 @@ import { mkdir, readFile, rename, rm, writeFile, access } from 'node:fs/promises
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { analyzeSyntax } from './syntax.ts'
-import { networkFailure, Unavailable } from './outside.ts'
+import { fetchFailure, networkFailure, Unavailable } from './outside.ts'
 import type { ClerkResult, Context } from './contracts.ts'
 
 export async function git(ctx: Context, args: string[], cwd = ctx.mirror): Promise<string> {
@@ -21,7 +21,9 @@ export async function clerk(ctx: Context): Promise<ClerkResult> {
   await git(ctx, ['init', '--bare', ctx.mirror], ctx.root) // completes a half-made one
   const fetched = await ctx.exec(['git', 'fetch', '--no-tags', '--force', ctx.target.repository,
     `+refs/heads/${ctx.target.branch}:refs/heads/review-base`, `+refs/pull/${match[3]}/head:refs/heads/review-head`], ctx.mirror, 'git')
-  if (fetched.exitCode) throw new (fetched.timedOut || networkFailure(fetched.stderr) ? Unavailable : Error)(`can't fetch the pull request: ${fetched.stderr.trim()}`)
+  // GitHub answered, and there is no such pull request: waiting doesn't change that.
+  if (fetched.exitCode && fetched.stderr.includes("couldn't find remote ref refs/pull/")) throw new Error(`can't fetch the pull request: ${fetched.stderr.trim()}`)
+  if (fetched.exitCode || fetched.timedOut) throw fetchFailure('the pull request', fetched)
   return inventory(ctx)
 }
 

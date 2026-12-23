@@ -4,7 +4,7 @@ import path from 'node:path'
 import { binaries } from './binaries.ts'
 import { Recovery } from './recovery.ts'
 import { Forge } from './forge.ts'
-import { answeredEarlier, atomic, logger, relativeText } from './log.ts'
+import { answeredEarlier, atomic, logger, relativeText, stepName } from './log.ts'
 import { review, readJSON } from './state.ts'
 import { interruptibleSleep } from './gatekeeper.ts'
 import type { GateRuntime, Parking } from './gatekeeper.ts'
@@ -22,7 +22,9 @@ interface Entry {
   parked?: Parking & { lookAfter?: number } // kept, waiting for SonarQube
   tries?: number; waitedMs?: number; deferred?: number // a tool or service that did not work
   unclear?: number                         // failures in a row that nobody recognised
-  aside?: { at: number; reason: string }   // no verdict yet: tried again later
+  why?: string                             // what it was put back for, in words
+  aside?: { at: number }                   // not finished: tried again later
+  reached?: { verdict: string; merged?: string; step: string } // true already, though a later step failed
   again?: boolean                          // set aside by an earlier start; may start after `hours`
   errors?: number; failureReason?: string; spentMs?: number
   visit?: { from: number; seen: number }   // the visit under way, for its time after a crash
@@ -37,6 +39,16 @@ interface SavedShift {
 export interface ShiftOptions { root: string; state: string; shift: string; run: string }
 export interface ShiftHooks extends GateRuntime { freeMb?: () => Promise<number>; retryMs?: number[]; giveUpMs?: number; diskPollMs?: number }
 const minute = 60000
+// What is missing on a pull request that has its verdict.
+function missing({ verdict, merged, step }: NonNullable<Entry['reached']>, reason: string) {
+  let what = `stopped at ${stepName(step)}`
+  if (step === 'label') what = 'the label is still missing'
+  if (step === 'old-label') what = 'the label of an earlier review is still there'
+  // These get no comment of their own; only one of an earlier review would be updated.
+  if (step === 'comment') what = merged || verdict === 'out of scope' ? 'the look at our earlier comments and the label are still missing' : 'the comment and the label are still missing'
+  return `${what}: ${reason}`
+}
+const told = (e: Entry, reason: string) => e.reached ? `${e.reached.merged ? 'merged' : e.reached.verdict}; ${missing(e.reached, reason)}` : reason
 export const retryDelay = (tries: number, waits = [1, 2, 5, 10, 20].map(m => m * minute)) => waits[Math.min(tries, waits.length - 1)]!
 
 async function start(root: string, configPath: string, now: number): Promise<SavedShift> {
@@ -78,7 +90,7 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
   const expired = () => s.config.hours > 0 && now() - s.startedAt >= s.config.hours * 60 * minute
   const summary = () => {
     const n = (test: (e: Entry) => unknown) => s.queue.filter(test).length
-    return `${n(e => e.verdict || e.parked)} of ${s.queue.length} reviewed, ${n(e => e.action === 'merged')} merged, ${n(e => e.verdict === 'changed')} changed behaviour`
+    return `${n(e => e.verdict || e.parked || e.reached)} of ${s.queue.length} reviewed, ${n(e => e.action === 'merged' || e.reached?.merged)} merged, ${n(e => (e.verdict ?? e.reached?.verdict) === 'changed')} changed behaviour`
   }
   const journal = s.config.publish && new Journal(ctx, recovery, s.config.publish, s.targets[0]!.commitAs!, now)
   const publish = async () => { if (journal?.due) await journal.publish(`Night shift: ${summary()}`) }
@@ -130,24 +142,29 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
     return undefined
   }
 
-  // First to the end of the queue. The second time it is set aside without a verdict:
-  // looked at again when the queue has been empty for a while, or by a later start.
-  const postpone = (e: Entry, reason: string) => {
-    e.deferred = (e.deferred ?? 0) + 1
-    delete e.tries; delete e.waitedMs; delete e.unclear; delete e.again; delete s.active
+  // What is true of a pull request whose review stopped; gives the action it recorded.
+  const record = async (e: Entry, runtime: GateRuntime, action: string, verdict: string | null, reason: string) => {
+    if (runtime.reached) return runtime.reached.record(action, missing(e.reached!, reason))
+    if (e.reached?.merged) action = 'merged'
+    atomic(outcomeFile(e), JSON.parse(relativeText(JSON.stringify({ action, verdict: e.reached?.verdict ?? verdict, reason, mergeCommit: e.reached?.merged ?? null, finishedAt: null }), ctx)))
+    return action
+  }
+  // First to the end of the queue. The second time it is set aside: looked at again
+  // when the queue has been empty for a while, or by a later start.
+  const postpone = async (e: Entry, runtime: GateRuntime, reason: string) => {
+    await record(e, runtime, 'not finished', null, reason)
+    e.deferred = (e.deferred ?? 0) + 1; e.why = told(e, reason)
+    delete e.tries; delete e.waitedMs; delete e.unclear; delete e.again; delete e.parked; delete s.active
     s.queue.splice(s.queue.indexOf(e), 1); s.queue.push(e)
-    if (e.deferred >= 2 || expired()) {
-      e.aside = { at: now(), reason }
-      atomic(outcomeFile(e), JSON.parse(relativeText(JSON.stringify({ action: 'not finished', verdict: null, reason }), ctx)))
-    }
-    save(); say(`${e.aside ? 'set aside without a verdict, to be tried again later' : 'put at the end of the queue'}: ${reason}`)
+    if (e.deferred >= 2 || expired()) e.aside = { at: now() }
+    save(); say(`${e.aside ? `set aside${e.reached ? '' : ' without a verdict'}, to be tried again later` : 'put at the end of the queue'}: ${e.why}`)
   }
   const outcomeFile = (e: Entry) => path.join(root, 'runs', options.run, pr(e).replaceAll('/', '-').replace('#', '-'), 'outcome.json')
   const visited = new Set<Entry>() // by this process; their resume lines are not repeated
   // One visit to one pull request: it ends finished, parked, or still in hand after a wait.
   const visit = async (e: Entry) => {
     const outcome = outcomeFile(e)
-    const runtime: GateRuntime = { now, sleep, fetch: hooks.fetch, openedAt: now(), spentMs: e.spentMs ?? 0, bestEffort: !!e.failureReason }
+    const runtime: GateRuntime = { now, sleep, fetch: hooks.fetch, openedAt: now(), spentMs: e.spentMs ?? 0 }
     const quiet = visited.has(e) || !!e.parked
     let answered = false
     visited.add(e)
@@ -156,12 +173,13 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
       const result = await review({ root, state, run: options.run, target: s.config.targets[e.target]!.target, pr: pr(e) },
         { recovery, target: s.targets[e.target], namespace: `${configPath}:${options.run}`, shared: true, gatekeeper: true, failureReason: e.failureReason, runtime, quiet, answered: () => { answered = true }, progress: () => { e.visit!.seen = now(); save() } })
       e.verdict = result.verdict; e.action = (await readJSON<{ action: string }>(outcome))?.action
-      delete e.parked; delete e.visit; delete s.active; save()
+      delete e.parked; delete e.visit; delete e.reached; delete s.active; save()
     } catch (error) {
       recovery.controller.signal.throwIfAborted()
       recovery.event = log.event
       e.spentMs = (e.spentMs ?? 0) + now() - runtime.openedAt!; delete e.visit
-      const reason = plainReason(error)
+      const reason = plainReason(error), { reached } = runtime
+      if (reached) e.reached = { verdict: reached.verdict, merged: reached.gate.merged, step: reached.step }
       if (answered) { delete e.unclear; delete e.tries; delete e.waitedMs } // it worked in between
       if (runtime.parked) {
         const first = !e.parked
@@ -170,23 +188,23 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
         delete e.tries; delete e.waitedMs; delete s.active; save()
         if (e.parked.missing) sayMissing(e.target, e.parked.missing)
         else if (first) say(`${e.parked.reason}; it stays waiting, and the crew goes on with the next pull request`)
-      } else if (e.failureReason) {
-        // Even the last word failed. It is recorded here, and the night goes on.
-        say(`couldn't finish: ${reason}`)
-        atomic(outcome, JSON.parse(relativeText(JSON.stringify({ action: 'recorded only', verdict: 'cannot tell', reason: `${e.failureReason}; ${reason}` }), ctx)))
-        e.verdict = 'cannot tell'; e.action = 'recorded only'; delete e.parked; delete s.active; save()
       } else if (unavailable(error)) {
         // Nothing was learned about the pull request: no attempt is used, no verdict saved.
         if (unclear(error)) e.unclear = (e.unclear ?? 0) + 1; else delete e.unclear
         e.waitedMs = (e.waitedMs ?? 0) + now() - runtime.openedAt!
-        if (e.unclear! >= 3 || e.waitedMs >= (hooks.giveUpMs ?? 180 * minute) || expired() && (e.tries ?? 0) >= 3) return postpone(e, reason)
+        if (e.unclear! >= 3 || e.waitedMs >= (hooks.giveUpMs ?? 180 * minute) || expired() && (e.tries ?? 0) >= 3) return await postpone(e, runtime, reason)
         const wait = retryDelay(e.tries ?? 0, hooks.retryMs)
         e.tries = (e.tries ?? 0) + 1; e.waitedMs += wait; save()
         say(`waiting ${duration(wait)}: ${reason}`, 'retry')
         await sleep(wait)
+      } else if (e.failureReason) {
+        // Even the last word failed. It is recorded here, and the night goes on.
+        say(`couldn't finish: ${told(e, reason)}`)
+        e.action = await record(e, runtime, reached?.gate.comment ? 'commented' : 'recorded only', 'cannot tell', `${e.failureReason}; ${reason}`)
+        e.verdict = e.reached?.verdict ?? 'cannot tell'; delete e.parked; delete s.active; save()
       } else {
         e.errors = (e.errors ?? 0) + 1
-        if (e.errors >= 2) e.failureReason = 'the crew failed on this one'
+        if (e.errors >= 2) e.failureReason = e.reached ? `the crew failed at ${stepName(e.reached.step)}` : 'the crew failed on this one'
         save(); say(`an error in the crew${e.errors < 2 ? ', trying once more' : ' again; going on without it'}: ${reason}`, 'retry')
       }
     } finally { recovery.event = log.event }
@@ -228,6 +246,8 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
             catch (error) {
               recovery.controller.signal.throwIfAborted()
               if (!unavailable(error)) throw error
+              // A list that GitHub refuses, not one it is too busy for: a shift without hours ends.
+              if (unclear(error) && s.config.hours === 0 && listTries >= 3) { if (s.queue.length) break; throw error }
               const wait = retryDelay(listTries++, hooks.retryMs)
               say(`waiting ${duration(wait)} to read the list of pull requests: ${plainReason(error)}`, 'retry'); await sleep(wait); continue
             }
@@ -249,8 +269,9 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
       await visit(e)
     }
     for (const e of s.queue) {
+      if (e.deferred && !e.verdict && !e.parked) e.aside ??= { at: now() } // the hours ended before its second turn
       ctx.pr = pr(e)
-      say(e.verdict ? `${e.verdict}${e.action ? `, ${e.action}` : ''}` : e.parked ? 'kept, waiting for SonarQube' : e.aside ? `no verdict yet, a later start tries again: ${e.aside.reason}` : e.deferred ? 'no verdict yet, a later start tries again' : 'not reached')
+      say(e.verdict ? `${e.verdict}${e.action ? `, ${e.action}` : ''}` : e.parked ? 'kept, waiting for SonarQube' : e.aside ? `${e.reached ? 'not finished' : 'no verdict yet'}, a later start tries again: ${e.why}` : 'not reached')
     }
     ctx.pr = 'shift'; say(`end of the shift: ${summary()}`)
     // Before the last publish, so that the branch gets it.

@@ -234,6 +234,20 @@ test('no project yet: said when the number changes; a later start of the same sh
   assert.match(await f.log(), /this shift is finished/)
 })
 
+for (const [name, given, says] of [
+  ['a gate that is not computed', { 'qualitygates/project_status': { projectStatus: { status: 'NONE', conditions: [] } } }, /SonarQube has no gate result for \w{7} yet: it says NONE; it stays waiting/],
+  ['an answer without its fields', { 'issues/search': {} }, /SonarQube sent an unreadable answer for 0 minutes; it stays waiting/]
+] as const) test(`${name} is no result: said in words, and merged by a later start`, async t => {
+  const f = await shiftFixture(t, { 1: { change: 'a' } }, { sonar: { given } })
+  await finish(f)
+  const log = await f.log()
+  assert.match(log, says); assert.doesNotMatch(log, /TypeError|not merging|an error in the crew/)
+  assert.equal((await f.outcome(1)).action, 'kept, waiting for SonarQube'); assert.deepEqual((await f.forge()).effects, ['push 1'])
+  await f.json('sonar.json', {})
+  await finish(f)
+  assert.equal((await f.outcome(1)).action, 'merged'); assert.deepEqual((await f.forge()).effects, ['push 1', 'merge 1'])
+})
+
 test('a later shift leaves out what an earlier one answered, says so once, and takes it in again without the label', async t => {
   const f = await shiftFixture(t, { 1: { change: 'aDiffers' }, 2: { change: 'b' }, 3: { change: 'c' } }, { tirion: { hang: 2 }, shift: { targets: [{ target: 'target.json', pulls: 'open' }] } })
   await f.json('forge.json', { ...await f.forge(), labels: { 1: ['bug', 'countersign: changed'], 3: ['other'] } })

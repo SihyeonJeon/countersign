@@ -17,9 +17,9 @@ const graphql = args[0] === 'graphql', field = name => args.find(a => a.startsWi
 if (graphql && (!field('query')?.includes('viewerDidAuthor') || field('o') !== 'practice' || field('r') !== 'parcel')) throw new Error('Unsupported query')
 const endpoint = graphql ? `repos/practice/parcel/issues/${field('n')}` : args.find(a => a.startsWith('repos/'))
 const commentId = Number(/^repos\/practice\/parcel\/issues\/comments\/(\d+)$/.exec(endpoint)?.[1])
-const match = commentId ? [] : endpoint?.match(/^repos\/practice\/parcel\/(pulls|issues)(?:\/(\d+)(?:\/(comments|labels|merge))?)?(?:\?(.*))?$/)
+const match = commentId ? [] : endpoint?.match(/^repos\/practice\/parcel\/(pulls|issues)(?:\/(\d+)(?:\/(comments|labels|merge)(?:(?<=\/labels)\/([^/?]+))?)?)?(?:\?(.*))?$/)
 if (!match) throw new Error(`Unsupported endpoint ${endpoint}`)
-const [, resource, number, operation, query] = match
+const [, resource, number, operation, name, query] = match
 const body = input ? JSON.parse(input) : {}, page = Number(new URLSearchParams(query).get('page') ?? 1)
 const release = await lock(path.join(dir, 'github.lock'))
 let changed = false, result, done = ''
@@ -46,7 +46,11 @@ try {
     const time = new Date().toISOString()
     result = { id, body: body.body, html_url: `${p.html_url}#issuecomment-${id}`, user: { login: us }, created_at: time, updated_at: time }
     stored.comments.push(result); event(db, 'comment', p.number, body.body); changed = true
-  } else if (method === 'POST' && resource === 'issues' && operation === 'labels') {
+  } else if (method === 'DELETE' && resource === 'issues' && name) {
+    const label = decodeURIComponent(name), at = stored.labels.indexOf(label)
+    if (at < 0) { result = { message: 'Label does not exist', status: '404' }; process.exitCode = 1 }
+    else { stored.labels.splice(at, 1); event(db, 'unlabel', p.number, label); changed = true; result = stored.labels.map(name => ({ name })) }
+  } else if (method === 'POST' && resource === 'issues' && operation === 'labels' && !name) {
     for (const label of body.labels) if (!stored.labels.includes(label)) { stored.labels.push(label); event(db, 'label', p.number, label); changed = true }
     result = stored.labels.map(name => ({ name }))
   } else if (method === 'PUT' && resource === 'pulls' && operation === 'merge') {

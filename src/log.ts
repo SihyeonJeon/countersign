@@ -17,7 +17,7 @@ export function atomic(file: string, value: unknown, raw = false) {
 // What a step is called where people read it.
 export const stepName = (step: string) => ({ clerk: 'the Clerk', claim: 'the claim', pinner: 'the Pinner', tests: 'the check of the test files', base: 'the base runs', 'base-faults': 'the faults on base',
   head: 'the tests on head', 'head-faults': 'the faults on head', verdict: 'the verdict', publish: 'the push', gate: 'SonarQube', 'sonar-repair': 'the repair for SonarQube', 'merge-check': 'the test of the merged result',
-  merge: 'the merge', comment: 'the comment', label: 'the label', outcome: 'the outcome' }[step] ?? step)
+  merge: 'the merge', comment: 'the comment', label: 'the label', 'old-label': 'the removal of the earlier label', outcome: 'the outcome' }[step] ?? step)
 export const count = (n: number, thing: string) => `${n} ${thing}${n === 1 ? '' : 's'}`
 export const answeredEarlier = 'answered in an earlier shift' // the report leaves these out too
 const days = new Map<string, string>() // several loggers may write one file

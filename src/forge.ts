@@ -32,7 +32,7 @@ export class Forge {
       program = found
     }
     const stdin = options.body === undefined ? undefined : JSON.stringify(options.body, (_key, value) => typeof value === 'string' ? this.text(value) : value)
-    const reads = options.body === undefined && args[0] !== 'push'
+    const reads = options.body === undefined && args[0] !== 'push' && !args.includes('-X')
     return this.recovery.exec([program, ...command.slice(1), ...args], options.cwd ?? this.ctx.root, reads ? 'look' : 'forge', stdin, 120000, options.repository ?? this.ctx.target.pullRequests!.repository)
   }
   async api(endpoint: string, method?: string, body?: unknown): Promise<any> {
@@ -44,9 +44,8 @@ export class Forge {
       const status = Number(value?.status)
       if (endpoint.endsWith('/merge') && [405, 409].includes(status)) return { merged: false, message: value.message }
       const text = `GitHub: ${value?.message ?? (result.stderr.trim() || 'no answer')}`
-      // These say something is wrong with this request; waiting does not change it.
-      if ([404, 410, 422].includes(status)) throw new Error(text)
-      throw new Unavailable(text)
+      // These may be this request's own doing, so they are not waited for as long.
+      throw new Unavailable(text, [404, 410, 422].includes(status))
     }
     return value
   }
@@ -70,8 +69,7 @@ export class Forge {
       const errors: { type?: string; message?: string }[] = value?.errors ?? [], page = value?.data?.repository?.pullRequest?.comments
       if (answer.exitCode || answer.timedOut || errors.length || !page) { // errors come with HTTP 200
         const text = `GitHub: ${errors.map(e => e.message).join('; ') || value?.message || answer.stderr.trim() || 'no answer'}`
-        if (errors.some(e => e.type === 'NOT_FOUND')) throw new Error(text) // as a 404 above
-        throw new Unavailable(text)
+        throw new Unavailable(text, errors.some(e => e.type === 'NOT_FOUND')) // as a 404 above
       }
       result.push(...page.nodes.filter((c: Comment | null) => c?.viewerDidAuthor))
       if (!page.pageInfo.hasNextPage) return result

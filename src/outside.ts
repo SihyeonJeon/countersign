@@ -13,6 +13,9 @@ export const plainReason = (error: unknown) => {
   return (mark < 0 ? text : text.slice(mark + 'INFRASTRUCTURE:'.length).trim()).replace(/^(?:Error:\s*|workflow failed:\s*)+/, '').trim().split('\n')[0]!.slice(0, 300)
 }
 export const networkFailure = (text: string) => /\b(?:ECONN\w*|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|ENETUNREACH)\b|could not resolve host|unable to access|failed to connect|couldn.t reach|connection (?:lost|refused|reset|timed out)|network|early EOF|hung up/i.test(text)
+// Git says "unable to access" for a connection that failed and for GitHub's refusal; only the status tells.
+export const fetchFailure = (what: string, { stderr, timedOut }: { stderr: string; timedOut?: boolean }) =>
+  new Unavailable(`can't fetch ${what}: ${stderr.trim()}`, !timedOut && (/returned error: 40[134]\b/.test(stderr) || !networkFailure(stderr)))
 export const duration = (ms: number) => ms < 60000 ? `${(ms / 1000).toFixed(1)} s` : `${Math.round(ms / 60000)} minute${Math.round(ms / 60000) === 1 ? '' : 's'}`
 
 // What a Tirion call that did not succeed says, and whether it names a service that

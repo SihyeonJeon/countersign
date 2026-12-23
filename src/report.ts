@@ -28,7 +28,7 @@ export interface ReportOptions { root: string; run: string; state?: string; shif
 
 // ---- the records, as the crew writes them ----
 interface Event { time: string; at: number; pr: string; role: string; step: string; attempt: number; event: string; message: string; data: Record<string, any> }
-interface Outcome { action: string; verdict: string; reason?: string; original?: Origin | null; commits?: string[]; gate?: { status: string; commit: string; url: string; issues: number } | null; mergeCommit?: string | null; durationMs?: number; tokens?: { input: number; cached: number; output: number }; finishedAt?: string | null }
+interface Outcome { action: string; verdict: string; reason?: string; missing?: string; original?: Origin | null; commits?: string[]; gate?: { status: string; commit: string; url: string; issues: number } | null; mergeCommit?: string | null; durationMs?: number; tokens?: { input: number; cached: number; output: number }; finishedAt?: string | null }
 interface Evidence { ok: boolean; reason?: string; present?: string[]; omitted?: string[]; base?: { tests: number }; head?: { tests: number }; coverage?: { executed: boolean }[]; faults?: { result: string }[] }
 interface PublicVerdict { verdict: string; reason?: string; pr: string; head?: string; failures: CaseFailure[]; failuresNotListed?: number; grouped?: GroupedFailures; evidence?: Evidence | null; reproduce?: string; claim?: string; origin?: Origin }
 interface Call { role: string; attempt: number; retry: number; wallMs?: number; peakRssKb?: number; inputTokens?: number | null; cachedTokens?: number | null; outputTokens?: number | null; model?: string | null; status?: string; error?: any }
@@ -158,6 +158,7 @@ async function load(options: ReportOptions): Promise<Night & { list?: Set<string
     if (outcome?.reason?.includes(copiedLines)) p.added = await addedLines(dir)
     if (said === 'changed') p.kind = !verdict || verdict.failures.some(f => f.level === 'public') || verdict.grouped?.groups.some(g => g.public) ? 'public' : 'direct'
     else if (said === 'cannot tell' || said === 'out of scope') p.kind = said
+    else if (said === 'kept' && outcome?.action === 'not finished') p.kind = 'working'
     else if (said === 'kept') p.kind = outcome?.action === 'merged' || !outcome && queued?.action === 'merged' ? 'merged' : inHand && !p.waiting ? 'working' : 'kept'
     else if (own.length) p.kind = 'working'
     pulls.push(p)
@@ -368,7 +369,7 @@ function incidents(night: Night, name: (key: string) => Rich, { when }: Times): 
     else if (e.role === 'crew' && /^can(?:'t|not) publish the log/.test(m)) found.push(publishing = { at: e.at, cost: 0, title: ["The log couldn't be published"], text: [[sentence(m)]] })
     else if (publishing && m.startsWith('published ')) { publishing.end = e.at; publishing.text.push(['Publishing worked again later.']); publishing = undefined }
     else if (m.startsWith('publishing stopped')) found.push({ at: e.at, cost: 0, title: ['Publishing the log was stopped for the rest of the shift'], text: [[sentence(m)]] })
-    else if (/^(?:an error in the crew|could(?:n't| not) finish|put at the end of the queue|set aside without a verdict|can(?:'t|not) read intake|can't write the morning report|no \w+ on GitHub)/.test(m)) {
+    else if (/^(?:an error in the crew|could(?:n't| not) finish|put at the end of the queue|set aside(?: without a verdict)?, to be tried again later|can(?:'t|not) read intake|can't write the morning report|no \w+ on GitHub)/.test(m)) {
       const [what, ...why] = m.split(': ')
       found.push({ at: e.at, cost: 0, title: about(e, what!), text: why.length ? [[sentence(why.join(': '))]] : [] })
     } else if (e.role === 'crew' && e.event === 'retry' && !/^waiting [\d.]+ \w+/.test(m)) found.push({ at: e.at, cost: 0, title: about(e, 'something went wrong'), text: [[sentence(m)]] })
@@ -421,9 +422,10 @@ export function compose(night: Night & { list?: Set<string> }): Page {
   say(...text)
   // Sections with nothing in them are left out; one sentence says so.
   if (pulls.length) {
+    const undecided = working.some(p => p.verdict?.verdict === 'kept') // it may still be merged
     const none = [...(!seen.length && !direct.length ? ['no change was found to alter a result'] : !seen.length ? ['no change showed through the public entry'] : !direct.length ? ['no change showed on direct calls only'] : []),
       ...(!unclear.length ? ["there was nothing the crew couldn't tell"] : []),
-      ...(!merged.length ? [kept.length ? 'nothing was merged' : 'no change was found to keep its behaviour'] : !kept.length ? [`${merged.length === 1 ? 'the one change' : 'every change'} that kept its behaviour was merged`] : [])]
+      ...(undecided ? [] : !merged.length ? [kept.length ? 'nothing was merged' : 'no change was found to keep its behaviour'] : !kept.length ? [`${merged.length === 1 ? 'the one change' : 'every change'} that kept its behaviour was merged`] : [])]
     const line = none.length > 2 ? `${none.slice(0, -1).join(', ')}, and ${none.at(-1)}` : none.join(', and ')
     if (line) say(night.ended ? `${line.charAt(0).toUpperCase()}${line.slice(1)}.` : `So far ${line}.`)
   }
@@ -505,6 +507,7 @@ export function compose(night: Night & { list?: Set<string> }): Page {
       return [[ours(p), ` ${title(p)}`], original(p), [tests(p) === undefined ? 'not recorded' : `${tests(p)}${omitted.length ? `, none ${omitted.includes('public') ? 'through the public entry' : 'on direct calls'}` : ''}`],
         g ? [link(g.status, g.url), ' on ', commit(p, g.commit)] : ['not recorded'], p.outcome?.mergeCommit ? [commit(p, p.outcome.mergeCommit)] : ['not recorded']]
     }) })
+    for (const p of merged) if (p.outcome?.missing) say(ours(p), ` is merged; ${p.outcome.missing}.${p.queued && !p.queued.verdict ? ' A later start of the shift tries again.' : ''}`)
     const combined = merged.filter(p => p.mergeCheck?.ok)
     if (combined.length) say(`For ${combined.length} of them the target branch had moved. There the merged result was tested too, with the tests of the pull requests merged before.`)
   }
@@ -535,8 +538,9 @@ export function compose(night: Night & { list?: Set<string> }): Page {
 
   // 8. The whole queue
   if (pulls.length) heading('Every pull request in the queue')
+  const seenLast = (p: Pull) => p.last ? `: last seen ${doing(p.last.step)}, ${when(p.last.at)}` : ''
   const result = (p: Pull): string => ({ public: 'changed, seen through the public entry', direct: 'changed, on direct calls only', 'cannot tell': "couldn't tell", merged: 'kept, merged', kept: p.waiting ? 'kept, waiting for SonarQube' : 'kept, not merged',
-    'out of scope': `out of scope: ${oneLine(p.verdict?.reason ?? p.outcome?.reason ?? 'no reason is recorded', 160)}`, working: `${p.verdict ? `${p.verdict.verdict}, ` : ''}not finished${p.last ? `: last seen ${doing(p.last.step)}, ${when(p.last.at)}` : ''}`, 'not reached': p.queued?.deferred ? "not finished: a service didn't answer" : 'not reached' })[p.kind]
+    'out of scope': `out of scope: ${oneLine(p.verdict?.reason ?? p.outcome?.reason ?? 'no reason is recorded', 160)}`, working: `${p.verdict ? `${p.verdict.verdict}, ` : ''}not finished${p.outcome?.missing ? '' : seenLast(p)}`, 'not reached': p.queued?.deferred ? "not finished: a service didn't answer" : 'not reached' })[p.kind] + (p.outcome?.missing ? `; ${oneLine(p.outcome.missing, 300)}` : '')
   if (pulls.length) blocks.push({ kind: 'fold', summary: `${pulls.length === 1 ? 'The one pull request' : pulls.length === 2 ? 'Both pull requests' : `All ${pulls.length} pull requests`}, in the order of the queue`, blocks: [{ kind: 'table', head: ['Pull request', 'Original', 'Result'], rows: pulls.map(p => [[ours(p), ` ${title(p)}`], original(p), [result(p)]]) }] })
 
   // 9. What it cost
@@ -604,7 +608,7 @@ const unclearGroup = (reason: string) => reason.startsWith('the crew failed') ? 
   : /^base (?:run|test)/.test(reason) ? "The tests didn't give steady results on the old code"
   : /^head /.test(reason) ? "The run on the new code couldn't be compared"
   : /Tirion/.test(reason) ? 'A Tirion call failed' : 'Another reason'
-const keptGroup = (reason: string) => /merge conflict/.test(reason) ? 'merge conflict' : /^the merge with/.test(reason) ? 'the merged result fails a test' : /SonarQube/.test(reason) ? "SonarQube's gate isn't OK"
+const keptGroup = (reason: string) => reason.startsWith('the crew failed') ? 'the crew itself failed' : /merge conflict/.test(reason) ? 'merge conflict' : /^the merge with/.test(reason) ? 'the merged result fails a test' : /SonarQube/.test(reason) ? "SonarQube's gate isn't OK"
   : /moved the branch|keeps moving/.test(reason) ? 'a branch moved' : /closed|someone else merged/.test(reason) ? 'no longer open' : /GitHub refused/.test(reason) ? 'GitHub refused it' : 'not merged'
 
 // ---- report.md ----

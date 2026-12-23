@@ -50,7 +50,8 @@ const fake = async (input: string | URL | Request) => {
     }
   }
   if (url.pathname.endsWith('/duplications/show') && sonar.closed?.includes(number)) return new Response('{}', { status: 403 })
-  return Response.json(answers[url.pathname.replace('/api/', '')]!())
+  const endpoint = url.pathname.replace('/api/', '')
+  return Response.json(sonar.given?.[endpoint] ?? answers[endpoint]!()) // given: an answer as it stands
 }
 const { free, ...options } = existsSync(path.join(root, 'driver.json')) ? read('driver.json') : {} as any
 if (run === 'alone') console.log((await review({ root, state: 'state', run, target: 'target.json', pr: 'test/repo#1' }, { waits: [20] })).verdict)

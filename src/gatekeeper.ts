@@ -11,7 +11,7 @@ import { copiedLines, missingProject, Sonar } from './sonar.ts'
 import type { Finding, Range, Reading } from './sonar.ts'
 import { groupFailures, groupTable } from './verdict.ts'
 import type { GroupedFailures } from './verdict.ts'
-import { networkFailure, plainReason, unavailable, Unavailable } from './outside.ts'
+import { fetchFailure, plainReason, unavailable } from './outside.ts'
 import type { Context, Verdict } from './contracts.ts'
 import type { Recovery } from './recovery.ts'
 
@@ -19,9 +19,11 @@ export interface Parking { commit: string; seen?: string; missing?: number; reas
 export interface GateRuntime {
   now?: () => number; sleep?: (ms: number) => Promise<void>; fetch?: typeof fetch
   openedAt?: number; spentMs?: number // this visit's start and the time of earlier visits
-  bestEffort?: boolean                // a last word: record it even if GitHub does not answer
   parked?: Parking                    // set by the gate step before it stops the workflow
+  reached?: Reached                   // set by every step after the verdict
 }
+// What is true of a pull request with a verdict while a step after it is still to do.
+export interface Reached { step: string; verdict: string; gate: GateState; record: (action: string, missing: string) => Promise<string> }
 export interface GateState {
   repairs: number; commits: string[]; commit?: string; testedBase?: string
   reason?: string; merged?: string; comment?: string; findings?: Finding[]
@@ -165,6 +167,7 @@ export class Gatekeeper {
       try {
         const answer = await sonar.read(number, commit, [...this.accepted(v), ...changed])
         seen = answer.seen
+        if (answer.none) why = `SonarQube has no gate result for ${short(commit)} yet: it says ${answer.none}`
         if (answer.reading) {
           const r = answer.reading
           g.gate = { status: r.status, commit, issues: r.issues, url: sonar.page(number) }
@@ -192,7 +195,7 @@ export class Gatekeeper {
   }
   // Stops the workflow before the gate step's checkpoint; the shift comes back to it.
   private async park(v: Verdict, g: GateState, parking: Parking): Promise<never> {
-    try { await this.label(v, g) } catch (error) { if (!unavailable(error)) throw error } // the label step does it later
+    try { await this.label(v) } catch (error) { if (!unavailable(error)) throw error } // the label step does it later
     await this.outcome(v, { ...g, reason: parking.reason }, 'kept, waiting for SonarQube')
     this.runtime.parked = parking
     throw new Error(`PARKED: ${parking.reason}`)
@@ -205,7 +208,7 @@ export class Gatekeeper {
     g.testedBase = tip
     if (tip === v.base) return
     const fetched = await ctx.exec(['git', 'fetch', '--no-tags', '--force', ctx.target.repository, `+refs/heads/${branch}:refs/countersign/${this.id}/target`], ctx.mirror, 'git')
-    if (fetched.exitCode) throw new (networkFailure(fetched.stderr) ? Unavailable : Error)(`can't fetch ${branch}: ${fetched.stderr}`)
+    if (fetched.exitCode) throw fetchFailure(branch, fetched)
     await checkout(ctx, tip, ctx.referee)
     await git(ctx, ['fetch', '--no-tags', ctx.mirror, g.commit], ctx.referee)
     const merge = await ctx.exec(['git', '-c', 'user.name=Countersign', '-c', 'user.email=countersign@localhost', 'merge', '--no-ff', '--no-edit', '-m', 'merge check', g.commit], ctx.referee, 'git')
@@ -234,14 +237,22 @@ export class Gatekeeper {
     this.event('merge-check', `${g.commit}:${tip}`, `merged with ${branch} at ${short(tip)}: ${count(tests, 'test')} in ${count(files.length, 'file')} passed`, { commit: g.commit, gate: 'OK' })
   }
 
+  private asked(commit: string) { return readFile(this.note('merge', commit), 'utf8').then(() => true, () => false) }
+  // Before the last word after an error in the crew: the merge may have landed all the same.
+  async lastWord(g: GateState, reason: string) {
+    if (g.commit && !g.merged && await this.asked(g.commit)) {
+      const pull = await this.forge.pull()
+      if (pull.merged || pull.merged_at) g.merged = pull.merge_commit_sha ?? undefined
+    }
+    g.reason = [g.reason, reason].filter(Boolean).join('; ')
+  }
   async merge(v: Verdict, g: GateState) {
     if (g.reason || !g.commit || !g.testedBase || g.gate?.status !== 'OK' || g.gate.commit !== g.commit) return
-    const commit = g.commit, tried = this.note('merge', commit), facts = { commit, gate: 'OK' }
+    const commit = g.commit, facts = { commit, gate: 'OK' }
     for (let round = 1; ; round++) {
       const pull = await this.forge.pull(), closed = this.closed(pull)
       if (closed) {
-        const ours = pull.merged || pull.merged_at ? await readFile(tried, 'utf8').then(() => true, () => false) : false
-        if (!ours) return this.stop(g, closed)
+        if (!(pull.merged || pull.merged_at) || !await this.asked(commit)) return this.stop(g, closed)
         g.merged = pull.merge_commit_sha ?? undefined
         return this.event('merge', commit, `already there: merged as ${short(g.merged ?? 'unknown')}`, { event: 'skipped', ...facts, merge: g.merged })
       }
@@ -252,7 +263,7 @@ export class Gatekeeper {
       if (g.reason) return
     }
     this.event('merge', commit, `merging ${short(commit)}`, { event: 'start', ...facts })
-    atomic(tried, { commit, base: g.testedBase })
+    atomic(this.note('merge', commit), { commit, base: g.testedBase })
     const result = await this.forge.api(`pulls/${this.forge.number}/merge`, 'PUT', { sha: commit, merge_method: 'merge', commit_title: 'Merge a change that keeps behaviour',
       commit_message: `${count(v.evidence?.base?.tests ?? 0, 'test')} gave the same results before and after the change. SonarQube's gate is OK on ${short(commit)}.` })
     if (!result.merged) return this.stop(g, `GitHub refused the merge: ${result.message}`)
@@ -277,49 +288,57 @@ export class Gatekeeper {
   }
   async comment(v: Verdict, g: GateState) {
     const marker = `${ourMark}${this.effect('comment')} -->`, number = this.forge.number
-    await this.lastWord(g, 'comment', async () => {
-      const ours = await this.forge.ourComments(), existing = ours.find(c => c.body.includes(marker))
-      if (existing) { g.comment = existing.url; return this.event('comment', '', 'already there: the comment', { event: 'skipped' }) }
-      // One comment per pull request: that of an earlier review is brought up to date.
-      const earlier = ours.findLast(c => c.body.includes(ourMark))
-      if (earlier) {
-        this.event('comment', '', "updating the earlier review's comment", { event: 'start', human: false })
-        const updated = await this.forge.api(`issues/comments/${earlier.databaseId}`, 'PATCH', { body: [this.commentText(v, g), ...earlierLines(earlier), marker].join('\n\n') })
-        g.comment = updated.html_url; return this.event('comment', '', "updated the earlier review's comment")
-      }
-      if (v.verdict === 'out of scope' || g.merged) return
-      this.event('comment', '', 'commenting the result', { event: 'start', human: false })
-      const posted = await this.forge.api(`issues/${number}/comments`, 'POST', { body: `${this.commentText(v, g)}\n\n${marker}` })
-      g.comment = posted.html_url; this.event('comment', '', 'commented the result')
-    })
+    const ours = await this.forge.ourComments(), existing = ours.find(c => c.body.includes(marker))
+    if (existing) { g.comment = existing.url; return this.event('comment', '', 'already there: the comment', { event: 'skipped' }) }
+    // One comment per pull request: that of an earlier review is brought up to date.
+    const earlier = ours.findLast(c => c.body.includes(ourMark))
+    if (earlier) {
+      this.event('comment', '', "updating the earlier review's comment", { event: 'start', human: false })
+      const updated = await this.forge.api(`issues/comments/${earlier.databaseId}`, 'PATCH', { body: [this.commentText(v, g), ...earlierLines(earlier), marker].join('\n\n') })
+      g.comment = updated.html_url; return this.event('comment', '', "updated the earlier review's comment")
+    }
+    if (v.verdict === 'out of scope' || g.merged) return
+    this.event('comment', '', 'commenting the result', { event: 'start', human: false })
+    const posted = await this.forge.api(`issues/${number}/comments`, 'POST', { body: `${this.commentText(v, g)}\n\n${marker}` })
+    g.comment = posted.html_url; this.event('comment', '', 'commented the result')
   }
-  async label(v: Verdict, g: GateState) {
-    const label = `countersign: ${v.verdict}`
-    await this.lastWord(g, 'label', async () => {
-      const pull = await this.forge.pull()
-      if (pull.labels?.some(l => (typeof l === 'string' ? l : l.name) === label)) return this.event('label', label, `already there: label "${label}"`, { event: 'skipped' })
+  async label(v: Verdict) {
+    const prefix = 'countersign: ', label = prefix + v.verdict, endpoint = `issues/${this.forge.number}/labels`
+    const there = async () => ((await this.forge.pull()).labels ?? []).map(l => typeof l === 'string' ? l : l.name), labels = await there()
+    if (labels.includes(label)) this.event('label', label, `already there: label "${label}"`, { event: 'skipped' })
+    else {
       this.event('label', label, `labelling "${label}"`, { event: 'start', human: false })
-      await this.forge.api(`issues/${this.forge.number}/labels`, 'POST', { labels: [label] })
+      await this.forge.api(endpoint, 'POST', { labels: [label] })
       this.event('label', label, `labelled "${label}"`)
-    })
-  }
-  private async lastWord(g: GateState, what: string, act: () => Promise<void>) {
-    try { await act() } catch (error) {
-      this.recovery.controller.signal.throwIfAborted()
-      if (!this.runtime.bestEffort) throw error
-      this.ctx.event('Gatekeeper', `no ${what} on GitHub: ${plainReason(error)}`, undefined, { event: 'done' })
-      g.reason = `${g.reason ? g.reason + '; ' : ''}no ${what} on GitHub: ${plainReason(error)}`
+    }
+    // Only now those of earlier reviews, so that there's never none.
+    if (this.runtime.reached?.step === 'label') this.runtime.reached.step = 'old-label'
+    for (const old of labels.filter(l => l.startsWith(prefix) && l !== label)) {
+      this.event('unlabel', old, `removing the earlier label "${old}"`, { event: 'start', human: false })
+      try { await this.forge.api(`${endpoint}/${encodeURIComponent(old)}`, 'DELETE') }
+      catch (error) { if ((await there()).includes(old)) throw error } // else somebody removed it before
+      this.event('unlabel', old, `the earlier label "${old}" is gone`)
     }
   }
-  async outcome(v: Verdict, g: GateState, waiting?: string) {
+  // Tells the shift what is true from this step on, in case the step fails.
+  reach(step: string, v: Verdict, gate: GateState) {
+    this.runtime.reached = { step, verdict: v.verdict, gate, record: async (action, missing) => {
+      if (gate.merged) action = 'merged'
+      else if (v.verdict === 'kept' && gate.reason) action = 'not merged'
+      await this.outcome(v, gate, action, missing); return action
+    } }
+  }
+  // waiting: what the record says of a review that is not finished; missing: what it lacks.
+  async outcome(v: Verdict, g: GateState, waiting?: string, missing?: string) {
     const { ctx } = this, tokens = { input: 0, cached: 0, output: 0 }, folder = path.join(ctx.artifacts, 'calls')
     for (const file of await readdir(folder).catch(() => [])) {
       const call = JSON.parse(await readFile(path.join(folder, file), 'utf8'))
       tokens.input += call.inputTokens ?? 0; tokens.cached += call.cachedTokens ?? 0; tokens.output += call.outputTokens ?? 0
     }
     const action = waiting ?? (g.merged ? 'merged' : v.verdict === 'kept' ? 'not merged' : g.comment ? 'commented' : 'labelled only')
-    const reason = [v.reason, g.reason].filter(Boolean).join('; ') || (g.merged ? 'the tests gave the same results on base and head, and the gate is OK' : v.verdict === 'changed' ? `${count(v.failures.length, 'result')} differ on head` : undefined)
-    const result = { action, verdict: v.verdict, reason, original: v.origin ?? null, commits: g.commits, gate: g.gate ?? null, mergeCommit: g.merged ?? null, comment: g.comment ?? null,
+    const known = [v.reason, g.reason].filter(Boolean).join('; ') || (g.merged ? 'the tests gave the same results on base and head, and the gate is OK' : v.verdict === 'changed' ? `${count(v.failures.length, 'result')} differ on head` : undefined)
+    const reason = [known, missing].filter(Boolean).join('; ') || undefined
+    const result = { action, verdict: v.verdict, reason, missing, original: v.origin ?? null, commits: g.commits, gate: g.gate ?? null, mergeCommit: g.merged ?? null, comment: g.comment ?? null,
       durationMs: (this.runtime.spentMs ?? 0) + this.now() - (this.runtime.openedAt ?? this.now()), tokens, finishedAt: waiting ? null : new Date(this.now()).toISOString() }
     atomic(path.join(ctx.artifacts, 'outcome.json'), JSON.parse(relativeText(JSON.stringify(result), ctx)))
     if (!waiting) this.event('outcome', '', `${action}${result.reason ? ': ' + result.reason : ''}`, { commit: g.commit, gate: g.gate?.status, human: `outcome: ${action}${result.reason && !g.merged ? ': ' + oneLine(result.reason, 300) : ''}` })

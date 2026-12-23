@@ -7,7 +7,7 @@ import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { buildPractice } from '../plug-test/practice.ts'
 import { Forge } from '../src/forge.ts'
-import { unavailable } from '../src/outside.ts'
+import { unclear } from '../src/outside.ts'
 import type { Context } from '../src/contracts.ts'
 import type { Recovery } from '../src/recovery.ts'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -60,7 +60,7 @@ test('the crew finds and changes its own comment, not one by somebody else with 
   await forge(2).api(`issues/comments/${own!.databaseId}`, 'PATCH', { body: `updated ${mark}` })
   assert.deepEqual((await forge(2).ourComments()).map(c => c.body), [`updated ${mark}`])
   assert.equal((await load(path.join(dir, 'github.json'))).pulls[1].comments.filter((c: any) => c.body === `theirs ${mark}`).length, 100)
-  await assert.rejects(forge(99).ourComments(), error => !unavailable(error) && /Could not resolve to a PullRequest/.test(String(error)))
+  await assert.rejects(forge(99).ourComments(), error => unclear(error) && /Could not resolve to a PullRequest/.test(String(error)))
 })
 
 test('GitHub calls, real merges, moved heads, conflicts, concurrent comments and delayed Sonar results', async t => {
@@ -84,6 +84,11 @@ test('GitHub calls, real merges, moved heads, conflicts, concurrent comments and
   assert.deepEqual(comments.map((c: any) => c.body).sort(), ['first\nmore', 'second'])
   assert.deepEqual((await gh('issues/1/comments?per_page=100&page=2')).data, [])
   for (let i = 0; i < 2; i++) await gh('issues/1/labels', 'POST', { labels: ['kept'] })
+  // Another label comes and goes; removing it once more is GitHub's 404.
+  await gh('issues/1/labels', 'POST', { labels: ['countersign: changed'] })
+  const unlabel = () => gh(`issues/1/labels/${encodeURIComponent('countersign: changed')}`, 'DELETE')
+  assert.deepEqual((await unlabel()).data, [{ name: 'kept' }]); assert.deepEqual((await gh('pulls/1')).data.labels, ['kept'])
+  const absent = await unlabel(); assert.equal(absent.code, 1); assert.equal(absent.data.status, '404')
   const merge = (n: number, sha = f.pulls[n - 1]!.head.sha) => gh(`pulls/${n}/merge`, 'PUT', { sha, merge_method: 'merge', commit_title: `Merge PR ${n}`, commit_message: 'Executed evidence' })
   const moved = await merge(1, '0'.repeat(40)); assert.equal(moved.code, 1); assert.equal(moved.data.status, 409)
   const first = await merge(1); assert.equal(first.data.merged, true)
@@ -140,8 +145,8 @@ test('GitHub calls, real merges, moved heads, conflicts, concurrent comments and
   assert.equal((await get('/api/issues/search?componentKeys=parcel&pullRequest=2&resolved=false&ps=500')).total, 0)
   assert.equal((await get('/api/qualitygates/project_status?projectKey=parcel&pullRequest=2')).projectStatus.status, 'OK')
   const lines = (await readFile(path.join(dir, 'github-record.log'), 'utf8')).trim().split('\n')
-  for (const [action, count] of [['comment', 2], ['label', 1], ['merge', 2], ['push', 2]] as const) assert.equal(lines.filter(line => line.includes(` ${action} PR `)).length, count)
-  assert.ok(lines.every(line => /^\d{4}-.* (push|comment|label|merge) PR \d+ .+/.test(line)))
+  for (const [action, count] of [['comment', 2], ['label', 2], ['unlabel', 1], ['merge', 2], ['push', 2]] as const) assert.equal(lines.filter(line => line.includes(` ${action} PR `)).length, count)
+  assert.ok(lines.every(line => /^\d{4}-.* (push|comment|label|unlabel|merge) PR \d+ .+/.test(line)))
 })
 
 test('Tirion refuses a live session and copies the Sonar repair without inventing a verdict', async t => {
