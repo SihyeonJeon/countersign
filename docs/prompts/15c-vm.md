@@ -1,0 +1,3 @@
+Excellent solution, and the comparison with the old numbers is what I needed. I committed it on this branch.
+
+One change before it goes to `main`: SonarQube reports `new Function(…)` as a security hotspot (javascript:S1523), and this repository's gate has to stay green without marking anything as reviewed. `native` only ever compiles two fixed texts, so there's no need for something that takes any text: compile the two constants with `node:vm` (`new vm.Script(CONSTANT).runInThisContext()`) while the flag is on, no parameter that accepts code. Same behaviour, same message when V8 refuses. Check on Node 22.18.0 and 24.22.3 with `test/evidence.test.ts` only, side by side. Leave it uncommitted and answer in two lines.

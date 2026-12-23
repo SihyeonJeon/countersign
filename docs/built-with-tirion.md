@@ -1,0 +1,180 @@
+# Built with Tirion
+
+Tirion wrote the files of this repository, in the recorded sessions listed below. Claude Code (`claude-opus-5-6`), directed by a person and a second Claude session, wrote the prompts, started the sessions, read the changes, ran further checks, committed and pushed. It searched the record of its own session for edits by hand between Tirion's sessions and found none.
+
+A few things came about in other ways:
+
+- The first commit is empty.
+- [`intake/mathjs.json`](../intake/mathjs.json) is written by the crew's own `intake` command.
+- The run folders in [`runs/`](../runs/) are written by the crew. Tirion wrote the `README.md` there. One log was taken out, and that page says which and why.
+- Branches that joined without conflicts were joined with plain `git merge`, by Claude Code or within a Tirion session. Tirion resolved the conflicts.
+
+Commits carry the owner's name and the time of the working commit or merge they come from. Claude Code wrote the commits listed here. On the working branches, Tirion made some of the merge commits itself, where the prompt asked for it. Related working commits were put together before they were pushed. The first four commits were pushed early and later replaced by commits with new IDs, with the same files and times.
+
+This page and the prompts come from the records of the sessions. The full session records aren't in this repository.
+
+## Totals
+
+Counted by a script from the session data, up to `43-runs-readme`:
+
+| Model | Sessions | Hours | Tool calls |
+|---|---|---|---|
+| `gpt-5.6-terra` | 3 | 0.02 | 18 |
+| `gpt-6.1-sol` | 16 | 2.16 | 445 |
+| `claude-opus-5-6` | 47 | 9.58 | 1,092 + one not recorded |
+| **All** | 66 | 11.77 | 1,555 + one not recorded |
+
+Sessions often ran side by side, so the hours add up to more than the clock shows: the first one started at 11:26 and the last one ended at 19:11.
+
+10 sessions were stopped by us, 5 ended with an error or at a limit, and 3 have no recorded end. All others ended normally. Six further starts were refused within two seconds, because another process still held the session; they aren't counted.
+
+## The models
+
+- **`gpt-5.6-terra`**, through a ChatGPT sign-in: the first three trials, at 11:26 and 11:27.
+- **`gpt-6.1-sol`**, through the same kind of sign-in: from the test trials at 11:33 until 14:06. That covers the plan, the first version, the workflow, most of the stand-ins and the first part of the queue and the Gatekeeper.
+- **`claude-opus-5-6`**: one failed try at 11:29, the first working call at 14:00, and every session that started after 14:06. Here Tirion reached the model through Claude Code, with a Claude plan sign-in. Tirion still ran the session and its tools.
+
+Both `gpt-6.1-sol` and `claude-opus-5-6` were in use from 14:01 to 14:06. The intake, the first README changes and the first SonarQube fix ran on Claude while the last sessions on `gpt-6.1-sol` were still going.
+
+## One example, from prompt to commit
+
+SonarQube reported rule S8707, a path traversal: the small guard process that starts each command took a file path from its command line, then read and wrote that file. [The prompt](prompts/13c-s8707.md) named the five places, asked for a guard that accepts only the ID of a launch record, and said which bad inputs to test. Tirion worked on it for 5 min 34 s with 14 tool calls. It changed `src/child.ts` and `src/recovery.ts`, so that the guard takes a UUID and opens only that record in the folder it's started in, and it added `test/guard.test.ts`, which also checks that a restart ends leftover guards and leaves those of another state folder alone. Claude Code committed the result as [`6bf9fd0`](https://github.com/SihyeonJeon/countersign/commit/6bf9fd0) at 14:24, less than two minutes after the session ended.
+
+## Tirion in the finished crew
+
+Tirion also works inside the crew: the Pinner, the agent that writes the tests for each pull request, runs on it, as [the steps of a review](how-it-works.md#the-steps-of-a-review) describe.
+
+## Every session
+
+Times are Korean time (UTC+9) on 23 December 2026. Sessions with the same name continue one conversation; a dash means that no name was recorded. An empty "End" means that the session ended normally. The commit is the one the work went into, so several sessions can share one.
+
+### First trials
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 11:26 | 18 s | – | gpt-5.6-terra | 7 | does Tirion run without a screen |  | – | – |
+| 11:27 | 31 s | – | gpt-5.6-terra | 5 | does it run in its own screen |  | – | – |
+| 11:27 | 34 s | – | gpt-5.6-terra | 6 | second trial without a screen |  | – | – |
+| 11:29 | 2 s | – | claude-opus-5-6 | 0 | first try with the Claude model | error or limit | – | – |
+| 11:33 | 1 min 55 s | – | gpt-6.1-sol | 12 | trial: write tests for pull request 4 of a public fork |  | – | [pin-pr4.md](prompts/pin-pr4.md) |
+| 11:33 | 1 min 20 s | – | gpt-6.1-sol | 12 | the same for pull request 5 |  | – | [pin-pr5.md](prompts/pin-pr5.md) |
+| 11:35 | 1 min 37 s | – | gpt-6.1-sol | 11 | the same for pull request 25 |  | – | [pin-pr25.md](prompts/pin-pr25.md) |
+| 11:35 | 1 min 43 s | – | gpt-6.1-sol | 9 | the same for pull request 21 |  | – | [pin-pr21.md](prompts/pin-pr21.md) |
+| 14:00 | 14 s | – | claude-opus-5-6 | 4 | first working call to the Claude model |  | – | – |
+| 14:06 | 7 s | countersign-standins | claude-opus-5-6 | 1 | does the session go on with the new model |  | – | – |
+
+### Plan and first version
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 11:44 | 9 min 00 s | – | gpt-6.1-sol | 83 | the plan; no files written |  | – | [01-plan.md](prompts/01-plan.md) |
+| 11:53 | 1 min 48 s | – | gpt-6.1-sol | 16 | start of the first version | stopped by us | [`63d0a0d`](https://github.com/SihyeonJeon/countersign/commit/63d0a0d) | [02-build-stage1.md](prompts/02-build-stage1.md) |
+| 11:55 | 2 min 50 s | – | gpt-6.1-sol | 13 | stricter rules for the evidence | error or limit | [`63d0a0d`](https://github.com/SihyeonJeon/countersign/commit/63d0a0d) | [03-build-stage1.md](prompts/03-build-stage1.md) |
+| 11:58 | 14 min 51 s | countersign-build | gpt-6.1-sol | 41 | tests on both sides, coverage, planted faults |  | [`63d0a0d`](https://github.com/SihyeonJeon/countersign/commit/63d0a0d) | [04-evidence.md](prompts/04-evidence.md) |
+
+### Workflow
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 12:14 | 41 min 27 s | countersign-build | gpt-6.1-sol | 111 | the Omega workflow, two agents, command line, log, restart |  | [`d64fbed`](https://github.com/SihyeonJeon/countersign/commit/d64fbed) | [05-workflow.md](prompts/05-workflow.md) |
+| 13:02 | 23 min 03 s | countersign-build | gpt-6.1-sol | 51 | keep work after a kill, a readable log, less evidence |  | [`5d3d0ae`](https://github.com/SihyeonJeon/countersign/commit/5d3d0ae) | [06-after-first-real-run.md](prompts/06-after-first-real-run.md) |
+| 13:34 | 33 s | countersign-build | gpt-6.1-sol | 3 | memory limit in one test |  | [`5d3d0ae`](https://github.com/SihyeonJeon/countersign/commit/5d3d0ae) | [06b-memory-limit.md](prompts/06b-memory-limit.md) |
+
+### Stand-ins
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 13:35 | 12 min 35 s | countersign-standins | gpt-6.1-sol | 45 | practice repository; stand-ins for Tirion, GitHub, SonarQube | stopped by us | [`b592e89`](https://github.com/SihyeonJeon/countersign/commit/b592e89) | [08-standins.md](prompts/08-standins.md) |
+| 14:01 | 2 min 58 s | countersign-standins | gpt-6.1-sol | 11 | go on after a restart of the machine |  | [`b592e89`](https://github.com/SihyeonJeon/countersign/commit/b592e89) | [08a-continue.md](prompts/08a-continue.md) |
+| 14:05 | 17 s | countersign-standins | gpt-6.1-sol | 1 | a test that depended on speed | stopped by us | [`b592e89`](https://github.com/SihyeonJeon/countersign/commit/b592e89) | [08b-flake.md](prompts/08b-flake.md) |
+| 14:06 | 6 min 52 s | countersign-standins | claude-opus-5-6 | 8 | a test that depended on speed |  | [`b592e89`](https://github.com/SihyeonJeon/countersign/commit/b592e89) | [08b-flake.md](prompts/08b-flake.md) |
+
+### Intake
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 14:01 | 9 min 27 s | countersign-intake | claude-opus-5-6 | 39 | bring pull requests into our own fork |  | [`95dbcfd`](https://github.com/SihyeonJeon/countersign/commit/95dbcfd) | [10-intake.md](prompts/10-intake.md) |
+
+### SonarQube fixes
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 14:04 | 1 min 21 s | countersign-sonar | claude-opus-5-6 | 7 | S2871: sort with an explicit comparison |  | [`7f34b42`](https://github.com/SihyeonJeon/countersign/commit/7f34b42) | [13a-s2871.md](prompts/13a-s2871.md) |
+| 14:07 | 8 min 16 s | countersign-sonar | claude-opus-5-6 | 11 | S8786: slow regular expressions |  | [`45ab72a`](https://github.com/SihyeonJeon/countersign/commit/45ab72a) | [13b-s8786.md](prompts/13b-s8786.md) |
+| 14:17 | 5 min 34 s | countersign-sonar | claude-opus-5-6 | 14 | S8707: a file path from the command line |  | [`6bf9fd0`](https://github.com/SihyeonJeon/countersign/commit/6bf9fd0) | [13c-s8707.md](prompts/13c-s8707.md) |
+| 15:26 | 10 min 35 s | countersign-sonar-src | claude-opus-5-6 | 16 | findings in `src/` | stopped by us | [`f21327f`](https://github.com/SihyeonJeon/countersign/commit/f21327f) | [20a-src.md](prompts/20a-src.md) |
+| 15:26 | 10 min 14 s | countersign-sonar-tests | claude-opus-5-6 | not recorded | findings in `plug-test/` and `test/` | no end recorded | [`f21327f`](https://github.com/SihyeonJeon/countersign/commit/f21327f) | [20b-tests.md](prompts/20b-tests.md) |
+
+### Queue and Gatekeeper
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 13:37 | 10 min 21 s | countersign-build | gpt-6.1-sol | 19 | the queue and the Gatekeeper | stopped by us | [`8f77de5`](https://github.com/SihyeonJeon/countersign/commit/8f77de5) | [07-shift.md](prompts/07-shift.md) |
+| 14:02 | 3 min 25 s | countersign-build | gpt-6.1-sol | 7 | go on after a restart of the machine | stopped by us | [`8f77de5`](https://github.com/SihyeonJeon/countersign/commit/8f77de5) | [07c-finish-shift.md](prompts/07c-finish-shift.md) |
+| 14:06 | 39 min 56 s | countersign-build | claude-opus-5-6 | 83 | go on with the other model | error or limit | [`8f77de5`](https://github.com/SihyeonJeon/countersign/commit/8f77de5) | [07d-finish-shift.md](prompts/07d-finish-shift.md) |
+| 14:48 | 32 min 58 s | countersign-build | claude-opus-5-6 | 78 | merge four branches; steps after a kill; tools that fail |  | [`df926e6`](https://github.com/SihyeonJeon/countersign/commit/df926e6) | [16b.md](prompts/16b.md) |
+| 14:58 | 23 min 34 s | countersign-duplicates | claude-opus-5-6 | 47 | fewer duplicated lines in our tests; whose lines a finding is about |  | [`656bf8a`](https://github.com/SihyeonJeon/countersign/commit/656bf8a) | [18-duplicates.md](prompts/18-duplicates.md) |
+| 15:22 | 13 min 34 s | countersign-duplicates | claude-opus-5-6 | 17 | group differing results; replace our earlier tests | stopped by us | [`0ba3ee0`](https://github.com/SihyeonJeon/countersign/commit/0ba3ee0) | [18b-groups.md](prompts/18b-groups.md) |
+| 15:22 | 15 min 01 s | countersign-build | claude-opus-5-6 | 20 | merge three branches; skip pull requests already answered | stopped by us | [`0ba3ee0`](https://github.com/SihyeonJeon/countersign/commit/0ba3ee0) | [19-merge.md](prompts/19-merge.md) |
+| 15:38 | 9 min 01 s | countersign-build | claude-opus-5-6 | 15 | merge two branches; one comment, kept up to date |  | [`0ba3ee0`](https://github.com/SihyeonJeon/countersign/commit/0ba3ee0), [`f6fd64f`](https://github.com/SihyeonJeon/countersign/commit/f6fd64f) | [21-last-merge.md](prompts/21-last-merge.md) |
+| 15:44 | 4 min 39 s | countersign-sonar-src | claude-opus-5-6 | 10 | order in which local paths are removed from texts | no end recorded | [`2660566`](https://github.com/SihyeonJeon/countersign/commit/2660566) | [22-order.md](prompts/22-order.md) |
+| 15:50 | 7 min 03 s | countersign-sonar-src | claude-opus-5-6 | 14 | recognise our own comments |  | [`dd534bb`](https://github.com/SihyeonJeon/countersign/commit/dd534bb) | [23-author.md](prompts/23-author.md) |
+| 17:19 | 38 min 39 s | countersign-refused | claude-opus-5-6 | 45 | wait when GitHub refuses; keep a reached verdict |  | [`4fdc2f3`](https://github.com/SihyeonJeon/countersign/commit/4fdc2f3) | [30-refused-writes.md](prompts/30-refused-writes.md) |
+| 17:58 | 17 min 57 s | countersign-refused | claude-opus-5-6 | 16 | one label; unclear gate results |  | [`4fdc2f3`](https://github.com/SihyeonJeon/countersign/commit/4fdc2f3) | [32-labels-gate.md](prompts/32-labels-gate.md) |
+| 18:19 | 15 min 41 s | countersign-refused | claude-opus-5-6 | 17 | merge with the main line |  | [`4fdc2f3`](https://github.com/SihyeonJeon/countersign/commit/4fdc2f3) | [36-merge-refused.md](prompts/36-merge-refused.md) |
+
+### Evidence
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 14:17 | 24 min 47 s | countersign-evidence | claude-opus-5-6 | 57 | restricted test runs, confirmed hangs, levels |  | [`59b349d`](https://github.com/SihyeonJeon/countersign/commit/59b349d) | [15-evidence.md](prompts/15-evidence.md) |
+| 14:47 | 33 min 46 s | countersign-evidence | claude-opus-5-6 | 42 | coverage on Node 22 | stopped by us | [`e2279fd`](https://github.com/SihyeonJeon/countersign/commit/e2279fd) | [15b-node22.md](prompts/15b-node22.md) |
+| 15:22 | 2 min 39 s | countersign-evidence | claude-opus-5-6 | 5 | compile two coverage calls with `node:vm` |  | [`2ee3c15`](https://github.com/SihyeonJeon/countersign/commit/2ee3c15) | [15c-vm.md](prompts/15c-vm.md) |
+| 15:57 | 10 min 21 s | countersign-sonar-src | claude-opus-5-6 | 27 | findings of an independent checker |  | [`73dd92e`](https://github.com/SihyeonJeon/countersign/commit/73dd92e) | [24-checker.md](prompts/24-checker.md) |
+| 17:21 | 38 min 42 s | countersign-refusals | claude-opus-5-6 | 96 | record what a restricted run was refused; relative links |  | [`e7315e1`](https://github.com/SihyeonJeon/countersign/commit/e7315e1) | [31-refusals.md](prompts/31-refusals.md) |
+
+### Report
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 14:51 | 25 min 26 s | countersign-report | claude-opus-5-6 | 67 | the morning report |  | [`5f7f36c`](https://github.com/SihyeonJeon/countersign/commit/5f7f36c) | [12-report.md](prompts/12-report.md) |
+| 15:56 | 11 min 52 s | countersign-report | claude-opus-5-6 | 52 | second round: results by kind, order |  | [`ace329e`](https://github.com/SihyeonJeon/countersign/commit/ace329e) | [12b-report.md](prompts/12b-report.md) |
+| 16:10 | 20 min 00 s | countersign-report | claude-opus-5-6 | 49 | contractions in generated texts; close a hole through `process.report` |  | [`9980d32`](https://github.com/SihyeonJeon/countersign/commit/9980d32) | [25-small.md](prompts/25-small.md) |
+| 16:24 | 4 min 55 s | countersign-ci | claude-opus-5-6 | 15 | a test that expected old wording | stopped by us | [`28bc453`](https://github.com/SihyeonJeon/countersign/commit/28bc453) | [27-stale.md](prompts/27-stale.md) |
+| 16:29 | 1 min 24 s | countersign-ci | claude-opus-5-6 | 7 | whose lines SonarQube objects to; S6505 | error or limit | [`28bc453`](https://github.com/SihyeonJeon/countersign/commit/28bc453), [`ff48c4c`](https://github.com/SihyeonJeon/countersign/commit/ff48c4c) | [28-whose.md](prompts/28-whose.md) |
+| 16:38 | 51 s | countersign-ci | claude-opus-5-6 | 7 | merge the report branch | error or limit | [`9980d32`](https://github.com/SihyeonJeon/countersign/commit/9980d32) | [29-merge.md](prompts/29-merge.md) |
+
+### Plug test
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 16:19 | 34 s | countersign-ci | claude-opus-5-6 | 8 | run the tests on GitHub |  | [`b90f88e`](https://github.com/SihyeonJeon/countersign/commit/b90f88e) | [26-ci.md](prompts/26-ci.md) |
+| 16:40 | 35 min 51 s | countersign-plug | claude-opus-5-6 | 38 | `npm run plug-test` and `npm run practice` | no end recorded | [`63c1774`](https://github.com/SihyeonJeon/countersign/commit/63c1774) | [09b-plug-test.md](prompts/09b-plug-test.md) |
+| 17:18 | 18 min 37 s | countersign-plug | claude-opus-5-6 | 22 | go on after being cut off |  | [`63c1774`](https://github.com/SihyeonJeon/countersign/commit/63c1774) | [09c-plug-continue.md](prompts/09c-plug-continue.md) |
+| 17:38 | 23 min 01 s | countersign-plug | claude-opus-5-6 | 18 | plug test on GitHub, Linux and Mac |  | [`e6165a2`](https://github.com/SihyeonJeon/countersign/commit/e6165a2) | [34-ci-plug.md](prompts/34-ci-plug.md) |
+| 18:02 | 15 min 54 s | countersign-plug | claude-opus-5-6 | 18 | merge the refusals branch |  | [`e7315e1`](https://github.com/SihyeonJeon/countersign/commit/e7315e1) | [35-merge.md](prompts/35-merge.md) |
+| 18:19 | 40 s | countersign-plug | claude-opus-5-6 | 7 | a workflow of its own for the Mac |  | [`5e64d5c`](https://github.com/SihyeonJeon/countersign/commit/5e64d5c) | [37-mac-workflow.md](prompts/37-mac-workflow.md) |
+| 18:36 | 15 s | countersign-plug | claude-opus-5-6 | 3 | ask only for the Intel Mac |  | [`c18a37a`](https://github.com/SihyeonJeon/countersign/commit/c18a37a) | [41-mac-intel.md](prompts/41-mac-intel.md) |
+
+### README
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 14:01 | 18 s | countersign-readme | claude-opus-5-6 | 5 | six replacements |  | [`29c367c`](https://github.com/SihyeonJeon/countersign/commit/29c367c) | [11-readme-six.md](prompts/11-readme-six.md) |
+| 14:02 | 6 s | countersign-readme | claude-opus-5-6 | 1 | one letter |  | [`29c367c`](https://github.com/SihyeonJeon/countersign/commit/29c367c) | [11b-lowercase.md](prompts/11b-lowercase.md) |
+| 18:20 | 4 min 12 s | countersign-plug | claude-opus-5-6 | 29 | rewrite for a reader with five minutes |  | [`75e9b12`](https://github.com/SihyeonJeon/countersign/commit/75e9b12) | [33-readme.md](prompts/33-readme.md) |
+| 18:26 | 2 min 37 s | countersign-plug | claude-opus-5-6 | 13 | corrections |  | [`75e9b12`](https://github.com/SihyeonJeon/countersign/commit/75e9b12) | [38-readme-fixes.md](prompts/38-readme-fixes.md) |
+| 18:29 | 28 s | countersign-plug | claude-opus-5-6 | 4 | quote the original description |  | [`75e9b12`](https://github.com/SihyeonJeon/countersign/commit/75e9b12) | [39-readme-quote.md](prompts/39-readme-quote.md) |
+| 18:30 | 12 s | countersign-plug | claude-opus-5-6 | 2 | one word |  | [`75e9b12`](https://github.com/SihyeonJeon/countersign/commit/75e9b12) | [40-word.md](prompts/40-word.md) |
+
+### Records
+
+| Start | Length | Session | Model | Tool calls | What for | End | Commit | Prompt |
+|---|---|---|---|---|---|---|---|---|
+| 18:44 | 16 min 49 s | countersign-plug | claude-opus-5-6 | 26 | `reproduce` from a fresh clone; page about the run folders |  | [`2f145a0`](https://github.com/SihyeonJeon/countersign/commit/2f145a0) | [42-reproduce.md](prompts/42-reproduce.md) |
+| 19:01 | 10 min 02 s | countersign-plug | claude-opus-5-6 | 12 | one log left out; exit code of `reproduce` |  | [`2f145a0`](https://github.com/SihyeonJeon/countersign/commit/2f145a0) | [43-runs-readme.md](prompts/43-runs-readme.md) |
+<!-- later sessions -->
+
+## How this was cleaned
+
+In the prompts, local paths were replaced with `[local path cut]`; nothing else was changed. They still have their mistakes and their references to things a reader can't see. The first plan was typed into Tirion's own screen; its text is [`01-plan.md`](prompts/01-plan.md). There are 59 prompt files. The first trials have none here, except the four `pin-*`. The numbers in the names have gaps, such as 09, 14 and 17: the data has no session under those numbers alone.

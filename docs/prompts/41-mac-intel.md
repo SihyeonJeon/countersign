@@ -1,0 +1,1 @@
+On GitHub the plug test passed on `macos-15-intel` in 2 min 46 s, while the `macos-latest` job waited 15 minutes for a machine twice and was cancelled. Take `macos-latest` out of `.github/workflows/mac.yml`, so that only the machine that is there is asked. Change nothing else, leave it uncommitted.

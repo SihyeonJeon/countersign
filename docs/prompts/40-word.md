@@ -1,0 +1,1 @@
+The passage stays as you wrote it. One word: our style check refuses "carries" with a product as its subject. Rewrite the line "[Omega](…) carries these parts:" with a verb for what Omega does there. Change nothing else, leave it uncommitted.
