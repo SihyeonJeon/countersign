@@ -106,7 +106,7 @@ export async function runFaults(ctx: Context, clerk: ClerkResult, e: Evidence, s
     for (const attempt of result.attempts) e.commands!.push(attempt.run.command ?? '')
     if (result.status === 'miss') {
       e.survivors.push(result.fault)
-      return stop(e, `fault not noticed: ${location(fault)}: ${JSON.stringify(fault.original)} -> ${JSON.stringify(result.fault.replacement)}${fault.deciding ? `: ${fault.deciding} never decided a result` : ''}`)
+      return stop(e, `fault not noticed: ${location(fault)}: ${JSON.stringify(fault.original)} -> ${JSON.stringify(result.fault.replacement)}${fault.unseen ? `: ${fault.unseen}` : ''}`)
     }
   }
   // A miss has returned above, so one noticed fault covers its line; those left out do not count.

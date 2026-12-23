@@ -170,7 +170,7 @@ test('condition true and false are separate required faults', async t => {
   await add('public', tests('./index.js', [['f(1)', '2'], ['f(0)', '0']]))
   const e = await referee(ctx, scope)
   assert.equal(verdict(ctx, scope, e).verdict, 'kept', e.feedback)
-  assert.deepEqual(e.faults?.map(f => f.fault.replacement), ['true', 'false', 'true', 'false'])
+  assert.deepEqual(e.faults?.map(f => f.fault.replacement), ['true', 'false', 'x >= 0', '1', 'true', 'false', 'x > 1'])
 })
 
 test('a new branch is only kept or changed when tests ran each side of it and noticed when it was gone', async t => {
@@ -178,16 +178,19 @@ test('a new branch is only kept or changed when tests ran each side of it and no
   const cases: [base: string, head: string, too: string[][], other: string[], expected: string, reason: RegExp][] = [
     // The behaviour changes only behind the new condition.
     ['x + 1', 'x === 0 ? 99 : x + 1', [one], ['f(0)', '1'], 'changed', /"x === 0" -> "false": `x === 0` being true never decided a result$/],
-    ['Math.abs(x)', 'x < 0 ? -x : x', [['f(1)', '1']], ['f(-1)', '1'], 'kept', /"x < 0" -> "false": `x < 0` being true never decided a result$/],
-    ['[x, 5].find(v => v != null)', 'x ?? 5', [['f(1)', '1']], ['f(null)', '5'], 'kept', /"x \?\? 5" -> "x": `5` never decided a result$/],
-    ['Number(x)', 'Number(x) || 0', [['f(1)', '1']], ["f('a')", 'NaN'], 'changed', /-> "Number\(x\)": `0` never decided a result$/]
+    ['Math.abs(x)', 'x < 0 ? -x : x', [['f(1)', '1'], ['f(0)', '0']], ['f(-1)', '1'], 'kept', /"x < 0" -> "false": `x < 0` being true never decided a result$/],
+    ["[x, 'five'].find(Boolean)", "x ?? 'five'", [['f(1)', '1']], ['f(null)', "'five'"], 'kept', /"x \?\? 'five'" -> "x": `'five'` never decided a result$/],
+    ['Number(x)', 'Number(x) || 0', [['f(1)', '1']], ["f('a')", 'NaN'], 'changed', /-> "Number\(x\)": `0` never decided a result$/],
+    ['x + 0', 'x + (x > 1000)', [['f(1)', '1']], ['f(1001)', '1001'], 'changed', /"x > 1000" -> "false": `x > 1000` being true never decided a result$/],
+    ['[x].filter(v => v > 5).length', '[x].filter(v => v >= 5).length', [['f(1)', '0'], ['f(6)', '1']], ['f(5)', '0'], 'changed', /"v > 5" -> "v >= 5": no test at the limit of `v > 5`$/],
+    ['Math.min(x, 100)', 'Math.min(100, x)', [['f(1)', '1']], ['f(101)', '100'], 'kept', /"100" -> "101": no test at or just past the number `100` in `Math.min\(x, 100\)`$/]
   ]
   for (const [base, head, too, other, expected, reason] of cases) {
     const { ctx, scope, add } = await fixture(t, returns(base), returns(head))
     await add('public', tests('./index.js', too))
     const without = await referee(ctx, scope)
     assert.equal(verdict(ctx, scope, without).verdict, 'cannot tell', head)
-    assert.match(without.feedback, /^fault not noticed: head module.js:2: /); assert.match(without.feedback, reason)
+    assert.match(without.feedback, /^fault not noticed: (?:base|head) module.js:2: /); assert.match(without.feedback, reason)
     await add('public', tests('./index.js', [...too, other]))
     const both = await referee(ctx, scope)
     assert.equal(verdict(ctx, scope, both).verdict, expected, both.feedback)
@@ -619,7 +622,7 @@ test('fault activity replay skips completed faults after an interruption', async
   }
   const e = await referee(ctx, scope)
   assert.equal(verdict(ctx, scope, e).verdict, 'kept', e.feedback)
-  assert.equal(replayed, 1); assert.equal(executed, 3)
+  assert.equal(replayed, 1); assert.equal(executed, 6)
   assert.equal(await readFile(path.join(ctx.referee, 'module.js'), 'utf8'), base.replace('x > 0', 'x >= 1'))
 })
 

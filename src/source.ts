@@ -106,10 +106,10 @@ function alternatives(node: ts.Expression): string[] {
 function forSides(file: string, side: Side, { text, starts }: Source, plants: Plant[], own: Fault[]): Fault[] {
   const key = (f: { start: number; end: number; replacement: string }) => `${f.start}-${f.end}:${f.replacement}`
   const planted = new Set(own.filter(f => f.side === side).map(key))
-  return plants.filter(p => !planted.has(key(p)) && planted.add(key(p))).map(({ start, end, replacement, deciding }) => {
+  return plants.filter(p => !planted.has(key(p)) && planted.add(key(p))).map(({ start, end, replacement, unseen }) => {
     const line = starts.findLastIndex(s => s <= start) + 1, column = start - starts[line - 1]! + 1, original = text.slice(start, end)
     return { id: `${side}:${file}:${line}:${column}-${column + end - start}:${replacement}`, file, line, side, start, end, replacement, original,
-      description: `${side} ${file}:${line}: ${original} -> ${replacement}`, deciding }
+      description: `${side} ${file}:${line}: ${original} -> ${replacement}`, unseen }
   })
 }
 

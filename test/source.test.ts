@@ -57,8 +57,9 @@ test('value identifiers and property accesses are faults without escaping their 
 test('a statement rewritten as another kind still has a value to change', () => {
   const base = 'return fee + (express ? 500 : 0)', head = 'if (express) return fee + 500'
   const planted = (from: string, to: string) => analyze('a.js', from, to, diff(from, to)).faults.map(f => [f.side, f.original, f.replacement])
-  assert.deepEqual(planted(' ' + base, ' ' + head), [['base', 'fee + (express ? 500 : 0)', 'undefined'], ['base', 'express', 'true'], ['base', 'express', 'false'], ['head', 'express', 'true'], ['head', 'express', 'false']])
-  assert.deepEqual(planted(' const total = fee + 1', ' sum.total = tax * 2'), [['base', 'fee + 1', 'undefined'], ['head', 'sum.total = tax * 2', 'undefined']])
+  assert.deepEqual(planted(' ' + base, ' ' + head), [['base', 'fee + (express ? 500 : 0)', 'undefined'], ['base', 'express', 'true'], ['base', 'express', 'false'], ['base', '500', '501'], ['base', '0', '1'],
+    ['head', 'express', 'true'], ['head', 'express', 'false'], ['head', '500', '501']])
+  assert.deepEqual(planted(' const total = fee + 1', ' sum.total = tax * 2'), [['base', 'fee + 1', 'undefined'], ['base', '1', '2'], ['head', 'sum.total = tax * 2', 'undefined'], ['head', '2', '3']])
 })
 
 const planted = (side: 'base' | 'head', base: string, head: string) => {
@@ -89,9 +90,9 @@ test('a branch that a line brings in gets a fault for each side, on base when it
     '?.[': ['return a[k].j', 'return a?.[k].j', 'a?.[k].j -> undefined', 'a?.[k] -> a[k]'],
     '?.(': ['return a(b)', 'return a?.(b)', 'a?.(b) -> undefined', 'a?.(b) -> a(b)'],
     'delete ?.': ['delete a.k', 'delete a?.k', 'delete a?.k -> undefined', 'a?.k -> a.k', 'a?.k -> void 0'],
-    'default of a parameter': ['const f = (a, b) => g()', 'const f = (a, b = 5) => g()', '5 -> undefined'],
-    'default in a pattern': ['const { k, j } = a', 'const { k = 1, j = 2 } = a', '1 -> undefined', '2 -> undefined'],
-    'default in an assignment': ['[a, b] = c', '[a = 1, b = 2] = c', '[a = 1, b = 2] -> undefined', '1 -> undefined', '2 -> undefined']
+    'default of a parameter': ['const f = (a, b) => g()', 'const f = (a, b = 5) => g()', '5 -> undefined', '5 -> 6'],
+    'default in a pattern': ['const { k, j } = a', 'const { k = 1, j = 2 } = a', '1 -> undefined', '1 -> 2', '2 -> undefined', '2 -> 3'],
+    'default in an assignment': ['[a, b] = c', '[a = 1, b = 2] = c', '[a = 1, b = 2] -> undefined', '1 -> undefined', '1 -> 2', '2 -> undefined', '2 -> 3']
   }
   for (const [name, [without, branch, ...faults]] of Object.entries(cases)) {
     assert.deepEqual(planted('head', without, branch), faults, name)
@@ -100,7 +101,7 @@ test('a branch that a line brings in gets a fault for each side, on base when it
 })
 
 test('a change within one side needs only the fault of that side, and equal sides need none', () => {
-  assert.deepEqual(planted('head', 'return a ? 1 : c', 'return a ? 2 : c'), ['2 -> undefined'])
+  assert.deepEqual(planted('head', 'return a ? b : c', 'return a ? d : c'), ['d -> undefined'])
   assert.deepEqual(planted('head', 'return a && b', 'return a && c'), ['c -> undefined'])
   assert.deepEqual(planted('head', 'return a?.b', 'return a?.c'), ['a?.c -> undefined'])
   assert.deepEqual(planted('head', 'if (a && b) f()', 'if (a && c) f()'), ['a && c -> true', 'a && c -> false', 'a && c -> a'])
@@ -109,8 +110,34 @@ test('a change within one side needs only the fault of that side, and equal side
 
 test('the faults of a side have an id by place and say what a test has to show', () => {
   const { faults } = analyze('a.js', 'return a', 'return a ? b : c', diff('return a', 'return a ? b : c'))
-  assert.deepEqual(faults.map(f => [f.id, f.deciding]), [['base:a.js:1:undefined', undefined], ['head:a.js:1:undefined', undefined],
-    ['head:a.js:1:8-9:true', '`a` being false'], ['head:a.js:1:8-9:false', '`a` being true']])
+  assert.deepEqual(faults.map(f => [f.id, f.unseen]), [['base:a.js:1:undefined', undefined], ['head:a.js:1:undefined', undefined],
+    ['head:a.js:1:8-9:true', '`a` being false never decided a result'], ['head:a.js:1:8-9:false', '`a` being true never decided a result']])
+})
+
+test('a comparison gets both results, its limit and the number after it', () => {
+  const added = (without: string, line: string) => planted('head', without, line).slice(1) // after the line's own
+  assert.deepEqual(added('return n', 'return n + (n > 1000)'), ['n > 1000 -> true', 'n > 1000 -> false', 'n > 1000 -> n >= 1000', '1000 -> 1001'])
+  assert.deepEqual(added('return a', 'return a.filter(n => n.k === b)'), ['n.k === b -> true', 'n.k === b -> false'])
+  assert.deepEqual(planted('base', 'return n < 5', 'return n <= 5'), ['n < 5 -> undefined', 'n < 5 -> true', 'n < 5 -> false', 'n < 5 -> n <= 5'])
+  assert.deepEqual(planted('head', 'return n < 5', 'return n <= 5'), ['n <= 5 -> undefined', 'n <= 5 -> true', 'n <= 5 -> false', 'n <= 5 -> n < 5', '5 -> 6'])
+  // A condition's own faults ask for both sides already, and one test at the limit notices 6 for `>= 5` too.
+  assert.deepEqual(planted('head', 'if (n > 5) f()', 'if (n >= 5) f()'), ['n >= 5 -> true', 'n >= 5 -> false', 'n >= 5 -> n > 5'])
+  assert.deepEqual(planted('head', 'if (a) f()', 'if (a && !(b !== 5)) f()'), ['a && !(b !== 5) -> true', 'a && !(b !== 5) -> false', 'a && !(b !== 5) -> a', 'a -> true'])
+  assert.deepEqual(planted('head', 'return n > 5 ? 1 : 2', 'return n > 5 ? 1 : 3'), ['3 -> undefined', '3 -> 4'])
+})
+
+test('a number that changes, or whose calculation or call does, is raised by one', () => {
+  const cases: [base: string, head: string, ...numbers: string[]][] = [
+    ['const a = 100', 'const a = 1_000', '1_000 -> 1001'], ['return Math.min(n, 1000)', 'return Math.min(m, 1000)', '1000 -> 1001'], ['return n % 1000', 'return m % 1000', '1000 -> 1001'],
+    ['return s.slice(0, 30)', 'return t.slice(0, 30)', '0 -> 1', '30 -> 31'], ['return n * 5n', 'return m * 0x5n', '0x5n -> 6n'], ['return n * -1', 'return n * -3', '-3 -> -2'], ['return a', 'return 5..toFixed()', '5. -> (6)'],
+    // Neither those beside the change, nor names, types and `void 0`.
+    ['return [a, 7, n * 2]', 'return [b, 7, n * 2]'], ['return f(() => a, 7)', 'return f(() => b, 7)'], ['return a ? b : 7', 'return a ? c : 7'], ['return { 1: a }', 'return { 2: a }'], ['return a', 'return void 0'], ['const a: 1 = b', 'const a: 2 = c']
+  ]
+  for (const [base, head, ...numbers] of cases) {
+    const { faults } = analyze('a.ts', base, head, diff(base, head))
+    assert.deepEqual(faults.filter(f => f.side === 'head' && f.unseen?.startsWith('no test at or just past')).map(f => `${f.original} -> ${f.replacement}`), numbers, head)
+  }
+  assert.equal(analyze('a.js', '', 'return n % 7', '@@ -0,0 +1 @@\n+return n % 7\n').faults.at(-1)?.unseen, 'no test at or just past the number `7` in `n % 7`')
 })
 
 test('what is planted for three harmless changes of the kind that gets merged', () => {

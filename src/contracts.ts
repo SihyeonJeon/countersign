@@ -29,7 +29,7 @@ export interface Fault {
   description: string
   side: 'base' | 'head'
   alternatives?: string[]
-  deciding?: string // for one side of a branch: what a test has to show, in words
+  unseen?: string // for a side of a branch, a limit or a number: what no test has shown if this isn't noticed
 }
 export interface CodeLine { file: string; line: number; side: 'base' | 'head'; noFault?: string }
 // What the crew did with one changed file of the pull request; `why` where that needs a reason.

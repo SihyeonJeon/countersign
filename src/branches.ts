@@ -3,15 +3,15 @@ import ts from 'typescript'
 // For each branch that a change brings in or decides differently: one fault per side that
 // only a test of that side can notice. `analyze` plants these beside its own for the line.
 export interface Span { start: number; end: number }
-// `deciding` says in words what a test has to show. `side` is the code that runs only then,
-// if there is any: with `a && b` nothing more runs when `a` is false.
-export interface Plant extends Span { replacement: string; deciding: string; side?: Span }
+// `unseen` says in words what no test has shown if the fault isn't noticed. `side` is the code
+// that runs only then, if there is any: with `a && b` nothing more runs when `a` is false.
+export interface Plant extends Span { replacement: string; unseen: string; side?: Span }
 type Reader = (node: ts.Node) => Plant[]
 
 const K = ts.SyntaxKind
 const span = (node: ts.Node): Span => ({ start: node.getStart(), end: node.end })
 const within = (inner: Span, outer: Span) => inner.start >= outer.start && inner.end <= outer.end
-const plant = (at: ts.Node, replacement: string, deciding: string, side?: Span): Plant => ({ ...span(at), replacement, deciding, side })
+const plant = (at: ts.Node, replacement: string, deciding: string, side?: Span): Plant => ({ ...span(at), replacement, unseen: `${deciding} never decided a result`, side })
 function short(node: ts.Node): string {
   const text = node.getText().replaceAll(/\s+/g, ' ')
   return '`' + (text.length > 60 ? text.slice(0, 59) + '…' : text) + '`'
@@ -66,7 +66,54 @@ const defaulted: Reader = node => {
   const [name, value] = defaultOf(node) ?? []
   return name && value ? [plant(value, 'undefined', `leaving out ${short(name)}`, span(value))] : []
 }
-const readers = [decision, operator, assignment, chain, defaulted]
+
+function outside(node: ts.Node): ts.Node { return ts.isParenthesizedExpression(node.parent) ? outside(node.parent) : node }
+// In a condition, alone or beside `!`, `&&` and `||`, the faults above already ask for both sides.
+function inCondition(node: ts.Node): boolean {
+  const at = outside(node), p = at.parent
+  if (ts.isIfStatement(p)) return true
+  if (ts.isConditionalExpression(p)) return p.condition === at
+  if (ts.isPrefixUnaryExpression(p)) return p.operator === K.ExclamationToken && inCondition(p)
+  return ts.isBinaryExpression(p) && [K.AmpersandAmpersandToken, K.BarBarToken].includes(p.operatorToken.kind) && inCondition(p)
+}
+const equalities = new Set([K.EqualsEqualsToken, K.EqualsEqualsEqualsToken, K.ExclamationEqualsToken, K.ExclamationEqualsEqualsToken])
+const moved = new Map<ts.SyntaxKind, string>([[K.LessThanToken, '<='], [K.LessThanEqualsToken, '<'], [K.GreaterThanToken, '>='], [K.GreaterThanEqualsToken, '>']])
+const comparison: Reader = node => {
+  if (!ts.isBinaryExpression(node)) return []
+  const { left, right, operatorToken: { kind } } = node, other = moved.get(kind)
+  if (!other && !equalities.has(kind)) return []
+  const sides = inCondition(node) ? [] : [plant(node, 'true', `${short(node)} being false`), plant(node, 'false', `${short(node)} being true`)]
+  return other ? [...sides, { ...span(node), replacement: `${left.getText()} ${other} ${right.getText()}`, unseen: `no test at the limit of ${short(node)}` }] : sides
+}
+
+// A number with its minus; not the name of a property, and not `void 0`.
+function isNumber(node: ts.Node): boolean {
+  const p = node.parent, literal = ts.isNumericLiteral(node) || ts.isBigIntLiteral(node)
+  if (ts.isPrefixUnaryExpression(node)) return node.operator === K.MinusToken && isNumber(node.operand)
+  return literal && !ts.isVoidExpression(p) && !('name' in p && p.name === node) && !('propertyName' in p && p.propertyName === node)
+}
+function raised(node: ts.Node): string {
+  const [sign, literal] = ts.isPrefixUnaryExpression(node) ? ['-', node.operand] : ['', node], { text } = literal as ts.LiteralExpression
+  const next = ts.isBigIntLiteral(literal) ? `${BigInt(sign + BigInt(text.slice(0, -1))) + 1n}n` : String(Number(sign + text) + 1)
+  return ts.isPropertyAccessExpression(node.parent) ? `(${next})` : next
+}
+// A test at the limit of `n < 5` or `n >= 5` notices `6` too, and one of both sides of `n === 5`.
+function askedByComparison(node: ts.Node): boolean {
+  const at = outside(node), p = at.parent
+  if (!ts.isBinaryExpression(p)) return false
+  const { kind } = p.operatorToken
+  return equalities.has(kind) || (p.right === at ? [K.LessThanToken, K.GreaterThanEqualsToken] : [K.GreaterThanToken, K.LessThanEqualsToken]).includes(kind)
+}
+const number: Reader = node => !isNumber(node) || isNumber(node.parent) || askedByComparison(node) ? []
+  : [{ ...span(node), replacement: raised(node), unseen: `no test at or just past the number ${short(node)} in ${short(outside(node).parent)}` }]
+// A number also counts as changed when the calculation, comparison or call it stands in is.
+function changedWith(node: ts.Node): ts.Node {
+  if (!isNumber(node)) return node
+  const p = outside(node).parent, kind = ts.isBinaryExpression(p) ? p.operatorToken.kind : undefined
+  const calculates = kind !== undefined && !logical.has(kind) && (kind < K.FirstAssignment || kind > K.LastAssignment)
+  return calculates || ts.isCallExpression(p) || ts.isNewExpression(p) ? p : node
+}
+const readers = [decision, operator, assignment, chain, defaulted, comparison, number]
 
 // `nodes` are those of the file that aren't types, `touched` the changed tokens; `own` is
 // where the line's own fault is.
@@ -74,9 +121,12 @@ export function branchPlants(tree: ts.SourceFile, nodes: ts.Node[], touched: Spa
   const holdsAll = (at: Span) => touched.every(t => within(t, at))
   // A change in the body of a callback isn't one of the expression around that callback.
   const bodies = nodes.filter(n => ts.isBlock(n) && ts.isFunctionLike(n.parent)).map(span).filter(holdsAll)
+  const functions = nodes.filter(ts.isFunctionLike).map(span)
   return nodes.flatMap(node => {
-    const at = span(node)
-    if (!touched.some(t => within(t, at)) || bodies.some(body => within(body, at))) return []
+    const around = changedWith(node), at = span(around)
+    // Nor is a change in any function that stands beside a number in a call.
+    const counts = (t: Span) => within(t, at) && (around === node || !functions.some(f => within(t, f) && within(f, at)))
+    if (!touched.some(counts) || bodies.some(body => within(body, at))) return []
     const plants = readers.flatMap(reader => reader(node))
     // A change within one side leaves the others as they were. It needs the fault of that
     // side, and not even that if the line's own fault is in there.
