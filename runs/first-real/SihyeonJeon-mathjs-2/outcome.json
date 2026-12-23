@@ -1,0 +1,33 @@
+{
+  "action": "not merged",
+  "verdict": "kept",
+  "reason": "SonarQube's gate is ERROR for the change itself: new_duplicated_lines_density is 31.1, limit 3",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 25,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/25",
+    "commit": "79990d94ad75d94865257f197a1f0660b7265f74",
+    "title": "fix(sonar): resolve javascript:S7773 in src/type/matrix/Range.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "ebef6cf2279fbbd2a2b8a6fe9148a1b3625e6b31"
+  ],
+  "gate": {
+    "status": "ERROR",
+    "commit": "ebef6cf2279fbbd2a2b8a6fe9148a1b3625e6b31",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=2"
+  },
+  "mergeCommit": null,
+  "comment": "https://github.com/SihyeonJeon/mathjs/pull/2#issuecomment-7981475771",
+  "durationMs": 315809,
+  "tokens": {
+    "input": 295031,
+    "cached": 229307,
+    "output": 11575
+  },
+  "finishedAt": "2026-12-23T05:57:50.637Z",
+  "stateBytes": 1630494
+}

@@ -94,7 +94,8 @@ export function report(_ctx: Context, result: Verdict): string {
     ...(result.origin ? [`Original: [${result.origin.repository} pull request ${result.origin.number}](${result.origin.url}) · account: ${result.origin.account} · commit: ${result.origin.commit}`, ''] : []),
     ...(result.failures.length ? [`## What differs: ${count(result.failures.length, 'result')}`, '', ...groupTable(groupFailures(result.failures)), ''] : []),
     '## What the change claims', '', result.claim ?? 'Claim not supplied.', '',
-    '## Every differing result', '', '| Level | Input | Before | After |', '| --- | --- | --- | --- |']
+    ...(result.failures.length ? ['## Every differing result', '', '| Level | Input | Before | After |', '| --- | --- | --- | --- |']
+      : [e?.head ? 'No recorded result differs between the old and the new code.' : "The tests didn't run on the new code, so there are no results to compare."])]
   // A public observation subsumes the same input via the direct route. Keep all
   // observations in verdict.json, but one row per input in the reading view.
   const seen = new Set<string>()
@@ -103,7 +104,6 @@ export function report(_ctx: Context, result: Verdict): string {
     seen.add(f.input)
     lines.push(`| ${f.level} | ${cell(f.input)} | ${cell(f.before?.startsWith('throws ') ? firstLine(f.before) : f.before ?? 'loaded and passed on base')} | ${cell(f.after?.startsWith('throws ') ? firstLine(f.after) : f.after ?? firstLine(f.error) + (f.kind === 'load' ? ` (${f.level === 'public' ? 'public entry' : 'direct test file'})` : ''))} |`)
   }
-  if (!seen.size) lines.push('| — | No differing observations recorded | — | — |')
   const refused = refusals(e)
   if (refused.length) lines.push('', '## Refused by the restriction', '', "The code asked for this and didn't get it, whether or not it caught the error.", '', '| Run | Test | Asked for |', '| --- | --- | --- |',
     ...refused.slice(0, 20).map(r => `| ${cell(r.run)} | ${cell(r.test ?? `${r.file}, outside a test`)} | ${cell(refusedText(r))} |`), ...(refused.length > 20 ? ['', `${count(refused.length - 20, 'more refusal')}, not listed here.`] : []))

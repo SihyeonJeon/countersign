@@ -1,0 +1,275 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#3",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "87c8af466a4d85fbfa43b80e786c4a1753bfffa1",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "347080a3473b5ce417da75df858d415e18c85b25e749fd458bf4cb63bd5c5786",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 2,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 62,
+      "assertions": 62,
+      "durationMs": 3142
+    },
+    "head": {
+      "ok": true,
+      "tests": 62,
+      "assertions": 62,
+      "durationMs": 2863
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 62,
+        "assertions": 62,
+        "durationMs": 2844
+      },
+      {
+        "ok": true,
+        "tests": 62,
+        "assertions": 62,
+        "durationMs": 3142
+      }
+    ],
+    "testNames": [
+      "public:typed(math.NaN)",
+      "public:typed(math.create().NaN)",
+      "public:typed(math.create({ number: `number` }).NaN)",
+      "public:typed(math.create({ number: `BigNumber` }).NaN)",
+      "public:typed(math.create({ number: `bigint` }).NaN)",
+      "public:typed(math.create({ number: `Fraction` }).NaN)",
+      "public:typed(math.create({ number: `bigint`, numberFallback: `BigNumber` }).NaN)",
+      "public:typed(math.create({ number: `bignumber` }).NaN)",
+      "public:typed(math.create({ number: `` }).NaN)",
+      "public:typed(math.create({ number: undefined }).NaN)",
+      "public:typed(math.create({ number: null }).NaN)",
+      "public:typed(math.create({ number: [`BigNumber`] }).NaN)",
+      "public:typed(math.create(null).NaN)",
+      "public:typed(reconfigured({}, { number: `BigNumber` }).NaN)",
+      "public:typed(reconfigured({ number: `BigNumber` }, { number: `number` }).NaN)",
+      "public:typed(reconfigured({ number: `BigNumber` }, { number: `Fraction` }).NaN)",
+      "public:typed(reconfigured({}, { number: `BigNumber` }, { number: `number` }).NaN)",
+      "public:typed(reconfigured({ number: `BigNumber` }, { matrix: `Array` }).NaN)",
+      "public:typed(reconfigured({ number: `BigNumber` }, { number: undefined }).NaN)",
+      "public:typed(reconfigured({ number: `BigNumber` }, { number: `other` }).NaN)",
+      "public:inspect(math.create({ number: `BigNumber` }).NaN, { customInspect: false, depth: 0 })",
+      "public:big(m => m.NaN instanceof m.BigNumber)",
+      "public:big(m => m.NaN instanceof math.BigNumber)",
+      "public:big(m => m.NaN === m.NaN)",
+      "public:big(m => m.NaN.isNaN())",
+      "public:typed(math.create({ number: `BigNumber`, precision: 1 }).NaN)",
+      "public:Object.is(math.NaN, NaN)",
+      "public:JSON.stringify(math.NaN)",
+      "public:big(m => JSON.stringify(m.NaN))",
+      "public:math.format(math.NaN)",
+      "public:big(m => m.format(m.NaN))",
+      "public:math.isNaN(math.NaN)",
+      "public:big(m => m.isNaN(m.NaN))",
+      "public:math.equal(math.NaN, math.NaN)",
+      "public:big(m => m.equal(m.NaN, m.NaN))",
+      "public:typed(math.add(math.NaN, 1))",
+      "public:big(m => typed(m.add(m.NaN, 1)))",
+      "public:typed(new math.SymbolNode(`NaN`).evaluate())",
+      "public:big(m => typed(new m.SymbolNode(`NaN`).evaluate()))",
+      "public:new math.FunctionNode(`NaN`, []).evaluate()",
+      "public:big(m => new m.FunctionNode(`NaN`, []).evaluate())",
+      "public:math.help(math.NaN).doc.name",
+      "public:big(m => m.help(m.NaN).doc.name)",
+      "public:math.create().import({ NaN: 1 })",
+      "public:big(m => m.import({ NaN: 1 }))",
+      "public:big(m => {\n    m.import(m.factory(`usesNaN`, [`NaN`], ({ NaN: value }) => typed(value)))\n    return m.usesNaN\n  })",
+      "public:withBigNumber(class Big { constructor (...args) { this.args = args } }).NaN",
+      "public:withBigNumber(class Big { constructor (x) { throw new RangeError(`no ${x}`) } }).NaN",
+      "public:withBigNumber((x) => x).NaN",
+      "public:withBigNumber(5).NaN",
+      "public:withBigNumber(5, `number`).NaN",
+      "direct:createNaN({ config: { number: `number` } })",
+      "direct:createNaN({ config: {} })",
+      "direct:createNaN({ config: { number: `BigNumber` } })",
+      "direct:createNaN({ config: { number: `BigNumber` }, BigNumber: null })",
+      "direct:createNaN({ config: { number: `BigNumber` }, BigNumber: Recorder })",
+      "direct:createNaN({ config: { number: `number` }, BigNumber: Recorder })",
+      "direct:createNaN({})",
+      "direct:createNaN({ BigNumber: Recorder })",
+      "direct:createNaN({ config: null })",
+      "direct:createNaN({ config: `BigNumber`, BigNumber: Recorder })",
+      "direct:createNaN()"
+    ],
+    "commands": [
+      "cd '.countersign/targets/2112cc6176d50f53329926da/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/2112cc6176d50f53329926da/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fdrill%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fdrill%2F.countersign%2Ftargets%2F2112cc6176d50f53329926da%2Freferee%2Fsrc%2Fconstants.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-3-public.test.mjs'\ncd '.countersign/targets/2112cc6176d50f53329926da/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/2112cc6176d50f53329926da/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fdrill%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fdrill%2F.countersign%2Ftargets%2F2112cc6176d50f53329926da%2Freferee%2Fsrc%2Fconstants.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-3-direct.test.mjs'",
+      "cd '.countersign/targets/2112cc6176d50f53329926da/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/2112cc6176d50f53329926da/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-3-public.test.mjs'\ncd '.countersign/targets/2112cc6176d50f53329926da/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/2112cc6176d50f53329926da/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-3-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/constants.js",
+        "line": 27,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/constants.js",
+        "line": 28,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/constants.js",
+        "line": 27,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/constants.js",
+        "line": 28,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/constants.js",
+        "line": 27,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "big(m => new m.FunctionNode(`NaN`, []).evaluate())",
+            "level": "public",
+            "before": "throws TypeError: 'NaN' is not a function; its value is:\n  NaN",
+            "after": "throws Error: [DecimalError] Invalid argument: undefined"
+          },
+          {
+            "input": "big(m => m.import({ NaN: 1 }))",
+            "level": "public",
+            "before": "throws Error: Cannot import \"NaN\": already exists",
+            "after": "throws Error: [DecimalError] Invalid argument: undefined"
+          },
+          {
+            "input": "withBigNumber(class Big { constructor (...args) { this.args = args } }).NaN",
+            "level": "public",
+            "before": "Big { args: [ NaN ] }",
+            "after": "Big { args: [ undefined ] }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/constants.js",
+        "line": 28,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "typed(math.NaN)",
+            "level": "public",
+            "before": "[ 'number', NaN ]",
+            "after": "[ 'undefined', undefined ]"
+          },
+          {
+            "input": "typed(math.create().NaN)",
+            "level": "public",
+            "before": "[ 'number', NaN ]",
+            "after": "[ 'undefined', undefined ]"
+          },
+          {
+            "input": "typed(math.create({ number: `number` }).NaN)",
+            "level": "public",
+            "before": "[ 'number', NaN ]",
+            "after": "[ 'undefined', undefined ]"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/constants.js",
+        "line": 27,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "big(m => new m.FunctionNode(`NaN`, []).evaluate())",
+            "level": "public",
+            "before": "throws TypeError: 'NaN' is not a function; its value is:\n  NaN",
+            "after": "throws Error: [DecimalError] Invalid argument: undefined"
+          },
+          {
+            "input": "big(m => m.import({ NaN: 1 }))",
+            "level": "public",
+            "before": "throws Error: Cannot import \"NaN\": already exists",
+            "after": "throws Error: [DecimalError] Invalid argument: undefined"
+          },
+          {
+            "input": "withBigNumber(class Big { constructor (...args) { this.args = args } }).NaN",
+            "level": "public",
+            "before": "Big { args: [ NaN ] }",
+            "after": "Big { args: [ undefined ] }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/constants.js",
+        "line": 28,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "typed(math.NaN)",
+            "level": "public",
+            "before": "[ 'number', NaN ]",
+            "after": "[ 'undefined', undefined ]"
+          },
+          {
+            "input": "typed(math.create().NaN)",
+            "level": "public",
+            "before": "[ 'number', NaN ]",
+            "after": "[ 'undefined', undefined ]"
+          },
+          {
+            "input": "typed(math.create({ number: `number` }).NaN)",
+            "level": "public",
+            "before": "[ 'number', NaN ]",
+            "after": "[ 'undefined', undefined ]"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 1,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/1",
+    "commit": "87c8af466a4d85fbfa43b80e786c4a1753bfffa1",
+    "title": "fix(sonar): resolve javascript:S7773 in src/constants.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/drill/SihyeonJeon-mathjs-3'",
+  "claim": "The change claims to fix (resolve) the Sonar issue `javascript:S7773` in `src/constants.js`. It names `createNaN`, along with `recreateFactory` and `BigNumber`, and replaces `NaN` with `Number.NaN`."
+}

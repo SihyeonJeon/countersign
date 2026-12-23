@@ -1,0 +1,1051 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#1",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "df5ef2a91c42156dd74fb3e3026c1c91316ac999",
+  "failures": [
+    {
+      "input": "math.evaluate('sqrt(-4) & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('undefined & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(6) & bigint(3)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(6) & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(0) & bigint(3)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "0n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(0) & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "0",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(-1) & bigint(3)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "3n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(-1) & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "3",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(\"123456789012345678901234567890\") & bigint(3)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(\"123456789012345678901234567890\") & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Cannot implicitly convert bigint to number: value exceeds the…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(6) & bignumber(3)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(6) & true')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "0n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(6) & \"3\"')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(6) & NaN')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws Error: Integers expected in function bitAnd",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(6) & [3, 5]')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "DenseMatrix { _data: [ 2, 4 ], _size: [ 2 ], _datatype: undefined }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(6) & 1.5')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws Error: Integers expected in function bitAnd",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bignumber(NaN) & 1.5')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Integers expected in function bitAnd",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bignumber(NaN) & [1, 2]')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "DenseMatrix { _data: [ NaN, NaN ], _size: [ 2 ], _datatype: undefined }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bignumber(NaN) & \"abc\"')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to BigNumber",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bignumber(NaN) & missing')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Undefined symbol missing",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('complex(2, 3) & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('complex(NaN, NaN) & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('i & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('2 cm & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('0 cm & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('cm & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('unit(NaN, \"cm\") & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('\"abc\" & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('\"NaN\" & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"NaN\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('\"6n\" & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"6n\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('\"2 cm\" & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"2 cm\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('\"true\" & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"true\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('{} & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('{a: 1} & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('sin & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('(f(x) = x) & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('index(1) & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('parse(\"x\") & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('parser() & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('help(\"sin\") & 3')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('\"abc\" & missing')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Undefined symbol missing",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('2 cm & missing')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Undefined symbol missing",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('undefined & missing')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Undefined symbol missing",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('complex(2, 3) & missing')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Undefined symbol missing",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(6) & missing')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws Error: Undefined symbol missing",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('\"abc\" & \"def\"')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('2 cm & 3 cm')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('undefined & undefined')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('complex(2, 3) & complex(1, 1)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bitAnd(\"abc\", 3)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bitAnd(bigint(6), bigint(3))')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bitAnd(2 cm, 3)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bitAnd(undefined, 3)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bitAnd(\"abc\")')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Cannot read properties of undefined (reading 'compile')",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bitAnd(bigint(6))')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws TypeError: Cannot read properties of undefined (reading 'compile')",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bitAnd(bigint(7), bigint(6), bigint(1))')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "6n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('bigint(7) & bigint(6) & bigint(3)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('\"abc\" & 6 | 1')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('(2 cm & 1) + 1')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('typeOf(bignumber(NaN) & 3)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'number'",
+      "after": "'BigNumber'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('map([bigint(6), bigint(7)], f(x) = x & bigint(3))')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Function map cannot apply callback arguments to function f: C…",
+      "after": "DenseMatrix { _data: [ 2n, 3n ], _size: [ 2 ], _datatype: undefined }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('map([\"abc\", \"6\"], f(x) = x & 3)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "DenseMatrix { _data: [ NaN, 2 ], _size: [ 2 ], _datatype: undefined }",
+      "after": "throws TypeError: Function map cannot apply callback arguments to function f: C…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('f(x, y) = x & y; f(bigint(6), bigint(3))')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "ResultSet { entries: [ 2n ] }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('f(x, y) = x & y; f(\"abc\", 3)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "ResultSet { entries: [ NaN ] }",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: 6n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: 0n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "0",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: -6n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: undefined })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: 'abc' })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: Symbol('s') })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a Symbol value to a number",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: new Date(NaN) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: new Map() })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: () => 6 })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: /6/ })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: Object(NaN) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: new Error('e') })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: new Uint8Array([6, 7]) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: math.unit('2 cm') })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: math.complex(2, 3) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: new math.Range(0, 3) })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', { x: math.evaluate('1; 2') })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws TypeError: Unexpected type of argument in function bitAnd (expected: Arr…",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & y', { x: 6n, y: 3n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & y', { x: 6n, y: 3 })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', new Map([['x', 6n]]))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate('x & 3', new Map([['x', 'abc']]))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "(() => { const scope = { x: 'abc' }; try { math.evaluate('x & (y = 3)', scope) …",
+      "level": "public",
+      "kind": "assertion",
+      "before": "false",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "(() => { const scope = { x: undefined }; try { math.evaluate('x & (y = 3)', sco…",
+      "level": "public",
+      "kind": "assertion",
+      "before": "false",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "(() => { const scope = { x: 6n }; try { math.evaluate('x & (y = 3)', scope) } c…",
+      "level": "public",
+      "kind": "assertion",
+      "before": "false",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "(() => { const scope = { x: math.bignumber(NaN) }; try { math.evaluate('x & (y …",
+      "level": "public",
+      "kind": "assertion",
+      "before": "false",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "(() => { const scope = { x: math.unit('2 cm') }; try { math.evaluate('x & (y = …",
+      "level": "public",
+      "kind": "assertion",
+      "before": "false",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.evaluate(['NaN & 3', '\"abc\" & 3', '6 & 3'])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ NaN, NaN, 2 ]",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.compile('x & 3').evaluate({ x: 6n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.compile('x & 3').evaluate({ x: 'abc' })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: Cannot convert \"abc\" to a number",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.parse('x & y').evaluate({ x: 6n, y: 3n })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.parser().evaluate('bigint(6) & bigint(3)')",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.chain('bigint(6) & bigint(3)').evaluate().done()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "withConfig({ number: 'bigint' }, () => math.evaluate('6 & 3'))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "2n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "withConfig({ number: 'bigint' }, () => math.evaluate('0 & 3'))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "0n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "withConfig({ number: 'bigint' }, () => math.evaluate('-1 & 3'))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "3n",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "withConfig({ number: 'bigint' }, () => math.evaluate('6 & 1.5'))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "throws Error: Integers expected in function bitAnd",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "477e04098007d0bb8b8a947b475f52899a63a4e46b4eeb76d4aa830622411f09",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 2,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 317,
+      "assertions": 317,
+      "durationMs": 4557
+    },
+    "head": {
+      "ok": false,
+      "tests": 317,
+      "assertions": 161,
+      "durationMs": 3439
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 317,
+        "assertions": 317,
+        "durationMs": 2786
+      },
+      {
+        "ok": true,
+        "tests": 317,
+        "assertions": 317,
+        "durationMs": 4557
+      }
+    ],
+    "testNames": [
+      "public:math.evaluate('NaN & 3')",
+      "public:math.evaluate('0 & 3')",
+      "public:math.evaluate('-0 & 3')",
+      "public:math.evaluate('1 & 3')",
+      "public:math.evaluate('6 & 3')",
+      "public:math.evaluate('-1 & 3')",
+      "public:math.evaluate('1.5 & 3')",
+      "public:math.evaluate('Infinity & 3')",
+      "public:math.evaluate('-Infinity & 3')",
+      "public:math.evaluate('2147483648 & 3')",
+      "public:math.evaluate('4294967297 & 3')",
+      "public:math.evaluate('9007199254740993 & 3')",
+      "public:math.evaluate('0 / 0 & 3')",
+      "public:math.evaluate('sqrt(-4) & 3')",
+      "public:math.evaluate('number(\"NaN\") & 3')",
+      "public:math.evaluate('true & 3')",
+      "public:math.evaluate('false & 3')",
+      "public:math.evaluate('null & 3')",
+      "public:math.evaluate('undefined & 3')",
+      "public:math.evaluate('bigint(6) & bigint(3)')",
+      "public:math.evaluate('bigint(6) & 3')",
+      "public:math.evaluate('bigint(0) & bigint(3)')",
+      "public:math.evaluate('bigint(0) & 3')",
+      "public:math.evaluate('bigint(-1) & bigint(3)')",
+      "public:math.evaluate('bigint(-1) & 3')",
+      "public:math.evaluate('bigint(\"123456789012345678901234567890\") & bigint(3)')",
+      "public:math.evaluate('bigint(\"123456789012345678901234567890\") & 3')",
+      "public:math.evaluate('bigint(6) & bignumber(3)')",
+      "public:math.evaluate('bigint(6) & true')",
+      "public:math.evaluate('bigint(6) & \"3\"')",
+      "public:math.evaluate('bigint(6) & NaN')",
+      "public:math.evaluate('bigint(6) & [3, 5]')",
+      "public:math.evaluate('bigint(6) & 1.5')",
+      "public:math.evaluate('bignumber(NaN) & 3')",
+      "public:math.evaluate('bignumber(6) & 3')",
+      "public:math.evaluate('bignumber(0) & 3')",
+      "public:math.evaluate('bignumber(-1) & 3')",
+      "public:math.evaluate('bignumber(1.5) & 3')",
+      "public:math.evaluate('bignumber(Infinity) & 3')",
+      "public:math.evaluate('bignumber(\"123456789012345678901234567890\") & 3')",
+      "public:math.evaluate('bignumber(NaN) & bignumber(3)')",
+      "public:math.evaluate('bignumber(NaN) & 1.5')",
+      "public:math.evaluate('bignumber(NaN) & 0')",
+      "public:math.evaluate('bignumber(NaN) & [1, 2]')",
+      "public:math.evaluate('bignumber(NaN) & \"abc\"')",
+      "public:math.evaluate('bignumber(NaN) & missing')",
+      "public:math.evaluate('fraction(6) & 3')",
+      "public:math.evaluate('fraction(1, 2) & 3')",
+      "public:math.evaluate('fraction(0) & 3')",
+      "public:math.evaluate('complex(2, 3) & 3')",
+      "public:math.evaluate('complex(6, 0) & 3')",
+      "public:math.evaluate('complex(0, 0) & 3')",
+      "public:math.evaluate('complex(NaN, NaN) & 3')",
+      "public:math.evaluate('i & 3')",
+      "public:math.evaluate('2 cm & 3')",
+      "public:math.evaluate('0 cm & 3')",
+      "public:math.evaluate('cm & 3')",
+      "public:math.evaluate('unit(\"5\") & 3')",
+      "public:math.evaluate('unit(NaN, \"cm\") & 3')",
+      "public:math.evaluate('\"abc\" & 3')",
+      "public:math.evaluate('\"\" & 3')",
+      "public:math.evaluate('\" \" & 3')",
+      "public:math.evaluate('\"6\" & 3')",
+      "public:math.evaluate('\"0\" & 3')",
+      "public:math.evaluate('\"1.5\" & 3')",
+      "public:math.evaluate('\"0x1F\" & 3')",
+      "public:math.evaluate('\"1e3\" & 3')",
+      "public:math.evaluate('\"NaN\" & 3')",
+      "public:math.evaluate('\"Infinity\" & 3')",
+      "public:math.evaluate('\"6n\" & 3')",
+      "public:math.evaluate('\"2 cm\" & 3')",
+      "public:math.evaluate('\"true\" & 3')",
+      "public:math.evaluate('{} & 3')",
+      "public:math.evaluate('{a: 1} & 3')",
+      "public:math.evaluate('sin & 3')",
+      "public:math.evaluate('(f(x) = x) & 3')",
+      "public:math.evaluate('index(1) & 3')",
+      "public:math.evaluate('parse(\"x\") & 3')",
+      "public:math.evaluate('parser() & 3')",
+      "public:math.evaluate('help(\"sin\") & 3')",
+      "public:math.evaluate('[] & 3')",
+      "public:math.evaluate('[NaN, 6] & 3')",
+      "public:math.evaluate('[6, 7] & 3')",
+      "public:math.evaluate('[\"abc\"] & 3')",
+      "public:math.evaluate('[bigint(6), bigint(7)] & 3')",
+      "public:math.evaluate('sparse([6, 0]) & 3')",
+      "public:math.evaluate('(1:3) & 3')",
+      "public:math.evaluate('NaN & missing')",
+      "public:math.evaluate('NaN & \"abc\"')",
+      "public:math.evaluate('NaN & 2 cm')",
+      "public:math.evaluate('NaN & [1, 2]')",
+      "public:math.evaluate('NaN & undefined')",
+      "public:math.evaluate('NaN & bigint(3)')",
+      "public:math.evaluate('6 & missing')",
+      "public:math.evaluate('6 & NaN')",
+      "public:math.evaluate('6 & \"abc\"')",
+      "public:math.evaluate('6 & 2 cm')",
+      "public:math.evaluate('6 & undefined')",
+      "public:math.evaluate('6 & null')",
+      "public:math.evaluate('6 & complex(2, 3)')"
+    ],
+    "commands": [
+      "cd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/expression/transform/bitAnd.transform.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-mNjjtZ/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-1-public.test.mjs'\ncd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/expression/transform/bitAnd.transform.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-XaYWml/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-1-direct.test.mjs'",
+      "cd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/expression/transform/bitAnd.transform.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-0e5o2y/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-1-public.test.mjs'\ncd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/expression/transform/bitAnd.transform.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-cISgRi/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-1-direct.test.mjs'",
+      "cd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-1-public.test.mjs'\ncd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-1-direct.test.mjs'",
+      "cd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/expression/transform/bitAnd.transform.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-XgUjmi/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-1-public.test.mjs'\ncd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/expression/transform/bitAnd.transform.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-w8dCHL/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-1-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/expression/transform/bitAnd.transform.js",
+        "line": 16,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/expression/transform/bitAnd.transform.js",
+        "line": 17,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/expression/transform/bitAnd.transform.js",
+        "line": 16,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/expression/transform/bitAnd.transform.js",
+        "line": 17,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/expression/transform/bitAnd.transform.js",
+        "line": 16,
+        "original": "isNaN(condition1)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.evaluate('0 & 3')",
+            "level": "public",
+            "before": "0",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/expression/transform/bitAnd.transform.js",
+        "line": 16,
+        "original": "isNaN(condition1)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.evaluate('NaN & 3')",
+            "level": "public",
+            "before": "NaN",
+            "after": "throws Error: Integers expected in function bitAnd"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/expression/transform/bitAnd.transform.js",
+        "line": 17,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.evaluate('NaN & 3')",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 4,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/4",
+    "commit": "df5ef2a91c42156dd74fb3e3026c1c91316ac999",
+    "title": "fix(sonar): resolve javascript:S7773 in src/expression/transform/bitAnd.transform.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/first-real/SihyeonJeon-mathjs-1'",
+  "claim": "The change claims to resolve the Sonar rule `javascript:S7773` in `src/expression/transform/bitAnd.transform.js` by replacing the global `isNaN(condition1)` with `Number.isNaN(condition1)` and the returned `NaN` with `Number.NaN`. It touches the transform function created inside the `createBitAndTransform` factory; no other function appears in the diff.",
+  "failuresNotListed": 56
+}

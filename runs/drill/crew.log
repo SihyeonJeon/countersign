@@ -1,0 +1,65 @@
+2026-12-23
+07:38:04Z  mathjs#3   Clerk       start    reading the pull request
+07:38:11Z  mathjs#3   Clerk       done     1 file, 2 changed lines on base and 2 on head, 4 faults to plant → Clerk (claim)
+07:38:11Z  mathjs#3   Clerk       start    reading the change’s claim
+07:38:20Z  mathjs#3   Clerk       done     claims: "The change claims to fix (resolve) the Sonar issue `javascript:S7773` in `src/constants.js`. It names `createNaN`, along with `recreateFactory` and `BigNumber`, and replaces `NaN` with `Number.NaN`." (Tirion, 7.0 s, 15,122 tokens in, 87 out) → Pinner
+07:38:20Z  mathjs#3   Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+07:39:53Z  mathjs#3   crew        crash    the crew stopped without warning during the Pinner's attempt 1
+07:39:54Z  mathjs#3   crew        done     ended the leftover Tirion (pid 1582694)
+07:39:54Z  mathjs#3   crew        resume   from the checkpoint before the Pinner, attempt 1
+07:39:54Z  mathjs#3   Clerk       skipped  already done: reading the pull request, claim
+07:39:54Z  mathjs#3   Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+07:41:24Z  mathjs#3   Pinner      done     Tirion answered (90.4 s, 107,386 tokens in, 1,083 out)
+07:41:24Z  mathjs#3   Pinner      done     2 test files written → Referee
+07:41:24Z  mathjs#3   Referee     start    checking the test files
+07:41:25Z  mathjs#3   Referee     done     test files accepted → base runs
+07:41:25Z  mathjs#3   Referee     start    running tests twice on base
+07:41:33Z  mathjs#3   Referee     done     base: 62 tests passed twice, every changed line executed → faults on base
+07:41:33Z  mathjs#3   Referee     start    planting faults on base
+07:41:38Z  mathjs#3   Referee     done     base: 2 planted faults noticed → tests on head
+07:41:38Z  mathjs#3   Referee     start    running tests on head
+07:41:41Z  mathjs#3   Referee     done     head: 62 tests, 0 differences → faults on head
+07:41:41Z  mathjs#3   Referee     start    planting faults on head
+07:41:45Z  mathjs#3   Referee     done     head: 2 planted faults noticed → verdict
+07:41:45Z  mathjs#3   Referee     verdict  kept
+07:41:51Z  mathjs#3   Gatekeeper  start    pushing 2 test files as 43d946b
+07:41:56Z  mathjs#3   Gatekeeper  done     pushed 2 test files as 43d946b → SonarQube
+07:42:18Z  mathjs#3   crew        crash    the crew stopped without warning during SonarQube
+07:42:18Z  mathjs#3   crew        resume   from the checkpoint before SonarQube
+07:42:18Z  mathjs#3   Clerk       skipped  already done: reading the pull request, claim
+07:42:18Z  mathjs#3   crew        skipped  already done: the Pinner, the check of the test files, the base runs, the faults on base, the tests on head, the faults on head, the verdict, the push
+07:42:42Z  mathjs#3   Gatekeeper  done     gate OK on 43d946b, 0 new issues
+07:42:49Z  mathjs#3   Gatekeeper  done     merged with develop at 777ce05: 206 tests in 3 files passed
+07:42:58Z  mathjs#3   Gatekeeper  start    merging 43d946b
+07:43:03Z  mathjs#3   Gatekeeper  done     merged as f69c314
+07:43:13Z  mathjs#3   Gatekeeper  done     labelled "countersign: kept"
+07:43:13Z  mathjs#3   Gatekeeper  done     outcome: merged
+07:43:13Z  mathjs#4   Clerk       start    reading the pull request
+07:43:14Z  mathjs#4   Clerk       done     1 file, 1 changed line on base and 1 on head, 2 faults to plant → Clerk (claim)
+07:43:14Z  mathjs#4   Clerk       start    reading the change’s claim
+07:43:21Z  mathjs#4   Clerk       done     claims: "The change claims to fix (resolve) the Sonar issue `javascript:S7773` in `src/utils/bigint.js`. The function it names is `promoteLogarithm`, where `return NaN` for `b <= 0` becomes `return Number.NaN`." (Tirion, 7.1 s, 15,118 tokens in, 88 out) → Pinner
+07:43:21Z  mathjs#4   Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+07:46:27Z  mathjs#4   Pinner      done     Tirion answered (185.8 s, 224,732 tokens in, 12,848 out)
+07:46:27Z  mathjs#4   Pinner      done     2 test files written → Referee
+07:46:27Z  mathjs#4   Referee     start    checking the test files
+07:46:29Z  mathjs#4   Referee     done     test files accepted → base runs
+07:46:29Z  mathjs#4   Referee     start    running tests twice on base
+07:46:33Z  mathjs#4   Referee     done     base: 117 tests passed twice, every changed line executed → faults on base
+07:46:33Z  mathjs#4   Referee     start    planting faults on base
+07:46:36Z  mathjs#4   Referee     done     base: 1 planted fault noticed → tests on head
+07:46:36Z  mathjs#4   Referee     start    running tests on head
+07:46:38Z  mathjs#4   Referee     done     head: 117 tests, 0 differences → faults on head
+07:46:38Z  mathjs#4   Referee     start    planting faults on head
+07:46:41Z  mathjs#4   Referee     done     head: 1 planted fault noticed → verdict
+07:46:41Z  mathjs#4   Referee     verdict  kept
+07:46:47Z  mathjs#4   Gatekeeper  start    pushing 2 test files as 6eb8e29
+07:46:51Z  mathjs#4   Gatekeeper  done     pushed 2 test files as 6eb8e29 → SonarQube
+07:47:35Z  mathjs#4   Gatekeeper  done     gate OK on 6eb8e29, 0 new issues
+07:47:50Z  mathjs#4   Gatekeeper  done     merged with develop at f69c314: 323 tests in 5 files passed
+07:47:58Z  mathjs#4   Gatekeeper  start    merging 6eb8e29
+07:48:03Z  mathjs#4   Gatekeeper  done     merged as aa69c6d
+07:48:13Z  mathjs#4   Gatekeeper  done     labelled "countersign: kept"
+07:48:13Z  mathjs#4   Gatekeeper  done     outcome: merged
+07:48:13Z  mathjs#3   crew        done     kept, merged
+07:48:13Z  mathjs#4   crew        done     kept, merged
+07:48:13Z  shift      crew        done     end of the shift: 2 of 2 reviewed, 2 merged, 0 changed behaviour

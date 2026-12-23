@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "79990d94ad75d94865257f197a1f0660b7265f74",
+  "message": "fix(sonar): resolve javascript:S7773 in src/type/matrix/Range.js",
+  "files": [
+    "src/type/matrix/Range.js"
+  ],
+  "lines": 12,
+  "faults": 14
+}

@@ -1,0 +1,112 @@
+// `reproduce` with a published run folder alone, as in a fresh clone: no state folder, no
+// Tirion, no gh. The records are made by hand, in the form of the first real shifts.
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { program } from '../plug-test/programs.mjs'
+import { report } from '../src/verdict.ts'
+
+const cli = fileURLToPath(new URL('../src/cli.ts', import.meta.url)), long = 'x'.repeat(100)
+const tests = (rows: [string, string][]) => `import { test } from 'node:test'\nimport assert from 'node:assert/strict'\nimport { f } from '../index.js'\n${rows.map(([call, value]) => `test(${JSON.stringify(call)}, () => assert.equal(String(${call}), ${JSON.stringify(value)}))\n`).join('')}`
+const rows: [string, string][] = [['f(1)', '1'], ['f(2)', '2'], [`f('${long}')`, long], [`f('${long}y')`, `${long}y`]]
+const cut = (text: string) => text.length <= 80 ? text : text.slice(0, 79) + '…'
+type Json = Record<string, any>
+
+async function clone(t: { after: (fn: () => Promise<void>) => void }) {
+  const root = await mkdtemp(path.join(tmpdir(), 'countersign-reproduce-')), origin = path.join(root, 'origin'), crew = path.join(root, 'clone')
+  t.after(() => rm(root, { recursive: true, force: true, maxRetries: 5 }))
+  const git = (...args: string[]) => execFileSync(program('git'), args, { cwd: origin, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_AUTHOR_NAME: 'T', GIT_AUTHOR_EMAIL: 't@example.invalid', GIT_COMMITTER_NAME: 'T', GIT_COMMITTER_EMAIL: 't@example.invalid' } }).trim()
+  const commit = async (body: string, message: string) => {
+    await writeFile(path.join(origin, 'index.js'), `export const f = x => ${body}\n`)
+    git('add', '.'); git('commit', '-qm', message); return git('rev-parse', 'HEAD')
+  }
+  await mkdir(origin, { recursive: true }); git('init', '-q', '-b', 'main')
+  await writeFile(path.join(origin, 'package.json'), '{"type":"module"}\n')
+  const base = await commit('x', 'base')
+  git('checkout', '-qb', 'changed'); const changed = await commit("x === 1 ? 1 : x + '!'", 'changes')
+  await commit('x', 'pushed on top later'); git('update-ref', 'refs/pull/1/head', 'HEAD')
+  // The branch of 2 was replaced: its ref no longer leads to the commit that was reviewed.
+  git('checkout', '-qb', 'same', base); const same = await commit('(x)', 'keeps')
+  git('update-ref', 'refs/reviewed/2', same); git('update-ref', 'refs/pull/2/head', base)
+  await mkdir(path.join(crew, 'targets'), { recursive: true })
+  await writeFile(path.join(crew, 'targets', 'other.json'), JSON.stringify({ pullRequests: { repository: 'me/other' } }))
+  await writeFile(path.join(crew, 'targets', 'lib.json'), JSON.stringify({ repository: origin, branch: 'main', install: [], publicEntry: 'index.js', publicTest: 'test/pr-{number}-public.test.mjs', directTest: 'test/pr-{number}-direct.test.mjs', excluded: [], maxLines: 9, maxFiles: 9, timeoutMs: 60000,
+    pullRequests: { repository: 'Me/Lib', command: ['no-such-program'], git: ['no-such-program'] } }))
+  const record = async (number: number, head: string, verdict: Json, replay: Json = {}) => {
+    const folder = path.join(crew, 'runs', 'first', `me-lib-${number}`), file = `test/pr-${number}-public.test.mjs`, text = tests(rows)
+    await mkdir(path.join(folder, 'test'), { recursive: true }); await writeFile(path.join(folder, file), text)
+    const saved = { id: 'c4391a712350f4e07e9e7b15', version: 'countersign-shift-v2', state: '../../../.countersign', root: '../../..', tests: { [file]: createHash('sha256').update(text).digest('hex') }, base, head, ...replay }
+    await writeFile(path.join(folder, 'replay.json'), JSON.stringify(saved))
+    await writeFile(path.join(folder, 'verdict.json'), JSON.stringify({ pr: `me/lib#${number}`, base, head, failures: [], ...verdict, evidence: verdict.evidence ?? { ok: true, base: { ok: true, tests: 4 }, head: { ok: !verdict.failures, tests: 4 } } }))
+    return folder
+  }
+  const runs = async () => Object.fromEntries(await Promise.all((await readdir(path.join(crew, 'runs'), { recursive: true, withFileTypes: true })).filter(e => e.isFile()).map(async e => { const file = path.join(e.parentPath, e.name); return [file, await readFile(file, 'utf8')] })))
+  const reproduce = (folder: string) => {
+    const { COUNTERSIGN_TIRION: _, ...env } = process.env
+    return spawnSync(process.execPath, [cli, 'reproduce', path.relative(crew, folder)], { cwd: crew, encoding: 'utf8', env })
+  }
+  return { crew, base, changed, same, record, runs, reproduce }
+}
+const difference = (input: string, before: string, after: string): Json => ({ input: cut(input), level: 'public', kind: 'assertion', before: cut(before), after: cut(after), error: 'Expected values to be strictly equal:' })
+const differing = [difference('f(2)', '2', '2!'), difference(rows[2]![0], long, `${long}!`), difference(rows[3]![0], `${long}y`, `${long}y!`)]
+
+test('a published run is run again without its state folder, and leaves the records and the crew alone', async t => {
+  const f = await clone(t), one = await f.record(1, f.changed, { verdict: 'changed', failures: differing }), two = await f.record(2, f.same, { verdict: 'kept' }), before = await f.runs()
+  const changed = f.reproduce(one)
+  assert.equal(changed.status, 0, changed.stderr)
+  assert.match(changed.stdout, /^Fetching me\/lib#1 .*4 recorded tests.*about half a minute.*\n\nlevel \| input \| base \| head\n/)
+  assert.match(changed.stdout, /\npublic \| f\(2\) \| 2 \| 2!\n/); assert.doesNotMatch(changed.stdout, /not observed/)
+  assert.match(changed.stdout, /\nThe same results as recorded with the verdict "changed": 3 of 4 tests differ, 3 of them through the public entry\.\n$/)
+  const kept = f.reproduce(two)
+  assert.equal(kept.status, 0, kept.stderr)
+  assert.match(kept.stdout, /\n4 tests: the same results on base and head\.\n\nThe same results as recorded with the verdict "kept": all 4 tests pass/)
+  assert.deepEqual(await f.runs(), before)
+  assert.deepEqual(await readdir(path.join(f.crew, '.countersign')), ['reproduce'])
+})
+
+test('what differs from the saved verdict is said, and the command ends with 1', async t => {
+  const f = await clone(t)
+  const other = f.reproduce(await f.record(1, f.changed, { verdict: 'changed', failures: [difference('f(1)', '1', '9'), difference('f(2)', '2', '3'), ...differing.slice(1)] }))
+  assert.equal(other.status, 1, other.stderr)
+  assert.match(other.stdout, /\nNot the same as the saved verdict, changed:\n- f\(2\): recorded 2 → 3, now 2 → 2!\n- f\(1\): recorded as different on head \(9\), now it isn't\n$/)
+  const kept = f.reproduce(await f.record(1, f.changed, { verdict: 'kept' }))
+  assert.equal(kept.status, 1); assert.match(kept.stdout, /Not the same as the saved verdict, kept:\n- f\(2\): not recorded as different, now 2 → 2!\n/)
+  // A shortened list: the number of the others is all there is to compare.
+  const shortened = async (failuresNotListed: number, first = differing[0]!) => f.reproduce(await f.record(1, f.changed, { verdict: 'changed', failures: [first], failuresNotListed }))
+  const all = await shortened(2)
+  assert.equal(all.status, 0); assert.match(all.stdout, /3 of 4 tests differ.*The record lists 1 of them/); assert.doesNotMatch(all.stdout, /Not the same|not recorded/)
+  const fewer = await shortened(5)
+  assert.equal(fewer.status, 1); assert.match(fewer.stdout, /:\n- 6 results were recorded as different, now 3 are\n$/)
+  // A listed one is gone: that is said, and not that 3 became 3.
+  const gone = await shortened(2, difference('f(1)', '1', '9'))
+  assert.equal(gone.status, 1); assert.match(gone.stdout, /:\n- f\(1\): recorded as different on head \(9\), now it isn't\n$/)
+})
+
+test('records that lack something are refused in a sentence, before anything is fetched', async t => {
+  const f = await clone(t), good = { verdict: 'kept' }
+  for (const [verdict, replay, message] of [
+    [good, { base: undefined }, /replay\.json of this run doesn't say which commit was the base/], [good, { head: 'main' }, /doesn't say which commit was the head/], [good, { tests: undefined }, /doesn't say which tests were accepted/],
+    [{ ...good, pr: undefined }, {}, /verdict\.json of this run doesn't say which pull request/], [{}, {}, /doesn't say what the verdict was/], [{ ...good, evidence: {} }, {}, /doesn't say how many tests ran/],
+    [{ ...good, head: f.base }, {}, /name different commits as head/], [{ ...good, pr: 'you/else#1' }, {}, /No file in targets\/ describes you\/else/], [good, { tests: { 'test/pr-1-public.test.mjs': 'x' } }, /frozen test changed/]
+  ] as [Json, Json, RegExp][]) {
+    const r = f.reproduce(await f.record(1, f.changed, verdict, replay))
+    assert.equal(r.status, 1); assert.match(r.stderr, message); assert.equal(r.stderr.trim().split('\n').filter(line => !/Warning|--trace-warnings/.test(line)).length, 1, r.stderr); assert.equal(r.stdout, '')
+  }
+  assert.ok(!existsSync(path.join(f.crew, '.countersign')))
+  const gone = f.reproduce(await f.record(1, 'd'.repeat(40), good))
+  assert.equal(gone.status, 1); assert.match(gone.stderr, /Couldn't fetch commit d{40} of me\/lib#1/)
+})
+
+test('a report without differing results says so in a sentence', () => {
+  const e = { ok: true, feedback: '', present: [], omitted: [], missing: [], survivors: [] }, v = { verdict: 'kept' as const, pr: 'me/lib#1', base: '', head: '', failures: [], noFault: [], reproduce: 'x' }
+  const run = { ok: true, assertions: 1, tests: 1, names: [], failures: [], covered: {}, output: '', durationMs: 1 }
+  const kept = report({} as never, { ...v, evidence: { ...e, head: run } }), none = report({} as never, { ...v, verdict: 'out of scope', evidence: null })
+  assert.match(kept, /\n\nNo recorded result differs between the old and the new code\.\n\n## Reproduce/); assert.match(none, /\n\nThe tests didn't run on the new code/)
+  for (const text of [kept, none]) assert.doesNotMatch(text, /\| — \||Every differing/)
+})

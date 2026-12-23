@@ -1,0 +1,258 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#4",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "25ec0a1453856f52209e85124496203048ab0b46",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "d1a6cc2bb3e9315337ce6cfeebfd7c984eaf5c2b94da6c38407e9c1f068516d1",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 117,
+      "assertions": 117,
+      "durationMs": 2427
+    },
+    "head": {
+      "ok": true,
+      "tests": 117,
+      "assertions": 117,
+      "durationMs": 2661
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 117,
+        "assertions": 117,
+        "durationMs": 2245
+      },
+      {
+        "ok": true,
+        "tests": 117,
+        "assertions": 117,
+        "durationMs": 2427
+      }
+    ],
+    "testNames": [
+      "public:predictable.log(0n)",
+      "public:predictable.log(-1n)",
+      "public:predictable.log(-(2n ** 1100n))",
+      "public:predictable.log2(0n)",
+      "public:predictable.log2(-1n)",
+      "public:predictable.log2(-(2n ** 1100n))",
+      "public:predictable.log10(0n)",
+      "public:predictable.log10(-1n)",
+      "public:predictable.log10(-(2n ** 1100n))",
+      "public:predictable.log(1n)",
+      "public:predictable.log(2n ** 1100n)",
+      "public:predictable.log2(1n)",
+      "public:predictable.log2(8n)",
+      "public:predictable.log2(2n ** 60n - 1n)",
+      "public:predictable.log2(2n ** 60n)",
+      "public:predictable.log10(1000n)",
+      "public:predictable.log10(10n ** 400n)",
+      "public:math.log(1n)",
+      "public:math.log2(2n ** 60n)",
+      "public:math.log10(10n ** 400n)",
+      "public:math.log(0n)",
+      "public:math.log(-1n)",
+      "public:math.log2(0n)",
+      "public:math.log2(-8n)",
+      "public:math.log10(0n)",
+      "public:math.log10(-8n)",
+      "public:{ const m = math.create({}); m.config({ predictable: true }); return m.log(-8n) }",
+      "public:{ const m = math.create({ predictable: true }); m.config({ predictable: false }); return m.log(-8n) }",
+      "public:math.create({ predictable: 1 }).log2(0n)",
+      "public:predictable.log(0)",
+      "public:predictable.log(-8)",
+      "public:predictable.log(predictable.bignumber(-8))",
+      "public:predictable.log2(`-8`)",
+      "public:predictable.log2(false)",
+      "public:predictable.log(predictable.bigint(`-8`))",
+      "public:predictable.log2(Object(-8n))",
+      "public:predictable.log(-8n, 2n)",
+      "public:predictable.log(8n, -2n)",
+      "public:predictable.log(8n, 0n)",
+      "public:predictable.log(0n, 0n)",
+      "public:predictable.log(8n, 2n)",
+      "public:predictable.log(8n, 1n)",
+      "public:predictable.log(-8n, 2)",
+      "public:predictable.log(8, -2n)",
+      "public:predictable.log(-8n, predictable.bignumber(2))",
+      "public:predictable.log(predictable.bignumber(8), -2n)",
+      "public:predictable.log(-8n, predictable.complex(1, 1))",
+      "public:predictable.log(predictable.complex(1, 1), -2n)",
+      "public:predictable.log(-8n, predictable.fraction(2))",
+      "public:predictable.log(-8n, `x`)",
+      "public:math.log(-8n, 2n)",
+      "public:math.log(8, -2n)",
+      "public:predictable.log2([-8n, 0n, 8n])",
+      "public:predictable.log2([[-8n], [[0n]]])",
+      "public:predictable.log2([-8n, 0, predictable.bignumber(8)])",
+      "public:predictable.log10(predictable.matrix([[-8n, 1000n]])).toArray()",
+      "public:predictable.log2(predictable.sparse([[-8n, 0n], [8n, 0n]])).toArray()",
+      "public:predictable.map([-8n, 8n], x => predictable.log(x, 2))",
+      "public:predictable.map([-8n, 8n], [2n, -2n], predictable.log)",
+      "public:math.log2([8n, -8n])",
+      "public:predictable.log1p(8, -2n)",
+      "public:predictable.log1p(8n, 0n)",
+      "public:math.log1p(8, -2n)",
+      "public:math.create({ predictable: true, randomSeed: `a` }).randomInt(2n ** 70n)",
+      "public:predictable.kldivergence([2n, -1n], [-1n, 2n])",
+      "public:math.kldivergence([2n, -1n], [-1n, 2n])",
+      "public:predictable.chain(-8n).log2().done()",
+      "public:predictable.evaluate(`log(x)`, { x: -8n })",
+      "public:math.evaluate(`log(x)`, { x: -8n })",
+      "public:predictableBigints.evaluate(`log(0)`)",
+      "public:predictableBigints.evaluate(`log2(-8)`)",
+      "public:predictableBigints.evaluate(`log10(5 - 5)`)",
+      "public:predictableBigints.evaluate(`log(8, -2)`)",
+      "public:predictableBigints.evaluate(`log2(-1:1)`).toArray()",
+      "public:predictableBigints.evaluate(`log(0) == log(0)`)",
+      "public:predictableBigints.evaluate(`log(-8.5)`)",
+      "public:bigints.evaluate(`log(8, 2)`)",
+      "public:bigints.evaluate(`log(-8)`)",
+      "public:predictableBigints.simplify(`log(-8) + y`).toString()",
+      "public:predictableBigints.simplifyConstant(`log2(0) + x`).toString()",
+      "public:predictableBigints.rationalize(`log(0) * x`).toString()",
+      "public:predictableBigints.derivative(`(-2)^x`, `x`).toString()",
+      "public:predictableBigints.derivative(`log(x, -2)`, `x`).evaluate({ x: 3n })",
+      "public:bigints.simplify(`log(-8) + y`).toString()",
+      "direct:strict(0n)",
+      "direct:strict(-8n)",
+      "direct:strict(1n)",
+      "direct:strict(2n ** 60n)",
+      "direct:loose(1n)",
+      "direct:strict(0)",
+      "direct:strict(-0)",
+      "direct:strict(-0.5)",
+      "direct:strict(-Infinity)",
+      "direct:strict(255)",
+      "direct:strict(0.5)",
+      "direct:strict(Infinity)",
+      "direct:strict(NaN)",
+      "direct:loose(-8)",
+      "direct:strict(`-8`)",
+      "direct:strict(``)",
+      "direct:strict(`8`)",
+      "direct:strict(`x`)",
+      "direct:strict(false)",
+      "direct:strict(true)",
+      "direct:strict(null)",
+      "direct:strict(undefined)",
+      "direct:strict([])",
+      "direct:strict({})",
+      "direct:strict(Object(-8n))",
+      "direct:strict(Symbol(`x`))",
+      "direct:strict({ valueOf: () => -8, toNumber: () => -8 })",
+      "direct:loose({ valueOf: () => -8, toNumber: () => -8 })",
+      "direct:promoteLogarithm(4, numberLog, { predictable: `false` }, cplx)(-8n)",
+      "direct:promoteLogarithm(4, numberLog, {}, cplx)(-8n)",
+      "direct:promoteLogarithm(4, numberLog, undefined, cplx)(-8n)",
+      "direct:promoteLogarithm(4, numberLog, undefined, cplx)(8n)",
+      "direct:promoteLogarithm(undefined, undefined, { predictable: true })(-8n)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/2112cc6176d50f53329926da/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/2112cc6176d50f53329926da/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fdrill%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fdrill%2F.countersign%2Ftargets%2F2112cc6176d50f53329926da%2Freferee%2Fsrc%2Futils%2Fbigint.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-4-public.test.mjs'\ncd '.countersign/targets/2112cc6176d50f53329926da/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/2112cc6176d50f53329926da/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fdrill%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fdrill%2F.countersign%2Ftargets%2F2112cc6176d50f53329926da%2Freferee%2Fsrc%2Futils%2Fbigint.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-4-direct.test.mjs'",
+      "cd '.countersign/targets/2112cc6176d50f53329926da/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/2112cc6176d50f53329926da/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-4-public.test.mjs'\ncd '.countersign/targets/2112cc6176d50f53329926da/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/2112cc6176d50f53329926da/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-4-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/utils/bigint.js",
+        "line": 20,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bigint.js",
+        "line": 20,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/utils/bigint.js",
+        "line": 20,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "predictable.log(0n)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "predictable.log(-1n)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "predictable.log(-(2n ** 1100n))",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/utils/bigint.js",
+        "line": 20,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "predictable.log(0n)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "predictable.log(-1n)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "predictable.log(-(2n ** 1100n))",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 29,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/29",
+    "commit": "25ec0a1453856f52209e85124496203048ab0b46",
+    "title": "fix(sonar): resolve javascript:S7773 in src/utils/bigint.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/drill/SihyeonJeon-mathjs-4'",
+  "claim": "The change claims to fix (resolve) the Sonar issue `javascript:S7773` in `src/utils/bigint.js`. The function it names is `promoteLogarithm`, where `return NaN` for `b <= 0` becomes `return Number.NaN`."
+}

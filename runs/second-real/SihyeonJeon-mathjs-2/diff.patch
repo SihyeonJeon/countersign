@@ -1,0 +1,20 @@
+diff --git a/src/type/matrix/Range.js b/src/type/matrix/Range.js
+index 35fab3483..552218ab1 100644
+--- a/src/type/matrix/Range.js
++++ b/src/type/matrix/Range.js
+@@ -60,3 +60,3 @@ export const createRangeClass = /* #__PURE__ */ factory(name, dependencies, () =
+-    this.start = hasStart ? parseFloat(start) : 0
+-    this.end = hasEnd ? parseFloat(end) : 0
+-    this.step = hasStep ? parseFloat(step) : 1
++    this.start = hasStart ? Number.parseFloat(start) : 0
++    this.end = hasEnd ? Number.parseFloat(end) : 0
++    this.step = hasStep ? Number.parseFloat(step) : 1
+@@ -99 +99 @@ export const createRangeClass = /* #__PURE__ */ factory(name, dependencies, () =
+-      return parseFloat(arg)
++      return Number.parseFloat(arg)
+@@ -103 +103 @@ export const createRangeClass = /* #__PURE__ */ factory(name, dependencies, () =
+-      return isNaN(num)
++      return Number.isNaN(num)
+@@ -146 +146 @@ export const createRangeClass = /* #__PURE__ */ factory(name, dependencies, () =
+-    if (isNaN(len)) {
++    if (Number.isNaN(len)) {

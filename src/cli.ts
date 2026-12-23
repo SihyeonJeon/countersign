@@ -12,7 +12,11 @@ export async function main(argv = process.argv.slice(2)) {
   const command = argv.shift()
   if (command === 'reproduce') {
     if (argv.length !== 1) throw new Error('usage: node src/cli.ts reproduce runs/<run>/<pr>')
-    console.log(await reproduce(argv[0]!)); return
+    const { text, same, why } = await reproduce(argv[0]!, line => console.log(`${line}\n`))
+    console.log(text)
+    if (why) console.error(why)
+    if (!same) process.exitCode = 1
+    return
   }
   if (command === 'recomment') {
     if (argv.length !== 3 || argv[0] !== '--run') throw new Error('usage: node src/cli.ts recomment --run NAME OWNER/REPO#N')

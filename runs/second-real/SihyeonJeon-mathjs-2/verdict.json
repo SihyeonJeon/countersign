@@ -1,0 +1,710 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#2",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "ebef6cf2279fbbd2a2b8a6fe9148a1b3625e6b31",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "fe9316905d795c23352cda02e52569d4cd060f399fde29ee7326f0d45f423d7e",
+    "present": [
+      "public"
+    ],
+    "omitted": [
+      "direct"
+    ],
+    "lines": {
+      "base": 6,
+      "head": 6
+    },
+    "base": {
+      "ok": true,
+      "tests": 144,
+      "assertions": 144,
+      "durationMs": 1461
+    },
+    "head": {
+      "ok": true,
+      "tests": 144,
+      "assertions": 144,
+      "durationMs": 1860
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 144,
+        "assertions": 144,
+        "durationMs": 1615
+      },
+      {
+        "ok": true,
+        "tests": 144,
+        "assertions": 144,
+        "durationMs": 1461
+      }
+    ],
+    "testNames": [
+      "public:new Range()",
+      "public:new Range(3)",
+      "public:new Range(null, 4, null)",
+      "public:new Range(undefined, 4, undefined)",
+      "public:new Range(1, null, 2)",
+      "public:new Range(2, 6)",
+      "public:new Range(10, 4.5, -1.5)",
+      "public:new Range(-0, -0)",
+      "public:new Range(0.1 + 0.2, 1e21, 5e-324)",
+      "public:new Range(-Number.MAX_VALUE, Number.MAX_VALUE)",
+      "public:new Range(-Infinity, Infinity, Infinity)",
+      "public:new Range(NaN, 4)",
+      "public:new Range(0, NaN)",
+      "public:new Range(0, 4, NaN)",
+      "public:new Range(NaN, NaN, NaN)",
+      "public:new Range(0, 4, 0)",
+      "public:new Range(0, 4, -0)",
+      "public:new Range(NaN, 4, 0)",
+      "public:new Range(`2`, `6`, `3`)",
+      "public:new Range(` \\t\\n2 `, `\\u00a06`)",
+      "public:new Range(`+2`, `-6.50`, `-.5`)",
+      "public:new Range(`2.`, `1e3`, `1E-2`)",
+      "public:new Range(`2px`, `6 cm`, `1.5.7`)",
+      "public:new Range(`0x10`, `0b11`, `1_000`)",
+      "public:new Range(`1,5`, `3e`, `2/3`)",
+      "public:new Range(`-0`, `12n`)",
+      "public:new Range(`-Infinity`, `Infinityx`)",
+      "public:new Range(`-1e1000`, `1e1000`, `1e-1000`)",
+      "public:new Range(`9007199254740993`, `0.1000000000000000055`)",
+      "public:new Range(0, 4, `0`)",
+      "public:new Range(0, 4, `0x2`)",
+      "public:new Range(`str`, 4)",
+      "public:new Range(0, `str`)",
+      "public:new Range(0, 4, `str`)",
+      "public:new Range(``, 4)",
+      "public:new Range(0, ` `)",
+      "public:new Range(0, 4, ``)",
+      "public:new Range(`NaN`, 4)",
+      "public:new Range(`infinity`, 4)",
+      "public:new Range(`$5`, 4)",
+      "public:new Range(`- 5`, 4)",
+      "public:new Range(`\\u22125`, 4)",
+      "public:new Range(`\\uff15`, 4)",
+      "public:new Range(2n, 6n, 3n)",
+      "public:new Range(-9007199254740993n, 10n ** 400n)",
+      "public:new Range(0, 4, 0n)",
+      "public:new Range(math.bignumber(2), math.bignumber(`6.5`), math.bignumber(`0.5`))",
+      "public:new Range(math.bignumber(`0.12345678901234567890123`), math.bignumber(`1e500`))",
+      "public:new Range(math.bignumber(-Infinity), math.bignumber(`-0`))",
+      "public:new Range(math.bignumber(NaN), 4)",
+      "public:new Range(0, 4, math.bignumber(0))",
+      "public:new Range(math.fraction(1, 2), math.fraction(7, 3), math.fraction(1, 3))",
+      "public:new Range(0, 4, math.fraction(0))",
+      "public:new Range(math.complex(2, 3), math.complex(4, 0))",
+      "public:new Range(math.complex(0, 1), 4)",
+      "public:new Range(math.unit(5, `cm`), math.unit(`7 m`))",
+      "public:new Range(math.unit(`cm`), 4)",
+      "public:new Range(true, 4)",
+      "public:new Range(0, false)",
+      "public:new Range(0, 4, true)",
+      "public:new Range([], 4)",
+      "public:new Range([2, 3], [[6]], [2])",
+      "public:new Range(math.matrix([2, 3]), 4)",
+      "public:new Range(new Range(2, 6), 4)",
+      "public:new Range({}, 4)",
+      "public:new Range(new Date(NaN), 4)",
+      "public:new Range(Object(2), Object(`6`), Object(3n))",
+      "public:new Range({ valueOf: () => 2 }, 4)",
+      "public:new Range({ toString: () => `2`, valueOf: () => 3 }, 4)",
+      "public:new Range(0, { [Symbol.toPrimitive]: (hint) => hint === `string` ? 5 : 6 })",
+      "public:new Range({ toString () { throw new RangeError(`no text`) } }, 4)",
+      "public:new Range(Symbol(`a`), 4)",
+      "public:new Range(0, Symbol(`a`))",
+      "public:new Range(0, 4, Symbol(`a`))",
+      "public:new Range(Object.create({ toString: null }), 4)",
+      "public:Range.fromJSON({ start: `2`, end: 6n, step: math.bignumber(2) })",
+      "public:Range.fromJSON({})",
+      "public:Range.fromJSON({ start: 0, end: `x` })",
+      "public:JSON.parse(`{\"mathjs\":\"Range\",\"start\":\"2\",\"end\":\"6\"}`, math.reviver)",
+      "public:JSON.parse(`{\"mathjs\":\"Range\",\"start\":\"a\",\"end\":6}`, math.reviver)",
+      "public:JSON.parse(JSON.stringify(new Range(1, Infinity, 2)), math.reviver)",
+      "public:math.clone(new Range(2, 6, 3))",
+      "public:changed({ start: `1`, end: null }).clone()",
+      "public:changed({ start: NaN }).clone()",
+      "public:Range.parse(`2:6`)",
+      "public:Range.parse(`10:-1:4`)",
+      "public:Range.parse(` 2 :\\t0.5\\n: 6 `)",
+      "public:Range.parse(`-0:.5e1`)",
+      "public:Range.parse(`2px:3px:6px`)",
+      "public:Range.parse(`0x10:0x20`)",
+      "public:Range.parse(`-Infinity:Infinity`)",
+      "public:Range.parse(`0:1e1000:1e1000`)",
+      "public:Range.parse(`0:0:4`)",
+      "public:Range.parse(`0:1e-1000:4`)",
+      "public:Range.parse(`a:4`)",
+      "public:Range.parse(`0:a`)",
+      "public:Range.parse(`0:a:4`)",
+      "public:Range.parse(`0:NaN`)",
+      "public:Range.parse(`:`)",
+      "public:Range.parse(`:4`)",
+      "public:Range.parse(`0:`)",
+      "public:Range.parse(`0: :4`)",
+      "public:Range.parse(``)",
+      "public:Range.parse(`3`)",
+      "public:Range.parse(`1:2:3:4`)",
+      "public:Range.parse(`0:end`)",
+      "public:Range.parse()",
+      "public:Range.parse(2)",
+      "public:Range.parse([`2:6`])",
+      "public:Range.parse(Object(`2:6`))",
+      "public:new Range(0, 8.1, 2).size()",
+      "public:new Range(3, -1.1, -2).size()",
+      "public:new Range(4, 4).size()",
+      "public:new Range(0, 4, -1).size()",
+      "public:new Range(4, 0).size()",
+      "public:new Range(`0`, 4n, math.fraction(1, 2)).size()",
+      "public:new Range(0, Infinity).size()",
+      "public:new Range(0, -Infinity, -1).size()",
+      "public:new Range(0, 4, Infinity).size()",
+      "public:new Range(Infinity, Infinity).size()",
+      "public:new Range(0, Infinity, Infinity).size()",
+      "public:new Range(0, -Infinity, -Infinity).size()",
+      "public:new Range(0, Infinity, Infinity).min()",
+      "public:new Range(0, Infinity, Infinity).max()",
+      "public:new Range(0, Infinity).max()",
+      "public:changed({ start: NaN }).size()",
+      "public:changed({ step: 0 }).size()",
+      "public:changed({ end: 0, step: 0 }).size()",
+      "public:changed({ end: 0, step: NaN }).size()",
+      "public:changed({ end: `x`, step: 0 }).size()",
+      "public:changed({ end: undefined, step: undefined }).size()",
+      "public:changed({ end: `4`, step: `2` }).size()",
+      "public:changed({ end: math.bignumber(5), step: math.bignumber(2) }).size()",
+      "public:changed({ start: 0n, end: 4n, step: 2n }).size()",
+      "public:changed({ start: 0n }).size()",
+      "public:math.index(new Range(`1`, 3n), 0).size()",
+      "public:math.index(new Range(0, Infinity, Infinity)).size()",
+      "public:math.index(new Range(0, Infinity, Infinity)).max()",
+      "public:math.subset([5, 6, 7, 8], math.index(new Range(`1`, 3n)))",
+      "public:math.subset([5, 6, 7, 8], math.index(new Range(2, 2)))",
+      "public:math.subset([5, 6, 7, 8], math.index(Range.parse(`0:2:4`)))",
+      "public:math.subset([5, 6, 7, 8], math.index(new Range(0, Infinity, Infinity)))",
+      "public:math.evaluate(`index(r)`, { r: new Range(`1`, 3n) }).size()",
+      "public:math.evaluate(`[5, 6, 7, 8][r]`, { r: Range.parse(`4:-1:1`) }).toArray()"
+    ],
+    "commands": [
+      "cd '.countersign/targets/1e5e8677bc019b961a1afd36/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/type/matrix/Range.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-2Mgup0/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-2-public.test.mjs'",
+      "cd '.countersign/targets/1e5e8677bc019b961a1afd36/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/type/matrix/Range.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-vMOtoC/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-2-public.test.mjs'",
+      "cd '.countersign/targets/1e5e8677bc019b961a1afd36/referee' && 'node' '--test' '--test-concurrency=1' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-2-public.test.mjs'",
+      "cd '.countersign/targets/1e5e8677bc019b961a1afd36/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/type/matrix/Range.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-TMKN8b/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-2-public.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 60,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 61,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 62,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 99,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 103,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 146,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 60,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 61,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 62,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 99,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 103,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 146,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 60,
+        "original": "parseFloat(start)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new Range(3)",
+            "level": "public",
+            "before": "Range { start: 3, end: 0, step: 1 }",
+            "after": "Range { start: undefined, end: 0, step: 1 }"
+          },
+          {
+            "input": "new Range(1, null, 2)",
+            "level": "public",
+            "before": "Range { start: 1, end: 0, step: 2 }",
+            "after": "Range { start: undefined, end: 0, step: 2 }"
+          },
+          {
+            "input": "new Range(2, 6)",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 1 }",
+            "after": "Range { start: undefined, end: 6, step: 1 }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 61,
+        "original": "parseFloat(end)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new Range(null, 4, null)",
+            "level": "public",
+            "before": "Range { start: 0, end: 4, step: 1 }",
+            "after": "Range { start: 0, end: undefined, step: 1 }"
+          },
+          {
+            "input": "new Range(undefined, 4, undefined)",
+            "level": "public",
+            "before": "Range { start: 0, end: 4, step: 1 }",
+            "after": "Range { start: 0, end: undefined, step: 1 }"
+          },
+          {
+            "input": "new Range(2, 6)",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 1 }",
+            "after": "Range { start: 2, end: undefined, step: 1 }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 62,
+        "original": "parseFloat(step)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new Range(1, null, 2)",
+            "level": "public",
+            "before": "Range { start: 1, end: 0, step: 2 }",
+            "after": "Range { start: 1, end: 0, step: undefined }"
+          },
+          {
+            "input": "new Range(10, 4.5, -1.5)",
+            "level": "public",
+            "before": "Range { start: 10, end: 4.5, step: -1.5 }",
+            "after": "Range { start: 10, end: 4.5, step: undefined }"
+          },
+          {
+            "input": "new Range(0.1 + 0.2, 1e21, 5e-324)",
+            "level": "public",
+            "before": "Range { start: 0.30000000000000004, end: 1e+21, step: 5e-324 }",
+            "after": "Range { start: 0.30000000000000004, end: 1e+21, step: undefined }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 99,
+        "original": "parseFloat(arg)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "Range.parse(`2:6`)",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 1 }",
+            "after": "null"
+          },
+          {
+            "input": "Range.parse(`10:-1:4`)",
+            "level": "public",
+            "before": "Range { start: 10, end: 4, step: -1 }",
+            "after": "null"
+          },
+          {
+            "input": "Range.parse(` 2 :\\t0.5\\n: 6 `)",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 0.5 }",
+            "after": "null"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 103,
+        "original": "isNaN(num)",
+        "planted": [
+          "undefined",
+          "(num)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "Range.parse(`2:6`)",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 1 }",
+            "after": "null"
+          },
+          {
+            "input": "Range.parse(`10:-1:4`)",
+            "level": "public",
+            "before": "Range { start: 10, end: 4, step: -1 }",
+            "after": "null"
+          },
+          {
+            "input": "Range.parse(` 2 :\\t0.5\\n: 6 `)",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 0.5 }",
+            "after": "null"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 146,
+        "original": "isNaN(len)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new Range(0, 8.1, 2).size()",
+            "level": "public",
+            "before": "[ 5 ]",
+            "after": "[ 0 ]"
+          },
+          {
+            "input": "new Range(3, -1.1, -2).size()",
+            "level": "public",
+            "before": "[ 3 ]",
+            "after": "[ 0 ]"
+          },
+          {
+            "input": "new Range(`0`, 4n, math.fraction(1, 2)).size()",
+            "level": "public",
+            "before": "[ 8 ]",
+            "after": "[ 0 ]"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 146,
+        "original": "isNaN(len)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new Range(0, Infinity, Infinity).size()",
+            "level": "public",
+            "before": "[ 0 ]",
+            "after": "[ NaN ]"
+          },
+          {
+            "input": "new Range(0, -Infinity, -Infinity).size()",
+            "level": "public",
+            "before": "[ 0 ]",
+            "after": "[ NaN ]"
+          },
+          {
+            "input": "changed({ end: 0, step: 0 }).size()",
+            "level": "public",
+            "before": "[ 0 ]",
+            "after": "[ NaN ]"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 60,
+        "original": "Number.parseFloat(start)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new Range(3)",
+            "level": "public",
+            "before": "Range { start: 3, end: 0, step: 1 }",
+            "after": "Range { start: undefined, end: 0, step: 1 }"
+          },
+          {
+            "input": "new Range(1, null, 2)",
+            "level": "public",
+            "before": "Range { start: 1, end: 0, step: 2 }",
+            "after": "Range { start: undefined, end: 0, step: 2 }"
+          },
+          {
+            "input": "new Range(2, 6)",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 1 }",
+            "after": "Range { start: undefined, end: 6, step: 1 }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 61,
+        "original": "Number.parseFloat(end)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new Range(null, 4, null)",
+            "level": "public",
+            "before": "Range { start: 0, end: 4, step: 1 }",
+            "after": "Range { start: 0, end: undefined, step: 1 }"
+          },
+          {
+            "input": "new Range(undefined, 4, undefined)",
+            "level": "public",
+            "before": "Range { start: 0, end: 4, step: 1 }",
+            "after": "Range { start: 0, end: undefined, step: 1 }"
+          },
+          {
+            "input": "new Range(2, 6)",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 1 }",
+            "after": "Range { start: 2, end: undefined, step: 1 }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 62,
+        "original": "Number.parseFloat(step)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new Range(1, null, 2)",
+            "level": "public",
+            "before": "Range { start: 1, end: 0, step: 2 }",
+            "after": "Range { start: 1, end: 0, step: undefined }"
+          },
+          {
+            "input": "new Range(10, 4.5, -1.5)",
+            "level": "public",
+            "before": "Range { start: 10, end: 4.5, step: -1.5 }",
+            "after": "Range { start: 10, end: 4.5, step: undefined }"
+          },
+          {
+            "input": "new Range(0.1 + 0.2, 1e21, 5e-324)",
+            "level": "public",
+            "before": "Range { start: 0.30000000000000004, end: 1e+21, step: 5e-324 }",
+            "after": "Range { start: 0.30000000000000004, end: 1e+21, step: undefined }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 99,
+        "original": "Number.parseFloat(arg)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "Range.parse(`2:6`)",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 1 }",
+            "after": "Range { start: 0, end: 0, step: 1 }"
+          },
+          {
+            "input": "Range.parse(`10:-1:4`)",
+            "level": "public",
+            "before": "Range { start: 10, end: 4, step: -1 }",
+            "after": "Range { start: 0, end: 0, step: 1 }"
+          },
+          {
+            "input": "Range.parse(` 2 :\\t0.5\\n: 6 `)",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 0.5 }",
+            "after": "Range { start: 0, end: 0, step: 1 }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 103,
+        "original": "Number.isNaN(num)",
+        "planted": [
+          "undefined",
+          "(num)"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "Range.parse(`2:6`)",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 1 }",
+            "after": "null"
+          },
+          {
+            "input": "Range.parse(`10:-1:4`)",
+            "level": "public",
+            "before": "Range { start: 10, end: 4, step: -1 }",
+            "after": "null"
+          },
+          {
+            "input": "Range.parse(` 2 :\\t0.5\\n: 6 `)",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 0.5 }",
+            "after": "null"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 146,
+        "original": "Number.isNaN(len)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new Range(0, 8.1, 2).size()",
+            "level": "public",
+            "before": "[ 5 ]",
+            "after": "[ 0 ]"
+          },
+          {
+            "input": "new Range(3, -1.1, -2).size()",
+            "level": "public",
+            "before": "[ 3 ]",
+            "after": "[ 0 ]"
+          },
+          {
+            "input": "new Range(`0`, 4n, math.fraction(1, 2)).size()",
+            "level": "public",
+            "before": "[ 8 ]",
+            "after": "[ 0 ]"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 146,
+        "original": "Number.isNaN(len)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new Range(0, Infinity, Infinity).size()",
+            "level": "public",
+            "before": "[ 0 ]",
+            "after": "[ NaN ]"
+          },
+          {
+            "input": "new Range(0, -Infinity, -Infinity).size()",
+            "level": "public",
+            "before": "[ 0 ]",
+            "after": "[ NaN ]"
+          },
+          {
+            "input": "changed({ end: 0, step: 0 }).size()",
+            "level": "public",
+            "before": "[ 0 ]",
+            "after": "[ NaN ]"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 25,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/25",
+    "commit": "79990d94ad75d94865257f197a1f0660b7265f74",
+    "title": "fix(sonar): resolve javascript:S7773 in src/type/matrix/Range.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/second-real/SihyeonJeon-mathjs-2'",
+  "claim": "The change claims to resolve the Sonar rule `javascript:S7773` in `src/type/matrix/Range.js`. It names the global functions `parseFloat` and `isNaN`, which are replaced with `Number.parseFloat` and `Number.isNaN`, within the `createRangeClass` factory."
+}

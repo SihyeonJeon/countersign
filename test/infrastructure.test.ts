@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { logger, oneLine } from '../src/log.ts'
+import { logger, oneLine, relativeText } from '../src/log.ts'
 import { parseProcess } from '../src/processes.ts'
 import { rejectedModule } from '../src/runner.ts'
 import { Recovery } from '../src/recovery.ts'
@@ -168,6 +168,15 @@ test('a failed run is published as readable text without Node frames, and cut', 
   const text = failureOutput(event('test:pass', { name: 'fine' }) + event('test:fail', { name: 'f(1)', details: { error: { message: 'x', stack: 'Error: 2 !== 3\n    at file:///repo/f.js:1:2\n    at node:internal/test:3' } } }) + 'plain\n')
   assert.equal(text, '✖ f(1)\n  Error: 2 !== 3\n      at file:///repo/f.js:1:2\nplain\n')
   assert.ok(failureOutput(event('test:stderr', { message: 'y'.repeat(99999) })).length < 13000)
+})
+
+test('a failed run is cleaned of local paths before it is cut, so no half path is left', () => {
+  const root = '/work/some/crew', ctx = { root, state: `${root}/state`, artifacts: `${root}/runs/run/pr` }
+  // The cut falls at every place of one of the paths.
+  for (let n = 0; n < 40; n++) {
+    const text = failureOutput(`${'y'.repeat(n)}\n${`at ${root}/a.js:1\n`.repeat(2000)}`, text => relativeText(text, ctx))
+    assert.match(text, /cut here/); assert.doesNotMatch(text, /\/w|some|crew/)
+  }
 })
 
 test('crew.log is aligned prose with UTC day headers, while events retain their fields', async t => {

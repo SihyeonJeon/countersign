@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 90355,
+  "peakRssKb": 851008,
+  "requests": 2,
+  "inputTokens": 107386,
+  "cachedTokens": 59646,
+  "outputTokens": 1083,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_12c752e9e7da2994\ntool: shell, cat test/countersign/pr-3-public.test.mjs test/countersign/pr-3-direct.test.mjs; ps aux | grep -c '[e]xperimental-test-isolation'; git status --short\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: shell, node --permission --no-experimental-sqlite --freeze-flags-after-init --allow-fs-read=\"$PWD\" --test --experimental-test-isolation=none 'test/countersign/pr-3-public.test.mjs' 'test/countersign/pr-3-direct.test.mjs' > <tmp>/o.txt 2>&1; echo \"exit $?\"; grep -E '^(✖|not ok|ℹ|# )|Warning' /t"
+}

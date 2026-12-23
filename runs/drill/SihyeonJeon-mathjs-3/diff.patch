@@ -1,0 +1,9 @@
+diff --git a/src/constants.js b/src/constants.js
+index 90b279d50..b4a6dfbd9 100644
+--- a/src/constants.js
++++ b/src/constants.js
+@@ -27,2 +27,2 @@ export const createNaN = /* #__PURE__ */ recreateFactory(
+-    ? new BigNumber(NaN)
+-    : NaN
++    ? new BigNumber(Number.NaN)
++    : Number.NaN

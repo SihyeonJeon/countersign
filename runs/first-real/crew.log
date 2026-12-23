@@ -1,0 +1,48 @@
+2026-12-23
+05:48:39Z  mathjs#1   Clerk       start    reading the pull request
+05:48:45Z  mathjs#1   Clerk       done     1 file, 2 changed lines on base and 2 on head, 6 faults to plant → Clerk (claim)
+05:48:45Z  mathjs#1   Clerk       start    reading the change’s claim
+05:48:55Z  mathjs#1   Clerk       done     claims: "The change claims to resolve the Sonar rule `javascript:S7773` in `src/expression/transform/bitAnd.transform.js` by replacing the global `isNaN(condition1)` with `Number.isNaN(condition1)` and the returned `NaN` with `Number.NaN`. It touches the transform function created inside the `createBitAndTransform` factory; no other function appears in the diff." (Tirion, 7.3 s, 15,172 tokens in, 132 out) → Pinner
+05:48:55Z  mathjs#1   Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+05:51:56Z  mathjs#1   Pinner      done     Tirion succeeded (180.9 s, 229,102 tokens in, 11,600 out)
+05:51:56Z  mathjs#1   Pinner      done     2 test files written → Referee
+05:51:56Z  mathjs#1   Referee     start    checking the test files
+05:51:57Z  mathjs#1   Referee     done     test files accepted → base runs
+05:51:57Z  mathjs#1   Referee     start    running tests twice on base
+05:52:07Z  mathjs#1   Referee     done     base: 317 tests passed twice, every changed line executed → faults on base
+05:52:07Z  mathjs#1   Referee     start    planting faults on base
+05:52:17Z  mathjs#1   Referee     done     base: every planted fault noticed → tests on head
+05:52:17Z  mathjs#1   Referee     start    running tests on head
+05:52:21Z  mathjs#1   Referee     done     head: 317 tests, 156 differences → verdict
+05:52:21Z  mathjs#1   Referee     verdict  changed: 156 of 317 tests differ on head, 105 through the public entry
+05:52:28Z  mathjs#1   Gatekeeper  done     commented the result
+05:52:34Z  mathjs#1   Gatekeeper  done     labelled "countersign: changed"
+05:52:34Z  mathjs#1   Gatekeeper  done     commented: 156 results differ on head
+05:52:34Z  mathjs#2   Clerk       start    reading the pull request
+05:52:36Z  mathjs#2   Clerk       done     1 file, 6 changed lines on base and 6 on head, 14 faults to plant → Clerk (claim)
+05:52:36Z  mathjs#2   Clerk       start    reading the change’s claim
+05:52:43Z  mathjs#2   Clerk       done     claims: "The change claims to resolve the Sonar rule `javascript:S7773` in `src/type/matrix/Range.js` by replacing the global `parseFloat` and `isNaN` calls with `Number.parseFloat` and `Number.isNaN`. It touches code inside the `createRangeClass` factory: the assignments of `this.start`, `this.end` and `this.step`, a `parseFloat(arg)` return and an `isNaN(num)` return in what appear to be parsing helpers, and an `isNaN(len)` check, but the diff's hunk headers don't name the inner functions containing these lines." (Tirion, 7.0 s, 15,463 tokens in, 201 out) → Pinner
+05:52:43Z  mathjs#2   Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+05:55:44Z  mathjs#2   Pinner      done     Tirion succeeded (181.5 s, 279,568 tokens in, 11,374 out)
+05:55:45Z  mathjs#2   Pinner      done     2 test files written → Referee
+05:55:45Z  mathjs#2   Referee     start    checking the test files
+05:55:46Z  mathjs#2   Referee     done     test files accepted → base runs
+05:55:46Z  mathjs#2   Referee     start    running tests twice on base
+05:55:51Z  mathjs#2   Referee     done     base: 1072 tests passed twice, every changed line executed → faults on base
+05:55:51Z  mathjs#2   Referee     start    planting faults on base
+05:56:07Z  mathjs#2   Referee     done     base: every planted fault noticed → tests on head
+05:56:08Z  mathjs#2   Referee     start    running tests on head
+05:56:11Z  mathjs#2   Referee     done     head: 1072 tests, 0 differences → faults on head
+05:56:11Z  mathjs#2   Referee     start    planting faults on head
+05:56:28Z  mathjs#2   Referee     done     head: every planted fault noticed → verdict
+05:56:28Z  mathjs#2   Referee     verdict  kept
+05:56:34Z  mathjs#2   Gatekeeper  start    pushing 2 test files as ebef6cf
+05:56:39Z  mathjs#2   Gatekeeper  done     pushed 2 test files as ebef6cf → SonarQube
+05:57:37Z  mathjs#2   Gatekeeper  done     gate ERROR on ebef6cf, 0 new issues
+05:57:37Z  mathjs#2   Gatekeeper  done     not merging: SonarQube's gate is ERROR for the change itself: new_duplicated_lines_density is 31.1, limit 3
+05:57:43Z  mathjs#2   Gatekeeper  done     commented the result
+05:57:50Z  mathjs#2   Gatekeeper  done     labelled "countersign: kept"
+05:57:50Z  mathjs#2   Gatekeeper  done     not merged: SonarQube's gate is ERROR for the change itself: new_duplicated_lines_density is 31.1, limit 3
+05:57:51Z  mathjs#1   crew        done     changed, commented
+05:57:51Z  mathjs#2   crew        done     kept, not merged
+05:57:51Z  shift      crew        done     end of the shift: 2 of 2 reviewed, 0 merged, 1 changed behaviour

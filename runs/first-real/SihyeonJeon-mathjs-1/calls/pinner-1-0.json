@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 180944,
+  "peakRssKb": 911444,
+  "requests": 6,
+  "inputTokens": 229102,
+  "cachedTokens": 183009,
+  "outputTokens": 11600,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_e81902e5daa3b1a0\ntool: shell, cat src/expression/transform/bitAnd.transform.js src/expression/transform/utils/compileInlineExpression.js src/defaultInstance.js src/expression/transform/and.transform.js; cat src/function/bitwise/bitAnd.js src/utils/bigint.js; ls test test/countersign; git status --short; node --version; cat test/unit-tests/expression/transform/bitAnd*\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: shell, cat src/expression/transform/bitAnd.transform.js src/expression/transform/utils/compileInlineExp"
+}

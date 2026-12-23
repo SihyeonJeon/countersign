@@ -92,7 +92,7 @@ export async function review(options: ReviewOptions, hooks: ReviewHooks = {}): P
         atomic(path.join(ctx.artifacts, 'clerk.json'), JSON.parse(relativeText(JSON.stringify({ status: clerk.status, reason: clerk.reason, base: clerk.base, head: clerk.head, message: clerk.message, files: clerk.files, lines: clerk.lines.length, faults: clerk.faults.length }), ctx)))
       }
       const run = result as any, ran = /^referee:(\w+):(head|base-[12])$/.exec(key)
-      if (ran && run.ok === false) atomic(path.join(ctx.artifacts, 'failures', `${ran[2]}-${ran[1]!.slice(0, 8)}.log`), relativeText(failureOutput(run.output), ctx), true)
+      if (ran && run.ok === false) atomic(path.join(ctx.artifacts, 'failures', `${ran[2]}-${ran[1]!.slice(0, 8)}.log`), failureOutput(run.output, text => relativeText(text, ctx)), true)
       await journal!.save({ ...identity, status: 'succeeded', result: saveArtifact(ctx, result) as unknown as import('@future-agi/omega-core').JsonValue })
       if (key.includes(':fault:')) {
         const fault = (result as any).fault

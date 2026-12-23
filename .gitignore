@@ -1,5 +1,10 @@
 node_modules/
 .countersign/
-runs/
+/runs/*
+!/runs/README.md
+!/runs/first-real/
+!/runs/second-real/
+!/runs/drill/
+!/runs/night/
 plug-test/run/
 plug-test/practice-run/

@@ -37,8 +37,9 @@ export function publicVerdict(v: Verdict, clerk: ClerkResult) {
   return build(80, 1, 100)
 }
 
-// The reporter's events as a person reads them, without Node's own stack frames.
-export function failureOutput(output: string): string {
+// The reporter's events as a person reads them, without Node's own stack frames. `clean`
+// takes local paths out before the text is cut: half a path would no longer be recognised.
+export function failureOutput(output: string, clean = (text: string) => text): string {
   const own = (text: unknown) => String(text ?? '').split('\n').filter(line => !/^\s+at .*(?:node:|internal\/)/.test(line)).join('\n')
   const lines = output.split('\n').filter(Boolean).flatMap(line => {
     let event: any
@@ -50,7 +51,7 @@ export function failureOutput(output: string): string {
     }
     return type === 'test:stderr' || type === 'test:stdout' ? [own(data.message)] : []
   })
-  return cutText(lines.join('\n') + '\n', 12000, 'full output')
+  return cutText(clean(lines.join('\n') + '\n'), 12000, 'full output')
 }
 
 // Freezes the accepted tests beside the verdict, for `reproduce`.

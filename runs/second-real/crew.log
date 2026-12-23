@@ -1,0 +1,28 @@
+2026-12-23
+06:27:28Z  mathjs#2   Clerk       start    reading the pull request
+06:27:35Z  mathjs#2   Clerk       done     1 file, 6 changed lines on base and 6 on head, 14 faults to plant → Clerk (claim)
+06:27:35Z  mathjs#2   Clerk       start    reading the change’s claim
+06:27:45Z  mathjs#2   Clerk       done     claims: "The change claims to resolve the Sonar rule `javascript:S7773` in `src/type/matrix/Range.js`. It names the global functions `parseFloat` and `isNaN`, which are replaced with `Number.parseFloat` and `Number.isNaN`, within the `createRangeClass` factory." (Tirion, 7.2 s, 15,509 tokens in, 103 out) → Pinner
+06:27:45Z  mathjs#2   Pinner      start    attempt 1 of 3: writing tests on base b4e83be
+06:30:24Z  mathjs#2   Pinner      done     Tirion succeeded (158.4 s, 182,815 tokens in, 9,393 out)
+06:30:24Z  mathjs#2   Pinner      done     1 test file written → Referee
+06:30:24Z  mathjs#2   Referee     start    checking the test files
+06:30:24Z  mathjs#2   Referee     done     test files accepted → base runs
+06:30:24Z  mathjs#2   Referee     start    running tests twice on base
+06:30:30Z  mathjs#2   Referee     done     base: 144 tests passed twice, every changed line executed → faults on base
+06:30:30Z  mathjs#2   Referee     start    planting faults on base
+06:30:42Z  mathjs#2   Referee     done     base: every planted fault noticed → tests on head
+06:30:43Z  mathjs#2   Referee     start    running tests on head
+06:30:44Z  mathjs#2   Referee     done     head: 144 tests, 0 differences → faults on head
+06:30:45Z  mathjs#2   Referee     start    planting faults on head
+06:31:03Z  mathjs#2   Referee     done     head: every planted fault noticed → verdict
+06:31:03Z  mathjs#2   Referee     verdict  kept
+06:31:09Z  mathjs#2   Gatekeeper  start    pushing 1 test file and the removal of 1 old one as b9e9cc7
+06:31:16Z  mathjs#2   Gatekeeper  done     pushed 1 test file and the removal of 1 old one as b9e9cc7 → SonarQube
+06:32:31Z  mathjs#2   Gatekeeper  done     gate OK on b9e9cc7, 0 new issues
+06:32:43Z  mathjs#2   Gatekeeper  start    merging b9e9cc7
+06:32:49Z  mathjs#2   Gatekeeper  done     merged as 777ce05
+06:32:52Z  mathjs#2   Gatekeeper  skipped  already there: label "countersign: kept"
+06:32:52Z  mathjs#2   Gatekeeper  done     merged as 777ce05
+06:32:52Z  mathjs#2   crew        done     kept, merged
+06:32:52Z  shift      crew        done     end of the shift: 1 of 1 reviewed, 1 merged, 0 changed behaviour

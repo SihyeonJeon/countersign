@@ -139,13 +139,16 @@ The report puts public differences first, one row per input, then execution coun
 
 Reports and logs use relative paths and redact home/account paths. Private process records retain exact commands for identity checks. Per Tirion call, logs/artifacts record wall time, model steps (requests), tokens in/cached/out, model and sampled peak process-tree RSS in KiB. Missing usage is `null`, not a made-up zero. Event words are `start`, `done`, `skipped`, `retry`, `crash`, `resume`, and `verdict`.
 
-To rerun the frozen tests on separate base/head checkouts and print differing inputs side by side:
+To rerun the frozen tests on base and head and print differing inputs side by side:
 
 ```sh
 node src/cli.ts reproduce runs/<run>/<owner>-<repo>-<number>
 ```
 
-Keep the state folder as well as the report directory: reproduction needs the pinned Git objects and frozen configuration. Modified published tests are refused by their recorded hashes. Reproduction also takes the state lock.
+Modified published tests are refused by their recorded hashes. The exit code is 0 when the results are those of the saved verdict, and 1 when they aren't or the tests couldn't be run.
+
+- **With the state folder of the review**, it uses the pinned Git objects and the frozen settings there, takes the state lock, and notes its work in the run's log.
+- **With the run folder alone**, as in a fresh clone, it takes the pull request, the commits, the tests and the verdict from `replay.json` and `verdict.json`, and the rest from the file in `targets/` for that repository. It fetches the two commits through the pull request's ref, or by name where the ref no longer leads to them, and accepts only exactly these. It installs the dependencies as they are published now. It needs Node, npm, Git, `ps` and a network, but no Tirion, no `gh` and no account. It works in `.countersign/reproduce/`, which can be deleted afterwards, and changes neither the run folder nor a crew's state. Records of earlier versions work too, as long as they have these fields. At the end it compares with the saved verdict: the number of tests, the number of differing results, and every listed result with its values before and after. A long list is shortened in `verdict.json`; of the results left out only the number can be compared. Coverage and planted faults aren't measured again.
 
 ## Bringing a queue in
 
@@ -174,7 +177,7 @@ npm run typecheck
 npm test
 ```
 
-Both run offline, and on GitHub with Node 22.18.0 and 24. The suite creates small temporary Git repositories and handwritten test cases. A scripted executable in `test/scripted-tirion.mjs` goes through the **real Omega agents and CommandSubagentRunner provider**; verdicts, coverage and fault results still come from the real code. Tests cover all outcomes, repairs, scope/import violations, load failures, timeouts/child cleanup, competing crews, SIGTERM, and deterministic SIGKILL/restart barriers during Tirion and between faults. The shift tests use small fakes of GitHub and SonarQube over real Git repositories: crews killed after the push, the comment and the merge landed and at the done line of every step, tools that fail, gate repairs, conflicts, moved branches, parked pull requests, usage limits, and a planted token. `test/standins.test.ts` runs the crew against the stand-ins in `plug-test/`. Test files run side by side, and independent cases in them overlap. The suite also checks preserved interrupted work, report size, changed-file-only coverage, checkpoints below 100 KB, crew RSS below 450 MiB and checkpoint pauses below a second.
+Both run offline, and on GitHub with Node 22.18.0 and 24. The suite creates small temporary Git repositories and handwritten test cases. A scripted executable in `test/scripted-tirion.mjs` goes through the **real Omega agents and CommandSubagentRunner provider**; verdicts, coverage and fault results still come from the real code. Tests cover all outcomes, repairs, scope/import violations, load failures, timeouts/child cleanup, competing crews, SIGTERM, and deterministic SIGKILL/restart barriers during Tirion and between faults. The shift tests use small fakes of GitHub and SonarQube over real Git repositories: crews killed after the push, the comment and the merge landed and at the done line of every step, tools that fail, gate repairs, conflicts, moved branches, parked pull requests, usage limits, and a planted token. `test/standins.test.ts` runs the crew against the stand-ins in `plug-test/`, and `test/reproduce.test.ts` runs `reproduce` with nothing but a published run folder. Test files run side by side, and independent cases in them overlap. The suite also checks preserved interrupted work, report size, changed-file-only coverage, checkpoints below 100 KB, crew RSS below 450 MiB and checkpoint pauses below a second.
 
 An explicit **online**, plain-code Clerk smoke check fetches our mathjs pull request 1 and inventories its diff, lines and faults without Tirion and without running a review:
 

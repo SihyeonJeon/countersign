@@ -6,6 +6,12 @@ One real result is [mathjs pull request 1](https://github.com/SihyeonJeon/mathjs
 
 The crew's run is that check carried out. Of 317 recorded results, 156 differ, 105 of them through the package's public entry. For example, `math.evaluate('sqrt(-4) & 3')` gave NaN before and throws a TypeError after. The report has the inputs, the crew's comment on the pull request shows the first ten, and the decision is left to a person.
 
+Anyone can check that result: this runs the recorded tests on the old and the new code again, in about half a minute, and compares with the saved verdict. It needs Node 22.18 or later, npm, Git, `ps` and a network, and no account; [`runs/`](runs/README.md) has the other records.
+
+```sh
+npm ci && node src/cli.ts reproduce runs/first-real/SihyeonJeon-mathjs-1
+```
+
 ## The crew
 
 - **Clerk** pins the two versions, lists the changed lines and picks the small faults to plant. It also has Tirion sum up what the change claims to do.

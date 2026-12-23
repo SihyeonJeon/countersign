@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 29,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/29",
+    "commit": "25ec0a1453856f52209e85124496203048ab0b46",
+    "title": "fix(sonar): resolve javascript:S7773 in src/utils/bigint.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "6eb8e29a2e67e9ce39484d2704d9520dad3de3d7"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "6eb8e29a2e67e9ce39484d2704d9520dad3de3d7",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=4"
+  },
+  "mergeCommit": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "comment": null,
+  "durationMs": 299690,
+  "tokens": {
+    "input": 239850,
+    "cached": 191171,
+    "output": 12936
+  },
+  "finishedAt": "2026-12-23T07:48:13.114Z",
+  "stateBytes": 165325
+}

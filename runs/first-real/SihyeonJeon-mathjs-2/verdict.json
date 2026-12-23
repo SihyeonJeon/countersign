@@ -1,0 +1,1063 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#2",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "79990d94ad75d94865257f197a1f0660b7265f74",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "df5a9ce40116b8072c7c15a9525f463e65d7b65ee05721aaf52da8212ce06328",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 6,
+      "head": 6
+    },
+    "base": {
+      "ok": true,
+      "tests": 1072,
+      "assertions": 1072,
+      "durationMs": 2446
+    },
+    "head": {
+      "ok": true,
+      "tests": 1072,
+      "assertions": 1072,
+      "durationMs": 2763
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 1072,
+        "assertions": 1072,
+        "durationMs": 2534
+      },
+      {
+        "ok": true,
+        "tests": 1072,
+        "assertions": 1072,
+        "durationMs": 2446
+      }
+    ],
+    "testNames": [
+      "public:new math.Range(0, 10)",
+      "public:new math.Range(-0, 10)",
+      "public:new math.Range(2, 10)",
+      "public:new math.Range(-3, 10)",
+      "public:new math.Range(2.7, 10)",
+      "public:new math.Range(0.1, 10)",
+      "public:new math.Range(1e21, 10)",
+      "public:new math.Range(1e-7, 10)",
+      "public:new math.Range(5e-324, 10)",
+      "public:new math.Range(Number.MAX_VALUE, 10)",
+      "public:new math.Range(Infinity, 10)",
+      "public:new math.Range(-Infinity, 10)",
+      "public:new math.Range(NaN, 10)",
+      "public:new math.Range(1, 0)",
+      "public:new math.Range(1, -0)",
+      "public:new math.Range(1, 2)",
+      "public:new math.Range(1, -3)",
+      "public:new math.Range(1, 2.7)",
+      "public:new math.Range(1, 0.1)",
+      "public:new math.Range(1, 1e21)",
+      "public:new math.Range(1, 1e-7)",
+      "public:new math.Range(1, 5e-324)",
+      "public:new math.Range(1, Number.MAX_VALUE)",
+      "public:new math.Range(1, Infinity)",
+      "public:new math.Range(1, -Infinity)",
+      "public:new math.Range(1, NaN)",
+      "public:new math.Range(1, 10, 0)",
+      "public:new math.Range(1, 10, -0)",
+      "public:new math.Range(1, 10, 2)",
+      "public:new math.Range(1, 10, -3)",
+      "public:new math.Range(1, 10, 2.7)",
+      "public:new math.Range(1, 10, 0.1)",
+      "public:new math.Range(1, 10, 1e21)",
+      "public:new math.Range(1, 10, 1e-7)",
+      "public:new math.Range(1, 10, 5e-324)",
+      "public:new math.Range(1, 10, Number.MAX_VALUE)",
+      "public:new math.Range(1, 10, Infinity)",
+      "public:new math.Range(1, 10, -Infinity)",
+      "public:new math.Range(1, 10, NaN)",
+      "public:new math.Range(null, 10)",
+      "public:new math.Range(undefined, 10)",
+      "public:new math.Range(1, null)",
+      "public:new math.Range(1, undefined)",
+      "public:new math.Range(1, 10, null)",
+      "public:new math.Range(1, 10, undefined)",
+      "public:new math.Range('2', 10)",
+      "public:new math.Range('-2.5', 10)",
+      "public:new math.Range('+3', 10)",
+      "public:new math.Range('.5', 10)",
+      "public:new math.Range('5.', 10)",
+      "public:new math.Range('1e3', 10)",
+      "public:new math.Range(' \\n4 ', 10)",
+      "public:new math.Range('-0', 10)",
+      "public:new math.Range('Infinity', 10)",
+      "public:new math.Range('-Infinity', 10)",
+      "public:new math.Range(1, '2')",
+      "public:new math.Range(1, '-2.5')",
+      "public:new math.Range(1, '+3')",
+      "public:new math.Range(1, '.5')",
+      "public:new math.Range(1, '5.')",
+      "public:new math.Range(1, '1e3')",
+      "public:new math.Range(1, ' \\n4 ')",
+      "public:new math.Range(1, '-0')",
+      "public:new math.Range(1, 'Infinity')",
+      "public:new math.Range(1, '-Infinity')",
+      "public:new math.Range(1, 10, '2')",
+      "public:new math.Range(1, 10, '-2.5')",
+      "public:new math.Range(1, 10, '+3')",
+      "public:new math.Range(1, 10, '.5')",
+      "public:new math.Range(1, 10, '5.')",
+      "public:new math.Range(1, 10, '1e3')",
+      "public:new math.Range(1, 10, ' \\n4 ')",
+      "public:new math.Range(1, 10, '-0')",
+      "public:new math.Range(1, 10, 'Infinity')",
+      "public:new math.Range(1, 10, '-Infinity')",
+      "public:new math.Range('3px', 10)",
+      "public:new math.Range('3 4', 10)",
+      "public:new math.Range('1,5', 10)",
+      "public:new math.Range('1_000', 10)",
+      "public:new math.Range('0x10', 10)",
+      "public:new math.Range('0b11', 10)",
+      "public:new math.Range('1e', 10)",
+      "public:new math.Range('2:6', 10)",
+      "public:new math.Range('1/2', 10)",
+      "public:new math.Range('Infinityx', 10)",
+      "public:new math.Range('', 10)",
+      "public:new math.Range(' ', 10)",
+      "public:new math.Range('abc', 10)",
+      "public:new math.Range('NaN', 10)",
+      "public:new math.Range('infinity', 10)",
+      "public:new math.Range('-', 10)",
+      "public:new math.Range('.', 10)",
+      "public:new math.Range('\\u0663', 10)",
+      "public:new math.Range(1, '3px')",
+      "public:new math.Range(1, '3 4')",
+      "public:new math.Range(1, '1,5')",
+      "public:new math.Range(1, '1_000')",
+      "public:new math.Range(1, '0x10')",
+      "public:new math.Range(1, '0b11')",
+      "public:new math.Range(1, '1e')",
+      "public:new math.Range(1, '2:6')",
+      "public:new math.Range(1, '1/2')",
+      "public:new math.Range(1, 'Infinityx')",
+      "public:new math.Range(1, '')",
+      "public:new math.Range(1, ' ')",
+      "public:new math.Range(1, 'abc')",
+      "public:new math.Range(1, 'NaN')",
+      "public:new math.Range(1, 'infinity')",
+      "public:new math.Range(1, '-')",
+      "public:new math.Range(1, '.')",
+      "public:new math.Range(1, '\\u0663')",
+      "public:new math.Range(1, 10, '3px')",
+      "public:new math.Range(1, 10, '3 4')",
+      "public:new math.Range(1, 10, '1,5')",
+      "public:new math.Range(1, 10, '1_000')",
+      "public:new math.Range(1, 10, '0x10')",
+      "public:new math.Range(1, 10, '0b11')",
+      "public:new math.Range(1, 10, '1e')",
+      "public:new math.Range(1, 10, '2:6')",
+      "public:new math.Range(1, 10, '1/2')",
+      "public:new math.Range(1, 10, 'Infinityx')",
+      "public:new math.Range(1, 10, '')",
+      "public:new math.Range(1, 10, ' ')",
+      "public:new math.Range(1, 10, 'abc')",
+      "public:new math.Range(1, 10, 'NaN')",
+      "public:new math.Range(1, 10, 'infinity')",
+      "public:new math.Range(1, 10, '-')",
+      "public:new math.Range(1, 10, '.')",
+      "public:new math.Range(1, 10, '\\u0663')",
+      "public:new math.Range(0n, 10)",
+      "public:new math.Range(3n, 10)",
+      "public:new math.Range(-3n, 10)",
+      "public:new math.Range(9007199254740993n, 10)",
+      "public:new math.Range(10n ** 30n, 10)",
+      "public:new math.Range(10n ** 400n, 10)",
+      "public:new math.Range(1, 0n)",
+      "public:new math.Range(1, 3n)",
+      "public:new math.Range(1, -3n)",
+      "public:new math.Range(1, 9007199254740993n)",
+      "public:new math.Range(1, 10n ** 30n)",
+      "public:new math.Range(1, 10n ** 400n)",
+      "public:new math.Range(1, 10, 0n)",
+      "public:new math.Range(1, 10, 3n)",
+      "public:new math.Range(1, 10, -3n)",
+      "public:new math.Range(1, 10, 9007199254740993n)",
+      "public:new math.Range(1, 10, 10n ** 30n)",
+      "public:new math.Range(1, 10, 10n ** 400n)",
+      "public:new math.Range(math.bignumber(3), 10)",
+      "public:new math.Range(math.bignumber('-2.5'), 10)",
+      "public:new math.Range(math.bignumber('0.1234567890123456789012345'), 10)",
+      "public:new math.Range(math.bignumber('1e-30'), 10)",
+      "public:new math.Range(math.bignumber('1e500'), 10)",
+      "public:new math.Range(math.bignumber('1e-500'), 10)",
+      "public:new math.Range(math.bignumber(Infinity), 10)",
+      "public:new math.Range(math.bignumber(NaN), 10)",
+      "public:new math.Range(1, math.bignumber(3))",
+      "public:new math.Range(1, math.bignumber('-2.5'))",
+      "public:new math.Range(1, math.bignumber('0.1234567890123456789012345'))",
+      "public:new math.Range(1, math.bignumber('1e-30'))",
+      "public:new math.Range(1, math.bignumber('1e500'))",
+      "public:new math.Range(1, math.bignumber('1e-500'))",
+      "public:new math.Range(1, math.bignumber(Infinity))",
+      "public:new math.Range(1, math.bignumber(NaN))",
+      "public:new math.Range(1, 10, math.bignumber(3))",
+      "public:new math.Range(1, 10, math.bignumber('-2.5'))",
+      "public:new math.Range(1, 10, math.bignumber('0.1234567890123456789012345'))",
+      "public:new math.Range(1, 10, math.bignumber('1e-30'))",
+      "public:new math.Range(1, 10, math.bignumber('1e500'))",
+      "public:new math.Range(1, 10, math.bignumber('1e-500'))",
+      "public:new math.Range(1, 10, math.bignumber(Infinity))",
+      "public:new math.Range(1, 10, math.bignumber(NaN))",
+      "public:new math.Range(math.fraction(3), 10)",
+      "public:new math.Range(math.fraction(1, 3), 10)",
+      "public:new math.Range(math.fraction(-5, 2), 10)",
+      "public:new math.Range(math.fraction(0), 10)",
+      "public:new math.Range(math.fraction('0.(3)'), 10)",
+      "public:new math.Range(1, math.fraction(3))",
+      "public:new math.Range(1, math.fraction(1, 3))",
+      "public:new math.Range(1, math.fraction(-5, 2))",
+      "public:new math.Range(1, math.fraction(0))",
+      "public:new math.Range(1, math.fraction('0.(3)'))",
+      "public:new math.Range(1, 10, math.fraction(3))",
+      "public:new math.Range(1, 10, math.fraction(1, 3))",
+      "public:new math.Range(1, 10, math.fraction(-5, 2))",
+      "public:new math.Range(1, 10, math.fraction(0))",
+      "public:new math.Range(1, 10, math.fraction('0.(3)'))",
+      "public:new math.Range(true, 10)",
+      "public:new math.Range(false, 10)",
+      "public:new math.Range(1, true)",
+      "public:new math.Range(1, false)",
+      "public:new math.Range(1, 10, true)",
+      "public:new math.Range(1, 10, false)",
+      "public:new math.Range([], 10)",
+      "public:new math.Range([3], 10)",
+      "public:new math.Range([3, 4], 10)",
+      "public:new math.Range(['5'], 10)",
+      "public:new math.Range([[6]], 10)",
+      "public:new math.Range([null], 10)",
+      "public:new math.Range([true], 10)",
+      "public:new math.Range(1, [])",
+      "public:new math.Range(1, [3])",
+      "public:new math.Range(1, [3, 4])",
+      "public:new math.Range(1, ['5'])",
+      "public:new math.Range(1, [[6]])",
+      "public:new math.Range(1, [null])",
+      "public:new math.Range(1, [true])",
+      "public:new math.Range(1, 10, [])",
+      "public:new math.Range(1, 10, [3])",
+      "public:new math.Range(1, 10, [3, 4])",
+      "public:new math.Range(1, 10, ['5'])",
+      "public:new math.Range(1, 10, [[6]])",
+      "public:new math.Range(1, 10, [null])",
+      "public:new math.Range(1, 10, [true])",
+      "public:new math.Range({}, 10)",
+      "public:new math.Range({ valueOf: () => 7 }, 10)",
+      "public:new math.Range({ toString: () => '8' }, 10)",
+      "public:new math.Range({ toString: () => '8', valueOf: () => 7 }, 10)",
+      "public:new math.Range({ [Symbol.toPrimitive]: hint => hint === 'string' ? '9' : 7 }, 10)",
+      "public:new math.Range(new Number(4), 10)",
+      "public:new math.Range(new String('4'), 10)",
+      "public:new math.Range(new Date(NaN), 10)",
+      "public:new math.Range(/3/, 10)",
+      "public:new math.Range(() => 3, 10)",
+      "public:new math.Range(new Map([[1, 2]]), 10)",
+      "public:new math.Range(1, {})",
+      "public:new math.Range(1, { valueOf: () => 7 })",
+      "public:new math.Range(1, { toString: () => '8' })",
+      "public:new math.Range(1, { toString: () => '8', valueOf: () => 7 })",
+      "public:new math.Range(1, { [Symbol.toPrimitive]: hint => hint === 'string' ? '9' : 7 })",
+      "public:new math.Range(1, new Number(4))",
+      "public:new math.Range(1, new String('4'))",
+      "public:new math.Range(1, new Date(NaN))",
+      "public:new math.Range(1, /3/)",
+      "public:new math.Range(1, () => 3)",
+      "public:new math.Range(1, new Map([[1, 2]]))",
+      "public:new math.Range(1, 10, {})",
+      "public:new math.Range(1, 10, { valueOf: () => 7 })",
+      "public:new math.Range(1, 10, { toString: () => '8' })",
+      "public:new math.Range(1, 10, { toString: () => '8', valueOf: () => 7 })",
+      "public:new math.Range(1, 10, { [Symbol.toPrimitive]: hint => hint === 'string' ? '9' : 7 })",
+      "public:new math.Range(1, 10, new Number(4))",
+      "public:new math.Range(1, 10, new String('4'))",
+      "public:new math.Range(1, 10, new Date(NaN))",
+      "public:new math.Range(1, 10, /3/)",
+      "public:new math.Range(1, 10, () => 3)",
+      "public:new math.Range(1, 10, new Map([[1, 2]]))",
+      "public:new math.Range(Symbol('3'), 10)",
+      "public:new math.Range(Object.create(null), 10)",
+      "public:new math.Range({ toString () { throw new RangeError('no string') } }, 10)",
+      "public:new math.Range({ toString: () => ({}), valueOf: () => ({}) }, 10)",
+      "public:new math.Range(1, Symbol('3'))",
+      "public:new math.Range(1, Object.create(null))",
+      "public:new math.Range(1, { toString () { throw new RangeError('no string') } })",
+      "public:new math.Range(1, { toString: () => ({}), valueOf: () => ({}) })",
+      "public:new math.Range(1, 10, Symbol('3'))",
+      "public:new math.Range(1, 10, Object.create(null))",
+      "public:new math.Range(1, 10, { toString () { throw new RangeError('no string') } })",
+      "public:new math.Range(1, 10, { toString: () => ({}), valueOf: () => ({}) })",
+      "public:new math.Range(math.complex(2, 3), 10)",
+      "public:new math.Range(math.complex(0, 1), 10)",
+      "public:new math.Range(math.unit('5 cm'), 10)",
+      "public:new math.Range(math.unit('cm'), 10)",
+      "public:new math.Range(math.matrix([3]), 10)",
+      "public:new math.Range(math.matrix([[1, 2], [3, 4]]), 10)",
+      "public:new math.Range(math.matrix([3], 'sparse'), 10)",
+      "public:new math.Range(new math.Range(4, 9), 10)",
+      "public:new math.Range(math.index(3), 10)",
+      "public:new math.Range(math.evaluate('1:3'), 10)",
+      "public:new math.Range(math.pi, 10)",
+      "public:new math.Range(math.i, 10)",
+      "public:new math.Range(math.bignumber(2).div(3), 10)",
+      "public:new math.Range(math.bigint(7), 10)",
+      "public:new math.Range(math.number('4.5'), 10)",
+      "public:new math.Range(math.boolean(1), 10)",
+      "public:new math.Range(math.parse('3'), 10)",
+      "public:new math.Range(1, math.complex(2, 3))",
+      "public:new math.Range(1, math.complex(0, 1))",
+      "public:new math.Range(1, math.unit('5 cm'))",
+      "public:new math.Range(1, math.unit('cm'))",
+      "public:new math.Range(1, math.matrix([3]))",
+      "public:new math.Range(1, math.matrix([[1, 2], [3, 4]]))",
+      "public:new math.Range(1, math.matrix([3], 'sparse'))",
+      "public:new math.Range(1, new math.Range(4, 9))",
+      "public:new math.Range(1, math.index(3))",
+      "public:new math.Range(1, math.evaluate('1:3'))",
+      "public:new math.Range(1, math.pi)",
+      "public:new math.Range(1, math.i)",
+      "public:new math.Range(1, math.bignumber(2).div(3))",
+      "public:new math.Range(1, math.bigint(7))",
+      "public:new math.Range(1, math.number('4.5'))",
+      "public:new math.Range(1, math.boolean(1))",
+      "public:new math.Range(1, math.parse('3'))",
+      "public:new math.Range(1, 10, math.complex(2, 3))",
+      "public:new math.Range(1, 10, math.complex(0, 1))",
+      "public:new math.Range(1, 10, math.unit('5 cm'))",
+      "public:new math.Range(1, 10, math.unit('cm'))",
+      "public:new math.Range(1, 10, math.matrix([3]))",
+      "public:new math.Range(1, 10, math.matrix([[1, 2], [3, 4]]))",
+      "public:new math.Range(1, 10, math.matrix([3], 'sparse'))",
+      "public:new math.Range(1, 10, new math.Range(4, 9))",
+      "public:new math.Range(1, 10, math.index(3))",
+      "public:new math.Range(1, 10, math.evaluate('1:3'))",
+      "public:new math.Range(1, 10, math.pi)",
+      "public:new math.Range(1, 10, math.i)",
+      "public:new math.Range(1, 10, math.bignumber(2).div(3))",
+      "public:new math.Range(1, 10, math.bigint(7))",
+      "public:new math.Range(1, 10, math.number('4.5'))",
+      "public:new math.Range(1, 10, math.boolean(1))",
+      "public:new math.Range(1, 10, math.parse('3'))",
+      "public:new math.Range()",
+      "public:new math.Range(5)",
+      "public:new math.Range(null, null, null)",
+      "public:new math.Range(undefined, 5, undefined)",
+      "public:new math.Range('a', 'b', 'c')",
+      "public:new math.Range('a', 'b', 0)",
+      "public:new math.Range(1, 'b', 'c')",
+      "public:new math.Range('a', 'b')",
+      "public:new math.Range(1n, math.bignumber(5), math.fraction(1, 2))",
+      "public:new math.Range('1', '5', '2')",
+      "public:new math.Range(1n, 5n, 2n)",
+      "public:new math.Range(math.fraction(1, 3), math.fraction(4, 3), math.fraction(1, 3))",
+      "public:new math.Range(NaN, NaN, NaN)",
+      "public:new math.Range(Symbol('a'), Symbol('b'), 0)",
+      "public:new math.Range(1, 5, 2, 9)",
+      "public:math.Range(0, 10)",
+      "public:new math.Range('1', '4').toArray()",
+      "public:new math.Range(1n, 4n).toArray()",
+      "public:new math.Range(math.bignumber(1), math.bignumber(2), math.bignumber(0.5)).toArray()",
+      "public:new math.Range(math.fraction(0), math.fraction(1), math.fraction(1, 4)).toArray()",
+      "public:new math.Range('4px', '1px', '-1px').toArray()",
+      "public:new math.Range('0.5', '3').map(x => x * 2)",
+      "public:new math.Range('1', '7', '2').toString()",
+      "public:new math.Range('1', '7', '2').toJSON()",
+      "public:new math.Range('1', '7', '2').min()",
+      "public:new math.Range('1', '7', '2').max()",
+      "public:new math.Range('7', '1', '-2').min()",
+      "public:new math.Range('7', '1', '-2').max()",
+      "public:math.Range.parse('2:6')",
+      "public:math.Range.parse('10:-1:4')",
+      "public:math.Range.parse('0:2:11')",
+      "public:math.Range.parse(' 2 : 6 ')",
+      "public:math.Range.parse('\\t1:\\n5')",
+      "public:math.Range.parse('0.5:0.25:2')",
+      "public:math.Range.parse('.5:5.')",
+      "public:math.Range.parse('+1:+3')",
+      "public:math.Range.parse('-3:-1')",
+      "public:math.Range.parse('1e2:1e3')",
+      "public:math.Range.parse('-0:0')",
+      "public:math.Range.parse('1px:5px')",
+      "public:math.Range.parse('1:2x:5')",
+      "public:math.Range.parse('0x10:5')",
+      "public:math.Range.parse('1,5:3')",
+      "public:math.Range.parse('1 2:3 4')",
+      "public:math.Range.parse('0:Infinity')",
+      "public:math.Range.parse('-Infinity:0')",
+      "public:math.Range.parse('0:Infinity:Infinity')",
+      "public:math.Range.parse('0:0:5')",
+      "public:math.Range.parse('0:-0:5')",
+      "public:math.Range.parse('5:5')",
+      "public:math.Range.parse('5:1')",
+      "public:math.Range.parse('1:1e-400:2')",
+      "public:math.Range.parse('9007199254740993:1e400')",
+      "public:math.Range.parse('a:4')",
+      "public:math.Range.parse('4:a')",
+      "public:math.Range.parse('1:a:4')",
+      "public:math.Range.parse('NaN:4')",
+      "public:math.Range.parse('1:NaN:4')",
+      "public:math.Range.parse('infinity:4')",
+      "public:math.Range.parse(':')",
+      "public:math.Range.parse(':4')",
+      "public:math.Range.parse('4:')",
+      "public:math.Range.parse('::')",
+      "public:math.Range.parse('1::4')",
+      "public:math.Range.parse(' : ')",
+      "public:math.Range.parse('3')",
+      "public:math.Range.parse('')",
+      "public:math.Range.parse('abc')",
+      "public:math.Range.parse('1:2:3:4')",
+      "public:math.Range.parse('1:2:3:')",
+      "public:math.Range.parse('1:2:a:4')",
+      "public:math.Range.parse('-:4')",
+      "public:math.Range.parse('true:4')",
+      "public:math.Range.parse('null:4')",
+      "public:math.Range.parse('1;4')",
+      "public:math.Range.parse('\\u0661:4')",
+      "public:math.Range.parse()",
+      "public:math.Range.parse(2)",
+      "public:math.Range.parse(NaN)",
+      "public:math.Range.parse(null)",
+      "public:math.Range.parse(undefined)",
+      "public:math.Range.parse(3n)",
+      "public:math.Range.parse(true)",
+      "public:math.Range.parse(['2:6'])",
+      "public:math.Range.parse(new String('2:6'))",
+      "public:math.Range.parse({ toString: () => '2:6' })",
+      "public:math.Range.parse(Symbol('2:6'))",
+      "public:math.Range.parse(new math.Range(2, 6))",
+      "public:math.Range.fromJSON({ start: 2, end: 6, step: 2 })",
+      "public:math.Range.fromJSON({ start: 2, end: 6 })",
+      "public:math.Range.fromJSON({})",
+      "public:math.Range.fromJSON({ start: '2', end: '6', step: '2' })",
+      "public:math.Range.fromJSON({ start: null, end: 6, step: null })",
+      "public:math.Range.fromJSON({ start: 'a', end: 6 })",
+      "public:math.Range.fromJSON({ start: 2, end: 'a' })",
+      "public:math.Range.fromJSON({ start: 2, end: 6, step: 'a' })",
+      "public:math.Range.fromJSON({ start: 2, end: 6, step: 0 })",
+      "public:math.Range.fromJSON({ start: true, end: 6 })",
+      "public:math.Range.fromJSON({ start: [2], end: [6] })",
+      "public:math.Range.fromJSON({ start: {}, end: 6 })",
+      "public:math.Range.fromJSON({ start: 2n, end: math.bignumber(6), step: math.fraction(1, 2) })",
+      "public:math.Range.fromJSON(null)",
+      "public:math.Range.fromJSON(undefined)",
+      "public:new math.Range().size()",
+      "public:new math.Range(0, 0).size()",
+      "public:new math.Range(0, 0, -1).size()",
+      "public:new math.Range(2, 6).size()",
+      "public:new math.Range(0, 8.1, 2).size()",
+      "public:new math.Range(0, 7, 2).size()",
+      "public:new math.Range(3, -1, -1).size()",
+      "public:new math.Range(3, -1.1, -2).size()",
+      "public:new math.Range(0, 10, -1).size()",
+      "public:new math.Range(10, 0).size()",
+      "public:new math.Range(0, 1, 0.1).size()",
+      "public:new math.Range(0, 0.3, 0.1).size()",
+      "public:new math.Range(0, 1, 5e-324).size()",
+      "public:new math.Range(0, 1, 1e-300).size()",
+      "public:new math.Range(0, Number.MAX_VALUE).size()",
+      "public:new math.Range(-Number.MAX_VALUE, Number.MAX_VALUE).size()",
+      "public:new math.Range(0, Infinity).size()",
+      "public:new math.Range(0, -Infinity).size()",
+      "public:new math.Range(0, -Infinity, -1).size()",
+      "public:new math.Range(-Infinity, 0).size()",
+      "public:new math.Range(Infinity, 0, -1).size()",
+      "public:new math.Range(Infinity, Infinity).size()",
+      "public:new math.Range(-Infinity, -Infinity).size()",
+      "public:new math.Range(-Infinity, Infinity).size()",
+      "public:new math.Range(0, Infinity, Infinity).size()",
+      "public:new math.Range(0, -Infinity, -Infinity).size()",
+      "public:new math.Range(-Infinity, Infinity, Infinity).size()",
+      "public:new math.Range(-Infinity, 5, Infinity).size()",
+      "public:new math.Range(0, 10, Infinity).size()",
+      "public:new math.Range(0, -10, -Infinity).size()",
+      "public:new math.Range(0, Infinity, -Infinity).size()",
+      "public:new math.Range('0', '4').size()",
+      "public:new math.Range(0n, 4n).size()",
+      "public:new math.Range(math.bignumber(0), math.bignumber(4)).size()",
+      "public:new math.Range(math.fraction(0), math.fraction(1), math.fraction(1, 3)).size()",
+      "public:new math.Range(0, Infinity, Infinity).min()",
+      "public:new math.Range(0, Infinity, Infinity).max()",
+      "public:new math.Range(0, -Infinity, -Infinity).min()",
+      "public:new math.Range(0, -Infinity, -Infinity).max()",
+      "public:new math.Range(0, Infinity).min()",
+      "public:new math.Range(0, Infinity).max()",
+      "public:new math.Range(0, -Infinity, -1).min()",
+      "public:new math.Range(0, -Infinity, -1).max()",
+      "public:new math.Range(-Infinity, 0).min()",
+      "public:new math.Range(-Infinity, 0).max()",
+      "public:Object.assign(new math.Range(0, 10), { start: NaN }).size()",
+      "public:Object.assign(new math.Range(0, 10), { end: NaN }).size()",
+      "public:Object.assign(new math.Range(0, 10), { step: NaN }).size()",
+      "public:Object.assign(new math.Range(0, 10), { start: undefined }).size()",
+      "public:Object.assign(new math.Range(0, 10), { end: undefined }).size()",
+      "public:Object.assign(new math.Range(0, 10), { step: undefined }).size()",
+      "public:Object.assign(new math.Range(0, 10), { start: null }).size()",
+      "public:Object.assign(new math.Range(0, 10), { end: null }).size()",
+      "public:Object.assign(new math.Range(0, 10), { step: null }).size()",
+      "public:Object.assign(new math.Range(0, 10), { step: 0 }).size()",
+      "public:Object.assign(new math.Range(0, 10), { start: '2' }).size()",
+      "public:Object.assign(new math.Range(0, 10), { end: '7' }).size()",
+      "public:Object.assign(new math.Range(0, 10), { step: '2' }).size()",
+      "public:Object.assign(new math.Range(0, 10), { start: 'a' }).size()",
+      "public:Object.assign(new math.Range(0, 10), { end: 'a' }).size()",
+      "public:Object.assign(new math.Range(0, 10), { step: 'a' }).size()",
+      "public:Object.assign(new math.Range(0, 10), { start: true }).size()",
+      "public:Object.assign(new math.Range(0, 10), { end: [3] }).size()",
+      "public:Object.assign(new math.Range(0, 10), { step: {} }).size()",
+      "public:Object.assign(new math.Range(0, 10), { start: math.bignumber(2) }).size()",
+      "public:Object.assign(new math.Range(0, 10), { step: math.bignumber(2) }).size()",
+      "public:Object.assign(new math.Range(0, 10), { end: math.fraction(9, 2) }).size()",
+      "public:Object.assign(new math.Range(0, 10), { end: 4n }).size()",
+      "public:Object.assign(new math.Range(0, 10), { start: 0n, end: 4n, step: 1n }).size()",
+      "public:Object.assign(new math.Range(0, 10), { start: Symbol('a') }).size()",
+      "public:Object.assign(new math.Range(0, 10), { end: Infinity, step: Infinity }).size()",
+      "public:new math.Range(2, 6).clone()",
+      "public:new math.Range(-0, 6, 0.5).clone()",
+      "public:new math.Range('2', 6n, math.bignumber(2)).clone()",
+      "public:new math.Range(0, Infinity, Infinity).clone()",
+      "public:Object.assign(new math.Range(0, 10), { start: NaN }).clone()",
+      "public:Object.assign(new math.Range(0, 10), { end: NaN }).clone()",
+      "public:Object.assign(new math.Range(0, 10), { step: NaN }).clone()",
+      "public:Object.assign(new math.Range(0, 10), { start: undefined }).clone()",
+      "public:Object.assign(new math.Range(0, 10), { end: undefined }).clone()",
+      "public:Object.assign(new math.Range(0, 10), { step: undefined }).clone()",
+      "public:Object.assign(new math.Range(0, 10), { start: null }).clone()",
+      "public:Object.assign(new math.Range(0, 10), { end: null }).clone()",
+      "public:Object.assign(new math.Range(0, 10), { step: null }).clone()",
+      "public:Object.assign(new math.Range(0, 10), { step: 0 }).clone()",
+      "public:Object.assign(new math.Range(0, 10), { start: '2' }).clone()",
+      "public:Object.assign(new math.Range(0, 10), { end: '7' }).clone()",
+      "public:Object.assign(new math.Range(0, 10), { step: '2' }).clone()"
+    ],
+    "commands": [
+      "cd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/type/matrix/Range.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-CjPQ8e/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-2-public.test.mjs'\ncd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/type/matrix/Range.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-ZjPzvo/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-2-direct.test.mjs'",
+      "cd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/type/matrix/Range.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-lIJjqa/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-2-public.test.mjs'\ncd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/type/matrix/Range.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-eEbog2/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-2-direct.test.mjs'",
+      "cd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-2-public.test.mjs'\ncd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-2-direct.test.mjs'",
+      "cd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/type/matrix/Range.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-FuoLM9/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-2-public.test.mjs'\ncd '.countersign/targets/733138ba9dc34715b415b6cf/referee' && 'node' '--test' '--test-concurrency=1' '--experimental-test-coverage' '--test-coverage-include=src/type/matrix/Range.js' '--test-reporter' 'lcov' '--test-reporter-destination' '<tmp>/countersign-run-Kn9Jc9/coverage.lcov' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-2-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 60,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 61,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 62,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 99,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 103,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 146,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 60,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 61,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 62,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 99,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 103,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 146,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 60,
+        "original": "parseFloat(start)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new math.Range(0, 10)",
+            "level": "public",
+            "before": "Range { start: 0, end: 10, step: 1 }",
+            "after": "Range { start: undefined, end: 10, step: 1 }"
+          },
+          {
+            "input": "new math.Range(-0, 10)",
+            "level": "public",
+            "before": "Range { start: 0, end: 10, step: 1 }",
+            "after": "Range { start: undefined, end: 10, step: 1 }"
+          },
+          {
+            "input": "new math.Range(2, 10)",
+            "level": "public",
+            "before": "Range { start: 2, end: 10, step: 1 }",
+            "after": "Range { start: undefined, end: 10, step: 1 }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 61,
+        "original": "parseFloat(end)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new math.Range(0, 10)",
+            "level": "public",
+            "before": "Range { start: 0, end: 10, step: 1 }",
+            "after": "Range { start: 0, end: undefined, step: 1 }"
+          },
+          {
+            "input": "new math.Range(-0, 10)",
+            "level": "public",
+            "before": "Range { start: 0, end: 10, step: 1 }",
+            "after": "Range { start: 0, end: undefined, step: 1 }"
+          },
+          {
+            "input": "new math.Range(2, 10)",
+            "level": "public",
+            "before": "Range { start: 2, end: 10, step: 1 }",
+            "after": "Range { start: 2, end: undefined, step: 1 }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 62,
+        "original": "parseFloat(step)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new math.Range(1, 10, 0)",
+            "level": "public",
+            "before": "throws Error: Step must not be zero",
+            "after": "Range { start: 1, end: 10, step: undefined }"
+          },
+          {
+            "input": "new math.Range(1, 10, -0)",
+            "level": "public",
+            "before": "throws Error: Step must not be zero",
+            "after": "Range { start: 1, end: 10, step: undefined }"
+          },
+          {
+            "input": "new math.Range(1, 10, 2)",
+            "level": "public",
+            "before": "Range { start: 1, end: 10, step: 2 }",
+            "after": "Range { start: 1, end: 10, step: undefined }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 99,
+        "original": "parseFloat(arg)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.Range.parse('2:6')",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 1 }",
+            "after": "null"
+          },
+          {
+            "input": "math.Range.parse('10:-1:4')",
+            "level": "public",
+            "before": "Range { start: 10, end: 4, step: -1 }",
+            "after": "null"
+          },
+          {
+            "input": "math.Range.parse('0:2:11')",
+            "level": "public",
+            "before": "Range { start: 0, end: 11, step: 2 }",
+            "after": "null"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 103,
+        "original": "isNaN(num)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.Range.parse('a:4')",
+            "level": "public",
+            "before": "null",
+            "after": "throws TypeError: Parameter start must be numeric, not \"NaN\""
+          },
+          {
+            "input": "math.Range.parse('4:a')",
+            "level": "public",
+            "before": "null",
+            "after": "throws TypeError: Parameter end must be numeric, not \"NaN\""
+          },
+          {
+            "input": "math.Range.parse('1:a:4')",
+            "level": "public",
+            "before": "null",
+            "after": "throws TypeError: Parameter step must be numeric, not \"NaN\""
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 146,
+        "original": "isNaN(len)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new math.Range('1', '7', '2').min()",
+            "level": "public",
+            "before": "1",
+            "after": "undefined"
+          },
+          {
+            "input": "new math.Range('1', '7', '2').max()",
+            "level": "public",
+            "before": "5",
+            "after": "undefined"
+          },
+          {
+            "input": "new math.Range('7', '1', '-2').min()",
+            "level": "public",
+            "before": "3",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/type/matrix/Range.js",
+        "line": 146,
+        "original": "isNaN(len)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new math.Range(0, Infinity, Infinity).size()",
+            "level": "public",
+            "before": "[ 0 ]",
+            "after": "[ NaN ]"
+          },
+          {
+            "input": "new math.Range(0, -Infinity, -Infinity).size()",
+            "level": "public",
+            "before": "[ 0 ]",
+            "after": "[ NaN ]"
+          },
+          {
+            "input": "new math.Range(-Infinity, Infinity, Infinity).size()",
+            "level": "public",
+            "before": "[ 0 ]",
+            "after": "[ NaN ]"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 60,
+        "original": "Number.parseFloat(start)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new math.Range(0, 10)",
+            "level": "public",
+            "before": "Range { start: 0, end: 10, step: 1 }",
+            "after": "Range { start: undefined, end: 10, step: 1 }"
+          },
+          {
+            "input": "new math.Range(-0, 10)",
+            "level": "public",
+            "before": "Range { start: 0, end: 10, step: 1 }",
+            "after": "Range { start: undefined, end: 10, step: 1 }"
+          },
+          {
+            "input": "new math.Range(2, 10)",
+            "level": "public",
+            "before": "Range { start: 2, end: 10, step: 1 }",
+            "after": "Range { start: undefined, end: 10, step: 1 }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 61,
+        "original": "Number.parseFloat(end)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new math.Range(0, 10)",
+            "level": "public",
+            "before": "Range { start: 0, end: 10, step: 1 }",
+            "after": "Range { start: 0, end: undefined, step: 1 }"
+          },
+          {
+            "input": "new math.Range(-0, 10)",
+            "level": "public",
+            "before": "Range { start: 0, end: 10, step: 1 }",
+            "after": "Range { start: 0, end: undefined, step: 1 }"
+          },
+          {
+            "input": "new math.Range(2, 10)",
+            "level": "public",
+            "before": "Range { start: 2, end: 10, step: 1 }",
+            "after": "Range { start: 2, end: undefined, step: 1 }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 62,
+        "original": "Number.parseFloat(step)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new math.Range(1, 10, 0)",
+            "level": "public",
+            "before": "throws Error: Step must not be zero",
+            "after": "Range { start: 1, end: 10, step: undefined }"
+          },
+          {
+            "input": "new math.Range(1, 10, -0)",
+            "level": "public",
+            "before": "throws Error: Step must not be zero",
+            "after": "Range { start: 1, end: 10, step: undefined }"
+          },
+          {
+            "input": "new math.Range(1, 10, 2)",
+            "level": "public",
+            "before": "Range { start: 1, end: 10, step: 2 }",
+            "after": "Range { start: 1, end: 10, step: undefined }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 99,
+        "original": "Number.parseFloat(arg)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.Range.parse('2:6')",
+            "level": "public",
+            "before": "Range { start: 2, end: 6, step: 1 }",
+            "after": "Range { start: 0, end: 0, step: 1 }"
+          },
+          {
+            "input": "math.Range.parse('10:-1:4')",
+            "level": "public",
+            "before": "Range { start: 10, end: 4, step: -1 }",
+            "after": "Range { start: 0, end: 0, step: 1 }"
+          },
+          {
+            "input": "math.Range.parse('0:2:11')",
+            "level": "public",
+            "before": "Range { start: 0, end: 11, step: 2 }",
+            "after": "Range { start: 0, end: 0, step: 1 }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 103,
+        "original": "Number.isNaN(num)",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.Range.parse('a:4')",
+            "level": "public",
+            "before": "null",
+            "after": "throws TypeError: Parameter start must be numeric, not \"NaN\""
+          },
+          {
+            "input": "math.Range.parse('4:a')",
+            "level": "public",
+            "before": "null",
+            "after": "throws TypeError: Parameter end must be numeric, not \"NaN\""
+          },
+          {
+            "input": "math.Range.parse('1:a:4')",
+            "level": "public",
+            "before": "null",
+            "after": "throws TypeError: Parameter step must be numeric, not \"NaN\""
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 146,
+        "original": "Number.isNaN(len)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new math.Range('1', '7', '2').min()",
+            "level": "public",
+            "before": "1",
+            "after": "undefined"
+          },
+          {
+            "input": "new math.Range('1', '7', '2').max()",
+            "level": "public",
+            "before": "5",
+            "after": "undefined"
+          },
+          {
+            "input": "new math.Range('7', '1', '-2').min()",
+            "level": "public",
+            "before": "3",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/type/matrix/Range.js",
+        "line": 146,
+        "original": "Number.isNaN(len)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new math.Range(0, Infinity, Infinity).size()",
+            "level": "public",
+            "before": "[ 0 ]",
+            "after": "[ NaN ]"
+          },
+          {
+            "input": "new math.Range(0, -Infinity, -Infinity).size()",
+            "level": "public",
+            "before": "[ 0 ]",
+            "after": "[ NaN ]"
+          },
+          {
+            "input": "new math.Range(-Infinity, Infinity, Infinity).size()",
+            "level": "public",
+            "before": "[ 0 ]",
+            "after": "[ NaN ]"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 25,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/25",
+    "commit": "79990d94ad75d94865257f197a1f0660b7265f74",
+    "title": "fix(sonar): resolve javascript:S7773 in src/type/matrix/Range.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/first-real/SihyeonJeon-mathjs-2'",
+  "claim": "The change claims to resolve the Sonar rule `javascript:S7773` in `src/type/matrix/Range.js` by replacing the global `parseFloat` and `isNaN` calls with `Number.parseFloat` and `Number.isNaN`. It touches code inside the `createRangeClass` factory: the assignments of `this.start`, `this.end` and `this.step`, a `parseFloat(arg)` return and an `isNaN(num)` return in what appear to be parsing helpers, and an `isNaN(len)` check, but the diff's hunk headers don't name the inner functions containing these lines."
+}

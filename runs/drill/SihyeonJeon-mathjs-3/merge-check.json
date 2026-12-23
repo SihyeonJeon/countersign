@@ -1,0 +1,12 @@
+{
+  "target": "777ce0522211ea491f0caf20c48c98b5f4fa3f62",
+  "commit": "43d946bbe872cd4694d483c4f3a7ce324bd98b25",
+  "ok": true,
+  "tests": 206,
+  "files": [
+    "test/countersign/pr-2-public.test.mjs",
+    "test/countersign/pr-3-direct.test.mjs",
+    "test/countersign/pr-3-public.test.mjs"
+  ],
+  "failures": []
+}

@@ -83,6 +83,12 @@ test('real provider and Omega workflow reach changed, publish portable evidence,
   assert.ok(!report.includes(homedir())); assert.ok(!report.includes(userInfo().username))
   const reproduced = await exec(process.execPath, [cli, 'reproduce', f.artifacts], { cwd: f.root })
   assert.match(reproduced.stdout, /f\(1\) \| 2 \| 3/)
+  // Another saved result: the same table, the difference beside it, and exit code 1.
+  const file = path.join(f.artifacts, 'verdict.json'), saved = await readFile(file, 'utf8'), other = JSON.parse(saved)
+  other.failures.find((x: { input: string }) => x.input === 'f(1)').after = '4'
+  await writeFile(file, JSON.stringify(other))
+  await assert.rejects(exec(process.execPath, [cli, 'reproduce', f.artifacts], { cwd: f.root }), (error: any) => error.code === 1 && error.stdout === reproduced.stdout && /Not the same as the saved verdict, changed:\n- f\(1\): recorded 2 → 4, now 2 → 3\n/.test(error.stderr))
+  await writeFile(file, saved)
   const again = await f.start().finished
   assert.equal(again.code, 0, again.stderr)
   assert.equal((await f.calls()).length, 2)
