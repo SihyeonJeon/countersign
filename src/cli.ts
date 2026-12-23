@@ -1,0 +1,33 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { review } from './state.ts'
+import { reproduce } from './reproduce.ts'
+
+export async function main(argv = process.argv.slice(2)) {
+  const command = argv.shift()
+  if (command === 'reproduce') {
+    if (argv.length !== 1) throw new Error('usage: node src/cli.ts reproduce runs/<run>/<pr>')
+    console.log(await reproduce(argv[0]!)); return
+  }
+  if (command !== 'review') throw new Error('usage: node src/cli.ts review --target TARGET [--state DIR] [--run NAME] owner/repository#number')
+  let target = '', state = '.countersign', run = new Date().toISOString().slice(0, 10)
+  const positional: string[] = [], seen = new Set<string>()
+  while (argv.length) {
+    const arg = argv.shift()!
+    if (['--target', '--state', '--run'].includes(arg)) {
+      const value = argv.shift()
+      if (!value || value.startsWith('--') || seen.has(arg)) throw new Error(`${arg} needs one value and may appear only once`)
+      seen.add(arg)
+      if (arg === '--target') target = value
+      if (arg === '--state') state = value
+      if (arg === '--run') run = value
+    } else if (arg.startsWith('-')) throw new Error(`unknown option ${arg}`)
+    else positional.push(arg)
+  }
+  if (!target || positional.length !== 1) throw new Error('review needs --target and one owner/repository#number')
+  const result = await review({ root: process.cwd(), state, run, target, pr: positional[0]! })
+  console.log(`${result.verdict}${result.claim ? `\n${result.claim}` : ''}\n${result.reproduce}`)
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch(error => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = String(error).includes('SIGTERM') ? 143 : String(error).includes('SIGINT') ? 130 : 1 })
+}

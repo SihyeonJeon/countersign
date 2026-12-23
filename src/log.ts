@@ -1,0 +1,42 @@
+import { appendFileSync, closeSync, fsyncSync, mkdirSync, openSync, renameSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import { homedir, tmpdir, userInfo } from 'node:os'
+import { fileURLToPath } from 'node:url'
+import type { Context, Target } from './contracts.ts'
+
+// Publish a complete file, never a partial JSON document, including across a power loss.
+export function atomic(file: string, value: unknown, raw = false) {
+  mkdirSync(path.dirname(file), { recursive: true })
+  const temp = `${file}.${process.pid}.tmp`
+  const fd = openSync(temp, 'w', 0o600)
+  try { writeFileSync(fd, raw ? String(value) : JSON.stringify(value, null, 2) + '\n'); fsyncSync(fd) } finally { closeSync(fd) }
+  renameSync(temp, file)
+  const dir = openSync(path.dirname(file), 'r')
+  try { fsyncSync(dir) } finally { closeSync(dir) }
+}
+export function relativeText(text: string, ctx: Pick<Context, 'root' | 'state' | 'artifacts'> & { target?: Target }): string {
+  const programs = Object.values(ctx.target?.binaries ?? {}).filter((p): p is string => !!p).map(p => [p, path.basename(p)])
+  const code = fileURLToPath(new URL('../', import.meta.url))
+  for (const [from, to] of [...programs, [ctx.artifacts, path.relative(ctx.root, ctx.artifacts)], [ctx.state, path.relative(ctx.root, ctx.state)], [code, ''], [ctx.root, '.'], [homedir(), '<home>'], [tmpdir(), '<tmp>']]) {
+    if (from) text = text.replaceAll(from, to ?? '.')
+  }
+  return text.replaceAll(userInfo().username, '<user>')
+}
+export function logger(ctx: Pick<Context, 'root' | 'state' | 'artifacts' | 'run' | 'pr'> & { target?: Target }) {
+  const dir = path.dirname(ctx.artifacts)
+  mkdirSync(dir, { recursive: true })
+  const state = { step: 'crew', attempt: 0 }
+  const event: Context['event'] = (role, message, next, extra = {}) => {
+    const { event = 'done', step = state.step, attempt = state.attempt, ...data } = extra
+    if (!['start', 'done', 'skipped', 'retry', 'crash', 'resume', 'verdict'].includes(String(event))) throw new Error(`invalid event word: ${event}`)
+    const record = { time: new Date().toISOString(), run: ctx.run, pr: ctx.pr, role, step, attempt, event, message, data: { ...data, ...(next ? { next } : {}) } }
+    const json = relativeText(JSON.stringify(record), ctx)
+    const safe = JSON.parse(json)
+    const line = `${safe.time} ${safe.pr} ${role} ${event} [${step} attempt=${attempt}] ${safe.message.replaceAll('\n', ' ')}${next ? ` → ${next}` : ''} ${JSON.stringify(safe.data)}\n`
+    for (const [file, text] of [['events.jsonl', json + '\n'], ['crew.log', line]]) {
+      const fd = openSync(path.join(dir, file!), 'a', 0o600)
+      try { appendFileSync(fd, text!); fsyncSync(fd) } finally { closeSync(fd) }
+    }
+  }
+  return { state, event }
+}

@@ -1,0 +1,84 @@
+# Countersign
+
+Countersign reviews a pinned pull-request revision with **executed behaviour evidence**. Tirion writes ordinary `node:test` characterization tests on base. Plain code checks their scope, runs them twice on base, measures changed-line coverage, and plants small faults to check that assertions notice changed values. The same frozen tests then run on head. Matching head observations also need head coverage and fault evidence.
+
+Results are **changed**, **kept**, **cannot tell**, or **out of scope**. `kept` is bounded evidence for the recorded inputs, not proof of equivalence for every input. One test level may be omitted; the report records the loss. Value-to-error-only faults do not establish sensitivity.
+
+## Run a review
+
+Requires Node **22.18+**, Git, npm, `ps`, and an installed, configured Tirion. Install Countersign's dependencies with `npm ci`, then:
+
+```sh
+node src/cli.ts review --target mathjs Atharva2026/mathjs#4
+```
+
+The target file `targets/mathjs.json` defines the repository, base branch, dependency installation, public entry, permitted test paths, scope and limits. `--target path/to/target.json` also works. A repository can be a local path or `file:` URL with `refs/heads/<branch>` and `refs/pull/<number>/head`; GitHub is not required.
+
+```sh
+node src/cli.ts review --target mathjs --state .countersign --run trial Atharva2026/mathjs#4
+```
+
+`--run` defaults to the UTC date. `--state` defaults to `.countersign/`. The first invocation freezes the target settings and resolved executables for that review. `target.binaries` can override `git`, `node`, `npm`, `ps` and `tirion`; `COUNTERSIGN_TIRION` selects a different Tirion unless the target overrides it. Executables are resolved once to absolute paths. `timeoutMs` bounds each target command/test file; optional `agentTimeoutMs` bounds a Tirion call (default 15 minutes).
+
+Tirion uses your HOME, PATH and optional TIRION_HOME. Target commands receive a small environment and a disposable HOME, without your ambient credentials. **This is not a hostile-code sandbox.** Target code and the Pinner run on the local machine: use a dedicated worker with no valuable secrets. Network access and installation must be permitted by the execution environment. No push, merge or PR comment is made.
+
+## Continue after stopping
+
+Run **the same command again**. The pinned base/head do not move on a restart, even if the PR moves. A completed review prints its saved result without running its steps again. Use a different state folder for an intentionally fresh review.
+
+One crew owns a state folder. A second start names the live owner and exits. A dead owner is taken over. Recovery checks child PID, start time and command using `ps`, finds the review's session IDs as a fallback, ends surviving process trees, and removes Git locks only inside Countersign's repositories. It never deletes a Tirion session lock. SIGINT/SIGTERM stop children and leave the review resumable; SIGKILL/power loss is detected on the next launch.
+
+One Omega workflow per review runs:
+
+```text
+clerk → claim → pinner → tests → base → base-faults → head → head-faults → verdict
+```
+
+Each node occupies its own round, saved synchronously through `createWorkflowCheckpointer` and `SqliteWorkflowRunStore`. Every failed check can loop to Pinner, with **two repairs total**, using `workflowLoopEdge`. Individual completed runs and faults are committed to Omega's SQLite task journal. An unfinished activity may repeat; a committed one is replayed. The claim is advisory, is never supplied to Pinner, and may be missing after one retry. Pinner repairs reuse one Tirion session.
+
+## Find the evidence
+
+```text
+runs/<run>/crew.log                 readable, appended events
+runs/<run>/events.jsonl             the same structured events
+runs/<run>/<owner>-<repo>-<number>/
+  verdict.json                     measured decision and evidence
+  report.md                        claim, inputs, before/after and commands
+  diff.patch, clerk.json            pinned scope and line inventory
+  public/direct test files          exact accepted test bytes
+  tests/<fingerprint>/              immutable accepted versions
+  failures/                        output of failed runs/faults
+  calls/                           per-call result, timing, usage and model
+  replay.json                      relative state locator and test hashes
+.countersign/                      checkouts, sessions, process identities,
+                                   frozen requests and Omega SQLite stores
+```
+
+Reports and logs use relative paths and redact home/account paths. Private process records retain exact commands for identity checks. Per Tirion call, logs/artifacts record wall time, model steps (requests), tokens in/cached/out, model and sampled peak process-tree RSS in KiB. Missing usage is `null`, not a made-up zero. Event words are `start`, `done`, `skipped`, `retry`, `crash`, `resume`, and `verdict`.
+
+To rerun the frozen tests on separate base/head checkouts and print differing inputs side by side:
+
+```sh
+node src/cli.ts reproduce runs/<run>/<owner>-<repo>-<number>
+```
+
+Keep the state folder as well as the report directory: reproduction needs the pinned Git objects and frozen configuration. Modified published tests are refused by their recorded hashes. Reproduction also takes the state lock.
+
+## Tests
+
+```sh
+npx tsc --noEmit
+npm test
+```
+
+The offline suite creates small temporary Git repositories and handwritten test cases. A scripted executable in `test/scripted-tirion.mjs` goes through the **real Omega agents and CommandSubagentRunner provider**; it does not calculate verdicts, coverage or fault results. Tests cover all outcomes, repairs, scope/import violations, load failures, timeouts/child cleanup, competing crews, SIGTERM, and deterministic SIGKILL/restart barriers during Tirion and between faults. Integration/restart tests take several minutes.
+
+An explicit **online**, plain-code Clerk smoke check fetches mathjs PR 4 and inventories its diff, lines and faults without starting either agent or running a review:
+
+```sh
+node test/check-mathjs.ts https://github.com/Atharva2026/mathjs.git
+```
+
+Its result is `.countersign/clerk-smoke/summary.json`. It is deliberately excluded from `npm test`. If the refs were fetched separately into that mirror, add `--fetched` to perform only the offline inventory, without another network call.
+
+Licensed under Apache-2.0; see `LICENSE`.
