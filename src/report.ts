@@ -10,7 +10,7 @@ import type { Example, GroupedFailures } from './verdict.ts'
 import { copiedLines } from './sonar.ts'
 
 // The report is written once, as blocks; report.md and report.html are two views of it.
-export type Inline = string | { code: string } | { text: string; href: string }
+export type Inline = string | { code: string } | { text: string; href?: string } // without href: words that are a link elsewhere
 export type Rich = Inline[]
 export interface Change { input: string; before: string; after: string; note?: string }
 // Results that differ in one way; each list holds one or two examples, equal ones once.
@@ -33,12 +33,13 @@ interface Evidence { ok: boolean; reason?: string; present?: string[]; omitted?:
 interface PublicVerdict { verdict: string; reason?: string; pr: string; head?: string; failures: CaseFailure[]; failuresNotListed?: number; grouped?: GroupedFailures; evidence?: Evidence | null; reproduce?: string; claim?: string; origin?: Origin }
 interface Call { role: string; attempt: number; retry: number; wallMs?: number; peakRssKb?: number; inputTokens?: number | null; cachedTokens?: number | null; outputTokens?: number | null; model?: string | null; status?: string; error?: any }
 interface QueueEntry { target: number; number: number; verdict?: string; action?: string; parked?: { reason: string }; deferred?: number }
-interface Queue { config: { targets: { target: string }[] }; targets: { pullRequests?: { repository: string } }[]; queue: QueueEntry[]; active?: { target: number; number: number } }
+interface Queue { config: { targets: { target: string }[] }; targets: { standIn?: boolean; pullRequests?: { repository: string } }[]; queue: QueueEntry[]; active?: { target: number; number: number } }
 type Kind = 'public' | 'direct' | 'cannot tell' | 'merged' | 'kept' | 'out of scope' | 'working' | 'not reached'
 interface Pull {
   key: string; repository: string; number: number; folder: string; kind: Kind
   verdict?: PublicVerdict; outcome?: Outcome; clerk?: { message?: string }; mergeCheck?: { ok: boolean; tests: number }
   calls: Call[]; origin?: Origin; queued?: QueueEntry; last?: Event; waiting: boolean
+  standIn: boolean // of the practice repository: its pages don't exist, and it has no originals
   added?: { change: number; tests: number } // new lines in the commit SonarQube read, when duplicated lines failed it
 }
 interface Night { run: string; pulls: Pull[]; events: Event[]; hasLog: boolean; ended: boolean; missing: string[]; several: boolean }
@@ -114,10 +115,13 @@ async function load(options: ReportOptions): Promise<Night & { list?: Set<string
   }
 
   // Which intake file belongs to a repository: the queue knows, else the target files do.
-  const target = new Map<string, string>()
+  const target = new Map<string, string>(), standIns = new Set<string>()
+  const noteStandIn = (t: Queue['targets'][0] | undefined) => { if (t?.standIn && t.pullRequests) standIns.add(t.pullRequests.repository) }
   for (const [i, t] of (queue?.targets ?? []).entries()) if (t.pullRequests) target.set(t.pullRequests.repository, path.basename(queue!.config.targets[i]!.target, '.json'))
+  queue?.targets.forEach(noteStandIn)
   for (const name of await names(path.join(root, 'targets'))) if (name.endsWith('.json')) {
-    const repository = (await json<Queue['targets'][0]>(path.join(root, 'targets', name)))?.pullRequests?.repository
+    const described = await json<Queue['targets'][0]>(path.join(root, 'targets', name)), repository = described?.pullRequests?.repository
+    noteStandIn(described)
     if (repository && !target.has(repository)) target.set(repository, name.slice(0, -5))
   }
   const intake = new Map<string, Record<string, Origin> | undefined>()
@@ -151,7 +155,7 @@ async function load(options: ReportOptions): Promise<Night & { list?: Set<string
     const calls: Call[] = []
     for (const file of (await names(path.join(dir, 'calls'))).filter(n => n.endsWith('.json')).sort()) { const call = await json<Call>(path.join(dir, 'calls', file)); if (call) calls.push(call) }
     const targetName = target.get(repository), origins = targetName ? intake.get(targetName) : undefined
-    const p: Pull = { key, repository, number: Number(digits), folder: name, kind: 'not reached', verdict, outcome, clerk, mergeCheck, calls, queued, last, waiting: false,
+    const p: Pull = { key, repository, number: Number(digits), folder: name, kind: 'not reached', verdict, outcome, clerk, mergeCheck, calls, queued, last, waiting: false, standIn: standIns.has(repository),
       origin: verdict?.origin ?? outcome?.original ?? origins?.[digits] }
     p.waiting = outcome ? outcome.action.startsWith('kept, waiting') : !!queued?.parked
     const said = verdict?.verdict ?? outcome?.verdict ?? queued?.verdict, inHand = !ended && !queued?.verdict && !outcome && !!last && last.event !== 'verdict'
@@ -164,7 +168,7 @@ async function load(options: ReportOptions): Promise<Night & { list?: Set<string
     pulls.push(p)
     if (said && !verdict) missing.push(`${name}/verdict.json is missing.`)
     if (said && !outcome && !inHand) missing.push(`${name}/outcome.json is missing.`)
-    if (!p.origin) missing.push(targetName && !origins ? `${key}: intake/${targetName}.json is missing, so the original and its author aren't named.` : `${key}: ${targetName ? `intake/${targetName}.json` : 'no intake file'} names ${targetName ? 'no' : 'an'} original for it.`)
+    if (!p.origin && !p.standIn) missing.push(targetName && !origins ? `${key}: intake/${targetName}.json is missing, so the original and its author aren't named.` : `${key}: ${targetName ? `intake/${targetName}.json` : 'no intake file'} names ${targetName ? 'no' : 'an'} original for it.`)
   }
   const result: Night & { list?: Set<string> } = { run, pulls, events: night, hasLog: log !== undefined, ended, missing, several: new Set(pulls.map(p => p.repository)).size > 1 }
   if (options.publishedList) result.list = publishedList(clean(await readFile(path.resolve(root, options.publishedList), 'utf8')))
@@ -382,13 +386,22 @@ export function compose(night: Night & { list?: Set<string> }): Page {
   const { pulls, events } = night, of = (kind: Kind) => pulls.filter(p => p.kind === kind), blocks: Block[] = []
   const heading = (text: string) => blocks.push({ kind: 'heading', text }), say = (...text: Rich) => blocks.push({ kind: 'paragraph', text })
   const page = (p: Pull) => `https://github.com/${p.repository}/pull/${p.number}`
-  const ours = (p: Pull): Inline => link(`${night.several ? p.repository.split('/')[1] : ''}#${p.number}`, page(p))
+  // A page of the repository or of its SonarQube; a stand-in has none, so only the words stay.
+  const online = (p: Pull, text: string, href: string | undefined): Inline => p.standIn ? { text } : link(text, href)
+  const ours = (p: Pull): Inline => online(p, `${night.several ? p.repository.split('/')[1] : ''}#${p.number}`, page(p))
   const name = (key: string): Rich => { const p = pulls.find(p => p.key === key); return [p ? ours(p) : key] }
   const title = (p: Pull) => oneLine(p.origin?.title ?? p.clerk?.message?.split('\n')[0] ?? '', 140)
   const heads = (p: Pull, what: string): Rich => [ours(p), `${title(p) ? ` ${title(p)}` : ''}: ${what}`]
   const account = (o: Origin): Inline => { try { return link(o.account, `${new URL(o.url).origin}/${encodeURIComponent(o.account)}`) } catch { return o.account } }
-  const original = (p: Pull): Rich => p.origin ? [link(`${p.origin.repository}#${p.origin.number}`, p.origin.url), ' by ', account(p.origin)] : ['original not recorded']
-  const credit = (p: Pull): Block => ({ kind: 'paragraph', quiet: true, text: p.origin ? ['Original: ', ...original(p)] : ["The original and its author aren't recorded."] })
+  const original = (p: Pull): Rich => {
+    if (p.origin) return [link(`${p.origin.repository}#${p.origin.number}`, p.origin.url), ' by ', account(p.origin)]
+    return [p.standIn ? 'none' : 'original not recorded']
+  }
+  // Nobody misses the originals of a stand-in: no line, no brackets, and no column of nothing else.
+  const noOriginal = (p: Pull) => p.standIn && !p.origin, originals = !pulls.every(noOriginal)
+  const credit = (p: Pull): Block[] => noOriginal(p) ? [] : [{ kind: 'paragraph', quiet: true, text: p.origin ? ['Original: ', ...original(p)] : ["The original and its author aren't recorded."] }]
+  const inBrackets = (p: Pull): Rich => noOriginal(p) ? [] : [' (', ...original(p), ')']
+  const originalCell = (p: Pull): Rich[] => originals ? [original(p)] : [], originalHead = originals ? ['Original'] : []
   const record = (p: Pull, file: string): Inline => ({ text: file, href: `${p.folder}/${file}` })
   const tests = (p: Pull) => p.verdict?.evidence?.base?.tests ?? p.verdict?.evidence?.head?.tests
   const differ = (p: Pull) => {
@@ -409,6 +422,8 @@ export function compose(night: Night & { list?: Set<string> }): Page {
 
   // 1. The night in a paragraph
   heading('The night in a paragraph')
+  const standIns = [...new Set(pulls.filter(noOriginal).map(p => p.repository))].join(' and ')
+  if (standIns) say(`This was a practice run. The repository ${standIns}, its GitHub, its SonarQube and Tirion are stand-ins on your own machine: there are no pages to link to, and Tirion's tests were prepared beforehand. The practice repository has no originals by other authors.`)
   const parts = ([[scope.length, 'is out of scope', 'are out of scope'], [working.length, "isn't finished", "aren't finished"], [unreached.length, "wasn't reached", "weren't reached"]] as const).filter(([n]) => n).map(([n, one, more]) => `${n} ${n === 1 ? one : more}`)
   const text: Rich = [pulls.length ? `The queue had ${count(pulls.length, 'pull request')}. ` : 'The queue was empty. ']
   if (pulls.length) {
@@ -434,7 +449,7 @@ export function compose(night: Night & { list?: Set<string> }): Page {
   const second = found.slice(1).find(x => x.p.kind === found[0]!.p.kind && effect(x.example) !== effect(found[0]!.example)) ?? found[1]
   for (const { p, example, results } of [...found.slice(0, 1), ...(second ? [second] : [])]) {
     const n = total(p.verdict!), least = p.verdict!.failuresNotListed && !p.verdict!.grouped ? 'At least ' : ''
-    say('In ', ours(p), ' (', ...original(p), '), ', ...told(example), example.level === 'direct' ? ', on a direct call.' : '.', ...(n > 1 ? [` ${least}${results} of its ${n} differing results ${results === 1 ? 'is' : 'are'} of this kind.`] : []))
+    say('In ', ours(p), ...inBrackets(p), ', ', ...told(example), example.level === 'direct' ? ', on a direct call.' : '.', ...(n > 1 ? [` ${least}${results} of its ${n} differing results ${results === 1 ? 'is' : 'are'} of this kind.`] : []))
   }
   if (!night.ended && last) say(`The end of the shift isn't in the log. Everything here counts up to ${clock(last.at, true)} UTC on ${day(last.at)}, the last record.`)
   if (night.missing.length) say('Missing records: ', night.missing.join(' '))
@@ -453,7 +468,7 @@ export function compose(night: Night & { list?: Set<string> }): Page {
   const noPublicTest = (p: Pull) => p.verdict?.evidence?.omitted?.includes('public') ? [' No test went through the public entry here, so nothing is known about its users.'] : []
   const compact = (p: Pull): Block => {
     const f = finding(p), more = p.verdict ? grouped(p.verdict).groups.length + grouped(p.verdict).otherGroups - 1 : 0
-    return { kind: 'entry', title: heads(p, differ(p)), blocks: [credit(p), { kind: 'paragraph', text: [...(f ? [...told(f.example), '. '] : []), ...(more > 0 ? [`${count(more, 'other kind')} of difference ${more === 1 ? 'is' : 'are'} in `, record(p, 'verdict.json'), '. '] : []), ...(p.verdict?.reproduce ? ['Reproduce: ', { code: p.verdict.reproduce }] : []), ...(p.kind === 'direct' ? noPublicTest(p) : [])] }] }
+    return { kind: 'entry', title: heads(p, differ(p)), blocks: [...credit(p), { kind: 'paragraph', text: [...(f ? [...told(f.example), '. '] : []), ...(more > 0 ? [`${count(more, 'other kind')} of difference ${more === 1 ? 'is' : 'are'} in `, record(p, 'verdict.json'), '. '] : []), ...(p.verdict?.reproduce ? ['Reproduce: ', { code: p.verdict.reproduce }] : []), ...(p.kind === 'direct' ? noPublicTest(p) : [])] }] }
   }
   if (seen.length) heading('Needs a person: behaviour changed where users can see it')
   if (many && seen.length) {
@@ -464,7 +479,7 @@ export function compose(night: Night & { list?: Set<string> }): Page {
     }) })
   }
   for (const p of full) {
-    const v = p.verdict, inner: Block[] = [credit(p)]
+    const v = p.verdict, inner: Block[] = credit(p)
     if (v) {
       const claim = claimSentence(v.claim)
       inner.push({ kind: 'paragraph', text: claim ? prose(claim) : ["The claim wasn't recorded."] }, ...kinds(p, many ? 3 : 6, true))
@@ -479,7 +494,7 @@ export function compose(night: Night & { list?: Set<string> }): Page {
   }
   for (const p of direct) {
     if (many) { blocks.push(compact(p)); continue }
-    const inner = [credit(p), ...kinds(p, 3, false)], none = noPublicTest(p)
+    const inner = [...credit(p), ...kinds(p, 3, false)], none = noPublicTest(p)
     if (none.length) inner.push({ kind: 'paragraph', text: [none[0]!.trim()] })
     if (p.verdict?.reproduce) inner.push({ kind: 'command', text: p.verdict.reproduce })
     blocks.push({ kind: 'entry', title: heads(p, differ(p)), blocks: inner })
@@ -492,7 +507,7 @@ export function compose(night: Night & { list?: Set<string> }): Page {
   for (const p of unclear) { const group = unclearGroup(reasonOf(p)); groups.set(group, [...groups.get(group) ?? [], p]) }
   for (const [group, list] of groups) {
     say(`${group}: ${count(list.length, 'pull request')}.`)
-    for (const p of list) blocks.push({ kind: 'entry', title: heads(p, 'no verdict'), blocks: [credit(p), { kind: 'paragraph', text: [sentence(sides(reasonOf(p)), 300)] }] })
+    for (const p of list) blocks.push({ kind: 'entry', title: heads(p, 'no verdict'), blocks: [...credit(p), { kind: 'paragraph', text: [sentence(sides(reasonOf(p)), 300)] }] })
   }
 
   // 5. Merged
@@ -501,11 +516,11 @@ export function compose(night: Night & { list?: Set<string> }): Page {
     const odd = merged.filter(p => p.outcome && (p.outcome.gate?.status !== 'OK' || p.outcome.gate.commit !== p.outcome.commits?.at(-1)))
     say(`Before a merge the same tests gave the same results on the old and the new code, every changed line ran, the tests noticed a planted fault on each of them, and SonarQube's gate was OK for exactly the commit that was merged. This covers the tested inputs, not every input.`)
     if (odd.length) say("The records don't show an OK gate on the last commit for ", ...odd.flatMap((p, i) => [...(i ? [', '] : []), ours(p)]), '.')
-    const commit = (p: Pull, sha: string): Inline => link(short(sha), `https://github.com/${p.repository}/commit/${sha}`)
-    blocks.push({ kind: 'table', head: ['Pull request', 'Original', 'Tests added', 'Gate', 'Merge commit'], rows: merged.map(p => {
+    const commit = (p: Pull, sha: string): Inline => online(p, short(sha), `https://github.com/${p.repository}/commit/${sha}`)
+    blocks.push({ kind: 'table', head: ['Pull request', ...originalHead, 'Tests added', 'Gate', 'Merge commit'], rows: merged.map(p => {
       const g = p.outcome?.gate, omitted = p.verdict?.evidence?.omitted ?? []
-      return [[ours(p), ` ${title(p)}`], original(p), [tests(p) === undefined ? 'not recorded' : `${tests(p)}${omitted.length ? `, none ${omitted.includes('public') ? 'through the public entry' : 'on direct calls'}` : ''}`],
-        g ? [link(g.status, g.url), ' on ', commit(p, g.commit)] : ['not recorded'], p.outcome?.mergeCommit ? [commit(p, p.outcome.mergeCommit)] : ['not recorded']]
+      return [[ours(p), ` ${title(p)}`], ...originalCell(p), [tests(p) === undefined ? 'not recorded' : `${tests(p)}${omitted.length ? `, none ${omitted.includes('public') ? 'through the public entry' : 'on direct calls'}` : ''}`],
+        g ? [online(p, g.status, g.url), ' on ', commit(p, g.commit)] : ['not recorded'], p.outcome?.mergeCommit ? [commit(p, p.outcome.mergeCommit)] : ['not recorded']]
     }) })
     for (const p of merged) if (p.outcome?.missing) say(ours(p), ` is merged; ${p.outcome.missing}.${p.queued && !p.queued.verdict ? ' A later start of the shift tries again.' : ''}`)
     const combined = merged.filter(p => p.mergeCheck?.ok)
@@ -516,9 +531,9 @@ export function compose(night: Night & { list?: Set<string> }): Page {
   if (kept.length) heading('Kept but not merged')
   for (const p of kept) {
     const reason = p.outcome?.reason ?? p.queued?.parked?.reason, g = p.outcome?.gate
-    blocks.push({ kind: 'entry', title: heads(p, p.waiting ? 'waiting for SonarQube' : reason ? ownTests(reason, p) ? "SonarQube refused the crew's own tests" : keptGroup(reason) : "the reason isn't recorded"), blocks: [credit(p),
+    blocks.push({ kind: 'entry', title: heads(p, p.waiting ? 'waiting for SonarQube' : reason ? ownTests(reason, p) ? "SonarQube refused the crew's own tests" : keptGroup(reason) : "the reason isn't recorded"), blocks: [...credit(p),
       { kind: 'paragraph', text: !reason ? ["outcome.json is missing, so the reason isn't known."] : reason.startsWith('merge conflict with ') ? [`Git can't combine this change with ${reason.slice('merge conflict with '.length)} by itself (merge conflict).`] : gateReason(reason, p) },
-      { kind: 'paragraph', text: [...(g ? ['The gate was ', link(g.status, g.url), ` on ${short(g.commit)}, which holds the change and the tests the crew added. `] : []), same(p)] }] })
+      { kind: 'paragraph', text: [...(g ? ['The gate was ', online(p, g.status, g.url), ` on ${short(g.commit)}, which holds the change and the tests the crew added. `] : []), same(p)] }] })
   }
 
   // 7. What went wrong
@@ -526,6 +541,7 @@ export function compose(night: Night & { list?: Set<string> }): Page {
   const most = wrong.reduce<Incident | undefined>((a, b) => b.cost > (a?.cost ?? 0) ? b : a, undefined)
   if (!night.hasLog) say('Not known: events.jsonl is missing.')
   else if (!wrong.length) say('Nothing.')
+  if (stops.length && pulls.some(p => p.standIn)) say('The plug test stops the crew on purpose, and so does whoever runs the practice shift, so the stops below are part of the test.')
   // Many corrections of our own tests read better as one table, after the rest.
   const own = wrong.filter(x => x.own && x !== most), listed = own.length > 6 ? own : []
   for (const x of [...(most ? [most] : []), ...wrong.filter(x => x !== most && !listed.includes(x))]) blocks.push({ kind: 'entry', title: x.title, blocks: [
@@ -541,7 +557,7 @@ export function compose(night: Night & { list?: Set<string> }): Page {
   const seenLast = (p: Pull) => p.last ? `: last seen ${doing(p.last.step)}, ${when(p.last.at)}` : ''
   const result = (p: Pull): string => ({ public: 'changed, seen through the public entry', direct: 'changed, on direct calls only', 'cannot tell': "couldn't tell", merged: 'kept, merged', kept: p.waiting ? 'kept, waiting for SonarQube' : 'kept, not merged',
     'out of scope': `out of scope: ${oneLine(p.verdict?.reason ?? p.outcome?.reason ?? 'no reason is recorded', 160)}`, working: `${p.verdict ? `${p.verdict.verdict}, ` : ''}not finished${p.outcome?.missing ? '' : seenLast(p)}`, 'not reached': p.queued?.deferred ? "not finished: a service didn't answer" : 'not reached' })[p.kind] + (p.outcome?.missing ? `; ${oneLine(p.outcome.missing, 300)}` : '')
-  if (pulls.length) blocks.push({ kind: 'fold', summary: `${pulls.length === 1 ? 'The one pull request' : pulls.length === 2 ? 'Both pull requests' : `All ${pulls.length} pull requests`}, in the order of the queue`, blocks: [{ kind: 'table', head: ['Pull request', 'Original', 'Result'], rows: pulls.map(p => [[ours(p), ` ${title(p)}`], original(p), [result(p)]]) }] })
+  if (pulls.length) blocks.push({ kind: 'fold', summary: `${pulls.length === 1 ? 'The one pull request' : pulls.length === 2 ? 'Both pull requests' : `All ${pulls.length} pull requests`}, in the order of the queue`, blocks: [{ kind: 'table', head: ['Pull request', ...originalHead, 'Result'], rows: pulls.map(p => [[ours(p), ` ${title(p)}`], ...originalCell(p), [result(p)]]) }] })
 
   // 9. What it cost
   heading('What it cost')
@@ -579,8 +595,8 @@ export function compose(night: Night & { list?: Set<string> }): Page {
     }
     const side = (what: string, list: Pull[], detail: boolean) => {
       say(`${what}: ${list.length || 'none'}.`)
-      if (!detail && list.length) say(...list.flatMap((p, i): Rich => [...(i ? ['; '] : []), ours(p), ' (', ...original(p), ')']), '.')
-      if (detail) for (const p of list) blocks.push({ kind: 'entry', title: heads(p, changed(p) ? 'differs in our tests, not in their list' : 'in their list, no difference in our tests'), blocks: [credit(p), { kind: 'paragraph', text: measured(p) }, ...(p.verdict?.reproduce && p.verdict.evidence?.present?.length ? [{ kind: 'command', text: p.verdict.reproduce } as Block] : [])] })
+      if (!detail && list.length) say(...list.flatMap((p, i): Rich => [...(i ? ['; '] : []), ours(p), ...inBrackets(p)]), '.')
+      if (detail) for (const p of list) blocks.push({ kind: 'entry', title: heads(p, changed(p) ? 'differs in our tests, not in their list' : 'in their list, no difference in our tests'), blocks: [...credit(p), { kind: 'paragraph', text: measured(p) }, ...(p.verdict?.reproduce && p.verdict.evidence?.present?.length ? [{ kind: 'command', text: p.verdict.reproduce } as Block] : [])] })
     }
     side('Both say it differs', both, false); side('Only they say it differs', they, true); side('Only we say it differs', we, true)
   }
@@ -618,7 +634,10 @@ function md(rich: Rich, table = false): string {
   const plain = (text: string) => visible(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replace(/[\\`*_[\]~|$]/g, '\\$&').replace(/^(\s*)([#+-]|\d+[.)](?=\s))/, (_, space, mark) => `${space}${mark.length > 1 ? mark.slice(0, -1) + '\\' + mark.at(-1) : '\\' + mark}`)
   return rich.map(item => {
     if (typeof item === 'string') return plain(item)
-    if ('href' in item) return `[${plain(item.text).replace(/^\\#/, '#')}](${encodeURI(item.href).replaceAll('%25', '%').replace(/[()|]/g, c => '%' + c.charCodeAt(0).toString(16))})`
+    if ('text' in item) {
+      const words = plain(item.text).replace(/^\\#/, '#')
+      return item.href === undefined ? words : `[${words}](${encodeURI(item.href).replaceAll('%25', '%').replace(/[()|]/g, c => '%' + c.charCodeAt(0).toString(16))})`
+    }
     const text = visible(item.code)
     if (!text) return '(empty)'
     const fence = '`'.repeat(1 + Math.max(0, ...(text.match(/`+/g) ?? []).map(run => run.length))), pad = /^[ `]|[ `]$/.test(text) ? ' ' : ''

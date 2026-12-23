@@ -198,6 +198,29 @@ test('small parts: visible differences, one sentence, list formats, durations', 
   assert.deepEqual([400, 42000, 60000, 326000, 3600000, 5400000].map(duration), ['0.4 s', '42 s', '1 min', '5 min 26 s', '1 h', '1 h 30 min'])
 })
 
+test('a stand-in has no pages and no originals: the words stay, and it is said once; a real repository keeps its links and gaps', async t => {
+  const pulls = {
+    1: { verdict: verdict(1, 'changed', { origin: undefined, failures: [failure('f(1)', '1', '2')] }), outcome: outcome('commented', 'changed') },
+    2: { verdict: verdict(2, 'kept', { origin: undefined }), outcome: merged() }, 3: { verdict: verdict(3, 'kept', { origin: undefined }), outcome: outcome('not merged', 'kept', { gate: refusedGate, reason: 'merge conflict with main at abc in x.js' }) },
+    4: { verdict: verdict(4, 'cannot tell', { origin: undefined, reason: 'head failed' }), outcome: outcome('commented', 'cannot tell') } }
+  const { md, html } = await report(t, { pulls, intake: null, standIn: true })
+  for (const text of [md, html]) {
+    assert.doesNotMatch(text, /https?:|[Oo]riginal not|Original\b|intake|Missing records/); assert.equal(text.match(/stand-ins on your own machine/g)?.length, 1); assert.equal(text.match(/originals/g)?.length, 1)
+  }
+  assert.match(md, /\n### #1: 1 of 12 results differs\n/); assert.match(md, /\nIn #1, `f\(1\)` gave/); assert.match(md, /\| Pull request \| Tests added \|.*\n.*\n\| #2  \| 12 \| OK on ddddddd \| eeeeeee \|/)
+  assert.match(md, /The gate was ERROR on ddddddd/); assert.match(md, /\| Pull request \| Result \|/); assert.match(md, /\[verdict\.json\]\(me-lib-1\/verdict\.json\)/); assert.match(html, /<h3>#1: /)
+  assert.match(md, /SonarQube and Tirion are stand-ins .*Tirion's tests were prepared/); assert.doesNotMatch(md, /on purpose/) // nobody stopped this one
+  const real = (await report(t, { pulls, intake: null })).md
+  assert.match(real, /\[#1\]\(https:\/\/github\.com\/me\/lib\/pull\/1\) \(original not recorded\), `f/); assert.match(real, /\| Pull request \| Original \| Result \|/); assert.doesNotMatch(real, /stand-in/)
+  assert.equal(real.match(/intake\/lib\.json is missing/g)?.length, 4); assert.equal(real.match(/The original and its author aren't recorded\./g)?.length, 3)
+})
+
+test('stops of a practice run are said to be on purpose, those of a real run are not', async t => {
+  const events: Line[] = [['01:00:00', 1, 'Clerk', 'clerk', 'start', 'clerk started'], ['01:01:00', 1, 'crew', 'clerk', 'crash', 'prior crew disappeared during clerk, attempt 0'], ['01:01:01', 1, 'Clerk', 'clerk', 'start', 'clerk continued'], end]
+  assert.match((await report(t, { events, pulls: { 1: {} }, standIn: true })).md, /## What went wrong tonight\n\nThe plug test stops the crew on purpose, and so does whoever runs the practice shift, so the stops below are part of the test\.\n\n### #1: the crew was stopped/)
+  assert.doesNotMatch((await report(t, { events, pulls: { 1: {} } })).md, /on purpose/)
+})
+
 describe('the real crew over the practice repository', () => {
   test('killed once: the shift writes the report at its end, and the command writes it again', async t => {
     const dir = await mkdtemp(path.join(tmpdir(), 'countersign-report-'))
@@ -207,7 +230,6 @@ describe('the real crew over the practice repository', () => {
     const desk = await buildPractice(dir, (server.address() as AddressInfo).port)
     await writeFile(path.join(dir, 'settings.json'), JSON.stringify({ tirionSeconds: 0.3, gateSeconds: 0, answerSeconds: 0 }))
     await writeFile(desk.shiftFile, JSON.stringify({ targets: [{ target: desk.targetFile, pulls: [2, 3, 6, 4] }], hours: 0, idlePollSeconds: 0.1, minFreeMb: 1 }))
-    await mkdir(path.join(dir, 'intake')); await writeFile(path.join(dir, 'intake/parcel.json'), JSON.stringify(Object.fromEntries([2, 3, 4, 6].map(n => [n, original(n)]))))
     const run = (...args: string[]) => {
       const child = spawn(process.execPath, [cli, ...args], { cwd: dir, env: { ...process.env, TIRION_HOME: dir, COUNTERSIGN_PRACTICE: dir, NODE_TEST_CONTEXT: undefined }, stdio: ['ignore', 'pipe', 'pipe'] })
       let output = '', stdout = ''; child.stdout.on('data', d => { output += d; stdout += d }); child.stderr.on('data', d => { output += d })
@@ -218,9 +240,10 @@ describe('the real crew over the practice repository', () => {
     const again = await run(...shift).finished; assert.equal(again.code, 0, again.output)
     const md = await text('report.md')
     assert.match(md, /The queue had 4 pull requests/); assert.match(md, /1 was merged\. 1 changed behaviour, and it needs a person/); assert.match(md, /The crew was stopped once and went on from there/); assert.doesNotMatch(md, /Missing records|counts up to/)
-    assert.match(section(md, 'Needs a person'), /`invalidWeight\('heavy'\)`, `invalidWeight\(undefined\)` \| `true` \| `false` \| 3 \| 2 \|/); assert.match(section(md, 'Merged'), /\[#3\]/)
-    assert.match(section(md, 'What went wrong'), /\[#2\]\(.*\): the crew was stopped without warning while writing tests/); assert.match(section(md, 'What went wrong'), /\[#6\]\(.*\): the crew's tests were sent back twice/)
-    assert.match(section(md, 'Every pull request'), /\[#4\].*out of scope/)
+    assert.match(section(md, 'Needs a person'), /`invalidWeight\('heavy'\)`, `invalidWeight\(undefined\)` \| `true` \| `false` \| 3 \| 2 \|/); assert.match(section(md, 'Merged'), /\| #3 Simplify/)
+    assert.match(section(md, 'What went wrong'), /### #2: the crew was stopped without warning while writing tests/); assert.match(section(md, 'What went wrong'), /### #6: the crew's tests were sent back twice/)
+    assert.match(section(md, 'Every pull request'), /\| #4 .*out of scope/)
+    for (const name of ['report.md', 'report.html', ...[2, 3, 4, 6].map(n => `practice-parcel-${n}/report.md`)]) assert.doesNotMatch(await text(name), /https?:/, name)
     for (const name of ['report.md', 'crew.log', ...[2, 3, 4, 6].map(n => `practice-parcel-${n}/report.md`)]) { const written = await text(name); assert.ok(written, name); assert.deepEqual(writtenOut(written), [], name) }
     const written = await run('report', '--run', 'practice').finished; assert.equal(written.stdout, 'runs/practice/report.md\nruns/practice/report.html\n'); assert.equal(await text('report.md'), md)
     assert.notEqual((await run('report').finished).code, 0); assert.match((await run('report', '--run', 'none').finished).output, /there is no folder runs\/none/)

@@ -94,6 +94,8 @@ node src/cli.ts report --run NAME [--published-list FILE] [--state DIR]
 
 writes `runs/NAME/report.md` and `report.html`: what needs a person, what was merged, what went wrong and what it cost. A shift writes both at its end. During the shift the command says up to which moment the report counts; a missing record is named in it. `--published-list` sets authors' own lists of pull requests that changed results beside the verdicts.
 
+The target file of the [practice repository](../plug-test/README.md) has the field `"standIn": true`. Its report says once that the repository, its GitHub, its SonarQube and Tirion are stand-ins, says that the crew is stopped on purpose, links only to files of the run, and leaves the originals out. The `reproduce` command it prints is for the top folder of the clone; every other run prints it for the folder the crew works in.
+
 ## Whose pull requests these are
 
 If `intake/<target>.json` has an entry for a pull request, `report.md` and `outcome.json` name the original pull request, its author's account and its link.
@@ -135,7 +137,7 @@ runs/<run>/<owner>-<repo>-<number>/
                                    objects and compact Omega SQLite checkpoints
 ```
 
-The report puts public differences first, one row per input, then execution counts and a compact fault table. A usual review publishes less than 100 KB: verdict.json has the test names once, each changed line and whether it was executed, and up to three inputs that noticed each fault. Raw output of every run stays compressed in the state folder. When a pull request of a shift is finished, its Tirion session, temporary homes and process records are deleted. Checkpoints and the activity journal carry artifact references instead of copying test output and coverage; keep the state objects with the SQLite files. Omega uses focused imports and parsing runs in short-lived helpers to keep the crew's memory bounded. Short Git commands run directly without process sampling or command events; Tirion, installs and tests retain the child guard.
+The report puts public differences first, one row per input, then execution counts and a compact fault table. Without accepted tests, as for a pull request that is out of scope, it says that no tests ran and has no `reproduce` command. A usual review publishes less than 100 KB: verdict.json has the test names once, each changed line and whether it was executed, and up to three inputs that noticed each fault. Raw output of every run stays compressed in the state folder. When a pull request of a shift is finished, its Tirion session, temporary homes and process records are deleted. Checkpoints and the activity journal carry artifact references instead of copying test output and coverage; keep the state objects with the SQLite files. Omega uses focused imports and parsing runs in short-lived helpers to keep the crew's memory bounded. Short Git commands run directly without process sampling or command events; Tirion, installs and tests retain the child guard.
 
 Reports and logs use relative paths and redact home/account paths. Private process records retain exact commands for identity checks. Per Tirion call, logs/artifacts record wall time, model steps (requests), tokens in/cached/out, model and sampled peak process-tree RSS in KiB. Missing usage is `null`, not a made-up zero. Event words are `start`, `done`, `skipped`, `retry`, `crash`, `resume`, and `verdict`.
 

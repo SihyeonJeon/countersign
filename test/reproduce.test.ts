@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { program } from '../plug-test/programs.mjs'
+import { makeContext } from '../src/state.ts'
 import { report } from '../src/verdict.ts'
 
 const cli = fileURLToPath(new URL('../src/cli.ts', import.meta.url)), long = 'x'.repeat(100)
@@ -103,10 +104,25 @@ test('records that lack something are refused in a sentence, before anything is 
   assert.equal(gone.status, 1); assert.match(gone.stderr, /Couldn't fetch commit d{40} of me\/lib#1/)
 })
 
+test('a run on the practice repository names its folder from the top of the clone', () => {
+  const top = fileURLToPath(new URL('..', import.meta.url)), printed = (root: string, target: Json) => makeContext(root, 'state', { id: 'x', artifacts: 'runs/r/p-1', target } as never, {} as never).reproduce
+  assert.equal(printed(path.join(top, 'plug-test/run'), { standIn: true }), "node src/cli.ts reproduce 'plug-test/run/runs/r/p-1'")
+  // A real run, and a practice run somewhere else: from the folder the crew works in.
+  for (const [root, target] of [[path.join(top, 'plug-test/run'), {}], [tmpdir(), { standIn: true }]] as const) assert.equal(printed(root, target), "node src/cli.ts reproduce 'runs/r/p-1'")
+})
+
+test('a line without a planted fault says so in words', () => {
+  const text = report({} as never, { verdict: 'cannot tell', pr: 'me/lib#1', base: '', head: '', failures: [], evidence: null, reproduce: 'x', noFault: [{ file: 'a.js', line: 3, side: 'base', noFault: 'only throws' }] })
+  assert.match(text, /\| base a\.js:3 \| no fault planted \| only throws \|/); assert.doesNotMatch(text, /—/)
+})
+
 test('a report without differing results says so in a sentence', () => {
-  const e = { ok: true, feedback: '', present: [], omitted: [], missing: [], survivors: [] }, v = { verdict: 'kept' as const, pr: 'me/lib#1', base: '', head: '', failures: [], noFault: [], reproduce: 'x' }
+  const e = { ok: true, feedback: '', fingerprint: 'x', present: [], omitted: [], missing: [], survivors: [] }, v = { verdict: 'kept' as const, pr: 'me/lib#1', base: '', head: '', failures: [], noFault: [], reproduce: 'x' }
   const run = { ok: true, assertions: 1, tests: 1, names: [], failures: [], covered: {}, output: '', durationMs: 1 }
   const kept = report({} as never, { ...v, evidence: { ...e, head: run } }), none = report({} as never, { ...v, verdict: 'out of scope', evidence: null })
-  assert.match(kept, /\n\nNo recorded result differs between the old and the new code\.\n\n## Reproduce/); assert.match(none, /\n\nThe tests didn't run on the new code/)
+  assert.match(kept, /\n\nNo recorded result differs between the old and the new code\.\n\n## Reproduce/); assert.match(kept, /## Planted faults/)
+  assert.match(report({} as never, { ...v, verdict: 'cannot tell', evidence: e }), /\n\nThe tests didn't run on the new code[^\n]*\n\n## Reproduce/)
+  // Nothing accepted: neither a command that has nothing to run nor an empty table.
+  assert.equal(none.match(/No tests ran/g)?.length, 1); assert.doesNotMatch(none, /Reproduce|```|Planted faults/)
   for (const text of [kept, none]) assert.doesNotMatch(text, /\| — \||Every differing/)
 })

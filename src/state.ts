@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { SqliteOmegaDurableTaskJournalStore } from './omega.ts'
 import { binaries } from './binaries.ts'
 import type { Binaries } from './binaries.ts'
@@ -22,11 +23,18 @@ export async function readJSON<T>(file: string): Promise<T | undefined> {
   try { return JSON.parse(await readFile(file, 'utf8')) }
   catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined; throw error }
 }
+// The run folder as `reproduce` is given it: from the crew's own folder, but for a run on the
+// practice repository from the top folder of the clone, when the run lies in there.
+function runFolder(root: string, request: Request): string {
+  if (!request.target.standIn) return request.artifacts
+  const fromTop = path.relative(fileURLToPath(new URL('..', import.meta.url)), path.resolve(root, request.artifacts))
+  return fromTop.startsWith('..') ? request.artifacts : fromTop
+}
 export function makeContext(root: string, state: string, request: Request, recovery: Recovery): Context {
   const dir = request.workspace ? path.join(state, request.workspace) : path.join(state, 'reviews', request.id)
   return { root, state, artifacts: path.resolve(root, request.artifacts), pinner: path.join(dir, 'pinner'), referee: path.join(dir, 'referee'), mirror: path.join(dir, 'repository.git'),
     pr: request.pr, run: request.run, target: request.target, managedTests: true, reviewId: request.id, testPatterns: request.testPatterns,
-    reproduce: `node src/cli.ts reproduce '${request.artifacts.replaceAll("'", "'\\''")}'`,
+    reproduce: `node src/cli.ts reproduce '${runFolder(root, request).replaceAll("'", "'\\''")}'`,
     exec: (argv, cwd, kind, stdin) => recovery.exec(argv, cwd, kind, stdin, kind === 'target' ? request.target.timeoutMs : 120000),
     event: () => {}, activity: async (_key, fn) => fn() }
 }

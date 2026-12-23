@@ -49,7 +49,9 @@ launching the crew. Start the gate separately with:
 node /absolute/path/to/desk/sonarqube.mjs --port 9000
 ```
 
-The target already selects the Tirion/GitHub commands. Its numbered test paths
+The target's `"standIn": true` tells the reports that there are no pages to link to
+and no originals, and that a `reproduce` command is typed in the clone's top folder.
+It already selects the Tirion/GitHub commands. Its numbered test paths
 are for the queue interface: the current single-review command needs a target
 per PR with `{number}` replaced, as the tests demonstrate. Adjust
 `tirionSeconds`, `gateSeconds`, `answerSeconds` in `settings.json`; tests use

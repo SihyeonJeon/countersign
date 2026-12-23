@@ -1,5 +1,5 @@
 import { visible } from './report.ts'
-import type { Block, Page, Rich } from './report.ts'
+import type { Block, Inline, Page, Rich } from './report.ts'
 
 const style = `
 *{box-sizing:border-box}
@@ -67,8 +67,12 @@ details::details-content{display:block;content-visibility:visible;block-size:aut
 }
 `
 const escape = (text: string) => visible(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;')
-const html = (rich: Rich): string => rich.map(item => typeof item === 'string' ? escape(item)
-  : 'href' in item ? `<a href="${escape(item.href)}">${escape(item.text)}</a>` : item.code ? `<code>${escape(item.code)}</code>` : '(empty)').join('')
+function inline(item: Inline): string {
+  if (typeof item === 'string') return escape(item)
+  if ('code' in item) return item.code ? `<code>${escape(item.code)}</code>` : '(empty)'
+  return item.href === undefined ? escape(item.text) : `<a href="${escape(item.href)}">${escape(item.text)}</a>`
+}
+const html = (rich: Rich): string => rich.map(inline).join('')
 // From column `named` on, a narrow screen repeats the column's name before the value.
 // The roles keep a table a table where a narrow screen lays it out as blocks.
 const table = (kind: string, head: string[], rows: string[][], named: number) => `<table class="${kind}" role="table"><thead role="rowgroup"><tr role="row">${head.map(h => `<th role="columnheader" scope="col">${escape(h)}</th>`).join('')}</tr></thead><tbody role="rowgroup">

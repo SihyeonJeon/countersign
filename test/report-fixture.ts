@@ -17,7 +17,7 @@ export type Line = [string, number | 'shift', string, string, string, string, Js
 const line = ([time, pr, role, step, event, message, data = {}]: Line) => JSON.stringify({ time: `2026-12-${time < '12' ? 23 : 22}T${time}.000Z`, run: 'night', pr: pr === 'shift' ? pr : `me/lib#${pr}`, role, step, attempt: step === 'pinner' ? 1 : 0, event, message, data })
 export const end: Line = ['05:00:00', 'shift', 'crew', 'crew', 'done', 'end of the shift: all reviewed']
 
-export interface Records { events?: Line[] | null; pulls?: Record<number, { verdict?: Json; outcome?: Json; files?: Record<string, Json | string> }>; queue?: Json[] | null; active?: number; intake?: Json | null; list?: string }
+export interface Records { events?: Line[] | null; pulls?: Record<number, { verdict?: Json; outcome?: Json; files?: Record<string, Json | string> }>; queue?: Json[] | null; active?: number; intake?: Json | null; list?: string; standIn?: boolean }
 export async function writeRecords(root: string, records: Records) {
   const put = async (name: string, value: unknown) => { const file = path.join(root, name); await mkdir(path.dirname(file), { recursive: true }); await writeFile(file, typeof value === 'string' ? value : JSON.stringify(value)) }
   await mkdir(path.join(root, 'runs/night'), { recursive: true })
@@ -29,7 +29,7 @@ export async function writeRecords(root: string, records: Records) {
   }
   await put('shifts/night.json', {})
   if (records.queue !== null) await put(`.countersign/shifts/${createHash('sha256').update(`${path.join(root, 'shifts/night.json')}:night`).digest('hex').slice(0, 24)}.json`,
-    { config: { targets: [{ target: 'lib' }] }, targets: [{ pullRequests: { repository: 'me/lib' } }], queue: records.queue ?? Object.keys(records.pulls ?? {}).map(n => ({ target: 0, number: Number(n) })), ...(records.active ? { active: { target: 0, number: records.active } } : {}) })
+    { config: { targets: [{ target: 'lib' }] }, targets: [{ ...(records.standIn ? { standIn: true } : {}), pullRequests: { repository: 'me/lib' } }], queue: records.queue ?? Object.keys(records.pulls ?? {}).map(n => ({ target: 0, number: Number(n) })), ...(records.active ? { active: { target: 0, number: records.active } } : {}) })
   if (records.intake !== null) await put('intake/lib.json', records.intake ?? {})
   if (records.list) await put('list.txt', records.list)
 }

@@ -88,14 +88,19 @@ const cell = (text: unknown) => {
   const line = String(text ?? '').replaceAll('|', '\\|').replaceAll(/\r?\n/g, ' ')
   return line.includes('`') ? fenced(line) : line
 }
+// In place of the table of differing results, when there are none.
+function noDifference(e: Evidence | null): string {
+  if (!e?.fingerprint) return 'No tests ran for this verdict, so there are no results to compare or to run again.'
+  return e.head ? 'No recorded result differs between the old and the new code.' : "The tests didn't run on the new code, so there are no results to compare."
+}
 export function report(_ctx: Context, result: Verdict): string {
-  const e = result.evidence
+  const e = result.evidence, accepted = !!e?.fingerprint // only accepted tests get one
   const lines = [`# ${result.verdict}`, '', ...(result.reason ? [firstLine(result.reason), ''] : []),
     ...(result.origin ? [`Original: [${result.origin.repository} pull request ${result.origin.number}](${result.origin.url}) · account: ${result.origin.account} · commit: ${result.origin.commit}`, ''] : []),
     ...(result.failures.length ? [`## What differs: ${count(result.failures.length, 'result')}`, '', ...groupTable(groupFailures(result.failures)), ''] : []),
     '## What the change claims', '', result.claim ?? 'Claim not supplied.', '',
     ...(result.failures.length ? ['## Every differing result', '', '| Level | Input | Before | After |', '| --- | --- | --- | --- |']
-      : [e?.head ? 'No recorded result differs between the old and the new code.' : "The tests didn't run on the new code, so there are no results to compare."])]
+      : [noDifference(e)])]
   // A public observation subsumes the same input via the direct route. Keep all
   // observations in verdict.json, but one row per input in the reading view.
   const seen = new Set<string>()
@@ -107,17 +112,19 @@ export function report(_ctx: Context, result: Verdict): string {
   const refused = refusals(e)
   if (refused.length) lines.push('', '## Refused by the restriction', '', "The code asked for this and didn't get it, whether or not it caught the error.", '', '| Run | Test | Asked for |', '| --- | --- | --- |',
     ...refused.slice(0, 20).map(r => `| ${cell(r.run)} | ${cell(r.test ?? `${r.file}, outside a test`)} | ${cell(refusedText(r))} |`), ...(refused.length > 20 ? ['', `${count(refused.length - 20, 'more refusal')}, not listed here.`] : []))
-  lines.push('', '## Reproduce', '', '```sh', result.reproduce, '```', '', '## Executed evidence', '')
+  if (accepted) lines.push('', '## Reproduce', '', '```sh', result.reproduce, '```')
+  lines.push('', '## Executed evidence', '')
   const base = e?.baseRuns?.[0]
   const whole = e?.head?.failures.filter(f => f.kind === 'hang' || f.kind === 'load').length ?? 0
   const levels = (['public', 'direct'] as const).map(level => `${level}: ${base?.names.filter(n => n.startsWith(level + ':')).length ?? 0} tests`)
   lines.push(`${levels.join('; ')}. Base: ${e?.baseRuns?.length ?? 0} runs${e?.baseRuns?.length ? (e.baseRuns.every(r => r.ok) ? ', passed' : ', failed') : ''}. Head: ${e?.head ? `${e.head.tests} tests, ${e.head.ok ? 'passed' : 'differed'}${whole ? ` (${whole} of them a whole test file that hung or didn't load)` : ''}` : 'not run'}.`,
     `Changed lines: ${e?.lines?.base ?? 0} on base, ${e?.lines?.head ?? 0} on head.${e?.missing.length ? ` Not executed: ${e.missing.map(l => `${l.side} ${l.file}:${l.line}`).join(', ')}.` : base ? ' Every required line reached on each completed passing side.' : ''}`,
-    `Omitted levels: ${e?.omitted.join(', ') || 'none'}. A kept verdict covers these inputs, not every input.`, '',
-    '## Planted faults', '', '| Line | Original → planted | Result |', '| --- | --- | --- |')
-  for (const f of e?.faults ?? []) lines.push(`| ${f.fault.side} ${cell(f.fault.file)}:${f.fault.line} | ${cell(f.fault.original.length > 120 ? f.fault.original.slice(0, 117) + '…' : f.fault.original)} → ${cell(f.attempts.map(a => a.replacement || '(remove)').join(', '))} | ${f.status === 'miss' ? 'not noticed' : f.status} |`)
+    `Omitted levels: ${e?.omitted.join(', ') || 'none'}. A kept verdict covers these inputs, not every input.`)
+  const faults: string[] = []
+  for (const f of e?.faults ?? []) faults.push(`| ${f.fault.side} ${cell(f.fault.file)}:${f.fault.line} | ${cell(f.fault.original.length > 120 ? f.fault.original.slice(0, 117) + '…' : f.fault.original)} → ${cell(f.attempts.map(a => a.replacement || '(remove)').join(', '))} | ${f.status === 'miss' ? 'not noticed' : f.status} |`)
   const noFault = new Map(result.noFault.map(l => [`${l.side} ${l.file}:${l.line}`, l.noFault]))
-  for (const [line, why] of noFault) lines.push(`| ${cell(line)} | — | ${cell(why)} |`)
+  for (const [line, why] of noFault) faults.push(`| ${cell(line)} | no fault planted | ${cell(why)} |`)
+  if (accepted || faults.length) lines.push('', '## Planted faults', '', '| Line | Original → planted | Result |', '| --- | --- | --- |', ...faults)
   lines.push('', 'Test names, executed lines and commands: verdict.json.', '')
   return lines.join('\n')
 }

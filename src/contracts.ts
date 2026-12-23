@@ -1,4 +1,7 @@
 export interface Target {
+  // The repository, its GitHub and its SonarQube are the ones of plug-test/, on this machine:
+  // reports have nothing to link to, and their reader stands in the top folder of the clone.
+  standIn?: boolean
   pullRequests?: { repository: string; command: string[]; git: string[] }
   commitAs?: { name: string; email: string }
   gate?: { url: string; project: string; pollSeconds: number; waitMinutes: number }
