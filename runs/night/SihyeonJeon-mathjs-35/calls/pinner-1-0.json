@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 130158,
+  "peakRssKb": 746500,
+  "requests": 6,
+  "inputTokens": 250455,
+  "cachedTokens": 197451,
+  "outputTokens": 15315,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_363aad4956981977\ntool: read_slice, src/function/arithmetic/sqrt.js\ntool: grep, \\bsqrt\\b.*from|'sqrt'|createSqrt\\b\ntool: shell, cat src/defaultInstance.js test/unit-tests/function/arithmetic/sqrt.test.js; ls test test/countersign; node --version; git status --short; grep -n '\"type\"\\|\"lint\"\\|\"node\"' package.json\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: grep, \\b(sqrt|_sqrt|sqrtNumber)\\(\ntool: shell, cat src/utils/optimizeCallback.js; sed -n 95,440p src/core/function/typed.js; grep -n \"isNumber\\b\" -A3 src/utils/i"
+}

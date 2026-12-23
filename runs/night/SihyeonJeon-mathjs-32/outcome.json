@@ -1,0 +1,26 @@
+{
+  "action": "labelled only",
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 18,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/18",
+    "commit": "b7fb7c86fb168c8727932723954e4265c9c1e105",
+    "title": "nighttrace(sonar-AaKYT-0O6lLNtZW8rvIo): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": null,
+  "durationMs": 10843,
+  "tokens": {
+    "input": 0,
+    "cached": 0,
+    "output": 0
+  },
+  "finishedAt": "2026-12-23T09:42:16.389Z",
+  "stateBytes": 7274
+}

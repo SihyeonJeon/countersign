@@ -1,0 +1,7 @@
+diff --git a/src/utils/bigint.js b/src/utils/bigint.js
+index 4a163cfdf..122db53bf 100644
+--- a/src/utils/bigint.js
++++ b/src/utils/bigint.js
+@@ -20 +20 @@ export function promoteLogarithm (log16, numberLog, config, cplx) {
+-      if (b <= 0) return NaN
++      if (b <= 0) return Number.NaN

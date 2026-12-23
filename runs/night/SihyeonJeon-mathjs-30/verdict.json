@@ -1,0 +1,254 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#30",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "f0048d2948604249501584b97fbda87be7cc0b6e",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "ba276d6bf1bb7003d681432a1649fc8d27e9951ccd88d18423f941fe380b6291",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 113,
+      "assertions": 113,
+      "durationMs": 10194
+    },
+    "head": {
+      "ok": true,
+      "tests": 113,
+      "assertions": 113,
+      "durationMs": 9743
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 113,
+        "assertions": 113,
+        "durationMs": 9996
+      },
+      {
+        "ok": true,
+        "tests": 113,
+        "assertions": 113,
+        "durationMs": 10194
+      }
+    ],
+    "testNames": [
+      "public:real.pow(-2, Infinity)",
+      "public:real.pow(-1.0000000000000002, Infinity)",
+      "public:real.pow(-Number.MAX_VALUE, Infinity)",
+      "public:real.pow(-Infinity, Infinity)",
+      "public:real.pow(-0.5, -Infinity)",
+      "public:real.pow(-0.9999999999999999, -Infinity)",
+      "public:real.pow(-5e-324, -Infinity)",
+      "public:real.pow(-1, Infinity)",
+      "public:real.pow(-1, -Infinity)",
+      "public:real.pow(-0.9999999999999999, Infinity)",
+      "public:real.pow(-2, -Infinity)",
+      "public:real.pow(-Infinity, -Infinity)",
+      "public:real.pow(-0, Infinity)",
+      "public:real.pow(-0, -Infinity)",
+      "public:real.pow(0.5, -Infinity)",
+      "public:real.pow(1, Infinity)",
+      "public:real.pow(2, Infinity)",
+      "public:real.pow(NaN, Infinity)",
+      "public:real.pow(-2, NaN)",
+      "public:real.pow(-2, Number.MAX_VALUE)",
+      "public:real.pow(-2, 1025)",
+      "public:real.pow(-2, 0.5)",
+      "public:real.pow(-8, 1 / 3)",
+      "public:real.pow(`-2`, Infinity)",
+      "public:real.pow(-2, `Infinity`)",
+      "public:real.pow(`-0.5`, `-Infinity`)",
+      "public:real.pow(``, -Infinity)",
+      "public:real.pow(`x`, Infinity)",
+      "public:real.pow(true, Infinity)",
+      "public:real.pow(false, -Infinity)",
+      "public:real.pow(-2n, Infinity)",
+      "public:real.pow(-1n, Infinity)",
+      "public:real.pow(-(10n ** 20n), Infinity)",
+      "public:real.pow(real.bignumber(-2), Infinity)",
+      "public:real.pow(-2, real.bignumber(Infinity))",
+      "public:real.pow(real.bignumber(-0.5), -Infinity)",
+      "public:real.pow(real.fraction(-2), Infinity)",
+      "public:real.pow(-2, real.fraction(1, 2))",
+      "public:real.pow(real.complex(-2, 0), Infinity)",
+      "public:real.pow([[-2]], Infinity)",
+      "public:real.pow(real.matrix([[-2]]), Infinity)",
+      "public:real.pow(null, Infinity)",
+      "public:real.pow(-2)",
+      "public:real.pow(real.unit(-2, 'm'), Infinity).value",
+      "public:real.pow(real.unit(-2, 'm'), Infinity).toString()",
+      "public:real.pow(real.unit(-50, 'cm'), -Infinity).value",
+      "public:real.pow(real.unit(2, 'm'), Infinity).value",
+      "public:real.pow(real.unit('m'), Infinity).value",
+      "public:real.dotPow(-2, Infinity)",
+      "public:real.dotPow([-2, -1, -0.5, 0.5, 2], Infinity)",
+      "public:real.dotPow([-2, -1, -0.5, 0.5, 2], -Infinity)",
+      "public:real.dotPow(-2, [Infinity, -Infinity, 2])",
+      "public:real.dotPow([[-2], [-0.5]], [[Infinity, -Infinity]])",
+      "public:real.dotPow(['-2', true, -2n], Infinity)",
+      "public:real.dotPow(real.unit(-2, 'm'), Infinity).value",
+      "public:real.dotPow(real.matrix([-2, 3]), Infinity).toArray()",
+      "public:real.dotPow(real.sparse([[-2, 0], [0, 3]]), Infinity).toArray()",
+      "public:real.dotPow(real.sparse([[-0.5, 0], [0, 3]]), -Infinity).toArray()",
+      "public:real.dotPow(real.sparse([[-2, 0]]), real.sparse([[Infinity, 0]])).toArray()",
+      "public:real.dotPow(real.sparse([[-2, 0]]), [[Infinity, 2]]).toArray()",
+      "public:real.map([-2, -0.5], [Infinity, -Infinity], real.pow)",
+      "public:real.evaluate(`(-2)^Infinity`)",
+      "public:real.evaluate(`-2^Infinity`)",
+      "public:real.evaluate(`(-0.5)^-Infinity`)",
+      "public:real.evaluate(`(-1/0)^(1/0)`)",
+      "public:real.evaluate(`pow(-2, Infinity)`)",
+      "public:real.evaluate(`[-2, 3] .^ Infinity`).toArray()",
+      "public:real.evaluate(`(-2 m)^Infinity`).value",
+      "public:real.evaluate(`(-2)^Infinity == (-2)^Infinity`)",
+      "public:real.evaluate(`isNaN((-2)^Infinity)`)",
+      "public:big.evaluate(`(-2)^Infinity`)",
+      "public:big.evaluate(`x^y`, { x: -2, y: Infinity })",
+      "public:real.simplify('(-2)^Infinity').toString()",
+      "public:real.simplify('x^y', { x: -0.5, y: -Infinity }).toString()",
+      "public:real.simplifyConstant('(-2)^Infinity').toString()",
+      "public:real.simplifyCore('(-2)^Infinity').toString()",
+      "public:real.rationalize('x^y', { x: -2, y: Infinity }).toString()",
+      "public:real.derivative('x^Infinity', 'x').evaluate({ x: -2 })",
+      "public:real.typeOf(real.pow(-2, Infinity))",
+      "public:real.format(real.pow(-2, Infinity))",
+      "public:real.add(real.pow(-2, Infinity), 1)",
+      "public:real.chain(-2).pow(Infinity).done()",
+      "public:math.pow(-2, Infinity)",
+      "public:math.pow(-0.5, -Infinity)",
+      "public:math.pow(-0.5, Infinity)",
+      "public:math.pow(-2, -Infinity)",
+      "public:math.pow(2, Infinity)",
+      "public:math.pow(math.unit(-2, 'm'), Infinity).value",
+      "public:math.dotPow([-2, -0.5], Infinity)",
+      "public:reconfigured({}, { predictable: true }).pow(-2, Infinity)",
+      "public:reconfigured({ predictable: true }, { predictable: false }).pow(-2, Infinity)",
+      "direct:numberPow({ predictable: 1 })(-2, Infinity)",
+      "direct:numberPow({ predictable: 'false' })(-0.5, -Infinity)",
+      "direct:numberPow({ predictable: 0 })(-2, Infinity)",
+      "direct:numberPow({})(-2, Infinity)",
+      "direct:rawPow(`-2`, Infinity)",
+      "direct:rawPow(`-0.5`, -Infinity)",
+      "direct:rawPow(`x`, Infinity)",
+      "direct:rawPow(-2n, Infinity)",
+      "direct:rawPow([-2], Infinity)",
+      "direct:rawPow({ valueOf: () => -2 }, Infinity)",
+      "direct:rawPow(math.bignumber(-2), Infinity)",
+      "direct:rawPow(math.fraction(-1, 2), -Infinity)",
+      "direct:rawPow(null, -Infinity)",
+      "direct:rawPow(undefined, Infinity)",
+      "direct:rawPow(Symbol('x'), Infinity)",
+      "direct:rawPow(-2, 'Infinity')",
+      "direct:rawPow(-2, new Number(Infinity))",
+      "direct:rawPow(-2, math.bignumber(Infinity))",
+      "direct:rawPow(-2)",
+      "direct:numberPow({ predictable: true }, { fraction: fail })(-2, Infinity)",
+      "direct:numberPow({ predictable: true }, { fraction: () => ({ n: 1n, d: 2n }), number: () => Infinity })(-2, Infinity)",
+      "direct:numberPow({ predictable: true }, { fraction: () => ({ n: 1n, d: 1n }), number: () => Infinity })(-2, Infinity)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Farithmetic%2Fpow.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-30-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Farithmetic%2Fpow.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-30-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-30-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-30-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/pow.js",
+        "line": 140,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/arithmetic/pow.js",
+        "line": 140,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/pow.js",
+        "line": 140,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "real.pow(-2, Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "real.pow(-1.0000000000000002, Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "real.pow(-Number.MAX_VALUE, Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/arithmetic/pow.js",
+        "line": 140,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "real.pow(-2, Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "real.pow(-1.0000000000000002, Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "real.pow(-Number.MAX_VALUE, Infinity)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 12,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/12",
+    "commit": "f0048d2948604249501584b97fbda87be7cc0b6e",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/arithmetic/pow.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-30'",
+  "claim": "The change claims to fix the Sonar issue `javascript:S7773` in `src/function/arithmetic/pow.js`, replacing `return NaN` with `return Number.NaN`. The only function it names is `createPow`, which appears in the diff's context line; the commit message itself names no function."
+}

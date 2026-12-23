@@ -1,0 +1,26 @@
+{
+  "action": "commented",
+  "verdict": "changed",
+  "reason": "27 results differ on head",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 17,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/17",
+    "commit": "836806beb22bcf0a04ed8543d5f32f8ce65920ca",
+    "title": "nighttrace(sonar-AaKYT-sk6lLNtZW8rvCd): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": "https://github.com/SihyeonJeon/mathjs/pull/31#issuecomment-7987645823",
+  "durationMs": 254196,
+  "tokens": {
+    "input": 571643,
+    "cached": 489057,
+    "output": 14751
+  },
+  "finishedAt": "2026-12-23T09:42:05.379Z",
+  "stateBytes": 265691
+}

@@ -1,0 +1,908 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#31",
+  "base": "f69c3147e1213701329da3b901d20b51560e633a",
+  "head": "f8260c689d9399d6c23ba6b64c4f8ca3f181c2b9",
+  "failures": [
+    {
+      "input": "math.equal(withRe(undefined), withRe(undefined))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "false",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.equal(withRe(`abc`), withRe(`abc`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "false",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.equal(assignRe(5n), assignRe(5n))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.equal(assignRe(Symbol.iterator), assignRe(Symbol.iterator))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a Symbol value to a number",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.unequal(withRe(undefined), withRe(undefined))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "true",
+      "after": "false",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.deepEqual([withRe(`abc`)], [withRe(`abc`)])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "false",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.equal(new math.Complex({ re: 1, im: undefined }), new math.Complex({ re: 1, im: undefined }))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "false",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.equal(assignRe(5n), withRe(5))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "false",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.equal(withRe(5), assignRe(5n))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "false",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.equal(assignRe(5n), withRe(NaN))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "false",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "toEngineering(5n)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "'5'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "toFixed(5n, 2)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "'5'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "toExponential(5n)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "'5e+0'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "toExponential(-1250n, 2)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "'-1.3e+3'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "toExponential(0n)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "'0e+0'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "toExponential(10n ** 309n)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "'1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "toPrecision(5n)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "'5'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "toPrecision(1234567n, 3)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "'1234567'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "toEngineering(Symbol(`x`))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a Symbol value to a number",
+      "after": "'Symbol(x)'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "toFixed(Symbol(`x`))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a Symbol value to a number",
+      "after": "'Symbol(x)'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "toPrecision(Symbol(`x`))",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a Symbol value to a number",
+      "after": "'Symbol(x)'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "toFixed({ valueOf () { throw new RangeError(`no value`) } })",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws RangeError: no value",
+      "after": "'[object Object]'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "toPrecision({ valueOf: () => 5n })",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "'[object Object]'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nearlyEqual(5n, 6n)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert a BigInt value to a number",
+      "after": "false",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "withItself({}, nearlyEqual)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "false",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "withItself(Object.create(null), nearlyEqual)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot convert object to primitive value",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "nearlyEqual()",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "false",
+      "after": "true",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "4c10e3e2bcf2c74e14dd6e218bbd1615f527f84786d8ce4c8ff158ebd46a1eba",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 5,
+      "head": 5
+    },
+    "base": {
+      "ok": true,
+      "tests": 148,
+      "assertions": 148,
+      "durationMs": 1891
+    },
+    "head": {
+      "ok": false,
+      "tests": 148,
+      "assertions": 121,
+      "durationMs": 1835
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 148,
+        "assertions": 148,
+        "durationMs": 1777
+      },
+      {
+        "ok": true,
+        "tests": 148,
+        "assertions": 148,
+        "durationMs": 1891
+      }
+    ],
+    "testNames": [
+      "public:math.format(12345.678, { notation: `engineering` })",
+      "public:math.format(-0, { notation: `engineering` })",
+      "public:math.format(Number.MAX_VALUE, { notation: `engineering`, precision: 3 })",
+      "public:math.format(-2.5, { notation: `fixed`, precision: 2 })",
+      "public:math.format(0, { notation: `fixed` })",
+      "public:math.format(1e21, { notation: `fixed` })",
+      "public:math.format(0.00123, { notation: `exponential` })",
+      "public:math.format(0, { notation: `exponential`, precision: 3 })",
+      "public:math.format(Number.MIN_VALUE, { notation: `exponential` })",
+      "public:math.format(1 / 3, 3)",
+      "public:math.format(-0)",
+      "public:math.format(Number.MAX_VALUE)",
+      "public:math.string(123456)",
+      "public:math.format(withRe(NaN), { notation: `fixed` })",
+      "public:math.format(withRe(Infinity), { notation: `exponential` })",
+      "public:math.format(withRe(-Infinity), { notation: `engineering` })",
+      "public:math.format(withRe(undefined))",
+      "public:math.format(withRe(`abc`), { notation: `fixed` })",
+      "public:math.format(withRe({}), { notation: `exponential` })",
+      "public:math.format(withRe(null))",
+      "public:math.format(withRe(null), { notation: `exponential` })",
+      "public:math.format(withRe(true), { notation: `engineering` })",
+      "public:math.format(withRe(true), { notation: `exponential` })",
+      "public:math.format(withRe(`2.50`))",
+      "public:math.format(withRe(`2.50`), { notation: `fixed`, precision: 3 })",
+      "public:math.format(withRe(`2.50`), { notation: `engineering` })",
+      "public:math.format(withRe(`2.50`), { notation: `exponential` })",
+      "public:math.format(withRe(``), { notation: `exponential` })",
+      "public:math.format(withRe(`0x10`), { notation: `exponential` })",
+      "public:math.format(withRe(`1e400`), { notation: `exponential` })",
+      "public:math.format(withRe(`Infinity`), { notation: `exponential` })",
+      "public:math.format(withRe(math.bignumber(2.5)), { notation: `fixed` })",
+      "public:math.format(withRe(math.bignumber(2.5)), { notation: `exponential` })",
+      "public:math.format(withRe(math.fraction(1, 4)), { notation: `exponential` })",
+      "public:math.format(assignRe(5n))",
+      "public:math.format(assignRe(5n), { notation: `exponential` })",
+      "public:math.format(assignRe(Symbol(`x`)))",
+      "public:new math.Range(0.5, Infinity).toString()",
+      "public:assignStart(undefined).toString()",
+      "public:assignStart(`2`).toString()",
+      "public:assignStart(5n).toString()",
+      "public:new math.Range(0, 5, 0)",
+      "public:new math.Range(0, 5, NaN)",
+      "public:new math.Range(0, 5, `abc`)",
+      "public:new math.Range(0, 5, 2n)",
+      "public:math.round(2.5)",
+      "public:math.round(-2.345, 2)",
+      "public:math.round(NaN)",
+      "public:math.round(NaN, 2)",
+      "public:math.round(Infinity)",
+      "public:math.round(-Infinity, 15)",
+      "public:math.round(`2.7`)",
+      "public:math.round(`abc`)",
+      "public:math.round(true)",
+      "public:math.round(null)",
+      "public:math.floor(NaN)",
+      "public:math.floor(2.9999999999999996)",
+      "public:math.ceil(-Infinity)",
+      "public:math.ceil(NaN, 2)",
+      "public:math.equal(0.1 + 0.2, 0.3)",
+      "public:math.equal(1, 1.1)",
+      "public:math.equal(0, -0)",
+      "public:math.equal(NaN, NaN)",
+      "public:math.equal(NaN, 1)",
+      "public:math.equal(1, NaN)",
+      "public:math.equal(Infinity, Infinity)",
+      "public:math.equal(Infinity, -Infinity)",
+      "public:math.equal(Infinity, NaN)",
+      "public:math.unequal(NaN, NaN)",
+      "public:math.larger(NaN, 1)",
+      "public:math.largerEq(NaN, NaN)",
+      "public:math.smaller(1, NaN)",
+      "public:math.smallerEq(Infinity, Infinity)",
+      "public:math.compare(NaN, NaN)",
+      "public:math.compare(Infinity, 1)",
+      "public:math.isPositive(NaN)",
+      "public:math.isNegative(-Infinity)",
+      "public:math.deepEqual([1, NaN], [1, NaN])",
+      "public:math.equal(math.unit(NaN, `cm`), math.unit(NaN, `cm`))",
+      "public:math.equal(`2`, 2)",
+      "public:math.equal(`NaN`, 2)",
+      "public:math.equal(true, 1)",
+      "public:math.equal(2n, 2)",
+      "public:math.equal(2n, NaN)",
+      "public:math.larger(undefined, 1)",
+      "public:math.equal(withRe(2), withRe(2))",
+      "public:math.equal(withRe(NaN), withRe(NaN))",
+      "public:math.equal(withRe(Infinity), withRe(Infinity))",
+      "public:math.equal(withRe(undefined), withRe(undefined))",
+      "public:math.equal(withRe(null), withRe(null))",
+      "public:math.equal(withRe(true), withRe(true))",
+      "public:math.equal(withRe(`2`), withRe(`2`))",
+      "public:math.equal(withRe(`abc`), withRe(`abc`))",
+      "public:math.equal(withRe({}), withRe({}))",
+      "public:math.equal(assignRe(5n), assignRe(5n))",
+      "public:math.equal(assignRe(Symbol.iterator), assignRe(Symbol.iterator))",
+      "public:math.equal(withRe(math.bignumber(2)), withRe(math.bignumber(2)))",
+      "public:math.unequal(withRe(undefined), withRe(undefined))",
+      "public:math.deepEqual([withRe(`abc`)], [withRe(`abc`)])",
+      "public:math.equal(new math.Complex({ re: 1, im: undefined }), new math.Complex({ re: 1, im: undefined }))",
+      "public:math.equal(withRe(undefined), withRe(1))",
+      "public:math.equal(withRe(`2`), withRe(2))",
+      "public:math.equal(withRe(null), withRe(0))",
+      "public:math.equal(assignRe(5n), withRe(5))",
+      "public:math.equal(withRe(5), assignRe(5n))",
+      "public:math.equal(withRe(NaN), assignRe(5n))",
+      "public:math.equal(assignRe(5n), withRe(NaN))",
+      "direct:toEngineering(NaN)",
+      "direct:toEngineering(-Infinity, 3)",
+      "direct:toExponential(NaN, 3)",
+      "direct:toExponential(Infinity)",
+      "direct:toPrecision(NaN)",
+      "direct:toPrecision(-Infinity, 3)",
+      "direct:toEngineering(undefined)",
+      "direct:toEngineering(`abc`)",
+      "direct:toFixed(undefined, 2)",
+      "direct:toFixed({})",
+      "direct:toExponential(undefined)",
+      "direct:toExponential(`abc`, 3)",
+      "direct:toExponential({})",
+      "direct:toExponential([1, 2])",
+      "direct:toPrecision(undefined)",
+      "direct:toPrecision(`abc`, 3)",
+      "direct:toEngineering(5n)",
+      "direct:toFixed(5n, 2)",
+      "direct:toExponential(5n)",
+      "direct:toExponential(-1250n, 2)",
+      "direct:toExponential(0n)",
+      "direct:toExponential(10n ** 309n)",
+      "direct:toPrecision(5n)",
+      "direct:toPrecision(1234567n, 3)",
+      "direct:toEngineering(Symbol(`x`))",
+      "direct:toFixed(Symbol(`x`))",
+      "direct:toExponential(Symbol(`x`))",
+      "direct:toPrecision(Symbol(`x`))",
+      "direct:toEngineering(Object.create(null))",
+      "direct:toFixed({ valueOf () { throw new RangeError(`no value`) } })",
+      "direct:toExponential({ valueOf () { throw new RangeError(`no value`) } })",
+      "direct:toPrecision({ valueOf: () => 5n })",
+      "direct:nearlyEqual(5n, 6n)",
+      "direct:nearlyEqual(undefined, null)",
+      "direct:nearlyEqual(undefined, 5n)",
+      "direct:nearlyEqual(`abc`, Symbol(`x`))",
+      "direct:withItself({}, nearlyEqual)",
+      "direct:withItself(Object.create(null), nearlyEqual)",
+      "direct:nearlyEqual()",
+      "direct:nearlyEqual(NaN, NaN, 0)",
+      "direct:nearlyEqual(5n, 5n, 1e-8, -1)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Futils%2Fnumber.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-31-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Futils%2Fnumber.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-31-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-31-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-31-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 399,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 454,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 493,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 525,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 669,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/number.js",
+        "line": 399,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/number.js",
+        "line": 454,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/number.js",
+        "line": 493,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/number.js",
+        "line": 525,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/utils/number.js",
+        "line": 669,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 399,
+        "original": "isNaN(value) || !Number.isFinite(value)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.format(12345.678, { notation: `engineering` })",
+            "level": "public",
+            "before": "'12.345678e+3'",
+            "after": "'12345.678'"
+          },
+          {
+            "input": "math.format(-0, { notation: `engineering` })",
+            "level": "public",
+            "before": "'0e+0'",
+            "after": "'0'"
+          },
+          {
+            "input": "math.format(Number.MAX_VALUE, { notation: `engineering`, precision: 3 })",
+            "level": "public",
+            "before": "'180e+306'",
+            "after": "'1.7976931348623157e+308'"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 399,
+        "original": "isNaN(value) || !Number.isFinite(value)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.format(withRe(`2.50`), { notation: `engineering` })",
+            "level": "public",
+            "before": "'2.50 + i'",
+            "after": "'2.5e+0 + i'"
+          },
+          {
+            "input": "toEngineering(5n)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "'5e+0'"
+          },
+          {
+            "input": "toEngineering(Symbol(`x`))",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a Symbol value to a number",
+            "after": "throws TypeError: Cannot convert a Symbol value to a string"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 454,
+        "original": "isNaN(value) || !Number.isFinite(value)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.format(-2.5, { notation: `fixed`, precision: 2 })",
+            "level": "public",
+            "before": "'-2.50'",
+            "after": "'-2.5'"
+          },
+          {
+            "input": "math.format(1e21, { notation: `fixed` })",
+            "level": "public",
+            "before": "'1000000000000000000000'",
+            "after": "'1e+21'"
+          },
+          {
+            "input": "math.round(2.5)",
+            "level": "public",
+            "before": "3",
+            "after": "2.5"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 454,
+        "original": "isNaN(value) || !Number.isFinite(value)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.format(withRe(`2.50`), { notation: `fixed`, precision: 3 })",
+            "level": "public",
+            "before": "'2.50 + i'",
+            "after": "'2.500 + i'"
+          },
+          {
+            "input": "toFixed(5n, 2)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "'5.00'"
+          },
+          {
+            "input": "toFixed(Symbol(`x`))",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a Symbol value to a number",
+            "after": "throws TypeError: Cannot convert a Symbol value to a string"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 493,
+        "original": "isNaN(value) || !Number.isFinite(Number(value))",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.format(0.00123, { notation: `exponential` })",
+            "level": "public",
+            "before": "'1.23e-3'",
+            "after": "'0.00123'"
+          },
+          {
+            "input": "math.format(0, { notation: `exponential`, precision: 3 })",
+            "level": "public",
+            "before": "'0.00e+0'",
+            "after": "'0'"
+          },
+          {
+            "input": "math.string(123456)",
+            "level": "public",
+            "before": "'1.23456e+5'",
+            "after": "'123456'"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 493,
+        "original": "isNaN(value) || !Number.isFinite(Number(value))",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.format(withRe(`1e400`), { notation: `exponential` })",
+            "level": "public",
+            "before": "'1e400 + i'",
+            "after": "'1e+400 + i'"
+          },
+          {
+            "input": "toExponential(5n)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "'5e+0'"
+          },
+          {
+            "input": "toExponential(-1250n, 2)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "'-1.3e+3'"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 525,
+        "original": "isNaN(value) || !Number.isFinite(value)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.format(1 / 3, 3)",
+            "level": "public",
+            "before": "'0.333'",
+            "after": "'0.3333333333333333'"
+          },
+          {
+            "input": "math.string(123456)",
+            "level": "public",
+            "before": "'1.23456e+5'",
+            "after": "'123456'"
+          },
+          {
+            "input": "toPrecision(5n)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "'5'"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 525,
+        "original": "isNaN(value) || !Number.isFinite(value)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "toPrecision(5n)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "'5'"
+          },
+          {
+            "input": "toPrecision(Symbol(`x`))",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a Symbol value to a number",
+            "after": "throws TypeError: Cannot convert a Symbol value to a string"
+          },
+          {
+            "input": "toPrecision({ valueOf: () => 5n })",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "throws SyntaxError: Invalid number 5"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 669,
+        "original": "isNaN(a) || isNaN(b)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "new math.Range(0, 5, 0)",
+            "level": "public",
+            "before": "throws Error: Step must not be zero",
+            "after": "Range { start: 0, end: 5, step: 0 }"
+          },
+          {
+            "input": "math.floor(2.9999999999999996)",
+            "level": "public",
+            "before": "3",
+            "after": "2"
+          },
+          {
+            "input": "math.equal(0.1 + 0.2, 0.3)",
+            "level": "public",
+            "before": "true",
+            "after": "false"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/utils/number.js",
+        "line": 669,
+        "original": "isNaN(a) || isNaN(b)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.equal(withRe(undefined), withRe(undefined))",
+            "level": "public",
+            "before": "false",
+            "after": "true"
+          },
+          {
+            "input": "math.equal(withRe(`abc`), withRe(`abc`))",
+            "level": "public",
+            "before": "false",
+            "after": "true"
+          },
+          {
+            "input": "math.equal(assignRe(5n), assignRe(5n))",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "true"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 17,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/17",
+    "commit": "836806beb22bcf0a04ed8543d5f32f8ce65920ca",
+    "title": "nighttrace(sonar-AaKYT-sk6lLNtZW8rvCd): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-31'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Prefer `Number.isNaN` over `isNaN`\", by replacing `isNaN` with `Number.isNaN` in `src/utils/number.js`, and says it is carried over from commit 836806beb22bcf0a04ed8543d5f32f8ce65920ca, pull request 17 of vitatAkhil/mathjs. The functions it names are `toEngineering`, `toFixed`, `toExponential`, `toPrecision` and `nearlyEqual`.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 7,
+        "public": 5,
+        "examples": [
+          {
+            "input": "math.equal(withRe(`abc`), withRe(`abc`))",
+            "level": "public",
+            "before": "false",
+            "after": "true"
+          },
+          {
+            "input": "math.deepEqual([withRe(`abc`)], [withRe(`abc`)])",
+            "level": "public",
+            "before": "false",
+            "after": "true"
+          }
+        ]
+      },
+      {
+        "results": 5,
+        "public": 4,
+        "examples": [
+          {
+            "input": "math.equal(assignRe(5n), assignRe(5n))",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "true"
+          },
+          {
+            "input": "math.equal(assignRe(5n), withRe(5))",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "false"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.equal(assignRe(Symbol.iterator), assignRe(Symbol.iterator))",
+            "level": "public",
+            "before": "throws TypeError: Cannot convert a Symbol value to a number",
+            "after": "true"
+          }
+        ]
+      },
+      {
+        "results": 9,
+        "public": 0,
+        "examples": [
+          {
+            "input": "toEngineering(5n)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "'5'"
+          },
+          {
+            "input": "toExponential(5n)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a BigInt value to a number",
+            "after": "'5e+0'"
+          }
+        ]
+      },
+      {
+        "results": 3,
+        "public": 0,
+        "examples": [
+          {
+            "input": "toEngineering(Symbol(`x`))",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a Symbol value to a number",
+            "after": "'Symbol(x)'"
+          },
+          {
+            "input": "toFixed(Symbol(`x`))",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert a Symbol value to a number",
+            "after": "'Symbol(x)'"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "toFixed({ valueOf () { throw new RangeError(`no value`) } })",
+            "level": "direct",
+            "before": "throws RangeError: no value",
+            "after": "'[object Object]'"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 0,
+        "examples": [
+          {
+            "input": "withItself(Object.create(null), nearlyEqual)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot convert object to primitive value",
+            "after": "true"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 0,
+    "otherResults": 0
+  }
+}

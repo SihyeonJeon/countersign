@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 11,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/11",
+    "commit": "fc80942bc163949c9edff2d1fbb15e59268f5ac2",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/arithmetic/norm.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "b3ae9f662566d83444d3f6522690f6bc4833b534"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "b3ae9f662566d83444d3f6522690f6bc4833b534",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=29"
+  },
+  "mergeCommit": "5edfe89980cfeb8caad98ef44e633502f4b2eab9",
+  "comment": null,
+  "durationMs": 349205,
+  "tokens": {
+    "input": 291074,
+    "cached": 242214,
+    "output": 12402
+  },
+  "finishedAt": "2026-12-23T09:31:19.842Z",
+  "stateBytes": 172527
+}

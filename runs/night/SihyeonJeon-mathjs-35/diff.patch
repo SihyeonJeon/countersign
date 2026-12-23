@@ -1,0 +1,9 @@
+diff --git a/src/function/arithmetic/sqrt.js b/src/function/arithmetic/sqrt.js
+index 8174dd72e..2719fb0a9 100644
+--- a/src/function/arithmetic/sqrt.js
++++ b/src/function/arithmetic/sqrt.js
+@@ -63,2 +63,2 @@ export const createSqrt = /* #__PURE__ */ factory(name, dependencies, ({ config,
+-    if (isNaN(x)) {
+-      return NaN
++    if (Number.isNaN(x)) {
++      return Number.NaN

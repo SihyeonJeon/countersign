@@ -1,0 +1,20 @@
+{
+  "verdict": "out of scope",
+  "reason": "no included source changes (non-source or excluded files only)",
+  "pr": "SihyeonJeon/mathjs#32",
+  "base": "f69c3147e1213701329da3b901d20b51560e633a",
+  "head": "795518e43cb3caac1a220fb80e6816666a37cd0f",
+  "failures": [],
+  "evidence": null,
+  "noFault": [],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 18,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/18",
+    "commit": "b7fb7c86fb168c8727932723954e4265c9c1e105",
+    "title": "nighttrace(sonar-AaKYT-0O6lLNtZW8rvIo): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-32'"
+}

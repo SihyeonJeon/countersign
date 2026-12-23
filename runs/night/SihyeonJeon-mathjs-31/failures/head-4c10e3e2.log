@@ -1,0 +1,202 @@
+✖ math.equal(withRe(undefined), withRe(undefined))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'true' !== 'false'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-public.test.mjs:183:57)
+✖ math.equal(withRe(`abc`), withRe(`abc`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'true' !== 'false'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-public.test.mjs:183:57)
+✖ math.equal(assignRe(5n), assignRe(5n))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'true'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-public.test.mjs:183:57)
+✖ math.equal(assignRe(Symbol.iterator), assignRe(Symbol.iterator))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'true'
+  - 'throws TypeError: Cannot convert a Symbol value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-public.test.mjs:183:57)
+✖ math.unequal(withRe(undefined), withRe(undefined))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'false' !== 'true'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-public.test.mjs:183:57)
+✖ math.deepEqual([withRe(`abc`)], [withRe(`abc`)])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'true' !== 'false'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-public.test.mjs:183:57)
+✖ math.equal(new math.Complex({ re: 1, im: undefined }), new math.Complex({ re: 1, im: undefined }))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'true' !== 'false'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-public.test.mjs:183:57)
+✖ math.equal(assignRe(5n), withRe(5))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'false'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-public.test.mjs:183:57)
+✖ math.equal(withRe(5), assignRe(5n))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'false'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-public.test.mjs:183:57)
+✖ math.equal(assignRe(5n), withRe(NaN))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'false'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-public.test.mjs:183:57)
+✖ toEngineering(5n)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'5'"
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ toFixed(5n, 2)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'5'"
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ toExponential(5n)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'5e+0'"
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ toExponential(-1250n, 2)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'-1.3e+3'"
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ toExponential(0n)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'0e+0'"
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ toExponential(10n ** 309n)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'"
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ toPrecision(5n)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'5'"
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ toPrecision(1234567n, 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'1234567'"
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ toEngineering(Symbol(`x`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'Symbol(x)'"
+  - 'throws TypeError: Cannot convert a Symbol value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ toFixed(Symbol(`x`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'Symbol(x)'"
+  - 'throws TypeError: Cannot convert a Symbol value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ toPrecision(Symbol(`x`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'Symbol(x)'"
+  - 'throws TypeError: Cannot convert a Symbol value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ toFixed({ valueOf () { throw new RangeError(`no value`) } })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'[object Object]'"
+  - 'throws RangeError: no value'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ toPrecision({ valueOf: () => 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'[object Object]'"
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ nearlyEqual(5n, 6n)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'false'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ withItself({}, nearlyEqual)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'true' !== 'false'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ withItself(Object.create(null), nearlyEqual)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'true'
+  - 'throws TypeError: Cannot convert object to primitive value'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)
+✖ nearlyEqual()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'true' !== 'false'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-31-direct.test.mjs:95:57)

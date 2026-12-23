@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "f69c3147e1213701329da3b901d20b51560e633a",
+  "head": "53e8d27916419f3d00891442eb1a5093ab3dcc22",
+  "message": "nighttrace(sonar-AaKYT-sf6lLNtZW8rvCV): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.\n\nCarried over from commit 818d6c78dd514d3fee4d1f7aa2d3bf37333f2de0, pull request 19 of vitatAkhil/mathjs.",
+  "files": [
+    "src/utils/bigint.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}

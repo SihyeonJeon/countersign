@@ -1,0 +1,7 @@
+diff --git a/src/function/arithmetic/norm.js b/src/function/arithmetic/norm.js
+index 08bfd93fe..b8ad0e10c 100644
+--- a/src/function/arithmetic/norm.js
++++ b/src/function/arithmetic/norm.js
+@@ -171 +171 @@ export const createNorm = /* #__PURE__ */ factory(
+-      if (typeof p === 'number' && !isNaN(p)) {
++      if (typeof p === 'number' && !Number.isNaN(p)) {

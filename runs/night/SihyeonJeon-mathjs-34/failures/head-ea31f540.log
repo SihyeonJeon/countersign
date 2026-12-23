@@ -1,0 +1,228 @@
+✖ and(`ab`, 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Cannot convert "ab" to a number'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(`NaN`, 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Cannot convert "NaN" to a number'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(`true`, 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Cannot convert "true" to a number'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(`5n`, 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Cannot convert "5n" to a number'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(`5 cm`, 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Cannot convert "5 cm" to a number'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(undefined, 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitAnd (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(5n, 3n)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '1n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(0n, 3n)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '0n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(-5n, 3n)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '3n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(2n ** 70n + 1n, 3n)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '1n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(5n, 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '1'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(5n, 1.5)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Integers expected in function bitAnd'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(5n, bignumber(3))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '1'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(5n, `ab`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Cannot convert "ab" to BigInt'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(5n, [1n, 2n])
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 1n, 0n ]'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ typed(and(bignumber(NaN), 3))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'BigNumber', NaN ]"
+  - "[ 'number', NaN ]"
+        ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ typed(and(bignumber(NaN), bignumber(3)))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'BigNumber', NaN ]"
+  - "[ 'number', NaN ]"
+        ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ typed(and(bignumber(NaN), 1.5))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Integers expected in function bitAnd'
+  - "[ 'number', NaN ]"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ typed(and(bignumber(NaN), `ab`))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Cannot convert "ab" to BigNumber'
+  - "[ 'number', NaN ]"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ typed(and(bignumber(NaN), [1, 2]))
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "[ 'Array', [ NaN, NaN ] ]"
+  - "[ 'number', NaN ]"
+        ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(complex(2, 3), 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitAnd (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(complex(NaN, NaN), 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitAnd (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(unit(5, `cm`), 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitAnd (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(unit(`cm`), 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitAnd (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(new math.Range(0, 3), 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitAnd (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(math.index(1), 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitAnd (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(math.evaluate(`1; 2`), 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitAnd (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-34-public.test.mjs:226:57)
+✖ and(math.parse(`x`), 3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitAnd (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (fi
+[full output: 30426 bytes, cut here]

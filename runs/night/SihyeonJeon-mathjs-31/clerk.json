@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "f69c3147e1213701329da3b901d20b51560e633a",
+  "head": "f8260c689d9399d6c23ba6b64c4f8ca3f181c2b9",
+  "message": "nighttrace(sonar-AaKYT-sk6lLNtZW8rvCd): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.\n\nCarried over from commit 836806beb22bcf0a04ed8543d5f32f8ce65920ca, pull request 17 of vitatAkhil/mathjs.",
+  "files": [
+    "src/utils/number.js"
+  ],
+  "lines": 10,
+  "faults": 20
+}

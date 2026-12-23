@@ -1,0 +1,603 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#35",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "e09bb8c6edd0a34957911df7420b42d76b5c9d46",
+  "failures": [
+    {
+      "input": "number(`NaN`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number(`abc`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number(`2i`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number(`4 m`)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number(undefined)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: 0 }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number([`abc`])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number([4, 9])",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number({})",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number({ re: 4, im: 0 })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number({ re: 0, im: 2 })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number({ valueOf: () => NaN })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number(Object(NaN))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number(new Date(NaN))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number(() => 4)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number(math.bignumber(NaN))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number(math.complex(0, 2))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number(math.complex(NaN, 0))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number(math.unit(`4 m`))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "number(math.matrix([4]))",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "bigNumber({ isNegative: () => true, toNumber: () => `abc` })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: NaN }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "bigNumber({ isNegative: () => true, toNumber: () => undefined })",
+      "level": "public",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "Complex { re: 0, im: 0 }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "math.map([4, NaN, `abc`], math.sqrt.signatures.number)",
+      "level": "public",
+      "kind": "assertion",
+      "before": "[ 2, NaN, NaN ]",
+      "after": "[ 2, NaN, Complex { re: 0, im: NaN } ]",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sqrt({}).number(`abc`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "{ rootOf: [ 'abc', 0 ] }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sqrt({}).number(undefined)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "{ rootOf: [ undefined, 0 ] }",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sqrt(unreadable).number(`abc`)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: config was read",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "sqrt(unreadable).number({})",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "NaN",
+      "after": "throws Error: config was read",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "bb82217da812d93abb6b24b42b350c1d25c0fcbf84871908adfb5575e2fffc27",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 2,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 139,
+      "assertions": 139,
+      "durationMs": 1953
+    },
+    "head": {
+      "ok": false,
+      "tests": 139,
+      "assertions": 113,
+      "durationMs": 1936
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 139,
+        "assertions": 139,
+        "durationMs": 1944
+      },
+      {
+        "ok": true,
+        "tests": 139,
+        "assertions": 139,
+        "durationMs": 1953
+      }
+    ],
+    "testNames": [
+      "public:math.sqrt(NaN)",
+      "public:math.sqrt(4)",
+      "public:math.sqrt(2)",
+      "public:math.sqrt(0)",
+      "public:math.sqrt(-0)",
+      "public:math.sqrt(-4)",
+      "public:math.sqrt(-2)",
+      "public:math.sqrt(Infinity)",
+      "public:math.sqrt(-Infinity)",
+      "public:math.sqrt(Number.MIN_VALUE)",
+      "public:math.sqrt(-Number.MIN_VALUE)",
+      "public:math.sqrt(-Number.MAX_VALUE)",
+      "public:predictable.sqrt(NaN)",
+      "public:predictable.sqrt(4)",
+      "public:predictable.sqrt(-4)",
+      "public:predictable.sqrt(-0)",
+      "public:predictable.sqrt(-Infinity)",
+      "public:predictable.sqrt(`-16`)",
+      "public:predictable.sqrt(-9n)",
+      "public:predictable.sqrt(predictable.bignumber(-4))",
+      "public:math.sqrt(`16`)",
+      "public:math.sqrt(`-16`)",
+      "public:math.sqrt(``)",
+      "public:math.sqrt(` 9\\n`)",
+      "public:math.sqrt(`0x10`)",
+      "public:math.sqrt(`-0`)",
+      "public:math.sqrt(`-Infinity`)",
+      "public:math.sqrt(true)",
+      "public:math.sqrt(false)",
+      "public:math.sqrt(9n)",
+      "public:math.sqrt(-9n)",
+      "public:math.sqrt(`NaN`)",
+      "public:math.sqrt(`abc`)",
+      "public:math.sqrt(2n ** 53n)",
+      "public:math.sqrt(undefined)",
+      "public:math.sqrt({})",
+      "public:math.sqrt([4])",
+      "public:math.sqrt(math.bignumber(-4))",
+      "public:math.sqrt(math.bignumber(`-0`))",
+      "public:math.sqrt(math.bignumber(`-1e-400`))",
+      "public:math.sqrt(math.bignumber(`-1e400`))",
+      "public:math.sqrt(math.bignumber(-Infinity))",
+      "public:math.sqrt(math.bignumber(4))",
+      "public:math.sqrt(math.bignumber(NaN))",
+      "public:number(NaN)",
+      "public:number(-4)",
+      "public:number(`4`)",
+      "public:number(`-4`)",
+      "public:number(``)",
+      "public:number(`NaN`)",
+      "public:number(`abc`)",
+      "public:number(`2i`)",
+      "public:number(`4 m`)",
+      "public:number(undefined)",
+      "public:number(null)",
+      "public:number(true)",
+      "public:number(4n)",
+      "public:number(-4n)",
+      "public:number(Symbol(`x`))",
+      "public:number([])",
+      "public:number([4])",
+      "public:number([-4])",
+      "public:number([`abc`])",
+      "public:number([4, 9])",
+      "public:number({})",
+      "public:number({ re: 4, im: 0 })",
+      "public:number({ re: 0, im: 2 })",
+      "public:number({ valueOf: () => 4 })",
+      "public:number({ valueOf: () => -4 })",
+      "public:number({ valueOf: () => NaN })",
+      "public:number({ valueOf: () => { throw new RangeError(`no value`) } })",
+      "public:number(Object.create(null))",
+      "public:number(Object(4))",
+      "public:number(Object(-4))",
+      "public:number(Object(NaN))",
+      "public:number(new Date(4))",
+      "public:number(new Date(NaN))",
+      "public:number(() => 4)",
+      "public:number(math.bignumber(4))",
+      "public:number(math.bignumber(-4))",
+      "public:number(math.bignumber(NaN))",
+      "public:number(math.fraction(1, 4))",
+      "public:number(math.fraction(-1, 4))",
+      "public:number(math.complex(4, 0))",
+      "public:number(math.complex(-4, 0))",
+      "public:number(math.complex(0, 2))",
+      "public:number(math.complex(NaN, 0))",
+      "public:number(math.unit(`4`))",
+      "public:number(math.unit(`4 m`))",
+      "public:number(math.matrix([4]))",
+      "public:predictableNumber(`abc`)",
+      "public:predictableNumber(`-4`)",
+      "public:predictableNumber(undefined)",
+      "public:predictableNumber({})",
+      "public:predictableNumber(-4n)",
+      "public:predictableNumber(math.complex(0, 2))",
+      "public:bigNumber({ isNegative: () => true, toNumber: () => NaN })",
+      "public:bigNumber({ isNegative: () => true, toNumber: () => `abc` })",
+      "public:bigNumber({ isNegative: () => true, toNumber: () => undefined })",
+      "public:math.evaluate(`sqrt(-4)`)",
+      "public:math.evaluate(`sqrt(0/0)`)",
+      "public:big.evaluate(`sqrt(-4)`)",
+      "public:big.evaluate(`sqrt(NaN)`)",
+      "public:bigPredictable.evaluate(`sqrt(-4)`)",
+      "public:math.simplify(`sqrt(NaN)`).toString()",
+      "public:math.simplify(`sqrt(-4)`).toString()",
+      "public:math.chain(NaN).sqrt().done()",
+      "public:math.map([4, -4, NaN, `9`, true], math.sqrt)",
+      "public:math.map(math.matrix([4, NaN, -4]), math.sqrt).toArray()",
+      "public:math.map(math.sparse([[4, 0], [NaN, -4]]), math.sqrt).toArray()",
+      "public:math.map([4, NaN, `abc`], math.sqrt.signatures.number)",
+      "public:math.std([2, 4, 6])",
+      "public:math.std([NaN, 1])",
+      "public:math.std([[1, 2], [NaN, 4]], 0)",
+      "public:math.hypot(3, 4)",
+      "public:math.hypot(3, NaN)",
+      "public:math.hypot(Infinity, Infinity)",
+      "public:math.norm([3, NaN])",
+      "public:math.norm([[1, NaN], [3, 4]], `fro`)",
+      "public:math.distance([0, 0], [3, 4])",
+      "public:math.distance([0, 0], [NaN, 4])",
+      "public:math.corr([1, 2, 3], [2, 4, 7])",
+      "public:math.corr([1, NaN], [2, 3])",
+      "public:math.polynomialRoot(4, 0, 1)",
+      "public:math.polynomialRoot(NaN, 0, 1)",
+      "public:math.sqrtm([[NaN]])",
+      "public:math.qr([[NaN]])",
+      "public:math.eigs([[0, 1], [-1, 0]]).values",
+      "direct:sqrt({}).number(NaN)",
+      "direct:sqrt({}).number(-4)",
+      "direct:sqrt({}).number(`-4`)",
+      "direct:sqrt({}).number(`abc`)",
+      "direct:sqrt({}).number(undefined)",
+      "direct:sqrt({}).BigNumber({ isNegative: () => true, toNumber: () => -4 })",
+      "direct:sqrt(unreadable).number(NaN)",
+      "direct:sqrt(unreadable).number(`abc`)",
+      "direct:sqrt(unreadable).number({})",
+      "direct:sqrt(unreadable).number(4)",
+      "direct:sqrt(unreadable).number(-4)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Farithmetic%2Fsqrt.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-35-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Farithmetic%2Fsqrt.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-35-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-35-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-35-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/sqrt.js",
+        "line": 63,
+        "executed": true
+      },
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/sqrt.js",
+        "line": 64,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/arithmetic/sqrt.js",
+        "line": 63,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/arithmetic/sqrt.js",
+        "line": 64,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/sqrt.js",
+        "line": 63,
+        "original": "isNaN(x)",
+        "planted": [
+          "true"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.sqrt(4)",
+            "level": "public",
+            "before": "2",
+            "after": "NaN"
+          },
+          {
+            "input": "math.sqrt(2)",
+            "level": "public",
+            "before": "1.4142135623730951",
+            "after": "NaN"
+          },
+          {
+            "input": "math.sqrt(0)",
+            "level": "public",
+            "before": "0",
+            "after": "NaN"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/sqrt.js",
+        "line": 63,
+        "original": "isNaN(x)",
+        "planted": [
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.sqrt(NaN)",
+            "level": "public",
+            "before": "NaN",
+            "after": "Complex { re: 0, im: NaN }"
+          },
+          {
+            "input": "number(NaN)",
+            "level": "public",
+            "before": "NaN",
+            "after": "Complex { re: 0, im: NaN }"
+          },
+          {
+            "input": "number(`NaN`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "Complex { re: 0, im: NaN }"
+          }
+        ]
+      },
+      {
+        "side": "base",
+        "file": "src/function/arithmetic/sqrt.js",
+        "line": 64,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "math.sqrt(NaN)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "predictable.sqrt(NaN)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          },
+          {
+            "input": "number(NaN)",
+            "level": "public",
+            "before": "NaN",
+            "after": "undefined"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 13,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/13",
+    "commit": "e09bb8c6edd0a34957911df7420b42d76b5c9d46",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/arithmetic/sqrt.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-35'",
+  "claim": "The change claims to resolve the Sonar issue `javascript:S7773` in `src/function/arithmetic/sqrt.js`. It names `createSqrt`, where `isNaN(x)` is replaced with `Number.isNaN(x)` and the returned `NaN` with `Number.NaN`.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 21,
+        "public": 21,
+        "examples": [
+          {
+            "input": "number(`abc`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "Complex { re: 0, im: NaN }"
+          },
+          {
+            "input": "number(`2i`)",
+            "level": "public",
+            "before": "NaN",
+            "after": "Complex { re: 0, im: NaN }"
+          }
+        ]
+      },
+      {
+        "results": 1,
+        "public": 1,
+        "examples": [
+          {
+            "input": "math.map([4, NaN, `abc`], math.sqrt.signatures.number)",
+            "level": "public",
+            "before": "[ 2, NaN, NaN ]",
+            "after": "[ 2, NaN, Complex { re: 0, im: NaN } ]"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 0,
+        "examples": [
+          {
+            "input": "sqrt({}).number(`abc`)",
+            "level": "direct",
+            "before": "NaN",
+            "after": "{ rootOf: [ 'abc', 0 ] }"
+          },
+          {
+            "input": "sqrt({}).number(undefined)",
+            "level": "direct",
+            "before": "NaN",
+            "after": "{ rootOf: [ undefined, 0 ] }"
+          }
+        ]
+      },
+      {
+        "results": 2,
+        "public": 0,
+        "examples": [
+          {
+            "input": "sqrt(unreadable).number(`abc`)",
+            "level": "direct",
+            "before": "NaN",
+            "after": "throws Error: config was read"
+          },
+          {
+            "input": "sqrt(unreadable).number({})",
+            "level": "direct",
+            "before": "NaN",
+            "after": "throws Error: config was read"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 0,
+    "otherResults": 0
+  }
+}
