@@ -1,9 +1,12 @@
-import { execFile, spawn } from 'node:child_process'
+import { spawn } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
 import { mkdtemp, readdir, readlink, realpath, rm } from 'node:fs/promises'
+import { stripTypeScriptTypes } from 'node:module'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { inspect, promisify } from 'node:util'
+import { inspect } from 'node:util'
+import { setFlagsFromString } from 'node:v8'
 import type { CaseFailure, Command, Context, TestRun } from './contracts.ts'
 
 // Loaded by node --test-reporter, inside the restricted process: this file is
@@ -23,37 +26,62 @@ export const mark = '@countersign '
 export default async function* reporter(events: AsyncIterable<any>) {
   for await (const { type, data } of events) {
     let kept: unknown
-    if (type === 'test:coverage') kept = { files: data.summary.files.map((f: any) => ({ path: f.path, lines: f.lines.filter((l: any) => l.count > 0).map((l: any) => l.line) })) }
-    else if (type === 'test:diagnostic') kept = { message: data.message }
+    if (type === 'test:diagnostic') kept = { message: data.message }
     else if (type === 'test:pass' || type === 'test:fail') kept = { name: data.name, skip: data.skip, todo: data.todo,
       details: { type: data.details?.type, ...(data.details?.error ? { error: errorData(data.details.error) } : {}) } }
     else continue
     yield `\n${mark}${JSON.stringify({ type, data: kept })}\n`
   }
+  if (measured) yield `\n${mark}${JSON.stringify({ type: 'coverage', data: { files: takeCoverage(measured) } })}\n`
 }
 
-// Stands for the run's own temporary folder; whoever creates that folder fills it in.
-export const temporaryFolder = '{countersign-temporary-folder}'
-// Under --permission, Node 24 collects no coverage without --allow-inspector, which
-// would also hand pull-request code the inspector. Coverage has started when this
-// runs, before any test file loads, so give the inspector up again here. Node
-// 24.22.3 then aborts in its own inspector clean-up; leave before that, but after
-// every other exit handler.
-const dropInspector = `process.permission.drop('inspector')
-if (process.permission.has('inspector')) throw new Error('the inspector is still available to pull-request code')
-const end = () => process.reallyExit(process.exitCode ?? 0)
-process.on('beforeExit', () => { process.off('exit', end); process.on('exit', end) })`
-const inspectorFlags = new Map<string, Promise<boolean>>()
-function hasInspectorFlag(node: string): Promise<boolean> {
-  if (node === process.execPath) return Promise.resolve(process.allowedNodeEnvironmentFlags.has('--allow-inspector'))
-  let known = inspectorFlags.get(node)
-  if (!known) inspectorFlags.set(node, known = promisify(execFile)(node, ['-p', "process.allowedNodeEnvironmentFlags.has('--allow-inspector')"], { env: {} }).then(r => r.stdout.trim() === 'true'))
-  return known
+// Coverage inside the restricted process. --permission takes away the inspector, and
+// with it Node's own coverage and NODE_V8_COVERAGE. V8's collector behind them is also
+// reachable through its runtime functions. This opens nothing: --permission leaves
+// v8.setFlagsFromString to every program. The syntax is on only while this compiles.
+const noCoverage = 'countersign: this Node version offers no coverage under --permission'
+function native(code: string): any {
+  setFlagsFromString('--allow-natives-syntax')
+  try { return new Function(code)() }
+  catch (error) { throw new Error(noCoverage, { cause: error }) }
+  finally { setFlagsFromString('--no-allow-natives-syntax') }
 }
-async function restricted(node: string, checkout: string, collectCoverage: boolean): Promise<string[]> {
+interface Measured { path: string; text: string; loaded: string }
+let measured: Measured[] | undefined
+export function startCoverage(files: string[]) {
+  measured = files.filter(file => existsSync(file)).map(file => {
+    const text = readFileSync(file, 'utf8').replace(/^\uFEFF/, '')
+    // Node blanks types out in place, so offsets and lines stay the same.
+    let loaded = text
+    if (/\.[cm]?ts$/.test(file)) try { loaded = stripTypeScriptTypes(text) } catch { /* it will not load either */ }
+    return { path: file, text, loaded }
+  })
+  native('%DebugTogglePreciseCoverage(true); %DebugToggleBlockCoverage(true)')
+}
+type Range = { start: number; end: number; count: number }
+function takeCoverage(files: Measured[]): { path: string; lines: number[] }[] {
+  // One entry per loaded script: its ranges, outer before inner, and its source text but no name.
+  const scripts: (Range[] & { script: string })[] = native('return %DebugCollectCoverage()')
+  return files.flatMap(({ path, text, loaded }) => {
+    const own = scripts.filter(({ script }) => script === loaded || (loaded !== text && script.startsWith(`${loaded}\n\n//# sourceURL=`)))
+    if (!own.length) return []
+    const original = text.split(/(?<=\n)/)
+    let offset = 0
+    const lines = loaded.split(/(?<=\n)/).flatMap((line, i) => {
+      const start = offset, end = start + line.replace(/\r?\n$/, '').length
+      offset += line.length
+      if (!line.trim() && original[i]?.trim()) return [] // only types
+      // The innermost range around the whole line decides. Files with the same text cannot
+      // be told apart, so a line has to have run in each of them.
+      return own.every(ranges => (ranges.findLast(r => r.start <= start && r.end >= end && r.end > start)?.count ?? Number(start === end)) > 0) ? [i + 1] : []
+    })
+    return [{ path, lines }]
+  })
+}
+function restricted(node: string, checkout: string, measure: string[]): string[] {
+  const start = `import { startCoverage } from ${JSON.stringify(import.meta.url)}; startCoverage(${JSON.stringify(measure.map(file => path.join(checkout, file)))})`
   return [node, '--permission', `--allow-fs-read=${checkout}`, `--allow-fs-read=${fileURLToPath(import.meta.url)}`,
-    `--allow-fs-read=${temporaryFolder}`, `--allow-fs-write=${temporaryFolder}`,
-    ...(collectCoverage && await hasInspectorFlag(node) ? ['--allow-inspector', '--disable-warning=PERM0004', '--import', `data:text/javascript,${encodeURIComponent(dropInspector)}`] : [])]
+    ...(measure.length ? ['--import', `data:text/javascript,${encodeURIComponent(start)}`] : [])]
 }
 // --permission follows symbolic links, so one committed (or installed) in the
 // checkout would open whatever it points at.
@@ -86,9 +114,6 @@ async function execute(argv: string[], cwd: string, timeout: number, home: strin
   })
 }
 
-function coverage(files: { path: string; lines: number[] }[], cwd: string, included?: string[]): Record<string, number[]> {
-  return Object.fromEntries(files.map(f => [path.relative(cwd, f.path), f.lines] as const).filter(([file]) => !included || included.includes(file)))
-}
 // The first quoted module whose own line goes on to say it was rejected. Both
 // scans only move forward, so a long diagnostic is read once.
 export function rejectedModule(diagnostic: string): string | undefined {
@@ -139,8 +164,8 @@ export async function runTests(ctx: Context, folder: string, files: string[], op
   const link = await escapingLink(cwd)
   if (link) return { ...result, ok: false, failures: [{ input: link, level: 'direct', kind: 'runner', error: `a symbolic link leads out of the checkout, past the read restriction: ${link}` }] }
   // The one way pull-request code is started. `limit` multiplies the time limit.
-  const start = async (args: string[], collectCoverage: boolean, limit = 1) => {
-    const argv: Command = [...await restricted(node, cwd, collectCoverage), ...args]
+  const start = async (args: string[], measure: string[], limit = 1) => {
+    const argv: Command = [...restricted(node, cwd, measure), ...args]
     commands.push(`cd ${quote(cwd)} && ${argv.map(quote).join(' ')}`)
     let run: Awaited<ReturnType<typeof execute>>
     if (ctx.managedTests) {
@@ -149,22 +174,23 @@ export async function runTests(ctx: Context, folder: string, files: string[], op
       run = { code: done.exitCode, stdout: done.stdout, stderr: done.stderr, timedOut: !!done.timedOut, duration: done.durationMs }
     } else {
       const temp = await mkdtemp(path.join(await realpath(tmpdir()), `countersign-run-${process.pid}-`))
-      try { run = await execute(argv.map(arg => arg.replaceAll(temporaryFolder, temp)), cwd, ctx.target.timeoutMs * limit, temp) }
+      try { run = await execute(argv, cwd, ctx.target.timeoutMs * limit, temp) }
       finally { await rm(temp, { recursive: true, force: true }) }
     }
     result.durationMs += run.duration
     result.output += run.stdout + run.stderr
+    // No test can repair this, so it must not reach the Pinner as a failed run.
+    if (measure.length && run.stderr.includes(noCoverage)) throw new Error(`${noCoverage}: ${node}`)
     return run
   }
   for (const file of files) {
     const route = file === ctx.target.publicTest ? 'public' : 'direct'
-    const collectCoverage = options.coverage !== false
+    const measure = options.coverage === false ? [] : options.coverageFiles ?? []
     const args = ['--test', '--experimental-test-isolation=none', // no child per file; Node 24 keeps this older name as an alias
-      ...(collectCoverage ? ['--experimental-test-coverage', ...(options.coverageFiles ?? []).map(source => `--test-coverage-include=${source}`)] : []),
       '--test-reporter', fileURLToPath(import.meta.url), '--test-reporter-destination', 'stdout', file]
-    let run = await start(args, collectCoverage)
+    let run = await start(args, measure)
     // A busy machine can use up the limit too: only the same outcome twice is a hang.
-    if (run.timedOut) run = await start(args, collectCoverage, 2)
+    if (run.timedOut) run = await start(args, measure, 2)
     const events = run.stdout.split('\n').filter(line => line.startsWith(mark)).flatMap(line => { try { return [JSON.parse(line.slice(mark.length))] } catch { return [] } })
     const failures: CaseFailure[] = []
     let fileTests = 0, loadError: any
@@ -186,14 +212,14 @@ export async function runTests(ctx: Context, folder: string, files: string[], op
       const late = /created the error "([^]*?)" (?:which|and) /.exec(diagnostic)?.[1]
       if (loadError || !fileTests) {
         // The test runner drops the place of a syntax error; a plain start prints it.
-        if (!namedModule(diagnostic)) diagnostic += `\n${(await start([file], false)).stderr.trim()}`
+        if (!namedModule(diagnostic)) diagnostic += `\n${(await start([file], [])).stderr.trim()}`
         const imported = namedModule(diagnostic)
         whole({ kind: 'load', import: imported, error: `the file no longer loads${imported ? `: ${imported}` : ''}\n${diagnostic}` }, ownPackage(diagnostic, path.join(cwd, file)) ? 'direct' : route)
       } else whole({ kind: late ? 'throw' : 'runner', ...(late ? { after: `throws ${firstLine(late)}` } : {}), error: `runner failed after executing tests${diagnostic ? `\n${diagnostic}` : ''}` })
     } else if (fileTests === 0) whole({ kind: 'runner', error: 'no tests executed' })
     result.failures.push(...failures)
     result.ok &&= run.code === 0 && !run.timedOut && failures.length === 0
-    const covered = coverage(events.findLast(e => e.type === 'test:coverage')?.data.files ?? [], cwd, options.coverageFiles)
+    const covered: Record<string, number[]> = Object.fromEntries((events.findLast(e => e.type === 'coverage')?.data.files ?? []).map((f: any) => [path.relative(cwd, f.path), f.lines]))
     result.coverageByLevel![route] = covered
     for (const [source, lines] of Object.entries(covered)) result.covered[source] = [...new Set([...(result.covered[source] ?? []), ...lines])].sort((a, b) => a - b)
   }

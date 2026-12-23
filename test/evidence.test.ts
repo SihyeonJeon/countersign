@@ -252,13 +252,13 @@ test('pull-request code runs restricted: refused on base goes back with the reas
   await writeFile(path.join(outside, 'token'), 'secret')
   const attempts: Record<string, string> = {
     "the parent's environment": "readFileSync('/proc/' + process.ppid + '/environ')", 'a folder outside': `readdirSync(${JSON.stringify(outside)})`,
-    'writing in the checkout': "writeFileSync('written', '')", 'a process': "execFileSync(process.execPath, ['-v'])", 'a worker': "new Worker('1', { eval: true })", 'the inspector': 'new Session().connect()' }
+    'writing in the checkout': "writeFileSync('written', '')", 'writing in the temporary folder': "writeFileSync(process.env.TMPDIR + '/written', '')", 'a process': "execFileSync(process.execPath, ['-v'])", 'a worker': "new Worker('1', { eval: true })", 'the inspector': 'new Session().connect()' }
   const imports = "import { readFileSync, readdirSync, writeFileSync } from 'node:fs'\nimport { execFileSync } from 'node:child_process'\nimport { Worker } from 'node:worker_threads'\nimport { Session } from 'node:inspector'\n"
   const { ctx, scope, add } = await fixture(t, original, imports + original.replace('return x + 1', `readFileSync(${token}); return x + 1`))
   await checkout(ctx, scope.base, ctx.referee)
   await writeFile(path.join(ctx.referee, ctx.target.directTest), "import { test } from 'node:test'\n" + imports + Object.entries(attempts).map(([name, code]) => `test(${JSON.stringify(name)}, () => { ${code} })`).join('\n'))
   for (const coverage of [true, false]) {
-    const run = await runTests(ctx, ctx.referee, [ctx.target.directTest], { coverage })
+    const run = await runTests(ctx, ctx.referee, [ctx.target.directTest], { coverage, coverageFiles: ['module.js'] })
     assert.deepEqual(run.failures.map(f => f.input), Object.keys(attempts))
     for (const f of run.failures) assert.match(f.after ?? '', /ERR_ACCESS_DENIED/, f.input)
   }
@@ -270,6 +270,24 @@ test('pull-request code runs restricted: refused on base goes back with the reas
   e = await referee(ctx, scope)
   assert.match(e.feedback, /^base run 1 failed: token: ERR_ACCESS_DENIED/)
   assert.match(e.feedback, /tests run restricted/)
+})
+
+test('restricted coverage names exactly the lines that ran, in ES modules, CommonJS and TypeScript', async t => {
+  const { ctx, scope } = await fixture(t, original, original.replace('+ 1', '+ 2'))
+  await checkout(ctx, scope.base, ctx.referee)
+  const body = 'function pick(x) {\n  if (x > 0) {\n    return 1\n  }\n\n  return 2\n}\nfunction never() {\n  return 3\n}\n'
+  const sources: Record<string, string> = { 'pick.js': body + 'export { pick, never }\n', 'windows.js': (body + 'export { pick, never } // CRLF\n').replaceAll('\n', '\r\n'),
+    'pick.cjs': body + 'module.exports = { pick, never }\n', 'pick.ts': `${body.replace('(x)', '(x: number): number')}export { pick, never }\ninterface Unused {\n  x: number\n}\n`,
+    'twin-a.js': body + 'export { pick, never } // twin\n', 'twin-b.js': body + 'export { pick, never } // twin\n', 'unloaded.js': 'export const x = 1\n' }
+  for (const [file, text] of Object.entries(sources)) await writeFile(path.join(ctx.referee, file), text)
+  const loaded = Object.keys(sources).filter(file => file !== 'unloaded.js')
+  await writeFile(path.join(ctx.referee, ctx.target.directTest), "import { test } from 'node:test'\n" + loaded.map((file, i) => `import * as m${i} from './${file}'\ntest('${file}', () => { m${i}.pick(${file === 'twin-b.js' ? -1 : 1}) })\n`).join(''))
+  const run = await runTests(ctx, ctx.referee, [ctx.target.directTest], { coverageFiles: Object.keys(sources) })
+  assert.equal(run.ok, true, run.output)
+  const ran = [1, 2, 3, 4, 7, 11]
+  assert.deepEqual(run.covered, { 'pick.js': ran, 'windows.js': ran, 'pick.cjs': ran, 'pick.ts': ran,
+    // The same text twice: only what ran in both.
+    'twin-a.js': [1, 2, 7, 11], 'twin-b.js': [1, 2, 7, 11] })
 })
 
 test('a symbolic link out of the checkout is refused, since the restriction would follow it', async t => {

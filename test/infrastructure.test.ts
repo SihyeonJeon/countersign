@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { logger, oneLine } from '../src/log.ts'
 import { parseProcess } from '../src/processes.ts'
-import { rejectedModule, temporaryFolder } from '../src/runner.ts'
+import { rejectedModule } from '../src/runner.ts'
 import { Recovery } from '../src/recovery.ts'
 import type { Command } from '../src/contracts.ts'
 import { saveArtifact, loadArtifact } from '../src/artifacts.ts'
@@ -160,13 +160,13 @@ test('a rejected module is named only when its own line says so', () => {
   assert.equal(quickly(() => rejectedModule(`${modules}\nmodule 'y' not found`)), 'y')
 })
 
-test('a target command gets its own temporary folder and can ask for a longer limit', async t => {
+test('a target command can ask for a longer limit', async t => {
   const state = await mkdtemp(path.join(tmpdir(), 'countersign-recovery-'))
   t.after(() => rm(state, { recursive: true, force: true }))
   await mkdir(path.join(state, 'processes'))
   const recovery = new Recovery(state, { node: process.execPath, npm: process.execPath, git: '/usr/bin/git', ps: '/usr/bin/ps', tirion: process.execPath }, 'test/repo#1', 'run')
   try {
-    const argv: Command = [process.execPath, '-e', 'setTimeout(() => console.log(process.argv[1] === process.env.TMPDIR), 3000)', temporaryFolder]
+    const argv: Command = [process.execPath, '-e', 'setTimeout(() => console.log(true), 3000)']
     assert.equal((await recovery.exec(argv, state, 'target', undefined, 2000)).timedOut, true)
     argv.timeoutFactor = 10
     const longer = await recovery.exec(argv, state, 'target', undefined, 2000)
