@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process'
 import { DatabaseSync } from 'node:sqlite'
+import { readlinkSync, realpathSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { homedir } from 'node:os'
@@ -13,6 +14,15 @@ import type { CommandKind, CommandResult, Context } from './contracts.ts'
 
 export interface Launch { argv: string[]; cwd: string; env: Record<string, string>; ps: string; token: string; processes: ProcessIdentity[]; kind?: CommandKind; startedAt?: number; peakRssKb?: number; ended?: boolean }
 interface Owner { token: string; process: ProcessIdentity; pr: string; run: string; step?: string; attempt?: number }
+const guardProgram = fileURLToPath(new URL('./child.ts', import.meta.url))
+const workingDirectory = (pid: number | 'self') => { try { return readlinkSync(`/proc/${pid}/cwd`) } catch { return undefined } }
+// A guard's command line carries only its token, which is unique per launch. Where
+// /proc exists, its working directory must also be this record's folder, so that
+// a copied state folder does not claim the original's guard.
+function isGuard(p: ProcessIdentity, file: string): boolean {
+  return p.command.endsWith(` ${guardProgram} ${path.basename(file, '.json')}`)
+    && (!workingDirectory('self') || workingDirectory(p.pid) === realpathSync(path.dirname(file)))
+}
 export class Recovery {
   readonly controller = new AbortController()
   readonly db: DatabaseSync
@@ -56,7 +66,7 @@ export class Recovery {
     const sessionIndex = launch.argv.indexOf('--session-id'), session = sessionIndex < 0 ? undefined : launch.argv[sessionIndex + 1]
     const storageIndex = launch.argv.indexOf('--session-storage-dir'), storage = storageIndex < 0 ? undefined : launch.argv[storageIndex + 1]
     const roots = all.filter(p => p.pid !== process.pid && (launch.processes.some(saved => sameProcess(saved, p))
-      || p.command.includes(`${fileURLToPath(new URL('./child.ts', import.meta.url))} ${file}`)
+      || isGuard(p, file)
       || (session && storage && p.command.includes(`--session-id ${session} `) && p.command.includes(`--session-storage-dir ${storage} `))))
     const owned = family(all, roots).filter(p => p.pid !== process.pid)
     const groups = new Set(owned.filter(p => p.pid === p.group).map(p => p.group))
@@ -119,11 +129,12 @@ export class Recovery {
       : { HOME: home, TMPDIR: home, PATH: [...new Set([path.dirname(this.bins.node), path.dirname(this.bins.npm), '/usr/bin', '/bin'])].join(path.delimiter), LANG: 'C.UTF-8', TZ: 'UTC' }
     const token = randomUUID(), file = path.join(this.state, 'processes', `${token}.json`)
     const start = Date.now()
-    atomic(file, { argv, cwd, env, ps: this.bins.ps, token, processes: [], kind, startedAt: start, peakRssKb: 0 } satisfies Launch)
+    // The guard runs in processes/, so the command's own folder must be absolute.
+    atomic(file, { argv, cwd: path.resolve(cwd), env, ps: this.bins.ps, token, processes: [], kind, startedAt: start, peakRssKb: 0 } satisfies Launch)
     this.event('command', `start ${path.basename(program)}`, undefined, { event: 'start', kind })
     try {
       return await new Promise<CommandResult>((resolve, reject) => {
-        const child = spawn(this.bins.node, [fileURLToPath(new URL('./child.ts', import.meta.url)), file], { detached: true, stdio: ['pipe', 'pipe', 'pipe'], env })
+        const child = spawn(this.bins.node, [guardProgram, token], { cwd: path.dirname(file), detached: true, stdio: ['pipe', 'pipe', 'pipe'], env })
         let stdout = '', stderr = '', timedOut = false, peakRssKb = 0, cleanup: Promise<unknown> | undefined
         const end = () => cleanup ??= this.endLaunch(file, child.pid)
         const sample = async () => {

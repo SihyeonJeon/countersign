@@ -6,8 +6,18 @@ import { atomic } from './log.ts'
 import { processes } from './processes.ts'
 import type { Launch } from './recovery.ts'
 
-const file = process.argv[2]!
-const launch: Launch = JSON.parse(readFileSync(file, 'utf8'))
+function refuse(reason: string): never { console.error(`guard refused to start: ${reason}`); process.exit(2) }
+
+// The crew starts this guard inside its state folder's processes/ and names one
+// record there by token. A token is never a path.
+const [token = '', ...extra] = process.argv.slice(2)
+if (extra.length || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(token)) refuse(`expected one launch token (a UUID), got ${JSON.stringify(process.argv.slice(2))}`)
+const file = `${token}.json`
+function readLaunch(): Launch {
+  try { return JSON.parse(readFileSync(file, 'utf8')) }
+  catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') refuse(`no launch record for token ${token} in ${process.cwd()}`); throw error }
+}
+const launch = readLaunch()
 launch.processes = processes(launch.ps).filter(p => p.pid === process.pid)
 atomic(file, launch)
 const child = spawn(launch.argv[0]!, launch.argv.slice(1), { cwd: launch.cwd, env: launch.env, stdio: ['pipe', 'inherit', 'inherit'] })
