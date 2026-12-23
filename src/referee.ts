@@ -4,7 +4,7 @@ import path from 'node:path'
 import { checkout } from './clerk.ts'
 import { atomic } from './log.ts'
 import { checkPolicy } from './policy.ts'
-import { needsMore, runTests } from './runner.ts'
+import { needsMore, refusedCases, runTests } from './runner.ts'
 import type { CaseFailure, ClerkResult, CodeLine, Context, Evidence, FaultResult, TestRun } from './contracts.ts'
 
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
@@ -46,12 +46,14 @@ function covered(clerk: ClerkResult, e: Evidence, side: 'base' | 'head', run: Te
   e.missing = clerk.lines.filter(l => l.side === side && !run.covered[l.file]?.includes(l.line))
   if (e.missing.length) stop(e, `tests didn't execute: ${e.missing.map(location).join(', ')}`)
 }
+const told = (cases: { input: string; error: string }[]) => cases.map(f => `${f.input}: ${f.error}`).join('\n')
 export async function runBase(ctx: Context, clerk: ClerkResult, e: Evidence): Promise<Evidence> {
   await setup(ctx, clerk, e, 'base')
   for (let i = 1; i <= 2; i++) {
     const base = await run(ctx, clerk, e, `base-${i}`)
     e.baseRuns!.push(base); e.base = base
-    if (!base.ok) return stop(e, `base run ${i} failed: ${base.failures.map(f => `${f.input}: ${f.error}`).join('\n')}${base.failures.some(needsMore) ? "\nERR_ACCESS_DENIED: the tests run restricted and can't read outside the checkout, write files, or start processes or workers. Reach the changed lines without that." : ''}`)
+    const refused = refusedCases(base)
+    if (!base.ok || refused.length) return stop(e, `base run ${i} ${base.ok ? 'asked for what a restricted run may not do' : 'failed'}: ${told([...base.failures, ...refused])}${refused.length || base.failures.some(needsMore) ? "\nERR_ACCESS_DENIED: the tests run restricted and can't read outside the checkout, write files, or start processes or workers. A refusal counts also when the code catches the error. Reach the changed lines without that." : ''}`)
     if (i === 2 && JSON.stringify(base.names) !== JSON.stringify(e.baseRuns![0]!.names)) return stop(e, 'base test inventory is unstable between runs')
   }
   covered(clerk, e, 'base', e.base!)
@@ -66,8 +68,12 @@ export async function runHead(ctx: Context, clerk: ClerkResult, e: Evidence): Pr
     if (e.head.failures.some(f => ['assertion', 'throw', 'load', 'hang'].includes(f.kind ?? ''))) {
       e.ok = true; e.feedback = 'head differs from base'; return e
     }
-    return stop(e, `head runner failed without an interpretable comparison: ${e.head.failures.map(f => `${f.input}: ${f.error}`).join('\n')}`)
+    return stop(e, `head runner failed without an interpretable comparison: ${told([...e.head.failures, ...refusedCases(e.head)])}`)
   }
+  // The results are the same, but only because the restriction held: what the change does
+  // where it is allowed to isn't known. Settled, since other tests can't change that.
+  const refused = refusedCases(e.head)
+  if (refused.length) { e.ok = true; return stop(e, `the tests gave the same results, but on head the code asked for what a restricted run may not do, and on base it didn't: ${told(refused)}`) }
   if (JSON.stringify(e.head.names) !== JSON.stringify(e.base!.names)) return stop(e, 'head test inventory differs from base')
   covered(clerk, e, 'head', e.head)
   return e

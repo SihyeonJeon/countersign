@@ -30,7 +30,7 @@ outcome() is a small function at the top of the file that returns util.inspect(v
 
 SonarQube's duplicate detection reads every '…' or "…" string as the same token, so ten or more neighbouring rows that differ only in such strings count as copies; template literals and numbers keep their text. Write recorded texts as template literals (String.raw where there are backslashes), and in a group of more than a few rows also the strings inside the calls.
 
-The tests run restricted. They may read only this checkout; they may not read anything else (no home folder, no other process's environment), write files, or start processes or workers. A test that needs more fails with ERR_ACCESS_DENIED. Do not use the network either.
+The tests run restricted. They may read only this checkout; they may not read anything else (no home folder, no other process's environment), write files, or start processes or workers. What needs more gets ERR_ACCESS_DENIED. Every such refusal is recorded, also when the code or the test catches the error, and tests with one are not accepted. Do not use the network either.
 
 Run them the same way, from the root of this checkout: node --permission ${closed.join(' ')} --allow-fs-read="$PWD" --test --experimental-test-isolation=none ${[ctx.target.publicTest, ctx.target.directTest].map(quote).join(' ')} (omit the path of a file you leave out). They have to pass here. Add only these two files.
 

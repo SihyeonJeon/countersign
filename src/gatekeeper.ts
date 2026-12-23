@@ -4,7 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { atomic, count, clip as oneLine, relativeText } from './log.ts'
 import { checkout, git, install } from './clerk.ts'
-import { runTests } from './runner.ts'
+import { refusedCases, runTests } from './runner.ts'
 import { Forge } from './forge.ts'
 import type { Comment, Pull } from './forge.ts'
 import { copiedLines, missingProject, Sonar } from './sonar.ts'
@@ -225,6 +225,7 @@ export class Gatekeeper {
       const run = await runTests(ctx, ctx.referee, [file], { coverage: false })
       tests += run.tests
       failed.push(...run.failures.map(f => ({ input: f.input, file, error: oneLine(f.after ? `${f.before ?? 'passed'} became ${f.after}` : f.error) })))
+      failed.push(...refusedCases(run).map(f => ({ ...f, file })))
       if (!run.ok && !run.failures.length) failed.push({ input: file, file, error: "the test run didn't finish" })
     }
     const ok = !failed.length && tests > 0

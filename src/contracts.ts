@@ -82,8 +82,17 @@ export interface CaseFailure {
   after?: string
   error: string
 }
+// What the restricted process refused to code of the checkout, caught or not.
+export interface Refusal {
+  file: string        // the test file that ran
+  test?: string       // none: while the file loaded, or between tests
+  permission: string  // as Node names it, such as FileSystemRead
+  target: string
+  at?: string         // the innermost line of the checkout that asked
+}
 export interface TestRun {
-  ok: boolean
+  ok: boolean         // about the tests alone; `refusals` is judged apart
+  refusals?: Refusal[]
   assertions: number
   tests: number
   names: string[]

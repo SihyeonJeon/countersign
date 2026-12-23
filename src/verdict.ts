@@ -1,16 +1,19 @@
-import { quote } from './runner.ts'
+import { quote, refusedText } from './runner.ts'
 import { clip as oneLine, count } from './log.ts'
-import type { CaseFailure, ClerkResult, Context, Evidence, Verdict } from './contracts.ts'
+import type { CaseFailure, ClerkResult, Context, Evidence, Refusal, Verdict } from './contracts.ts'
 
 export function verdict(ctx: Context, clerk: ClerkResult, evidence: Evidence | null, claim?: string): Verdict {
   const decision = clerk.status !== 'ready' ? clerk.status : !evidence?.ok ? 'cannot tell'
-    : evidence.head && !evidence.head.ok ? 'changed' : evidence.noFault?.length ? 'cannot tell' : 'kept'
+    : evidence.head && !evidence.head.ok ? 'changed' : evidence.noFault?.length || evidence.head?.refusals?.length ? 'cannot tell' : 'kept'
   return { verdict: decision, reason: clerk.reason ?? evidence?.reason, pr: ctx.pr, base: clerk.base, head: clerk.head,
     failures: evidence?.head?.failures ?? [], evidence, noFault: [...clerk.lines.filter(l => l.noFault), ...(evidence?.noFault ?? [])],
     origin: ctx.origin, reproduce: ctx.reproduce ?? `node --test ${[ctx.target.publicTest, ctx.target.directTest].filter(f => evidence?.present.includes(f === ctx.target.publicTest ? 'public' : 'direct')).map(quote).join(' ')}`, claim }
 }
 
 const firstLine = (text: string) => text.split(/\r?\n/)[0]!
+// Everything the restricted process refused, with the run it happened in.
+export const refusals = (e: Evidence | null): (Refusal & { run: string })[] => [...(e?.baseRuns ?? []).map((run, i) => ({ name: `base run ${i + 1}`, run })), ...(e?.head ? [{ name: 'head', run: e.head }] : []),
+  ...(e?.faults ?? []).flatMap(f => f.attempts.map(a => ({ name: `planted fault, ${f.fault.side} ${f.fault.file}:${f.fault.line}`, run: a.run })))].flatMap(({ name, run }) => (run.refusals ?? []).map(r => ({ run: name, ...r })))
 // Code in Markdown whose own backticks stay visible.
 export function fenced(line: string) {
   const fence = '`'.repeat(1 + Math.max(0, ...(line.match(/`+/g) ?? []).map(run => run.length)))
@@ -101,6 +104,9 @@ export function report(_ctx: Context, result: Verdict): string {
     lines.push(`| ${f.level} | ${cell(f.input)} | ${cell(f.before?.startsWith('throws ') ? firstLine(f.before) : f.before ?? 'loaded and passed on base')} | ${cell(f.after?.startsWith('throws ') ? firstLine(f.after) : f.after ?? firstLine(f.error) + (f.kind === 'load' ? ` (${f.level === 'public' ? 'public entry' : 'direct test file'})` : ''))} |`)
   }
   if (!seen.size) lines.push('| — | No differing observations recorded | — | — |')
+  const refused = refusals(e)
+  if (refused.length) lines.push('', '## Refused by the restriction', '', "The code asked for this and didn't get it, whether or not it caught the error.", '', '| Run | Test | Asked for |', '| --- | --- | --- |',
+    ...refused.slice(0, 20).map(r => `| ${cell(r.run)} | ${cell(r.test ?? `${r.file}, outside a test`)} | ${cell(refusedText(r))} |`), ...(refused.length > 20 ? ['', `${count(refused.length - 20, 'more refusal')}, not listed here.`] : []))
   lines.push('', '## Reproduce', '', '```sh', result.reproduce, '```', '', '## Executed evidence', '')
   const base = e?.baseRuns?.[0]
   const whole = e?.head?.failures.filter(f => f.kind === 'hang' || f.kind === 'load').length ?? 0

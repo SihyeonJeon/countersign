@@ -3,7 +3,7 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import type { CaseFailure, ClerkResult, Context, TestRun, Verdict } from './contracts.ts'
 import { atomic, relativeText } from './log.ts'
-import { groupFailures } from './verdict.ts'
+import { groupFailures, refusals } from './verdict.ts'
 import { SqliteWorkflowRunStore } from './omega.ts'
 import { mark } from './runner.ts'
 import { valueChange } from './referee.ts'
@@ -16,7 +16,7 @@ export const cutText = (text: string, max: number, what: string) => Buffer.byteL
 // What a review shows the world. Raw output, coverage and every fault run stay,
 // compressed, in the state folder. Only unusually large reviews get shorter values.
 export function publicVerdict(v: Verdict, clerk: ClerkResult) {
-  const e = v.evidence, grouped = groupFailures(v.failures) // over all of them; the list below may be shortened
+  const e = v.evidence, refused = refusals(e), grouped = groupFailures(v.failures) // over all of them; the list below may be shortened
   const build = (text: number, noticed: number, listed: number) => {
     const failure = (f: CaseFailure) => ({ input: cut(f.input, text), level: f.level, kind: f.kind, ...(f.import ? { import: f.import } : {}), before: cut(f.before, text), after: cut(f.after, text), error: cut(f.error.split(/\r?\n/)[0], text) })
     const run = (r: TestRun | undefined) => r && { ok: r.ok, tests: r.tests, assertions: r.assertions, durationMs: r.durationMs }
@@ -24,7 +24,8 @@ export function publicVerdict(v: Verdict, clerk: ClerkResult) {
     return { ...v, claim: cut(v.claim, 2000), reason: cut(v.reason, 2000), failures: v.failures.slice(0, listed).map(failure), ...(v.failures.length > listed ? { failuresNotListed: v.failures.length - listed } : {}),
       ...(v.failures.length ? { grouped: { ...grouped, groups: grouped.groups.map(g => ({ ...g, examples: g.examples.map(x => ({ input: cut(x.input, text), level: x.level, before: cut(x.before, text), after: cut(x.after, text) })) })) } } : {}),
       evidence: e && { ok: e.ok, reason: cut(e.reason, 2000), feedback: cut(e.feedback, 2000), fingerprint: e.fingerprint, present: e.present, omitted: e.omitted, lines: e.lines,
-        base: run(e.base), head: run(e.head), baseRuns: e.baseRuns?.map(run), testNames: names.slice(0, listed).map(name => cut(name, text)), commands: [...new Set(e.commands)].slice(0, 6),
+        base: run(e.base), head: run(e.head), baseRuns: e.baseRuns?.map(run),
+        ...(refused.length ? { refused: refused.slice(0, 50).map(r => ({ ...r, test: cut(r.test, text), target: cut(r.target, text), at: cut(r.at, text) })), ...(refused.length > 50 ? { refusedNotListed: refused.length - 50 } : {}) } : {}), testNames: names.slice(0, listed).map(name => cut(name, text)), commands: [...new Set(e.commands)].slice(0, 6),
         coverage: clerk.lines.map(l => ({ side: l.side, file: l.file, line: l.line, executed: !!(l.side === 'base' ? e.base : e.head)?.covered[l.file]?.includes(l.line) })),
         faults: e.faults?.map(f => ({ side: f.fault.side, file: f.fault.file, line: f.fault.line, original: cut(f.fault.original, text), planted: f.attempts.map(a => cut(a.replacement, text)), result: f.status,
           noticedBy: (f.attempts.at(-1)?.run.failures ?? []).filter(valueChange).slice(0, noticed).map(x => ({ input: cut(x.input, text), level: x.level, before: cut(x.before, text), after: cut(x.after, text) })) })) } }

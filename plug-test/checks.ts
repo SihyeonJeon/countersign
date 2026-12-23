@@ -47,18 +47,26 @@ function verdicts(r: Records): Result {
 }
 
 // A step is named by its pull request, name, attempt and repair round, as in the crew's journal.
+// One that a kill cut off starts once more, and the crew marks that start as continued.
 function repeatedSteps(r: Records): Result {
-  const finished = new Set<string>(), begun = new Set<string>(), twice = new Set<string>(), wrong: string[] = []
+  const finished = new Set<string>(), begun = new Set<string>(), continued = new Set<string>(), wrong: string[] = []
   for (const e of r.events) {
     const key = `${e.step} of ${pullOf(e)}, attempt ${e.attempt}${e.repair ? `, after repair ${e.repair}` : ''}`
     if (e.event === 'start') {
       if (finished.has(key)) wrong.push(`${key} was started again after it was done`)
-      if (e.message === `${e.step} started`) { if (begun.has(key)) twice.add(key); begun.add(key) }
+      if (e.data.continued === true) {
+        if (!begun.has(key)) wrong.push(`${key} was continued without ever having been started`)
+        continued.add(key)
+      } else if (e.message === `${e.step} started`) {
+        if (begun.has(key)) wrong.push(`${key} was started twice, and the second time not as a continued one`)
+        begun.add(key)
+      }
     } else if (e.message.startsWith(`${e.step} done`) || e.message === `${e.step} already done`) finished.add(key)
   }
   for (const { pull } of r.expected) if (![...finished].some(key => key.startsWith(`outcome of ${pull},`))) wrong.push(`the last step of ${pull} was never done`)
+  for (const { step, pull } of r.kills) if (![...continued].some(key => key.startsWith(`${step} of ${pull},`))) wrong.push(`${step} of ${pull} was cut off by a kill, and no start of it is marked as continued`)
   if (!finished.size) wrong.push('no step was finished, so nothing was tested')
-  return result([...new Set(wrong)], `${count(finished.size, 'step')} finished, none started again afterwards; ${twice.size} cut off by a kill and taken up again`)
+  return result([...new Set(wrong)], `${count(finished.size, 'step')} finished, none started again afterwards; ${continued.size} cut off and marked as continued: ${[...continued].map(key => key.split(',')[0]).join(', ')}`)
 }
 
 function tirionCalls(r: Records): Result {
@@ -77,6 +85,8 @@ function tirionCalls(r: Records): Result {
   if (began.length !== good.length + 1) wrong.push(`${began.length} calls were started for ${good.length} finished ones`)
   const first = cut[0], next = first && began.find(c => c.pid !== first.pid && c.session === first.session && c.call === first.call && c.time > first.time)
   if (!next?.continued) wrong.push("the interrupted call wasn't continued in its session")
+  const left = r.events.find(e => e.step === 'pinner' && pullOf(e) === kill?.pull && e.data.continued === true)?.data.left
+  if (!left?.session) wrong.push("the crew doesn't say that it found the session of the interrupted call")
   return result(wrong, `${count(good.length, 'call')}, each finished once; ${first?.call} for ${first?.pullRequest} was cut off in process ${first?.pid} and continued in the same session by ${next?.pid}`)
 }
 

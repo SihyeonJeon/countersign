@@ -16,20 +16,21 @@ function good(): Records {
     if (['crash', 'resume'].includes(event)) log.push(`06:00:00Z  parcel#${pull}   crew        ${event.padEnd(9)}${event === 'crash' ? `the crew stopped without warning during ${step}` : message}`)
   }
   const start = (pull: number, step: string) => add(pull, 'x', step, 'start', `${step} started`)
+  const goesOn = (pull: number, step: string, more = {}) => add(pull, 'x', step, 'start', `${step} continued`, { continued: true, ...more })
   const done = (pull: number, step: string) => add(pull, 'x', step, 'done', `${step} done`)
   const killed = (pull: number, step: string, pid: number) => { add(pull, 'crew', step, 'crash', `prior crew disappeared during ${step}, attempt 0`, { pid }) }
   const resumed = (pull: number, step: string) => add(pull, 'crew', step, 'resume', `from the checkpoint before ${step}`)
   const call = (pull: number, name: string, pid: number, status: string, continued = false) => calls.push({ time: at(++now), pullRequest: pull, session: `s-${pull}`, call: name, continued, pid, finished: status === 'started' ? null : at(now), status })
   start(1, 'pinner'); call(1, 'pinner-1-0', 50, 'started')
   killed(1, 'pinner', 101); add(1, 'recovery', 'crew', 'done', 'ended 2 owned processes', { processes: [{ pid: 50, program: 'node' }] }); resumed(1, 'pinner')
-  start(1, 'pinner'); call(1, 'pinner-1-0', 51, 'started', true); call(1, 'pinner-1-0', 51, 'success', true); done(1, 'pinner')
-  start(1, 'publish'); killed(1, 'publish', 102); resumed(1, 'publish'); start(1, 'publish'); done(1, 'publish')
+  goesOn(1, 'pinner', { left: { session: true, present: ['public'], absent: ['direct'] } }); call(1, 'pinner-1-0', 51, 'started', true); call(1, 'pinner-1-0', 51, 'success', true); done(1, 'pinner')
+  start(1, 'publish'); killed(1, 'publish', 102); resumed(1, 'publish'); goesOn(1, 'publish'); done(1, 'publish')
   add(1, 'Gatekeeper', 'gate', 'done', 'gate OK on aaaaaaa, 0 new issues', { gate: 'OK', commit: sha('a') })
   start(1, 'outcome'); done(1, 'outcome')
   const merge1 = at(++now)
-  start(2, 'comment'); killed(2, 'comment', 103); resumed(2, 'comment'); start(2, 'comment'); done(2, 'comment'); done(2, 'outcome')
+  start(2, 'comment'); killed(2, 'comment', 103); resumed(2, 'comment'); goesOn(2, 'comment'); done(2, 'comment'); done(2, 'outcome')
   add(3, 'Gatekeeper', 'gate', 'done', 'gate OK on bbbbbbb, 0 new issues', { gate: 'OK', commit: sha('b') })
-  start(3, 'merge'); const merge3 = at(++now); killed(3, 'merge', 104); resumed(3, 'merge'); start(3, 'merge'); done(3, 'merge'); done(3, 'outcome')
+  start(3, 'merge'); const merge3 = at(++now); killed(3, 'merge', 104); resumed(3, 'merge'); goesOn(3, 'merge'); done(3, 'merge'); done(3, 'outcome')
   const gate = (c: string) => ({ status: 'OK', commit: sha(c) }), kill = (pull: number, step: string, pid: number, left: number) => ({ pull, step, pid, words: step, landed: true, seen: 'seen', left: [{ pid: left, program: 'node' }] })
   return {
     expected: [
@@ -59,9 +60,14 @@ const wrong: [what: string, check: string, spoil: (r: Records) => void][] = [
   ['another outcome', 'verdicts', r => { r.outcomes[1]!.action = 'not merged' }],
   ['a missing outcome', 'verdicts', r => { delete r.outcomes[3] }],
   ['a repeated step', 'steps', r => { r.events.push({ ...r.events.find(e => e.message === 'publish started')!, time: at(900) }) }],
+  ['a finished step that calls itself continued', 'steps', r => { r.events.push({ ...r.events.find(e => e.message === 'publish continued')!, time: at(900) }) }],
+  ['a cut-off step that starts as if it were new', 'steps', r => { const e = r.events.find(e => e.message === 'merge continued')!; e.message = 'merge started'; e.data = {} }],
+  ['a cut-off step that nobody went on with', 'steps', r => { r.events = r.events.filter(e => e.message !== 'comment continued') }],
+  ['a continued step that never began', 'steps', r => { r.events = r.events.filter(e => e.message !== 'comment started') }],
   ['a pull request that never ended', 'steps', r => { r.events = r.events.filter(e => !(e.step === 'outcome' && e.pr.endsWith('#3'))) }],
   ['a finished Tirion call made again', 'calls', r => { r.calls.push({ ...r.calls.at(-1)!, pid: 52, status: 'started', finished: null }, { ...r.calls.at(-1)!, pid: 52 }) }],
   ['an interrupted call that began from nothing', 'calls', r => { for (const c of r.calls) c.continued = false }],
+  ['an interrupted call whose session was gone', 'calls', r => { r.events.find(e => e.message === 'pinner continued')!.data.left.session = false }],
   ['a second push in the record', 'effects', r => { r.effects.push({ ...r.effects[0]! }) }],
   ['a second push on the branch', 'effects', r => { r.onGitHub[0]!.pushed.push(sha('9')) }],
   ['a second comment', 'effects', r => { r.onGitHub[1]!.comments = 2 }],
