@@ -21,10 +21,14 @@ if (mode === 'git') {
   const branch = args[0] === 'push' && args[2].split(':refs/heads/')[1], p = db.pulls.find(p => p.branch === branch)
   if (p) { git('update-ref', `refs/pull/${p.number}/head`, branch); db.effects.push(`push ${p.number}`); effect = 'push' }
 } else {
-  const endpoint = args.find(a => a.startsWith('repos/test/repo/')).slice('repos/test/repo/'.length), n = /^(?:pulls|issues)\/(\d+)/.exec(endpoint)?.[1]
+  const endpoint = args.find(a => a === 'user' || a.startsWith('repos/test/repo/')).replace('repos/test/repo/', ''), n = /^(?:pulls|issues)\/(\d+)/.exec(endpoint)?.[1]
   let body
   if (args.includes('--input')) { let text = ''; for await (const chunk of process.stdin) text += chunk; body = JSON.parse(text) }
-  if (endpoint.startsWith('pulls?')) output = db.pulls.filter(p => !p.merged).map(answer)
+  if (endpoint === 'user') output = { login: 'crew' }
+  else if (args.includes('PATCH')) {
+    const [number, list] = Object.entries(db.comments).find(([, list]) => list.some(c => `issues/comments/${c.id}` === endpoint))
+    output = list.find(c => `issues/comments/${c.id}` === endpoint); output.body = body.body; output.updated_at = new Date().toISOString(); db.effects.push(`update ${number}`); effect = 'update'
+  } else if (endpoint.startsWith('pulls?')) output = db.pulls.filter(p => !p.merged).map(answer)
   else if (/^pulls\/\d+$/.test(endpoint)) {
     const p = find(n)
     if (p.moves) { delete p.moves; git('update-ref', `refs/heads/${p.branch}`, git('commit-tree', `${p.branch}^{tree}`, '-p', p.branch, '-m', 'someone else')) }
@@ -32,7 +36,7 @@ if (mode === 'git') {
   } else if (endpoint.includes('/comments')) {
     db.comments[n] ??= []
     if (!body) output = db.comments[n]
-    else { output = { id: 1, body: body.body, html_url: 'https://example.invalid/comment' }; db.comments[n].push(output); db.effects.push(`comment ${n}`); effect = 'comment' }
+    else { output = { id: 100 * n + db.comments[n].length, body: body.body, html_url: 'https://example.invalid/comment', user: { login: 'crew' }, created_at: '2026-12-23T05:57:12Z' }; db.comments[n].push(output); db.effects.push(`comment ${n}`); effect = 'comment' }
   } else if (endpoint.endsWith('/labels')) { db.labels[n] = [...new Set([...(db.labels[n] ?? []), ...body.labels])]; output = db.labels[n].map(name => ({ name })); effect = 'label' }
   else if (endpoint.endsWith('/merge')) {
     const p = find(n)

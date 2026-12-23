@@ -44,7 +44,11 @@ test('killed at the done line of every step: no finished step starts or ends aga
   assert.match(log, /Referee\s+skipped\s+already done: the verdict, kept/); assert.match(log, /Clerk\s+skipped\s+already done: 1 file/)
   assert.deepEqual(forge.effects, ['push 1', 'push 1', 'merge 1', 'comment 2'])
   assert.equal((await f.calls()).length, 3); assert.equal((await f.outcome(1)).action, 'merged')
-  assert.ok((await f.outcome(1)).durationMs > 5000, 'the time before the kills counts too')
+  // Without the time before the kills it would be shorter than the last start alone.
+  const own = events.filter(e => e.pr === 'test/repo#1'), end = own.findIndex(e => e.message.startsWith('merged:') && e.data.effect)
+  assert.ok(end > 0)
+  const { durationMs } = await f.outcome(1), last = Date.parse(own[end].time) - Date.parse(own.slice(0, end).findLast(e => e.event === 'crash').time)
+  assert.ok(durationMs > last, `${durationMs} ms in all, ${last} ms since the last crash`); t.diagnostic(`${durationMs} ms in all, ${last} ms since the last crash`)
 })
 
 test('a review on its own says why Tirion cannot work, stops with 75 and no verdict, and continues', async t => {

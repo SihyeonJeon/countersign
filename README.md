@@ -60,7 +60,7 @@ verdict → publish → gate → merge-check → merge → comment → label →
 2. The crew reads SonarQube's gate, issues and hotspots, and only accepts a result for exactly that commit. When duplicated lines fail the gate, it asks which files hold them. Findings in our tests, duplicated lines included, go back to the Pinner, at most twice, and the Referee checks the repaired tests from the start. Findings in the change itself are named, and it stays unmerged; when SonarQube doesn't show whose lines a failed condition is about, the reason says that.
 3. If there is no result after `waitMinutes`, or the SonarQube project doesn't exist yet, the pull request is **parked**. The crew goes on with the next one, looks at the parked ones between pull requests and while idle, and continues when the result is there. The ones still waiting at the end have the outcome "kept, waiting for SonarQube"; a later start of the same shift picks them up.
 4. If the target branch has moved, the crew builds the merge with its current tip and runs the tests of this pull request there, together with those of every pull request merged before. A conflict or a failing test means no merge. Then it checks both branches again and merges with the exact commit.
-5. **changed** and **cannot tell** get one comment, and so does a kept one that wasn't merged. Differing results are grouped by the kind of result before and after, at most twelve groups; `report.md` starts with the same table, and `verdict.json` has it as `grouped`, counted over all results also when its own list is shortened. Every pull request gets one label, `countersign: <verdict>`. Out of scope gets the label only.
+5. **changed** and **cannot tell** get one comment, and so does a kept one that wasn't merged. Differing results are grouped by the kind of result before and after, at most twelve groups; `report.md` starts with the same table, and `verdict.json` has it as `grouped`, counted over all results also when its own list is shortened. A pull request never gets a second comment: a later review updates the one that is there, also after a merge, and keeps what it said before as one dated line. Every pull request gets one label, `countersign: <verdict>`. Out of scope gets the label only.
 
 Every action outside is looked for before it is tried: our commit on the branch, a comment with the action's ID, a merged pull request. A crew killed after GitHub acted and before it heard back finds the result and goes on. Every text for GitHub, from the shift and from `intake`, passes one filter, `harmless` in `src/outside.ts`: `@`, `#n`, `GH-n` and links to pull requests, issues and commits become plain words. The shift also removes this machine's paths. One gate, `sendable`, refuses to send anything that is still not clean.
 
@@ -77,6 +77,8 @@ A target needs these fields for a shift; `{number}` in the test paths is the pul
 ```
 
 Calls to GitHub get the crew's full environment. `COUNTERSIGN_FORGE_PREFIX` puts words in front of each of them, for machines that hand out credentials per command; `{repository}` in it becomes the repository of the call. It is read at every start and never saved. Tirion, target code and the crew's own Git commands don't get it.
+
+`node src/cli.ts recomment --run NAME OWNER/REPO#N` brings our comment on a pull request in line with the saved outcome of a finished review, for example one from before comments were updated. It needs the state folder of that run.
 
 ### The published log
 

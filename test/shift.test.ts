@@ -14,8 +14,8 @@ async function finish(f: Fixture, run?: string) {
   const result = await f.start(run).finished
   assert.equal(result.code, 0, `${result.output}\n${await f.log(run).catch(() => '')}`)
 }
-async function killAt(f: Fixture, file: string) {
-  const crew = f.start()
+async function killAt(f: Fixture, file: string, run?: string) {
+  const crew = f.start(run)
   await until(() => f.text(file), Boolean)
   crew.child.kill('SIGKILL'); await crew.finished
 }
@@ -66,7 +66,7 @@ test('a usage limit uses no attempt; killed after the comment landed, it is ther
   assert.doesNotMatch(body, /@|#\d|\/pull\/|\/home\/|github\.com/)
   assert.match(body, /3 results differ, grouped by what changed/); assert.match(body, /\| 1 \| `a\(1\)` \| `2` \| `3` \| 1 \|/); assert.match(body, /node src\/cli\.ts reproduce 'runs\/night\/test-repo-1'/)
   // A name with template literals is code in both tables, its backticks and backslashes visible.
-  assert.ok(body.includes("| 2 | `` a(`x\\n`) ``<br>`a('someone [number removed] \\| x')` | `'x\\n1'`<br>"), body)
+  assert.ok(body.includes("| 2 | `` a(`x\\n`) ``<br>`a('someone number 12 \\| x')` | `'x\\n1'`<br>"), body)
   assert.ok((await f.text('runs/night/test-repo-1/report.md')).includes("| public | `` a(`x\\n`) `` | 'x\\n1' | 'x\\n2' |"))
   assert.match(body, /<!-- countersign [a-f0-9]{32} -->/)
   assert.deepEqual(forge.labels['1'], ['countersign: changed'])
@@ -132,8 +132,26 @@ test('reviewed again with our tests on the branch: they are not the change, and 
   delete tirion.pulls[1].copies; delete tirion.pulls[3].direct
   await f.json('tirion.json', tirion); await f.json('sonar.json', {})
   const before = (await f.text('tirion-calls.jsonl')).split('\n').length - 1
+  // Someone else's comment that carries our mark is not ours to change.
+  const forge = await f.forge(), first1 = forge.comments['1'][0]
+  forge.comments['1'].push({ ...first1, id: 999, user: { login: 'someone' } }); forge.stop = ['update']
+  await f.json('forge.json', forge)
+  await killAt(f, 'stopped-update', 'second')
   await finish(f, 'second')
-  assert.deepEqual((await f.forge()).effects.slice(6), ['push 1', 'merge 1', 'merge 2', 'push 3', 'merge 3'])
+  assert.deepEqual((await f.forge()).effects.slice(6), ['push 1', 'merge 1', 'update 1', 'merge 2', 'update 2', 'push 3', 'merge 3', 'update 3'])
+  const { comments } = await f.forge()
+  assert.equal(comments['1'].length, 2); assert.equal(comments['1'][1].body, first1.body); assert.equal(comments['2'].length, 1); assert.equal(comments['3'].length, 1)
+  assert.match(comments['1'][0].body, /it was merged\.\*\*\n\n1 test recorded[^]*Merged as \w{7}\. SonarQube's gate was OK on \w{7}/)
+  assert.match(comments['1'][0].body, /\nEarlier, 23 December 2026 05:57 UTC: not merged, SonarQube objects to the tests/)
+  assert.match(comments['2'][0].body, /\nEarlier, 23 December 2026 05:57 UTC: not merged, SonarQube's gate was ERROR \(new_coverage is 0\.0, limit 80\)/)
+  for (const n of [1, 2, 3]) { assert.doesNotMatch(comments[n][0].body, /was not merged/); assert.equal(comments[n][0].body.split('<!-- countersign ').length, 2) }
+  assert.equal(count(await f.log('second'), 'already there: the comment'), 1); assert.equal((await f.outcome(1, 'second')).action, 'merged')
+  // For a pull request answered before comments were updated: a person does it from the saved outcome.
+  const fresh = await f.forge(), right = comments['2'][0].body
+  fresh.comments['2'] = forge.comments['2']; await f.json('forge.json', fresh)
+  const again = () => exec(process.execPath, [cli, 'recomment', '--run', 'second', 'test/repo#2'], { cwd: f.root })
+  assert.equal((await again()).stdout, 'https://example.invalid/comment\n'); await again()
+  assert.equal((await f.forge()).comments['2'][0].body, right); assert.equal((await f.forge()).effects.filter((e: string) => e === 'update 2').length, 2)
   const [first, second, third] = await Promise.all([1, 2, 3].map(n => f.outcome(n, 'second')))
   const shown = (commit: string) => f.git('show', '--format=%P %s', '--name-status', commit)
   assert.equal(await shown(first.commits[0]), `${old[0]} Replace the tests that record the behaviour this change keeps\n\nM\ttest/countersign/pr-1-public.test.mjs`)

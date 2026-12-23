@@ -6,10 +6,11 @@ import { atomic, count, clip as oneLine, relativeText } from './log.ts'
 import { checkout, git, install } from './clerk.ts'
 import { runTests } from './runner.ts'
 import { Forge } from './forge.ts'
-import type { Pull } from './forge.ts'
+import type { Comment, Pull } from './forge.ts'
 import { copiedLines, missingProject, Sonar } from './sonar.ts'
 import type { Finding, Range, Reading } from './sonar.ts'
 import { groupFailures, groupTable } from './verdict.ts'
+import type { GroupedFailures } from './verdict.ts'
 import { networkFailure, plainReason, unavailable, Unavailable } from './outside.ts'
 import type { Context, Verdict } from './contracts.ts'
 import type { Recovery } from './recovery.ts'
@@ -37,6 +38,20 @@ const short = (sha: string) => sha.slice(0, 7)
 const list = (findings: Finding[]) => findings.slice(0, 10).map(f => `${f.component}:${f.line ?? '?'} ${f.rule ?? 'hotspot'}: ${f.message}`).join('; ')
 const copied = (component: string, ranges: Range[]): Finding => ({ component, rule: copiedLines, line: ranges[0]![0],
   message: `${count(ranges.reduce((sum, [first, last]) => sum + last - first + 1, 0), 'duplicated line')}: ${ranges.map(([first, last]) => first === last ? first : `${first}-${last}`).join(', ')}` })
+
+const ourMark = '<!-- countersign '
+// What a comment of an earlier review said, as one dated line, after the lines it already kept.
+export function earlierLines(comment: Comment): string[] {
+  const lines = comment.body.split('\n'), kept = lines.filter(line => line.startsWith('Earlier, '))
+  const after = (start: string) => lines.find(line => line.startsWith(start))?.slice(start.length).replace(/\.$/, '')
+  const why = after('Why it was not merged: ')?.replace("SonarQube's gate is ", "SonarQube's gate was "), missing = after('What is missing: ')
+  const words = lines.find(line => /\bresults? differs?\b/.test(line))?.split(' ') ?? [], at = words.findIndex(word => word.startsWith('differ'))
+  const said = why ? `not merged, ${why}` : missing ? `the tests could not tell, ${missing}` : at > 1 ? `behaviour changed, ${words.slice(at - 2, at).join(' ')} differed`
+    : (lines.find(line => line.startsWith('**')) ?? 'an earlier result').replaceAll('**', '').replace(/\.$/, '')
+  const time = new Date(comment.updated_at ?? comment.created_at ?? NaN)
+  const when = Number.isNaN(time.getTime()) ? '' : `, ${time.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} ${time.toISOString().slice(11, 16)} UTC`
+  return [...kept, `Earlier${when}: ${oneLine(said, 500)}.`]
+}
 
 // Acts on verdicts. Every effect outside is looked for before it is tried, so a
 // restart after "it happened, but we did not hear back" finds it and goes on.
@@ -243,26 +258,37 @@ export class Gatekeeper {
   }
 
   commentText(v: Verdict, g: GateState): string {
+    if (v.verdict === 'out of scope') return `**This pull request is outside what Countersign checks.**\n\n${oneLine(v.reason ?? 'It changes no code that is checked', 1000)}.`
     const { evidence: e } = v, kept = v.verdict === 'kept', lines: string[] = []
     const runs = `${count(e?.base?.tests ?? 0, 'test')} recorded what the changed code does before this pull request; then the same tests ran with it.`
-    if (kept) lines.push('**This change keeps the behaviour that was tested, but it was not merged automatically.**', '', runs + ' The results are the same.', '', `Why it was not merged: ${oneLine(g.reason ?? 'the merge could not be completed', 1000)}.`)
+    if (g.merged) lines.push('**This change keeps the behaviour that was tested, and it was merged.**', '', runs + ' The results are the same.', '', `Merged as ${short(g.merged)}. SonarQube's gate was ${g.gate?.status} on ${short(g.gate?.commit ?? '')}, which holds the change and these tests.`)
+    else if (kept) lines.push('**This change keeps the behaviour that was tested, but it was not merged automatically.**', '', runs + ' The results are the same.', '', `Why it was not merged: ${oneLine(g.reason ?? 'the merge could not be completed', 1000)}.`)
     else if (v.verdict === 'changed') {
-      const n = v.failures.length
-      lines.push('**This change alters behaviour.**', '', `${runs} ${count(n, 'result')} differ${n === 1 ? 's' : ''}${n > 1 ? ', grouped by what changed' : ''}:`, '', ...groupTable(groupFailures(v.failures)),
-        '', 'Whether the new results are wanted is for a person to decide. Nothing was changed on this branch.')
-    } else lines.push('**The tests could not establish whether this change keeps behaviour.**', '', v.reason === 'the crew failed on this one' ? 'The check itself stopped with an error, which says nothing about this change.' : `What is missing: ${e?.missing.length ? 'no test reached ' + e.missing.slice(0, 10).map(l => `line ${l.line} of ${l.file} ${l.side === 'base' ? 'before' : 'after'} the change`).join(', ') : oneLine(v.reason ?? 'no complete set of results', 1000)}.`, '', 'Nothing was changed on this branch.')
+      const saved = v as Verdict & { failuresNotListed?: number; grouped?: GroupedFailures } // as in verdict.json
+      const n = v.failures.length + (saved.failuresNotListed ?? 0)
+      lines.push('**This change alters behaviour.**', '', `${runs} ${count(n, 'result')} differ${n === 1 ? 's' : ''}${n > 1 ? ', grouped by what changed' : ''}:`, '', ...groupTable(saved.grouped ?? groupFailures(v.failures)),
+        '', 'Whether the new results are wanted is for a person to decide. This check changed nothing on the branch.')
+    } else lines.push('**The tests could not establish whether this change keeps behaviour.**', '', v.reason === 'the crew failed on this one' ? 'The check itself stopped with an error, which says nothing about this change.' : `What is missing: ${e?.missing?.length ? 'no test reached ' + e.missing.slice(0, 10).map(l => `line ${l.line} of ${l.file} ${l.side === 'base' ? 'before' : 'after'} the change`).join(', ') : oneLine(v.reason ?? 'no complete set of results', 1000)}.`, '', 'This check changed nothing on the branch.')
     if (v.claim && !v.claim.startsWith('Claim missing')) lines.push('', 'What the change says it does, summarised from its commit message and diff:', '', ...v.claim.trim().split('\n').map(line => `> ${line}`))
     if (e?.present.length && v.base) lines.push('', 'To run the same tests on both versions again, in the folder of the Countersign crew that made this check:', '', '```sh', v.reproduce, '```')
     return lines.join('\n')
   }
   async comment(v: Verdict, g: GateState) {
-    if (v.verdict === 'out of scope' || g.merged) return
-    const marker = `<!-- countersign ${this.effect('comment')} -->`
+    const marker = `${ourMark}${this.effect('comment')} -->`, number = this.forge.number
     await this.lastWord(g, 'comment', async () => {
-      const existing = (await this.forge.comments()).find(c => c.body.includes(marker))
+      const all = await this.forge.comments(), existing = all.find(c => c.body.includes(marker))
       if (existing) { g.comment = existing.html_url; return this.event('comment', '', 'already there: the comment', { event: 'skipped' }) }
+      // One comment per pull request: that of an earlier review is brought up to date.
+      const marked = all.filter(c => c.body.includes(ourMark)), account = marked.length ? await this.forge.account() : ''
+      const earlier = marked.findLast(c => c.user?.login.toLowerCase() === account.toLowerCase())
+      if (earlier) {
+        this.event('comment', '', "updating the earlier review's comment", { event: 'start', human: false })
+        const updated = await this.forge.api(`issues/comments/${earlier.id}`, 'PATCH', { body: [this.commentText(v, g), ...earlierLines(earlier), marker].join('\n\n') })
+        g.comment = updated.html_url; return this.event('comment', '', "updated the earlier review's comment")
+      }
+      if (v.verdict === 'out of scope' || g.merged) return
       this.event('comment', '', 'commenting the result', { event: 'start', human: false })
-      const posted = await this.forge.api(`issues/${this.forge.number}/comments`, 'POST', { body: `${this.commentText(v, g)}\n\n${marker}` })
+      const posted = await this.forge.api(`issues/${number}/comments`, 'POST', { body: `${this.commentText(v, g)}\n\n${marker}` })
       g.comment = posted.html_url; this.event('comment', '', 'commented the result')
     })
   }

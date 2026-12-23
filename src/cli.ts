@@ -2,6 +2,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { review } from './state.ts'
 import { reproduce } from './reproduce.ts'
+import { recomment } from './recomment.ts'
 import { shift } from './shift.ts'
 import { plainReason, unavailable } from './outside.ts'
 import { intakeCommand } from './intake.ts'
@@ -12,6 +13,10 @@ export async function main(argv = process.argv.slice(2)) {
   if (command === 'reproduce') {
     if (argv.length !== 1) throw new Error('usage: node src/cli.ts reproduce runs/<run>/<pr>')
     console.log(await reproduce(argv[0]!)); return
+  }
+  if (command === 'recomment') {
+    if (argv.length !== 3 || argv[0] !== '--run') throw new Error('usage: node src/cli.ts recomment --run NAME OWNER/REPO#N')
+    console.log(await recomment(process.cwd(), argv[1]!, argv[2]!)); return
   }
   if (command === 'report') {
     const options: Record<string, string> = {}

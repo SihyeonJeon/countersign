@@ -45,6 +45,26 @@ test('texts for GitHub notify nobody, mark no other pull request and name no loc
   for (const text of ['GH-4', '@me', 'o/r#1', 'https://github.com/o/r/issues/5', 'in /home/me/x', 'in /srv/crew/x']) assert.throws(() => sendable(text, ['/srv/crew']), /refusing to send/, text)
 })
 
+test('a path becomes one mark, wherever the temporary folder is', t => {
+  const before = process.env.TMPDIR
+  t.after(() => { if (before === undefined) delete process.env.TMPDIR; else process.env.TMPDIR = before })
+  for (const folder of [undefined, '/tmp', '/tmp/session/1', '/data/temporary']) {
+    if (folder === undefined) delete process.env.TMPDIR; else process.env.TMPDIR = folder
+    for (const [text, expected] of [
+      ['file:///tmp/a.js', '[local path]'],
+      ['at file:///tmp/session/1/a.js:3 and file:///srv/crew/b.js', 'at [local path] and [local path]'],
+      ['file:/@//srv/crew/a.js', '[local path]'], // a file address only after the first pass
+      ['/opt/copy/srv/crew/a.js', '[local path]'],
+      [`${tmpdir()}/a.js`, tmpdir().startsWith('/tmp') ? undefined : '[local path]/a.js']
+    ]) {
+      const result = githubText(text!, ['/srv/crew'])
+      if (expected) assert.equal(result, expected, `${text} with TMPDIR ${folder}`)
+      assert.doesNotMatch(result.replaceAll('[local path]', ''), /path\]|\/tmp|\/data/, `${text} with TMPDIR ${folder}`)
+      assert.equal(githubText(result, ['/srv/crew']), result); assert.equal(sendable(result, ['/srv/crew']), result)
+    }
+  }
+})
+
 test('what Tirion says when it fails names the reason; an unknown one is marked as such', () => {
   const failed = (error: string, more: object = {}) => tirionFailure({ code: 1, ms: 3200, classification: 'failure', error, ...more })
   // Real texts of Tirion 0.6.0: first with a Claude plan, then with a ChatGPT sign-in, then for either.
