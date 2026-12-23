@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process'
 import { access, mkdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { atomic } from './log.ts'
-import { words } from './outside.ts'
+import { forgePrefix, harmless, sendable } from './outside.ts'
 import type { Target } from './contracts.ts'
 
 export type How = 'as it was' | 'carried over'
@@ -13,34 +13,6 @@ export interface IntakeHooks { source?: string; sleep?: (ms: number) => Promise<
 interface Pull { number: number; title: string; body: string | null; state: string; head: { ref: string; repo: { full_name: string } | null } }
 interface Plan { tip: string; commit: string; how: How; title: string; authors: string[] }
 
-// The one decision about what GitHub may see in a title, body or commit message.
-// Text is harmless exactly when this returns it unchanged. References become
-// plain words, so the reader keeps the information and GitHub finds no link.
-export function harmless(text: string): string {
-  for (let before = ''; before !== text;) {
-    before = text // removing one character can join the two halves of another reference
-    text = text.replace(/&(?:commat|#0*64|#x0*40);/gi, '@').replace(/&(?:num|#0*35|#x0*23);/gi, '#')
-      .replace(/(?:https?:\/\/|\b(?:[\w-]+\.)*github\.com(?::\d+)?\/)[^\s<>()[\]"'`]+/gi, link => {
-        let plain = link
-        try { plain = decodeURIComponent(link) } catch {}
-        const found = /^(.*?)\/+(pulls?|issues?|merge_requests|discussions|commits?)\/+(\d+|[0-9a-f]{7,64})(?![\w-])/i.exec(plain)
-        if (!found) return link
-        const kind = found[2]!.toLowerCase(), commit = kind.startsWith('commit')
-        if (!commit && !/^\d+$/.test(found[3]!)) return link
-        const owner = found[1]!.replace(/^https?:\/\//i, '').split('/').slice(1).filter(part => part && part !== '-').slice(-2).join('/')
-        const name = commit ? 'commit' : kind.startsWith('issue') ? 'issue' : kind.startsWith('discussion') ? 'discussion' : 'pull request'
-        return `${name} ${found[3]}${owner ? ` of ${owner}` : ''}${/[.,;:!?]*$/.exec(link)![0]}`
-      })
-      .replace(/(?<=[\w.+-])@(?=\w)/g, ' at ').replaceAll('@', '')
-      .replace(/(?<=\w)#(?=\d)/g, ' number ').replace(/#(?=\d)/g, 'number ')
-      .replace(/(?<![a-z0-9])(GH)-(?=\d)/gi, '$1 ')
-  }
-  return text
-}
-function sendable(text: string): string {
-  if (harmless(text) !== text) throw new Error('refusing to send text that GitHub would turn into a reference')
-  return text
-}
 const line = (text: string) => harmless(text.replace(/[\p{Cc}\p{Cf}\s]+/gu, ' ')).trim()
 const titleOf = (subject: string, number: number) => [...line(subject)].slice(0, 240).join('') || `Pull request ${number}`
 
@@ -120,7 +92,7 @@ export async function intake(options: IntakeOptions, hooks: IntakeHooks = {}): P
   const git = async (args: string[], env: NodeJS.ProcessEnv = {}, input = '') => checked(`git ${args[0]}`, await run(['git', ...args], folder, { ...bareEnv, ...env }, input))
   const ours = (command: string[], args: string[], cwd: string, input?: string, timeout?: number) => {
     const program = command[0]!.includes('/') ? path.resolve(root, command[0]!) : command[0]!
-    return run([...words(process.env.COUNTERSIGN_FORGE_PREFIX ?? ''), program, ...command.slice(1), ...args], cwd, ourEnv, input, timeout)
+    return run([...forgePrefix(forge.repository), program, ...command.slice(1), ...args], cwd, ourEnv, input, timeout)
   }
   const ourGit = async (...args: string[]) => checked(`git ${args[0]}`, await ours(forge.git, args, folder))
   const api = async (args: string[], body?: unknown) => {

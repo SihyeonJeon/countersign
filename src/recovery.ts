@@ -1,12 +1,12 @@
 import { spawn } from 'node:child_process'
 import { DatabaseSync } from 'node:sqlite'
 import { readlinkSync, realpathSync } from 'node:fs'
-import { mkdir, mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises'
 import path from 'node:path'
-import { homedir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
 import { randomUUID } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { atomic, stepName } from './log.ts'
+import { atomic, count, stepName } from './log.ts'
 import { forgePrefix } from './outside.ts'
 import { family, pause, processes, sameProcess, seal, signal } from './processes.ts'
 import type { ProcessIdentity } from './processes.ts'
@@ -29,6 +29,17 @@ const workingDirectory = (pid: number | 'self') => { try { return readlinkSync(`
 function isGuard(p: ProcessIdentity, file: string): boolean {
   return p.command.endsWith(` ${guardProgram} ${path.basename(file, '.json')}`)
     && (!workingDirectory('self') || workingDirectory(p.pid) === realpathSync(path.dirname(file)))
+}
+// Folders of runs outside a crew carry their owner's pid. Those without one are of an
+// earlier version; no run lasts an hour.
+async function removeRunFolders(alive: number[]) {
+  for (const name of await readdir(tmpdir()).catch(() => [])) {
+    const found = /^countersign-run-(?:(\d+)-)?\w{6}$/.exec(name), folder = path.join(tmpdir(), name)
+    if (!found) continue
+    const info = await stat(folder).catch(() => undefined)
+    if (!info || info.uid !== process.getuid?.() || (found[1] ? alive.includes(Number(found[1])) : Date.now() - info.mtimeMs < 3600000)) continue
+    await rm(folder, { recursive: true, force: true })
+  }
 }
 export class Recovery {
   readonly controller = new AbortController()
@@ -111,15 +122,22 @@ export class Recovery {
     }
     // Only our isolated repositories, never the user's working tree; include
     // nested ref locks and our bare mirror's metadata.
+    let locks = 0
     const cleanLocks = async (dir: string): Promise<void> => {
       for (const entry of await readdir(dir, { withFileTypes: true }).catch(() => [])) {
         const file = path.join(dir, entry.name)
         if (entry.isDirectory()) await cleanLocks(file)
-        else if (entry.name.endsWith('.lock') && entry.isFile()) await rm(file, { force: true })
+        else if (entry.name.endsWith('.lock') && entry.isFile()) { await rm(file, { force: true }); locks++ }
       }
+    }
+    if (!this.recovered) {
+      // No child of a crew is alive now, so every disposable home is a killed run's.
+      await rm(path.join(this.state, 'homes'), { recursive: true, force: true })
+      await removeRunFolders(processes(this.bins.ps).map(p => p.pid))
     }
     this.recovered = true
     for (const folder of folders) await cleanLocks(await readFile(path.join(folder, 'HEAD'), 'utf8').then(() => folder, () => path.join(folder, '.git')))
+    if (locks) this.event('crew', `removed ${count(locks, 'stale Git lock')}`, undefined, { event: 'done', human: `removed ${count(locks, 'stale Git lock')} a stopped Git command left behind` })
   }
   exec = (argv: string[], cwd: string, kind: CommandKind = 'target', stdin?: string, timeoutMs?: number, repository?: string): Promise<CommandResult> => {
     const work = this.execute(argv, cwd, kind, stdin, timeoutMs, repository)

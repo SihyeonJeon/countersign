@@ -70,6 +70,8 @@ export interface Context {
   freeze?: (result: Verdict) => Promise<void>
   event: (role: string, message: string, next?: string, extra?: Record<string, unknown>) => void
   activity: <T>(key: string, fn: () => Promise<T>) => Promise<T>
+  // What the journal knows about an activity: begun, complete, or nothing.
+  known?: (key: string) => Promise<'started' | 'succeeded' | undefined>
 }
 export interface CaseFailure {
   input: string

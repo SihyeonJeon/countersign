@@ -9,30 +9,54 @@ import { rejectedModule, temporaryFolder } from '../src/runner.ts'
 import { Recovery } from '../src/recovery.ts'
 import type { Command } from '../src/contracts.ts'
 import { saveArtifact, loadArtifact } from '../src/artifacts.ts'
-import { forgePrefix, githubText, tirionUnavailable } from '../src/outside.ts'
+import { forgePrefix, githubText, sendable, tirionFailure } from '../src/outside.ts'
 import { scan } from '../src/journal.ts'
 import { retryDelay } from '../src/shift.ts'
 import { failureOutput } from '../src/publication.ts'
 
 test('texts for GitHub notify nobody, mark no other pull request and name no local path', () => {
   for (const [text, expected] of [
-    ['thanks @someone, see owner/repo#12 and #13', 'thanks someone, see [number removed] and [number removed]'],
-    ['#@12 and o/r@#7 and GH-8', '[number removed] and [number removed] and [number removed]'],
-    ['https://github.com/o/r/pull/4#issuecomment-1, github.com/o/r/issues/5', '[link removed], [link removed]'],
-    ['[x](https://github.com/o/r/pull/4)', '[x]([link removed])'],
+    ['thanks @someone, see owner/repo#12 and #13', 'thanks someone, see owner/repo number 12 and number 13'],
+    ['#@12 and GH-8', 'number 12 and GH 8'],
+    ['https://github.com/o/r/pull/4#issuecomment-1, github.com/o/r/issues/5', 'pull request 4 of o/r, issue 5 of o/r'],
+    ['[x](https://github.com/o/r/commit/0123456789abcdef)', '[x](commit 0123456789abcdef of o/r)'],
     ['throws at /home/me/crew/x.js:3 and /srv/crew/state/y', 'throws at [local path] and [local path]/state/y'],
     ['file:///tmp/a.js', '[local path]'],
     ["a('#ff') / b, 10 # 2, src/usr/x.js, runs/night/o-r-1", "a('#ff') / b, 10 # 2, src/usr/x.js, runs/night/o-r-1"]
-  ]) assert.equal(githubText(text!, ['/srv/crew']), expected)
+  ]) { assert.equal(githubText(text!, ['/srv/crew']), expected); assert.equal(sendable(expected!, ['/srv/crew']), expected) }
+  for (const text of ['GH-4', '@me', 'o/r#1', 'https://github.com/o/r/issues/5', 'in /home/me/x', 'in /srv/crew/x']) assert.throws(() => sendable(text, ['/srv/crew']), /refusing to send/, text)
 })
 
-test('only a failed call that could not run is a wait, not an attempt', () => {
-  const failed = (error: string, code = 1, timedOut = false) => tirionUnavailable({ code, timedOut, error })
-  for (const error of ['You have hit your usage limit', 'Please sign in again', 'not logged in', 'connect ECONNREFUSED', '429 Too Many Requests', 'network is unreachable']) assert.ok(failed(error), error)
-  assert.ok(failed('', 75))
-  assert.ok(!failed('the step limit was reached')); assert.ok(!failed('usage limit', 143)); assert.ok(!failed('network', 1, true))
-  assert.ok(!tirionUnavailable({ code: 0, success: true, error: 'the network login' }))
+test('what Tirion says when it fails names the reason; an unknown one is marked as such', () => {
+  const failed = (error: string, more: object = {}) => tirionFailure({ code: 1, ms: 3200, classification: 'failure', error, ...more })
+  // Real texts of Tirion 0.6.0: first with a Claude plan, then with a ChatGPT sign-in, then for either.
+  for (const error of ["Claude Code isn't signed in", "Your Claude plan's limit is reached", "Fable's weekly limit reached", "provider stream failed: Claude's service didn't take the request · try again in a moment; gave up after 5 reconnect attempts over 21s; try again",
+    'Your ChatGPT sign-in expired', 'OpenAI no longer accepts your ChatGPT sign-in', 'quota exhausted; resets in 2h 10m (18:40)', 'reached your weekly (7-day) usage limit',
+    "Choose primary credentials in this Provider profile's Authentication settings", "Couldn't reach the provider after retrying", 'not signed in']) {
+    assert.deepEqual(failed(error), { reason: `Tirion cannot work: ${error}`, unclear: false })
+  }
+  assert.deepEqual(failed('', { code: 75, classification: 'connection_lost' }), { reason: 'Tirion lost the connection to its provider after 3.2 s', unclear: false })
+  assert.deepEqual(failed("agent error: the run's time limit ended it while the provider was being retried (--timeout 40s): connection lost", { code: 143, classification: 'cancelled', timedOut: true, ms: 40000 }),
+    { reason: 'Tirion ran out of its time after 40.0 s, without a connection to its provider', unclear: false })
+  assert.deepEqual(failed('', { code: 143, timedOut: true, ms: 900000 }), { reason: 'Tirion ran out of its time after 15 minutes', unclear: true })
+  assert.deepEqual(failed('', { classification: 'incomplete', outcome: 'recovery_exhausted' }), { reason: 'Tirion stopped with unfinished work after 3.2 s (recovery_exhausted)', unclear: true })
+  assert.deepEqual(failed('', { code: 139, classification: undefined }), { reason: 'Tirion crashed after 3.2 s, with exit code 139 and no message', unclear: true })
+  assert.equal(failed('provider stream failed: invalid_prompt: Invalid prompt: your prompt was flagged as potentially violating our usage policy').unclear, true)
   assert.deepEqual([0, 1, 2, 3, 4, 9].map(n => retryDelay(n) / 60000), [1, 2, 5, 10, 20, 20])
+})
+
+test('a start removes the temporary folders of a killed crew and says which locks it removed', async t => {
+  const state = await mkdtemp(path.join(tmpdir(), 'countersign-recovery-')), dead = path.join(tmpdir(), 'countersign-run-4194999-abcdef'), alive = path.join(tmpdir(), `countersign-run-${process.pid}-abcdef`)
+  t.after(async () => { for (const folder of [state, dead, alive]) await rm(folder, { recursive: true, force: true }) })
+  for (const folder of [dead, alive, path.join(state, 'homes/command-abc'), path.join(state, 'repo/.git/refs')]) await mkdir(folder, { recursive: true })
+  await writeFile(path.join(state, 'repo/.git/index.lock'), ''); await writeFile(path.join(state, 'repo/.git/refs/x.lock'), '')
+  const recovery = new Recovery(state, { node: process.execPath, npm: process.execPath, git: '/usr/bin/git', ps: '/usr/bin/ps', tirion: '' }, 'test/repo#1', 'run'), said: unknown[] = []
+  recovery.event = (_role, _message, _next, extra) => { said.push(extra?.human) }
+  try { await recovery.recover([path.join(state, 'repo')]) } finally { await recovery.close() }
+  assert.deepEqual(said, ['removed 2 stale Git locks a stopped Git command left behind'])
+  assert.deepEqual(await readdir(path.join(state, 'repo/.git')), ['refs'])
+  await assert.rejects(readdir(dead), { code: 'ENOENT' }); await readdir(alive)
+  await assert.rejects(readdir(path.join(state, 'homes')), { code: 'ENOENT' })
 })
 
 test('the credential prefix is words, with the repository of the call', () => {
@@ -84,9 +108,9 @@ test('crew.log is aligned prose with UTC day headers, while events retain their 
 
 const hostile = 200_000
 function quickly<T>(work: () => T): T {
-  const start = performance.now()
+  const start = process.cpuUsage() // not the clock: other tests run beside this one
   const result = work()
-  const elapsed = performance.now() - start
+  const { user, system } = process.cpuUsage(start), elapsed = (user + system) / 1000
   assert.ok(elapsed < 500, `took ${elapsed.toFixed(0)} ms`)
   return result
 }

@@ -17,7 +17,6 @@ export interface Parking { commit: string; seen?: string; missing?: number; reas
 export interface GateRuntime {
   now?: () => number; sleep?: (ms: number) => Promise<void>; fetch?: typeof fetch
   openedAt?: number; spentMs?: number // this visit's start and the time of earlier visits
-  quiet?: boolean                     // continue without repeating the resume lines
   bestEffort?: boolean                // a last word: record it even if GitHub does not answer
   parked?: Parking                    // set by the gate step before it stops the workflow
 }
@@ -221,7 +220,7 @@ export class Gatekeeper {
       lines.push('**This change alters behaviour.**', '', `${runs} ${count(rows.length, 'result')} differ${rows.length === 1 ? 's' : ''}${rows.length > 10 ? '; the first ten' : ''}:`, '', '| Input | Before | After | Reached through |', '| --- | --- | --- | --- |',
         ...rows.slice(0, 10).map(f => `| ${code(f.input)} | ${code(f.before ?? 'the test file runs')} | ${code(f.after ?? f.error.split('\n')[0]!)} | ${f.level === 'public' ? 'the public entry' : 'the changed module, called directly'} |`),
         '', 'Whether the new results are wanted is for a person to decide. Nothing was changed on this branch.')
-    } else lines.push('**The tests could not establish whether this change keeps behaviour.**', '', v.reason === 'the crew failed on this one' ? 'The check itself stopped with an error, which says nothing about this change.' : `What is missing: ${oneLine(v.reason ?? 'no complete set of results', 1000)}.`, '', 'Nothing was changed on this branch.')
+    } else lines.push('**The tests could not establish whether this change keeps behaviour.**', '', v.reason === 'the crew failed on this one' ? 'The check itself stopped with an error, which says nothing about this change.' : `What is missing: ${e?.missing.length ? 'no test reached ' + e.missing.slice(0, 10).map(l => `line ${l.line} of ${l.file} ${l.side === 'base' ? 'before' : 'after'} the change`).join(', ') : oneLine(v.reason ?? 'no complete set of results', 1000)}.`, '', 'Nothing was changed on this branch.')
     if (v.claim && !v.claim.startsWith('Claim missing')) lines.push('', 'What the change says it does, summarised from its commit message and diff:', '', ...v.claim.trim().split('\n').map(line => `> ${line}`))
     if (e?.present.length && v.base) lines.push('', 'To run the same tests on both versions again, in the folder of the Countersign crew that made this check:', '', '```sh', v.reproduce, '```')
     return lines.join('\n')
@@ -266,6 +265,6 @@ export class Gatekeeper {
     const result = { action, verdict: v.verdict, reason, original: v.origin ?? null, commits: g.commits, gate: g.gate ?? null, mergeCommit: g.merged ?? null, comment: g.comment ?? null,
       durationMs: (this.runtime.spentMs ?? 0) + this.now() - (this.runtime.openedAt ?? this.now()), tokens, finishedAt: waiting ? null : new Date(this.now()).toISOString() }
     atomic(path.join(ctx.artifacts, 'outcome.json'), JSON.parse(relativeText(JSON.stringify(result), ctx)))
-    if (!waiting) this.event('outcome', '', `${action}${result.reason ? ': ' + result.reason : ''}`, { commit: g.commit, gate: g.gate?.status, human: `${action}${g.merged ? ` as ${short(g.merged)}` : result.reason ? ': ' + oneLine(result.reason, 300) : ''}` })
+    if (!waiting) this.event('outcome', '', `${action}${result.reason ? ': ' + result.reason : ''}`, { commit: g.commit, gate: g.gate?.status, human: `outcome: ${action}${result.reason && !g.merged ? ': ' + oneLine(result.reason, 300) : ''}` })
   }
 }

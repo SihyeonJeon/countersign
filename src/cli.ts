@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { review } from './state.ts'
 import { reproduce } from './reproduce.ts'
 import { shift } from './shift.ts'
+import { plainReason, unavailable } from './outside.ts'
 import { intakeCommand } from './intake.ts'
 
 export async function main(argv = process.argv.slice(2)) {
@@ -38,9 +39,16 @@ export async function main(argv = process.argv.slice(2)) {
     else positional.push(arg)
   }
   if (!target || positional.length !== 1) throw new Error('review needs --target and one owner/repository#number')
-  const result = await review({ root: process.cwd(), state, run, target, pr: positional[0]! })
-  console.log(`${result.verdict}${result.claim ? `\n${result.claim}` : ''}\n${result.reproduce}`)
+  let found = ''
+  const result = await review({ root: process.cwd(), state, run, target, pr: positional[0]! }, { found: before => {
+    const unused = seen.has('--run') && before.run !== run ? ` --run ${run} was not used; for a fresh review give another --state folder.` : ''
+    if (before.finished) found = `This review is already finished; its files are in ${before.folder}/.${unused}`
+    else console.error(`Continuing the review begun as run ${before.run}; its files are in ${before.folder}/.${unused}`)
+  } })
+  console.log(`${result.verdict}${result.claim ? `\n${result.claim}` : ''}\n${result.reproduce}${found ? `\n${found}` : ''}`)
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch(error => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = String(error).includes('SIGTERM') ? 143 : String(error).includes('SIGINT') ? 130 : 1 })
+  main().catch(error => {
+    if (unavailable(error)) { console.error(`${plainReason(error)}. This says nothing about the pull request, so no verdict was saved; the same command continues.`); process.exitCode = 75; return }
+    console.error(error instanceof Error ? error.message : String(error)); process.exitCode = String(error).includes('SIGTERM') ? 143 : String(error).includes('SIGINT') ? 130 : 1 })
 }

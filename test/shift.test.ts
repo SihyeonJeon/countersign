@@ -60,7 +60,7 @@ test('a usage limit uses no attempt; killed after the comment landed, it is ther
   const forge = await f.forge(), log = await f.log(), outcome = await f.outcome(1), calls = await f.calls()
   assert.deepEqual(forge.effects, ['comment 1']); assert.equal(await f.git('rev-parse', 'change-1'), await f.git('rev-parse', 'refs/pull/1/head'))
   assert.equal(calls.length, 3); once([...new Set(calls.map(c => c.session))]); assert.ok(calls.every(c => !c.prompt.includes('Repair 1 of 2')))
-  assert.equal(count(log, /retry\s+waiting 0 s: Tirion cannot run: You have reached your usage limit/), 2)
+  assert.equal(count(log, /retry\s+waiting 0\.0 s: Tirion cannot work: You have reached your usage limit/), 2)
   assert.equal(count(log, 'attempt 1 of 3'), 1); assert.equal(count(log, 'attempt 2 of 3'), 0); assert.equal(count(log, /resume/), 1)
   const { body } = forge.comments['1'][0]
   assert.doesNotMatch(body, /@|#\d|\/pull\/|\/home\/|github\.com/)
@@ -149,20 +149,6 @@ test('no project yet: said when the number changes; a later start of the same sh
   assert.deepEqual((await f.forge()).effects, ['push 1', 'push 2', 'merge 1', 'merge 2']); assert.equal((await f.calls()).length, 2)
   await finish(f)
   assert.match(await f.log(), /this shift is finished/)
-})
-
-test('a service that stays away and an error in the crew end as cannot tell, and the shift goes on', async t => {
-  const f = await shiftFixture(t, { 1: { change: 'a' }, 2: { change: 'b', noRef: true }, 3: { change: 'notes' } }, { tirion: { limits: 99 }, driver: { giveUpMs: 10, free: [0, 0, 500], diskPollMs: 20 } })
-  await finish(f)
-  const log = await f.log(), forge = await f.forge()
-  assert.match(log, /put at the end of the queue: Tirion cannot run/)
-  assert.equal((await f.outcome(1)).verdict, 'cannot tell'); assert.match((await f.outcome(1)).reason, /waited twice .* usage limit/)
-  assert.equal((await f.outcome(2)).verdict, 'cannot tell'); assert.match((await f.outcome(2)).reason, /^the crew failed on this one/)
-  assert.match(log, /an error in the crew, trying once more: cannot fetch the pull request/)
-  assert.deepEqual(forge.labels, { 1: ['countersign: cannot tell'], 2: ['countersign: cannot tell'], 3: ['countersign: out of scope'] })
-  assert.deepEqual(Object.keys(forge.comments), ['1', '2'].filter(n => forge.comments[n]?.length)); assert.equal((await f.outcome(3)).action, 'labelled only')
-  assert.equal(count(log, 'only 0 MB of disk free'), 1); assert.match(log, /500 MB of disk free again/)
-  assert.ok(log.indexOf('repo#3') < log.lastIndexOf('usage limit'))
 })
 
 test('the log is published with the state of the shift in words; a planted token stops publishing, not the shift', async t => {

@@ -5,9 +5,10 @@ import { homedir } from 'node:os'
 import type { Target } from './contracts.ts'
 
 export type Binaries = Record<'git' | 'node' | 'npm' | 'ps' | 'tirion', string>
-export async function binaries(target: Target, root: string): Promise<Binaries> {
+export async function binaries(target: Target, root: string, without: (keyof Binaries)[] = []): Promise<Binaries> {
   const result = {} as Binaries
   for (const name of ['git', 'node', 'npm', 'ps', 'tirion'] as const) {
+    if (without.includes(name)) { result[name] = ''; continue }
     const setting = target.binaries?.[name] ?? (name === 'tirion' ? process.env.COUNTERSIGN_TIRION : undefined)
     const candidates = setting ? [setting.includes('/') ? path.resolve(root, setting) : setting] : [
       ...(name === 'node' ? [process.execPath] : []),

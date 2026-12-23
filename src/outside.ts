@@ -1,22 +1,39 @@
 import { homedir, tmpdir } from 'node:os'
 
 // Omega turns a step's exception into text, so the kind of failure travels in it.
+// `unclear` is a failure nobody recognised: it may be this pull request's doing, so
+// it is not waited for as long as a service that is known to be away.
 export class Unavailable extends Error {
-  constructor(reason: string) { super(`INFRASTRUCTURE: ${reason}`) }
+  constructor(reason: string, unclear = false) { super(`${unclear ? 'UNCLEAR ' : ''}INFRASTRUCTURE: ${reason}`) }
 }
 export const unavailable = (error: unknown) => String(error).includes('INFRASTRUCTURE:')
+export const unclear = (error: unknown) => String(error).includes('UNCLEAR INFRASTRUCTURE:')
 export const plainReason = (error: unknown) => {
   const text = String(error), mark = text.lastIndexOf('INFRASTRUCTURE:')
   return (mark < 0 ? text : text.slice(mark + 'INFRASTRUCTURE:'.length).trim()).replace(/^(?:Error:\s*|workflow failed:\s*)+/, '').trim().split('\n')[0]!.slice(0, 300)
 }
-export const networkFailure = (text: string) => /\b(?:ECONN\w*|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|ENETUNREACH)\b|could not resolve host|unable to access|failed to connect|connection (?:lost|refused|reset|timed out)|network|early EOF|hung up/i.test(text)
+export const networkFailure = (text: string) => /\b(?:ECONN\w*|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|ENETUNREACH)\b|could not resolve host|unable to access|failed to connect|couldn.t reach|connection (?:lost|refused|reset|timed out)|network|early EOF|hung up/i.test(text)
+export const duration = (ms: number) => ms < 60000 ? `${(ms / 1000).toFixed(1)} s` : `${Math.round(ms / 60000)} minute${Math.round(ms / 60000) === 1 ? '' : 's'}`
 
-// Only a failed call's own error counts. The answer of a successful call may well
-// speak of a login or a network. A call that ran out of its time is an attempt.
-export function tirionUnavailable(call: { code: number; timedOut?: boolean; success?: boolean; error: string }): boolean {
-  if (call.success || call.timedOut || call.code === 143) return false
-  return call.code === 75 || call.code === 127 || networkFailure(call.error)
-    || /usage.?limit|rate.?limit|too many requests|quota|overloaded|service.?unavailable|sign(?:ed)?[ -]?(?:in|out)\b|log(?:ged)?[ -]?(?:in|out)\b|authenticat|unauthori[sz]ed|credential|\b(?:401|429|502|503|504|529)\b/i.test(call.error)
+// What a Tirion call that did not succeed says, and whether it names a service that
+// is away. The words are those of Tirion 0.6.0 for a Claude plan and for a ChatGPT
+// sign-in. No failed call says anything about the pull request.
+export interface TirionCall { code: number; ms: number; timedOut?: boolean; classification?: string; outcome?: string; error?: string; stderr?: string }
+export function tirionFailure(call: TirionCall): { reason: string; unclear: boolean } {
+  const said = (call.error || call.stderr || '').trim().replace(/^(?:✖|error:|agent error:)\s*/i, '').split('\n')[0]!.trim(), after = `after ${duration(call.ms)}`
+  if (call.timedOut) {
+    const retried = networkFailure(said) || /provider was being retried/i.test(said)
+    return { reason: `Tirion ran out of its time ${after}${retried ? ', without a connection to its provider' : ''}`, unclear: !retried }
+  }
+  const away = [75, 127].includes(call.code) || call.classification === 'connection_lost' || call.classification === 'budget_cap' || networkFailure(said)
+    || /\bsign(?:ed)?[ -]?(?:in|out)\b|\blog(?:ged)?[ -]?(?:in|out)\b|credential|authenticat|unauthori[sz]ed|api key/i.test(said)
+    || /(?:usage|rate|weekly|hour|monthly|plan's|spend|billing|extra usage) ?limit|limit.{0,20}reached|quota|credit|too many requests|usage_not_included/i.test(said) && !/(?:step|turn|continuation) limit/i.test(said)
+    || /overloaded|service.?unavailable|provider (?:request|stream) failed|(?:request to|reply from) the provider|the provider's reply|didn't take the request|internal.server.error|\b(?:401|429|500|502|503|504|529)\b/i.test(said) && !/invalid.prompt|usage policy|refus/i.test(said)
+  const reason = said ? `Tirion cannot work: ${said}`
+    : call.classification === 'connection_lost' || call.code === 75 ? `Tirion lost the connection to its provider ${after}`
+    : call.classification === 'incomplete' ? `Tirion stopped with unfinished work ${after}${call.outcome ? ` (${call.outcome})` : ''}`
+    : `Tirion crashed ${after}, with exit code ${call.code} and no message`
+  return { reason, unclear: !away }
 }
 
 // Shell words, not a shell: quotes/backslashes work; substitutions never run.
@@ -36,20 +53,44 @@ export function words(text: string): string[] {
 }
 export const forgePrefix = (repository: string, text = process.env.COUNTERSIGN_FORGE_PREFIX ?? '') => words(text).map(word => word.replaceAll('{repository}', repository))
 
-// The one function in front of every text sent to GitHub, quoted inputs included.
-// Removing one thing can join its neighbours into another, so repeat until stable.
-export function githubText(text: string, roots: string[] = []): string {
-  const local = [...roots, homedir(), tmpdir()].filter(root => root.length > 1).sort((a, b) => b.length - a.length)
+// The one decision about what GitHub may see in a title, comment or commit message.
+// Text is harmless exactly when this returns it unchanged. References become
+// plain words, so the reader keeps the information and GitHub finds no link.
+export function harmless(text: string): string {
   for (let before = ''; before !== text;) {
-    before = text
-    for (const root of local) text = text.replaceAll(root, '[local path]')
-    text = text.replaceAll('@', '')
-      .replace(/(?:https?:\/\/)?(?:www\.)?github\.com\/[\w.-]+\/[\w.-]+\/(?:pull|pulls|issues|discussions|commit)\/\w+[^\s<>"')\],]*/gi, '[link removed]')
-      .replace(/https?:\/\/[^\s<>"')\]]*\/(?:pull|pulls|issues)\/\d+[^\s<>"')\],]*/gi, '[link removed]')
-      .replace(/(?:\b[\w.-]+\/[\w.-]+)?#\d+/g, '[number removed]')
-      .replace(/\bGH-\d+/gi, '[number removed]')
-      .replace(/file:\/\/[^\s<>"'`]*/gi, '[local path]')
-      .replace(/(?:\b[A-Za-z]:\\|(?<![\w.])\/(?:home|Users|root|tmp|var|private|mnt|opt|workspace|usr|srv)\/)[^\s<>"'`|)]*/g, '[local path]')
+    before = text // removing one character can join the two halves of another reference
+    text = text.replace(/&(?:commat|#0*64|#x0*40);/gi, '@').replace(/&(?:num|#0*35|#x0*23);/gi, '#')
+      .replace(/(?:https?:\/\/|\b(?:[\w-]+\.)*github\.com(?::\d+)?\/)[^\s<>()[\]"'`]+/gi, link => {
+        let plain = link
+        try { plain = decodeURIComponent(link) } catch {}
+        const found = /^(.*?)\/+(pulls?|issues?|merge_requests|discussions|commits?)\/+(\d+|[0-9a-f]{7,64})(?![\w-])/i.exec(plain)
+        if (!found) return link
+        const kind = found[2]!.toLowerCase(), commit = kind.startsWith('commit')
+        if (!commit && !/^\d+$/.test(found[3]!)) return link
+        const owner = found[1]!.replace(/^https?:\/\//i, '').split('/').slice(1).filter(part => part && part !== '-').slice(-2).join('/')
+        const name = commit ? 'commit' : kind.startsWith('issue') ? 'issue' : kind.startsWith('discussion') ? 'discussion' : 'pull request'
+        return `${name} ${found[3]}${owner ? ` of ${owner}` : ''}${/[.,;:!?]*$/.exec(link)![0]}`
+      })
+      .replace(/(?<=[\w.+-])@(?=\w)/g, ' at ').replaceAll('@', '')
+      .replace(/(?<=\w)#(?=\d)/g, ' number ').replace(/#(?=\d)/g, 'number ')
+      .replace(/(?<![a-z0-9])(GH)-(?=\d)/gi, '$1 ')
   }
+  return text
+}
+// This machine's paths: the crew's own folders first, then anything that looks like one.
+function withoutPaths(text: string, roots: string[]): string {
+  for (const root of [...roots, homedir(), tmpdir()].filter(root => root.length > 1).sort((a, b) => b.length - a.length)) text = text.replaceAll(root, '[local path]')
+  return text.replace(/file:\/\/[^\s<>"'`]*/gi, '[local path]')
+    .replace(/(?:\b[A-Za-z]:\\|(?<![\w.])\/(?:home|Users|root|tmp|var|private|mnt|opt|workspace|usr|srv)\/)[^\s<>"'`|)]*/g, '[local path]')
+}
+// Cleans quoted text for GitHub. One removal can uncover another, so repeat.
+export function githubText(text: string, roots: string[] = []): string {
+  for (let before = ''; before !== text;) { before = text; text = harmless(withoutPaths(text, roots)) }
+  return text
+}
+// The gate in front of GitHub, for the shift and for intake: refuses what is not clean.
+export function sendable(text: string, roots: string[] = []): string {
+  if (harmless(text) !== text) throw new Error('refusing to send text that GitHub would turn into a reference')
+  if (withoutPaths(text, roots) !== text) throw new Error("refusing to send text with this machine's paths")
   return text
 }

@@ -4,7 +4,8 @@ import { access, chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/
 import { execFileSync, spawn } from 'node:child_process'
 import os from 'node:os'
 import path from 'node:path'
-import { harmless, intake, pullNumbers } from '../src/intake.ts'
+import { intake, pullNumbers } from '../src/intake.ts'
+import { harmless } from '../src/outside.ts'
 import type { IntakeOptions, Row } from '../src/intake.ts'
 
 // Its own entry, so that this file does not depend on the rest of the crew loading.

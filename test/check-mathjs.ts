@@ -14,11 +14,11 @@ if (process.argv[2]) {
   assert.equal(process.argv[2], target.repository, 'the smoke-check URL must match the configured repository')
   target.repository = process.argv[2]
 }
-const bins = await binaries(target, root)
-const recovery = new Recovery(state, bins, 'SihyeonJeon/mathjs#4', 'clerk-smoke')
+const bins = await binaries(target, root, ['tirion']) // no agent runs here
+const recovery = new Recovery(state, bins, 'SihyeonJeon/mathjs#1', 'clerk-smoke')
 try {
   const ctx: Context = { root, state, artifacts: path.join(state, 'artifacts'), mirror: path.join(state, 'repository.git'), pinner: path.join(state, 'pinner'), referee: path.join(state, 'referee'),
-    pr: 'SihyeonJeon/mathjs#4', run: 'clerk-smoke', target, exec: recovery.exec, event: () => {}, activity: async (_key, fn) => fn() }
+    pr: 'SihyeonJeon/mathjs#1', run: 'clerk-smoke', target, exec: recovery.exec, event: () => {}, activity: async (_key, fn) => fn() }
   await recovery.recover([ctx.mirror, ctx.pinner, ctx.referee])
   const result = process.argv.includes('--fetched') ? await inventory(ctx) : await clerk(ctx)
   assert.equal(result.status, 'ready', result.reason)

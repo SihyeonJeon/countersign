@@ -12,17 +12,17 @@ import { atomic, count, relativeText, stepName } from './log.ts'
 import type { Recovery } from './recovery.ts'
 import { Gatekeeper } from './gatekeeper.ts'
 import type { GateState, GateRuntime } from './gatekeeper.ts'
-import { plainReason, unavailable } from './outside.ts'
+import { plainReason, unavailable, unclear } from './outside.ts'
 import { publicVerdict } from './publication.ts'
 import { saveArtifact, loadArtifact } from './artifacts.ts'
 import type { ClerkResult, Context, Evidence, Verdict } from './contracts.ts'
 
-interface Review { attempt: number; clerk: ClerkResult | null; claim: string | null; evidence: Evidence | null; tests: Record<string, string>; rejected?: string[]; pinnerError?: string; gate?: GateState }
+interface Review { attempt: number; clerk: ClerkResult | null; claim: string | null; evidence: Evidence | null; tests: Record<string, string>; rejected?: string[]; gate?: GateState }
 const json = (value: unknown): JsonValue => JSON.parse(JSON.stringify(value))
 const checks = ['tests', 'base', 'base-faults', 'head', 'head-faults']
 const gateSteps = ['publish', 'gate', 'sonar-repair', 'merge-check', 'merge', 'comment', 'label', 'outcome']
 const role = (step: string) => gateSteps.includes(step) ? 'Gatekeeper' : step === 'claim' ? 'Clerk' : step === 'pinner' ? 'Pinner' : checks.includes(step) ? 'Referee' : step === 'verdict' ? 'Referee' : 'Clerk'
-export const workflowVersion = 'countersign-shift-v2'
+export const workflowVersion = 'countersign-shift-v3'
 const phase = (name: string) => ({ clerk: 'Clerk', claim: 'Clerk (claim)', pinner: 'Pinner', tests: 'Referee', base: 'base runs', 'base-faults': 'faults on base', head: 'tests on head', 'head-faults': 'faults on head', verdict: 'verdict' }[name] ?? name)
 function startText(name: string, s: Review, attempt: number): string | false {
   if (name === 'verdict' || gateSteps.includes(name)) return false
@@ -31,19 +31,40 @@ function startText(name: string, s: Review, attempt: number): string | false {
   if (name === 'pinner') return `attempt ${attempt} of 3: writing tests on base ${s.clerk!.base.slice(0, 7)}`
   return { tests: 'checking the test files', base: 'running tests twice on base', 'base-faults': 'planting faults on base', head: 'running tests on head', 'head-faults': 'planting faults on head' }[name] ?? name
 }
+function faultText(e: Evidence, side: 'base' | 'head', changed = true): string {
+  const planted = e.faults!.filter(f => f.fault.side === side), left = planted.filter(f => f.status.startsWith('left out')).length
+  if (!planted.length) return changed ? 'no fault could be planted on the changed lines' : 'no changed line here, so no fault to plant'
+  return `${left ? `${planted.length - left} of ` : ''}${count(planted.length, 'planted fault')} noticed${left ? `, ${left} left out because the code then only throws or hangs` : ''}`
+}
+function verdictText(v: Verdict, tests: number): string {
+  return v.verdict === 'changed' ? `changed: ${v.failures.length} of ${count(tests, 'test')} differ on head, ${v.failures.filter(f => f.level === 'public').length} through the public entry`
+    : `${v.verdict}${v.reason ? ': ' + v.reason.split('\n')[0]!.slice(0, 300) : ''}`
+}
 function doneText(name: string, s: Review): string | false {
   if (name === 'claim' || name === 'verdict' || gateSteps.includes(name)) return false
   if (name === 'clerk') return s.clerk!.status !== 'ready' ? s.clerk!.reason ?? s.clerk!.status : `${count(s.clerk!.files.length, 'file')}, ${count(s.clerk!.lines.filter(l => l.side === 'base').length, 'changed line')} on base and ${s.clerk!.lines.filter(l => l.side === 'head').length} on head, ${count(s.clerk!.faults.length, 'fault')} to plant`
   if (s.evidence?.reason && checks.includes(name)) return s.evidence.feedback.split('\n')[0]!.slice(0, 300)
-  if (name === 'pinner') return s.pinnerError?.slice(0, 300) ?? `${count(Object.keys(s.tests).length, 'test file')} written`
-  if (name === 'base') return `base: ${count(s.evidence!.base!.tests, 'test')} passed twice, every changed line executed`
+  if (name === 'pinner') return `${count(Object.keys(s.tests).length, 'test file')} written`
+  const side = name.startsWith('base') ? 'base' : 'head', changed = s.clerk!.lines.some(l => l.side === side)
+  if (name === 'base') return `base: ${count(s.evidence!.base!.tests, 'test')} passed twice${changed ? ', every changed line executed' : '; the change only adds lines, so none to execute here'}`
   if (name === 'head') return `head: ${count(s.evidence!.head!.tests, 'test')}, ${count(s.evidence!.head!.failures.length, 'difference')}`
-  if (name.endsWith('faults')) return `${name.startsWith('base') ? 'base' : 'head'}: every planted fault noticed`
+  if (name.endsWith('faults')) return `${side}: ${faultText(s.evidence!, side, changed)}`
   return 'test files accepted'
 }
 
-export async function workflow(ctx: Context, recovery: Recovery, id: string, progress: (step: string, attempt: number) => void, gateRuntime?: GateRuntime): Promise<Verdict> {
+export interface WorkflowOptions { gate?: GateRuntime; quiet?: boolean; answered?: () => void }
+export async function workflow(outer: Context, recovery: Recovery, id: string, progress: (step: string, attempt: number) => void, options: WorkflowOptions = {}): Promise<Verdict> {
+  const gateRuntime = options.gate
+  // A step's lines about finished work wait here until its result is saved. What the
+  // log calls done is then complete in the journal, and a restart can only skip it.
+  let later: (() => void)[] = [], begin = () => {}
+  const flush = () => { const lines = later; later = []; for (const write of lines) write() }
+  const ctx: Context = { ...outer,
+    event: (...line) => { if (line[3]?.event === 'start') { flush(); outer.event(...line) } else later.push(() => outer.event(...line)) },
+    // Running a check or reading the pull request is work; finding its saved result is not.
+    activity: (key, fn) => outer.activity(key, () => { if (key === 'clerk' || key.startsWith('referee:')) begin(); return fn() }) }
   const provider = new Tirion(ctx, recovery, ctx.reviewId!)
+  provider.begin = () => begin(); provider.answered = () => options.answered?.()
   const keeper = gateRuntime ? new Gatekeeper(ctx, recovery, ctx.reviewId!, gateRuntime) : undefined
   const put = async (files: Record<string, string>) => {
     for (const [file, text] of Object.entries(files)) {
@@ -71,7 +92,7 @@ export async function workflow(ctx: Context, recovery: Recovery, id: string, pro
   // call's own unfinished tests are taken over from it.
   const pin = (s: Review, attempt: number, prompt: string): Promise<AgentAnswer> => ctx.activity(`pinner:${attempt}`, async () => {
     const completed = await provider.completed('pinner', attempt)
-    if (completed) { ctx.event('Pinner', 'adopting completed Tirion call', 'tests', { event: 'skipped' }); return completed }
+    if (completed) { ctx.event('Pinner', 'adopting completed Tirion call', 'tests', { event: 'skipped', human: false }); return completed }
     const unfinished = await provider.unfinished(attempt)
     await provider.release(attempt, unfinished ?? s.tests)
     await checkout(ctx, s.clerk!.base, ctx.pinner)
@@ -98,22 +119,22 @@ export async function workflow(ctx: Context, recovery: Recovery, id: string, pro
         try { s.claim = await agent('claim', claimPrompt(s.clerk!), 0, retry); return s }
         catch (error) {
           recovery.controller.signal.throwIfAborted()
-          if (keeper && unavailable(error)) throw error
-          ctx.event('Clerk', `claim failed: ${String(error)}`, retry === 0 ? 'claim' : 'pinner', { event: retry === 0 ? 'retry' : 'done', retry })
+          // A service that is away is waited for. Otherwise the claim, which decides
+          // nothing, is tried once more and then left out.
+          if (!unclear(error)) throw error
+          ctx.event('Clerk', `claim failed: ${plainReason(error)}`, retry === 0 ? 'claim' : 'pinner', { event: retry === 0 ? 'retry' : 'done', retry })
         }
       }
       s.claim = 'Claim missing: Clerk failed after one retry.'; return s
     },
     pinner: async s => {
-      s.attempt++; delete s.pinnerError
-      try {
-        const answer = await pin(s, s.attempt, pinnerPrompt(ctx, s.clerk!, s.evidence ?? undefined, s.attempt))
-        s.tests = answer.files; s.rejected = answer.rejected ?? []
-      } catch (error) { recovery.controller.signal.throwIfAborted(); if (keeper && unavailable(error)) throw error; s.pinnerError = String(error) }
+      // Whatever Tirion fails at throws: only an answer is an attempt.
+      const answer = await pin(s, s.attempt + 1, pinnerPrompt(ctx, s.clerk!, s.evidence ?? undefined, s.attempt + 1))
+      s.attempt++; s.tests = answer.files; s.rejected = answer.rejected ?? []
       return s
     },
     tests: async s => {
-      const refused = s.pinnerError ?? s.rejected?.join('\n')
+      const refused = s.rejected?.join('\n')
       if (refused) { s.evidence = { ...emptyEvidence(), reason: refused, feedback: refused }; return s }
       await checkout(ctx, s.clerk!.base, ctx.pinner); await put(s.tests)
       s.evidence = await checkTests(ctx, s.clerk!)
@@ -125,8 +146,7 @@ export async function workflow(ctx: Context, recovery: Recovery, id: string, pro
     'head-faults': async s => ({ ...s, evidence: await runFaults(ctx, s.clerk!, s.evidence!, 'head') }),
     verdict: async s => {
       const result = await write(s)
-      ctx.event('Referee', `${result.verdict}${result.reason ? ': ' + result.reason : ''}`, undefined, { event: 'verdict', verdict: result.verdict, claim: s.claim,
-        human: result.verdict === 'changed' ? `changed: ${result.failures.length} of ${s.evidence?.head?.tests ?? 0} tests differ on head, ${result.failures.filter(f => f.level === 'public').length} through the public entry` : `${result.verdict}${result.reason ? ': ' + result.reason.split('\n')[0]!.slice(0, 300) : ''}` })
+      ctx.event('Referee', `${result.verdict}${result.reason ? ': ' + result.reason : ''}`, undefined, { event: 'verdict', verdict: result.verdict, claim: s.claim, human: verdictText(result, s.evidence?.head?.tests ?? 0) })
       return s
     }
   }
@@ -155,7 +175,7 @@ export async function workflow(ctx: Context, recovery: Recovery, id: string, pro
         const evidence = await referee(ctx, s.clerk!)
         if (verdict(ctx, s.clerk!, evidence).verdict !== 'kept') throw new Error(evidence.reason ?? 'the repaired tests differ on head')
         s.tests = answer.files; s.evidence = evidence; g.findings = []; delete g.gate
-        ctx.event('Referee', 'repaired tests accepted', 'publish', { event: 'done', human: `repaired tests: ${evidence.base!.tests} passed on base and head, every planted fault noticed`, humanNext: 'the push' })
+        ctx.event('Referee', 'repaired tests accepted', 'publish', { event: 'done', human: `repaired tests: ${evidence.base!.tests} passed on base and head; base: ${faultText(evidence, 'base')}; head: ${faultText(evidence, 'head')}`, humanNext: 'the push' })
       } catch (error) {
         recovery.controller.signal.throwIfAborted(); if (unavailable(error)) throw error
         g.reason = `the repair of the tests for SonarQube failed: ${plainReason(error)}`
@@ -165,36 +185,56 @@ export async function workflow(ctx: Context, recovery: Recovery, id: string, pro
       return s
     }
   }
-  let repeated = !!gateRuntime?.quiet // the first step of a repeated visit was announced before
+  let repeated = !!options.quiet // the first step of a repeated visit was announced before
   const names = ['clerk', 'claim', 'pinner', ...checks, 'verdict', ...(keeper ? gateSteps : [])]
+  const run = async (name: string, s: Review, attempt: number) => {
+    const next = await bodies[name]!(s)
+    let route = names[names.indexOf(name) + 1] ?? 'done'
+    if (name === 'clerk' && next.clerk!.status !== 'ready') route = 'verdict'
+    if (checks.includes(name)) {
+      if (next.evidence?.ok) route = 'verdict'
+      else if (next.evidence?.reason) route = next.attempt < 3 ? 'pinner' : 'verdict'
+    }
+    if (keeper && name === 'gate') route = next.gate?.reason ? 'comment' : next.gate?.findings?.length ? 'sonar-repair' : 'merge-check'
+    if (name === 'sonar-repair') route = next.gate?.reason ? 'comment' : 'publish'
+    if (keeper && name === 'publish' && (decision(next).verdict !== 'kept' || next.gate?.reason)) route = 'comment'
+    if (keeper && name === 'gate' && route === 'merge-check' && (!next.gate?.gate || next.gate.gate.commit !== next.gate.commit)) throw new Error('no gate result for exactly this commit')
+    const review = { attempt: next.attempt, claim: next.claim?.slice(0, 2000) ?? null,
+      clerk: next.clerk ? saveArtifact(ctx, next.clerk) : null,
+      evidence: next.evidence ? saveArtifact(ctx, next.evidence) : null,
+      tests: saveArtifact(ctx, next.tests), gate: next.gate ? saveArtifact(ctx, next.gate) : undefined, rejected: next.rejected,
+      status: next.clerk?.status, reason: next.evidence?.reason?.slice(0, 2000), fingerprint: next.evidence?.fingerprint,
+      counts: { tests: next.evidence?.base?.tests ?? 0, faults: next.evidence?.faults?.length ?? 0 } }
+    const toPinner = route === 'pinner' && checks.includes(name)
+    // As text: the journal would otherwise load the references back in full.
+    return { review: JSON.stringify(review), route, attempt: next.attempt, message: `${name} done${next.evidence?.reason ? ': ' + next.evidence.feedback : ''}`, word: toPinner ? 'retry' : 'done',
+      text: doneText(name, next), to: toPinner ? `Pinner, attempt ${next.attempt + 1} of 3` : route === 'done' ? null : phase(route),
+      // For a step without a line of its own, what a later "already done" says.
+      was: name === 'verdict' ? `the verdict, ${verdictText(decision(next), next.evidence?.head?.tests ?? 0)}` : stepName(name) }
+  }
   const steps = names.map(name => toolStep(name, tool({ name, description: `Countersign ${name}`, inputSchema: { review: { type: 'object', additionalProperties: true } }, returnsCommand: true,
     annotations: { idempotent: true }, execute: async args => {
       recovery.controller.signal.throwIfAborted()
-      const s = loadArtifact<Review>(ctx, args.review)
-      const attempt = name === 'pinner' ? s.attempt + 1 : s.attempt
+      const s = loadArtifact<Review>(ctx, args.review), attempt = name === 'pinner' ? s.attempt + 1 : s.attempt
       progress(name, attempt)
-      ctx.event(role(name), `${name} started`, undefined, { event: 'start', step: name, attempt, human: !repeated && startText(name, s, attempt) })
-      repeated = false
-      const next = await bodies[name]!(s)
-      let route = names[names.indexOf(name) + 1] ?? 'done'
-      if (name === 'clerk' && next.clerk!.status !== 'ready') route = 'verdict'
-      if (checks.includes(name)) {
-        if (next.evidence?.ok) route = 'verdict'
-        else if (next.evidence?.reason) route = next.attempt < 3 ? 'pinner' : 'verdict'
+      // Omega saves its checkpoint a moment after a step; this record is made first.
+      const key = `step:${id}:${name}:${attempt}:${s.gate?.repairs ?? 0}`, before = await outer.known?.(key)
+      let begun = false, fresh = false
+      begin = () => {
+        if (begun) return
+        begun = true; outer.event(role(name), `${name} started`, undefined, { event: 'start', step: name, attempt, human: !repeated && startText(name, s, attempt) }); repeated = false
       }
-      if (keeper && name === 'gate') route = next.gate?.reason ? 'comment' : next.gate?.findings?.length ? 'sonar-repair' : 'merge-check'
-      if (name === 'sonar-repair') route = next.gate?.reason ? 'comment' : 'publish'
-      if (keeper && name === 'publish' && (decision(next).verdict !== 'kept' || next.gate?.reason)) route = 'comment'
-      ctx.event(role(name), `${name} done${next.evidence?.reason ? ': ' + next.evidence.feedback : ''}`, route, { event: checks.includes(name) && route === 'pinner' ? 'retry' : 'done', step: name, attempt: next.attempt,
-        human: doneText(name, next), humanNext: route === 'pinner' && checks.includes(name) ? `Pinner, attempt ${next.attempt + 1} of 3` : route === 'done' ? undefined : phase(route) })
-      if (keeper && name === 'gate' && route === 'merge-check' && (!next.gate?.gate || next.gate.gate.commit !== next.gate.commit)) throw new Error('no gate result for exactly this commit')
-      const compact = { attempt: next.attempt, claim: next.claim?.slice(0, 2000) ?? null,
-        clerk: next.clerk ? saveArtifact(ctx, next.clerk) : null,
-        evidence: next.evidence ? saveArtifact(ctx, next.evidence) : null,
-        tests: saveArtifact(ctx, next.tests), gate: next.gate ? saveArtifact(ctx, next.gate) : undefined, rejected: next.rejected, pinnerError: next.pinnerError?.slice(0, 2000),
-        status: next.clerk?.status, reason: next.evidence?.reason?.slice(0, 2000), fingerprint: next.evidence?.fingerprint,
-        counts: { tests: next.evidence?.base?.tests ?? 0, faults: next.evidence?.faults?.length ?? 0 } }
-      return json({ omegaCommand: { update: { review: compact, route } } })
+      // A step begun before says so again only when work is left to do in it.
+      if (before === undefined || before === 'started' && !['clerk', 'claim', 'pinner', 'base', 'base-faults', 'head', 'head-faults'].includes(name)) begin()
+      let done: Awaited<ReturnType<typeof run>>
+      try { done = await outer.activity(key, () => { fresh = true; return run(name, s, attempt) }) }
+      catch (error) { flush(); throw error }
+      const tail = { step: name, attempt: done.attempt, humanNext: done.to ?? undefined }
+      flush()
+      if (fresh && begun) outer.event(role(name), done.message, done.route, { event: done.word, human: done.text, ...tail })
+      else outer.event(role(name), `${name} already done`, done.route, { event: 'skipped', human: `already done: ${done.text || done.was}`, ...tail })
+      begin = () => {}
+      return json({ omegaCommand: { update: { review: JSON.parse(done.review), route: done.route } } })
     } }), { arguments: { review: '{{state.review}}' } }))
   const edges = names.slice(0, -1).map((name, i) => workflowEdge(name, names[i + 1]!, { condition: { path: 'output.route', equals: names[i + 1]! } }))
   edges.push(workflowEdge('clerk', 'verdict', { condition: { path: 'output.route', equals: 'verdict' } }))
@@ -218,14 +258,14 @@ export async function workflow(ctx: Context, recovery: Recovery, id: string, pro
       // A step that threw is not listed as next; it is the last one in the record.
       const pending = saved.nextNodeIds[0] ?? head?.run.steps.at(-1)?.nodeId ?? 'verdict'
       const savedAttempt = Number((saved.values?.review as JsonObject)?.attempt ?? 0) + (pending === 'pinner' ? 1 : 0)
-      ctx.event('crew', `continuing checkpoint ${saved.checkpointId}`, saved.nextNodeIds.join(', '), { event: 'resume', human: !gateRuntime?.quiet && `from the checkpoint before ${stepName(pending)}${savedAttempt && (pending === 'pinner' || checks.includes(pending)) ? `, attempt ${savedAttempt}` : ''}` })
+      outer.event('crew', `continuing checkpoint ${saved.checkpointId}`, saved.nextNodeIds.join(', '), { event: 'resume', human: !options.quiet && `from the checkpoint before ${stepName(pending)}${savedAttempt && (pending === 'pinner' || checks.includes(pending)) ? `, attempt ${savedAttempt}` : ''}` })
       const nodes = (saved.state.nodes ?? {}) as JsonObject
       const skipped = names.filter(name => nodes[name] !== undefined && name !== pending && !saved.nextNodeIds.includes(name))
       // One line for the Clerk and one for the rest; events.jsonl has every step.
       const later = skipped.filter(step => step !== 'clerk' && step !== 'claim')
-      for (const step of skipped) ctx.event(role(step), `${step} already checkpointed`, undefined, { event: 'skipped', step,
-        human: gateRuntime?.quiet ? false : step === 'clerk' ? `already done: reading the pull request${skipped.includes('claim') ? ', claim' : ''}` : false })
-      if (later.length && !gateRuntime?.quiet) ctx.event('crew', 'steps already checkpointed', undefined, { event: 'skipped', human: `already done: ${later.map(stepName).join(', ')}` })
+      for (const step of skipped) outer.event(role(step), `${step} already checkpointed`, undefined, { event: 'skipped', step,
+        human: options.quiet ? false : step === 'clerk' ? `already done: reading the pull request${skipped.includes('claim') ? ', claim' : ''}` : false })
+      if (later.length && !options.quiet) outer.event('crew', 'steps already checkpointed', undefined, { event: 'skipped', human: `already done: ${later.map(stepName).join(', ')}` })
     }
     if (saved?.status === 'succeeded') {
       const final = loadArtifact<Review>(ctx, saved.values?.review)

@@ -3,7 +3,7 @@ import { constants } from 'node:fs'
 import path from 'node:path'
 import type { Context } from './contracts.ts'
 import type { Recovery } from './recovery.ts'
-import { githubText, Unavailable } from './outside.ts'
+import { githubText, sendable, Unavailable } from './outside.ts'
 
 export interface Pull {
   number: number; title: string; body: string; state: string; merged_at?: string | null; merged?: boolean; merge_commit_sha?: string | null; html_url: string
@@ -14,7 +14,11 @@ export class Forge {
   readonly ctx: Context
   readonly recovery: Recovery
   constructor(ctx: Context, recovery: Recovery) { this.ctx = ctx; this.recovery = recovery }
-  text(text: string) { return githubText(text, [this.ctx.root, this.ctx.state, this.ctx.artifacts]) }
+  // Every text for GitHub: cleaned, then checked by the same gate intake uses.
+  text(text: string) {
+    const roots = [this.ctx.root, this.ctx.state, this.ctx.artifacts]
+    return sendable(githubText(text, roots), roots)
+  }
   get number() { return Number(this.ctx.pr.split('#')[1]) }
   async run(command: string[], args: string[], options: { body?: unknown; cwd?: string; repository?: string } = {}) {
     let program = command[0]!

@@ -11,7 +11,7 @@ import type { GateRuntime, Parking } from './gatekeeper.ts'
 import { Journal } from './journal.ts'
 import type { PublishSettings } from './journal.ts'
 import { missingProject, Sonar } from './sonar.ts'
-import { forgePrefix, plainReason, unavailable } from './outside.ts'
+import { duration, forgePrefix, plainReason, unavailable, unclear } from './outside.ts'
 import type { Context, Target } from './contracts.ts'
 
 interface ShiftConfig { targets: { target: string; pulls: 'open' | number[] }[]; hours: number; idlePollSeconds: number; minFreeMb: number; publish?: PublishSettings }
@@ -19,8 +19,12 @@ interface Entry {
   target: number; number: number
   verdict?: string; action?: string        // finished
   parked?: Parking & { lookAfter?: number } // kept, waiting for SonarQube
-  tries?: number; waitedMs?: number; deferred?: number // services that did not answer
+  tries?: number; waitedMs?: number; deferred?: number // a tool or service that did not work
+  unclear?: number                         // failures in a row that nobody recognised
+  aside?: { at: number; reason: string }   // no verdict yet: tried again later
+  again?: boolean                          // set aside by an earlier start; may start after `hours`
   errors?: number; failureReason?: string; spentMs?: number
+  visit?: { from: number; seen: number }   // the visit under way, for its time after a crash
 }
 interface SavedShift {
   startedAt: number; config: ShiftConfig; targets: Target[]; queue: Entry[]
@@ -32,7 +36,6 @@ export interface ShiftOptions { root: string; state: string; shift: string; run:
 export interface ShiftHooks extends GateRuntime { freeMb?: () => Promise<number>; retryMs?: number[]; giveUpMs?: number; diskPollMs?: number }
 const minute = 60000
 export const retryDelay = (tries: number, waits = [1, 2, 5, 10, 20].map(m => m * minute)) => waits[Math.min(tries, waits.length - 1)]!
-const waitText = (ms: number) => ms < minute ? `${Math.round(ms / 100) / 10} s` : `${Math.round(ms / minute)} minute${Math.round(ms / minute) === 1 ? '' : 's'}`
 
 async function start(root: string, configPath: string, now: number): Promise<SavedShift> {
   const config: ShiftConfig = JSON.parse(await readFile(configPath, 'utf8')), targets: Target[] = []
@@ -114,22 +117,39 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
     return undefined
   }
 
+  // First to the end of the queue. The second time it is set aside without a verdict:
+  // looked at again when the queue has been empty for a while, or by a later start.
+  const postpone = (e: Entry, reason: string) => {
+    e.deferred = (e.deferred ?? 0) + 1
+    delete e.tries; delete e.waitedMs; delete e.unclear; delete e.again; delete s.active
+    s.queue.splice(s.queue.indexOf(e), 1); s.queue.push(e)
+    if (e.deferred >= 2 || expired()) {
+      e.aside = { at: now(), reason }
+      atomic(outcomeFile(e), JSON.parse(relativeText(JSON.stringify({ action: 'not finished', verdict: null, reason }), ctx)))
+    }
+    save(); say(`${e.aside ? 'set aside without a verdict, to be tried again later' : 'put at the end of the queue'}: ${reason}`)
+  }
+  const outcomeFile = (e: Entry) => path.join(root, 'runs', options.run, pr(e).replaceAll('/', '-').replace('#', '-'), 'outcome.json')
   const visited = new Set<Entry>() // by this process; their resume lines are not repeated
   // One visit to one pull request: it ends finished, parked, or still in hand after a wait.
   const visit = async (e: Entry) => {
-    const outcome = path.join(root, 'runs', options.run, pr(e).replaceAll('/', '-').replace('#', '-'), 'outcome.json')
-    const runtime: GateRuntime = { now, sleep, fetch: hooks.fetch, openedAt: now(), spentMs: e.spentMs ?? 0, quiet: visited.has(e) || !!e.parked, bestEffort: !!e.failureReason }
+    const outcome = outcomeFile(e)
+    const runtime: GateRuntime = { now, sleep, fetch: hooks.fetch, openedAt: now(), spentMs: e.spentMs ?? 0, bestEffort: !!e.failureReason }
+    const quiet = visited.has(e) || !!e.parked
+    let answered = false
     visited.add(e)
+    e.visit = { from: runtime.openedAt!, seen: runtime.openedAt! }; save()
     try {
       const result = await review({ root, state, run: options.run, target: s.config.targets[e.target]!.target, pr: pr(e) },
-        { recovery, target: s.targets[e.target], namespace: `${configPath}:${options.run}`, shared: true, gatekeeper: true, failureReason: e.failureReason, runtime })
+        { recovery, target: s.targets[e.target], namespace: `${configPath}:${options.run}`, shared: true, gatekeeper: true, failureReason: e.failureReason, runtime, quiet, answered: () => { answered = true }, progress: () => { e.visit!.seen = now(); save() } })
       e.verdict = result.verdict; e.action = (await readJSON<{ action: string }>(outcome))?.action
-      delete e.parked; delete s.active; save()
+      delete e.parked; delete e.visit; delete s.active; save()
     } catch (error) {
       recovery.controller.signal.throwIfAborted()
       recovery.event = log.event
-      e.spentMs = (e.spentMs ?? 0) + now() - runtime.openedAt!
+      e.spentMs = (e.spentMs ?? 0) + now() - runtime.openedAt!; delete e.visit
       const reason = plainReason(error)
+      if (answered) { delete e.unclear; delete e.tries; delete e.waitedMs } // it worked in between
       if (runtime.parked) {
         const first = !e.parked
         // The listing named our commit, yet the result was not readable: not at once again.
@@ -143,15 +163,13 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
         atomic(outcome, JSON.parse(relativeText(JSON.stringify({ action: 'recorded only', verdict: 'cannot tell', reason: `${e.failureReason}; ${reason}` }), ctx)))
         e.verdict = 'cannot tell'; e.action = 'recorded only'; delete e.parked; delete s.active; save()
       } else if (unavailable(error)) {
+        // Nothing was learned about the pull request: no attempt is used, no verdict saved.
+        if (unclear(error)) e.unclear = (e.unclear ?? 0) + 1; else delete e.unclear
+        e.waitedMs = (e.waitedMs ?? 0) + now() - runtime.openedAt!
+        if (e.unclear! >= 3 || e.waitedMs >= (hooks.giveUpMs ?? 180 * minute) || expired() && (e.tries ?? 0) >= 3) return postpone(e, reason)
         const wait = retryDelay(e.tries ?? 0, hooks.retryMs)
-        if ((e.waitedMs ?? 0) >= (hooks.giveUpMs ?? 180 * minute)) {
-          e.deferred = (e.deferred ?? 0) + 1; delete e.tries; delete e.waitedMs
-          if (e.deferred >= 2) { e.failureReason = `waited twice for a service that did not answer: ${reason}`; save() }
-          else { s.queue.splice(s.queue.indexOf(e), 1); s.queue.push(e); delete s.active; save(); say(`put at the end of the queue: ${reason}`) }
-          return
-        }
-        e.tries = (e.tries ?? 0) + 1; e.waitedMs = (e.waitedMs ?? 0) + wait; save()
-        say(`waiting ${waitText(wait)}: ${reason}`, 'retry')
+        e.tries = (e.tries ?? 0) + 1; e.waitedMs += wait; save()
+        say(`waiting ${duration(wait)}: ${reason}`, 'retry')
         await sleep(wait)
       } else {
         e.errors = (e.errors ?? 0) + 1
@@ -163,8 +181,11 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
 
   try {
     const waiting = () => s.queue.filter(e => e.parked)
-    if (s.closed && !waiting().length) { say('this shift is finished', 'skipped'); return }
-    delete s.closed; save()
+    if (s.closed && !waiting().length && !s.queue.some(e => e.aside)) { say('this shift is finished', 'skipped'); return }
+    delete s.closed
+    for (const e of s.queue) if (e.visit) { e.spentMs = (e.spentMs ?? 0) + e.visit.seen - e.visit.from; delete e.visit }
+    for (const e of s.queue) if (e.aside) { delete e.aside; delete e.deferred; e.again = true }
+    save()
     await recovery.recover(journal ? [journal.folder] : [])
     const finished = s.queue.filter(e => e.verdict)
     ctx.pr = 'shift'
@@ -178,7 +199,8 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
         ctx.pr = 'shift'; recovery.select('shift', options.run, 'waiting')
         await publish()
         e = await lookAtParked()
-        if (!e && expired()) break
+        const again = s.queue.find(x => x.again && !x.verdict && !x.parked)
+        if (!e && expired() && !again) break
         if (!e) {
           const free = hooks.freeMb ? await hooks.freeMb() : await statfs(state).then(f => f.bavail * f.bsize / 1048576)
           if (free < s.config.minFreeMb) {
@@ -186,20 +208,24 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
             low = true; await sleep(hooks.diskPollMs ?? 5 * minute); continue
           }
           if (low) say(`${Math.floor(free)} MB of disk free again`); low = false
-          const next = () => s.queue.find(x => !x.verdict && !x.parked)
-          e = listed ? next() : undefined
+          const next = () => s.queue.find(x => !x.verdict && !x.parked && !x.aside)
+          e = expired() ? again : listed ? next() : undefined
           if (!e) {
             try { await refresh(); listed = true; listTries = 0 }
             catch (error) {
               recovery.controller.signal.throwIfAborted()
               if (!unavailable(error)) throw error
               const wait = retryDelay(listTries++, hooks.retryMs)
-              say(`waiting ${waitText(wait)} to read the list of pull requests: ${plainReason(error)}`, 'retry'); await sleep(wait); continue
+              say(`waiting ${duration(wait)} to read the list of pull requests: ${plainReason(error)}`, 'retry'); await sleep(wait); continue
             }
             e = next()
           }
           if (!e) {
             if (s.config.hours === 0) break
+            e = s.queue.find(x => x.aside && now() - x.aside.at >= 30 * minute)
+            if (e) delete e.aside
+          }
+          if (!e) {
             if (s.idleSince === undefined || now() - s.idleSince >= 30 * minute) { s.idleSince = now(); save(); say('the queue is empty; waiting for new pull requests') }
             await sleep(s.config.idlePollSeconds * 1000); continue
           }
@@ -211,7 +237,7 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
     }
     for (const e of s.queue) {
       ctx.pr = pr(e)
-      say(e.verdict ? `${e.verdict}${e.action ? `, ${e.action}` : ''}` : e.parked ? 'kept, waiting for SonarQube' : e.deferred ? 'not finished: a service did not answer' : 'not reached')
+      say(e.verdict ? `${e.verdict}${e.action ? `, ${e.action}` : ''}` : e.parked ? 'kept, waiting for SonarQube' : e.aside ? `no verdict yet, a later start tries again: ${e.aside.reason}` : e.deferred ? 'no verdict yet, a later start tries again' : 'not reached')
     }
     ctx.pr = 'shift'; say(`end of the shift: ${summary()}`)
     s.closed = true; save()

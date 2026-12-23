@@ -4,7 +4,7 @@ import { lstat, mkdir, readFile, readdir, writeFile, rm } from 'node:fs/promises
 import path from 'node:path'
 import { atomic, relativeText } from './log.ts'
 import type { Context } from './contracts.ts'
-import { tirionUnavailable, Unavailable } from './outside.ts'
+import { tirionFailure, Unavailable } from './outside.ts'
 import { changedFiles, unexpected } from './policy.ts'
 import type { Recovery } from './recovery.ts'
 
@@ -17,6 +17,8 @@ export class Tirion implements ModelProvider {
   readonly ctx: Context
   readonly recovery: Recovery
   readonly reviewId: string
+  begin = () => {}    // called when a call really starts, not when a saved answer is adopted
+  answered = () => {} // called when one succeeded
   constructor(ctx: Context, recovery: Recovery, reviewId: string) { this.ctx = ctx; this.recovery = recovery; this.reviewId = reviewId }
   private file(role: string, attempt: number, retry: number) { return path.join(this.ctx.state, 'calls', this.reviewId, `${role}-${attempt}-${retry}.json`) }
   async interrupted(role: string, attempt: number): Promise<boolean> {
@@ -71,13 +73,8 @@ export class Tirion implements ModelProvider {
       const completed = await this.completed(role, attempt, retry)
       if (completed) return completed
       const file = this.file(role, attempt, retry)
-      const existing = await readFile(file, 'utf8').catch(() => '')
-      if (existing) {
-        let terminal: any
-        try { terminal = JSON.parse(existing) } catch {}
-        if (terminal && tirionUnavailable({ code: Number(terminal.exit_code), success: terminal.exit_classification === 'success', error: String(terminal.error ?? '') })) await rm(file, { force: true })
-        else if (terminal?.exit_classification && terminal.exit_classification !== 'success') throw new Error(`Tirion ${role} failed: ${terminal.error ?? terminal.exit_classification}`)
-      }
+      await rm(file, { force: true }) // what an earlier failed call left says nothing now
+      this.begin()
       await mkdir(path.dirname(file), { recursive: true })
       atomic(`${file}.started`, { role, attempt })
       const cwd = this.ctx.pinner
@@ -104,16 +101,19 @@ export class Tirion implements ModelProvider {
       const metrics = { role, attempt, retry, wallMs: run.durationMs, peakRssKb, requests: aggregate?.model_steps ?? null,
         inputTokens: usage?.input_tokens ?? null, cachedTokens: usage?.cached_input_tokens ?? null, outputTokens: usage?.output_tokens ?? null,
         model: aggregate?.effective_model ?? aggregate?.configured_model ?? null, status: run.status }
-      const failure = String(aggregate?.error?.message ?? aggregate?.error ?? run.stderr) || run.status
-      const away = tirionUnavailable({ code: Number(aggregate?.exit_code ?? exitCode), timedOut: timedOut || run.durationMs >= timeoutMs, success: aggregate?.exit_classification === 'success', error: failure })
+      const tokens = usage ? `, ${(usage.input_tokens ?? 0).toLocaleString('en-US')} tokens in, ${(usage.output_tokens ?? 0).toLocaleString('en-US')} out` : ''
+      const succeeded = run.status === 'succeeded' && aggregate?.exit_classification === 'success' && aggregate.exit_code === 0
       this.ctx.event(role, `Tirion call ${run.status}, ${run.durationMs}ms`, undefined, { event: 'done', ...metrics,
-        human: away ? false : role === 'claim' && run.status === 'succeeded' ? `claims: ${JSON.stringify(String(aggregate?.final_text ?? '').slice(0, 2000))} (Tirion, ${(run.durationMs / 1000).toFixed(1)} s, ${usage?.input_tokens?.toLocaleString('en-US') ?? '?'} tokens in, ${usage?.output_tokens?.toLocaleString('en-US') ?? '?'} out)` : role === 'pinner' ? `Tirion ${run.status} (${(run.durationMs / 1000).toFixed(1)} s, ${usage?.input_tokens?.toLocaleString('en-US') ?? '?'} tokens in, ${usage?.output_tokens?.toLocaleString('en-US') ?? '?'} out)` : false,
-        humanNext: role === 'claim' && run.status === 'succeeded' ? 'Pinner' : undefined })
+        human: !succeeded ? false : role === 'claim' ? `claims: ${JSON.stringify(String(aggregate?.final_text ?? '').slice(0, 2000))} (Tirion, ${(run.durationMs / 1000).toFixed(1)} s${tokens})` : `Tirion answered (${(run.durationMs / 1000).toFixed(1)} s${tokens})`,
+        humanNext: role === 'claim' && succeeded ? 'Pinner' : undefined })
       atomic(path.join(this.ctx.artifacts, 'calls', `${role}-${attempt}-${retry}.json`), JSON.parse(relativeText(JSON.stringify({ ...metrics, error: aggregate?.error, stderr: run.stderr.slice(0, 1000) }), this.ctx)))
-      if (away) {
-        await rm(file, { force: true }); throw new Unavailable(`Tirion cannot run: ${failure.trim()}`)
+      if (!succeeded) {
+        await rm(file, { force: true })
+        const { reason, unclear } = tirionFailure({ code: Number(aggregate?.exit_code ?? exitCode), ms: run.durationMs, timedOut: timedOut || aggregate?.exit_classification !== 'connection_lost' && run.durationMs >= timeoutMs,
+          classification: aggregate?.exit_classification, outcome: aggregate?.outcome?.reason, error: aggregate?.error ? String(aggregate.error.message ?? aggregate.error) : undefined, stderr: run.stderr })
+        throw new Unavailable(reason, unclear)
       }
-      if (run.status !== 'succeeded' || aggregate?.exit_classification !== 'success' || aggregate?.exit_code !== 0) throw new Error(`Tirion ${role} failed: ${failure}`)
+      this.answered()
       // Some compatible executables write the aggregate only to stdout.
       if (!await readFile(file, 'utf8').catch(() => '')) atomic(file, aggregate)
       const result = await this.completed(role, attempt, retry)

@@ -8,7 +8,7 @@
   "excluded": ["node_modules/", "lib/", "dist/", "test/", "examples/", "docs/"],
   "maxLines": 300,
   "maxFiles": 10,
-  "timeoutMs": 120000,
+  "timeoutMs": 40000,
   "pullRequests": { "repository": "SihyeonJeon/mathjs", "command": ["gh"], "git": ["git"] },
   "commitAs": { "name": "SihyeonJeon", "email": "120177111+SihyeonJeon@users.noreply.github.com" },
   "gate": { "url": "https://sonarcloud.io", "project": "SihyeonJeon_mathjs", "pollSeconds": 15, "waitMinutes": 4 }

@@ -13,7 +13,9 @@ const finish = (code, more) => {
   const result = { schema_version: 1, exit_code: code, exit_classification: code ? 'failed' : 'success', effective_model: 'prepared', usage: { turn: { input_tokens: 100, output_tokens: 10 } }, ...more }
   writeFileSync(arg('--result-file'), JSON.stringify(result)); console.log(JSON.stringify(result)); process.exit(code)
 }
+if (config.down) finish(1, { error: config.down })
 if (role === 'claim') finish(0, { final_text: config.claim ?? 'Rewrites one expression and mentions the network login quota.' })
+if (config.crash?.includes(Number(number))) process.exit(9)
 if (config.limits > 0) {
   writeFileSync(path.join(home, 'tirion.json'), JSON.stringify({ ...config, limits: config.limits - 1 }))
   finish(1, { error: 'You have reached your usage limit' })

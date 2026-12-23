@@ -174,7 +174,8 @@ test('kill -9 between faults resumes at the next fault, not the earlier steps', 
   assert.equal(resumed.code, 0, resumed.stderr); assert.match(resumed.stdout, /^kept/)
   const events = await f.events()
   for (const step of ['clerk', 'claim', 'pinner', 'tests', 'base', 'head', 'head-faults', 'verdict']) assert.equal(starts(events, step), 1, step)
-  assert.equal(starts(events, 'base-faults'), 2)
+  // Its only fault was complete in the journal, so the step is skipped, not started again.
+  assert.equal(starts(events, 'base-faults'), 1); assert.equal(events.filter(e => e.message === 'base-faults already done').length, 1)
   assert.equal(events.filter(e => e.data.fault).length, 2, 'one base and one head fault really ran')
   assert.equal(events.filter(e => e.event === 'skipped' && e.data.key?.includes(':fault:')).length, 1)
   assert.equal((await f.calls()).length, 2)

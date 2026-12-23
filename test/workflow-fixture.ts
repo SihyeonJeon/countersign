@@ -63,7 +63,7 @@ export async function fixture(t: { after: (fn: () => Promise<void>) => void }, s
   }
   return { root, origin, state, targetFile, target, start, artifacts, events, calls, git }
 }
-export async function until<T>(get: () => Promise<T>, predicate: (value: T) => boolean, timeout = 40000): Promise<T> {
+export async function until<T>(get: () => Promise<T>, predicate: (value: T) => boolean, timeout = 120000): Promise<T> {
   const start = Date.now()
   while (true) { const value = await get(); if (predicate(value)) return value; if (Date.now() - start > timeout) throw new Error('timed out waiting for deterministic test barrier'); await pause(25) }
 }

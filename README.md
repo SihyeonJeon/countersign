@@ -9,18 +9,20 @@ Results are **changed**, **kept**, **cannot tell**, or **out of scope**. `kept` 
 Requires Node **22.18+**, Git, npm, `ps`, and an installed, configured Tirion. Install Countersign's dependencies with `npm ci`, then:
 
 ```sh
-node src/cli.ts review --target mathjs SihyeonJeon/mathjs#4
+node src/cli.ts review --target mathjs SihyeonJeon/mathjs#1
 ```
 
 The target file `targets/mathjs.json` defines the repository, base branch, dependency installation, public entry, permitted test paths, scope and limits. `--target path/to/target.json` also works. A repository can be a local path or `file:` URL with `refs/heads/<branch>` and `refs/pull/<number>/head`; this works without GitHub.
 
 ```sh
-node src/cli.ts review --target mathjs --state .countersign --run trial SihyeonJeon/mathjs#4
+node src/cli.ts review --target mathjs --state .countersign --run trial SihyeonJeon/mathjs#1
 ```
+
+Typed after the first example, this second one says that the review is already finished, where its files are, and that `--run trial` was not used: a state folder holds one review per pull request, under the run name it began with.
 
 `--run` defaults to the UTC date. `--state` defaults to `.countersign/`. The first invocation freezes the target settings and resolved executables for that review. `target.binaries` can override `git`, `node`, `npm`, `ps` and `tirion`; `COUNTERSIGN_TIRION` selects a different Tirion unless the target overrides it. Executables are resolved once to absolute paths. `timeoutMs` bounds each target command/test file; a test file that hits it runs once more alone with twice the limit, and only a second timeout counts as a hang; optional `agentTimeoutMs` bounds a Tirion call (default 15 minutes).
 
-Tirion uses your HOME, PATH and optional TIRION_HOME. Target commands receive a small environment and a disposable HOME, without your ambient credentials. Every run of the frozen tests, on base, on head, with faults and in `reproduce`, uses Node's `--permission` flag. Measured on Node 24.22.3, the code in such a run gets `ERR_ACCESS_DENIED` for reading its parent's environment or anything else outside its checkout, for writing outside the run's own throwaway temporary folder, and for starting processes, workers or the inspector. A checkout with a symbolic link that leads outside is refused, because the flag would follow it. **The network stays open**, and so does sending signals to other processes of the same user. A test that needs more fails with `ERR_ACCESS_DENIED`: on base that goes back to the Pinner, on head alone it is a difference. Dependency installation and the Pinner itself are not restricted this way, so use a dedicated worker that holds no valuable secrets. Network access and installation must be permitted by the execution environment. `review` changes nothing outside this folder: no push, merge or comment. Only `shift` and `intake` do that.
+Tirion uses your HOME, PATH and optional TIRION_HOME. Target commands receive a small environment and a disposable HOME, without your ambient credentials. Every run of the frozen tests, on base, on head, with faults, on the merged result and in `reproduce`, uses Node's `--permission` flag. Measured on Node 24.22.3, the code in such a run gets `ERR_ACCESS_DENIED` for reading its parent's environment or anything else outside its checkout, for writing outside the run's own throwaway temporary folder, and for starting processes, workers or the inspector. A checkout with a symbolic link that leads outside is refused, because the flag would follow it. **The network stays open**, and so does sending signals to other processes of the same user. A test that needs more fails with `ERR_ACCESS_DENIED`: on base that goes back to the Pinner, on head alone it is a difference. Dependency installation and the Pinner itself are not restricted this way, so use a dedicated worker that holds no valuable secrets. Network access and installation must be permitted by the execution environment. `review` changes nothing outside this folder: no push, merge or comment. Only `shift` and `intake` do that.
 
 ## Leave it alone for a night
 
@@ -40,7 +42,7 @@ works through a queue of pull requests, one at a time, and acts on the verdicts.
 
 - **Queue.** `pulls` is `"open"` (open pull requests into the target's branch) or a list of numbers. The list is saved, and read again when the queue is empty; new pull requests join at the end. After `hours` no new one is started. With `hours: 0` the shift ends when the queue is empty. The log ends with one line per pull request.
 - **Disk.** Under `minFreeMb` no new pull request is started; the crew looks again every five minutes.
-- **Services that don't answer.** A Tirion usage limit, sign-in or connection failure, and GitHub not answering, use up no attempt. The crew waits 1, 2, 5, 10, then every 20 minutes. After three hours of waiting the pull request goes to the end of the queue; the second time it ends as "cannot tell" with that reason. A Tirion call that ran out of its time, or wrote no tests, is an attempt.
+- **Tools and services that don't work.** A Tirion usage limit, sign-in, connection, provider error, timeout or crash, and GitHub not answering, say nothing about the pull request: no attempt is used and no verdict saved, and the log says what the crew waits for. It waits 1, 2, 5, 10, then every 20 minutes. After three hours, or after three failures in a row that it doesn't recognise (timeouts and crashes included), the pull request goes to the end of the queue. The second time it is set aside without a verdict, tried again when the queue has been empty for a while, and otherwise by a later start of the same shift. An answer of Tirion that leaves no usable tests is an attempt.
 - **Errors in the crew** are logged, tried once more, and recorded as "cannot tell: the crew failed on this one".
 - **Folders.** All reviews of a target share one mirror, one Pinner checkout and one Referee checkout. Each step puts its checkout into the right state first. The commits of each review stay in the mirror under `refs/countersign/<review>/`.
 
@@ -60,7 +62,7 @@ verdict → publish → gate → merge-check → merge → comment → label →
 4. If the target branch has moved, the crew builds the merge with its current tip and runs the tests of this pull request there, together with those of every pull request merged before. A conflict or a failing test means no merge. Then it checks both branches again and merges with the exact commit.
 5. **changed** and **cannot tell** get one comment, and so does a kept one that was not merged. Every pull request gets one label, `countersign: <verdict>`. Out of scope gets the label only.
 
-Every action outside is looked for before it is tried: our commit on the branch, a comment with the action's ID, a merged pull request. A crew killed after GitHub acted and before it heard back finds the result and goes on. Texts for GitHub pass one filter that removes `@`, references and links to pull requests, and local paths.
+Every action outside is looked for before it is tried: our commit on the branch, a comment with the action's ID, a merged pull request. A crew killed after GitHub acted and before it heard back finds the result and goes on. Every text for GitHub, from the shift and from `intake`, passes one filter, `harmless` in `src/outside.ts`: `@`, `#n`, `GH-n` and links to pull requests, issues and commits become plain words. The shift also removes this machine's paths. One gate, `sendable`, refuses to send anything that is still not clean.
 
 A target needs these fields for a shift; `{number}` in the test paths is the pull request's number:
 
@@ -98,17 +100,17 @@ The target file needs `pullRequests` and `commitAs`. The source is read with Git
 - **as it was**: the original commits, when a push would add only the pull request's own commits and no message contains a reference.
 - **carried over**: otherwise, one commit with the same change and the original author and date, committed by `commitAs`. If it doesn't apply cleanly, it is left out and the table says why.
 
-Titles, bodies and commit messages never contain `@`, `#n`, `GH-n` or links to pull requests, issues or commits, because GitHub would notify the people behind them. `harmless` in `src/intake.ts` turns these into plain words. An address in a `Co-authored-by` line counts too, so such a commit is carried over.
+Titles, bodies and commit messages never contain `@`, `#n`, `GH-n` or links to pull requests, issues or commits, because GitHub would notify the people behind them. They are turned into plain words by the same filter the shift uses. An address in a `Co-authored-by` line counts too, so such a commit is carried over.
 
 Git shows neither whether a pull request is still open nor which account opened it. Closed ones are therefore taken in as well, unless the source's default branch already contains their commits; choose with `--pulls`. The recorded account is the owner of the source repository.
 
-`intake/<target>.json` records where each of our pull requests came from; commit it. Running the command again leaves existing branches and pull requests alone and finishes what was interrupted. `COUNTERSIGN_FORGE_PREFIX` puts words in front of the commands that go to our repository. The exit code is 1 when something failed, and 0 when pull requests were only left out.
+`intake/<target>.json` records where each of our pull requests came from; commit it. Running the command again leaves existing branches and pull requests alone and finishes what was interrupted. `COUNTERSIGN_FORGE_PREFIX` works as in a shift, for the commands that go to our repository. The exit code is 1 when something failed, and 0 when pull requests were only left out.
 
 ## Continue after stopping
 
-Run **the same command again**. The pinned base and head stay fixed across a restart, even if the PR moves. A completed review prints its saved result without running its steps again. Use a different state folder for an intentionally fresh review.
+Run **the same command again**. When Tirion or GitHub doesn't work, `review` waits 10 and 30 seconds, then stops with exit code 75, says why, and saves no verdict; the same command continues. The pinned base and head stay fixed across a restart, even if the PR moves. A completed review prints its saved result without running its steps again. Use a different state folder for an intentionally fresh review.
 
-One crew owns a state folder. A second start names the live owner and exits. A dead owner is taken over. Recovery checks child PID, start time and command using `ps`, finds the review's session IDs as a fallback, ends surviving process trees, and removes Git locks only inside Countersign's repositories. It never deletes a Tirion session lock. SIGINT/SIGTERM stop children and leave the review resumable; SIGKILL/power loss is detected on the next launch.
+One crew owns a state folder. A second start names the live owner and exits. A dead owner is taken over. Recovery checks child PID, start time and command using `ps`, finds the review's session IDs as a fallback, ends surviving process trees, and removes Git locks only inside Countersign's repositories, saying how many. It also removes the temporary folders of killed runs. It never deletes a Tirion session lock. SIGINT/SIGTERM stop children and leave the review resumable; SIGKILL/power loss is detected on the next launch.
 
 One Omega workflow per review runs:
 
@@ -116,7 +118,7 @@ One Omega workflow per review runs:
 clerk → claim → pinner → tests → base → base-faults → head → head-faults → verdict
 ```
 
-Each node occupies its own round, saved synchronously through `createWorkflowCheckpointer` and `SqliteWorkflowRunStore`. Every failed check can loop to Pinner, with **two repairs total**, using `workflowLoopEdge`. Individual completed runs and faults are committed to Omega's SQLite task journal. An unfinished activity may repeat; a committed one is replayed. The claim is advisory, is never supplied to Pinner, and may be missing after one retry. Pinner repairs reuse one Tirion session. An interrupted call also resumes that session without consuming a repair: its two permitted test files are retained, everything else is reset, and the prompt lists which files survived and asks Tirion to finish them. Both agents run in the isolated base checkout, not Countersign's own project folder.
+Each node occupies its own round, saved synchronously through `createWorkflowCheckpointer` and `SqliteWorkflowRunStore`. Every failed check can loop to Pinner, with **two repairs total**, using `workflowLoopEdge`. Individual completed runs and faults are committed to Omega's SQLite task journal. An unfinished activity may repeat; a committed one is replayed. Each step's result is saved in that journal before the log calls the step done. After a restart such a step shows as `skipped`, never as started again, and the `verdict` line appears once per review. The claim is advisory and is never supplied to Pinner. If Tirion fails at it twice for a reason nobody recognises, the review goes on without it. Pinner repairs reuse one Tirion session. An interrupted call also resumes that session without consuming a repair: its two permitted test files are retained, everything else is reset, and the prompt lists which files survived and asks Tirion to finish them. Both agents run in the isolated base checkout, not Countersign's own project folder.
 
 ## Find the evidence
 
@@ -158,9 +160,9 @@ npx tsc --noEmit
 npm test
 ```
 
-The offline suite creates small temporary Git repositories and handwritten test cases. A scripted executable in `test/scripted-tirion.mjs` goes through the **real Omega agents and CommandSubagentRunner provider**; verdicts, coverage and fault results still come from the real code. Tests cover all outcomes, repairs, scope/import violations, load failures, timeouts/child cleanup, competing crews, SIGTERM, and deterministic SIGKILL/restart barriers during Tirion and between faults. The shift tests use small fakes of GitHub and SonarQube over real Git repositories: crews killed after the push, the comment and the merge landed, gate repairs, conflicts, moved branches, parked pull requests, usage limits, and a planted token. `test/standins.test.ts` runs the crew against the stand-ins in `plug-test/`. Test files run side by side, and independent cases in them overlap. The suite also checks preserved interrupted work, report size, changed-file-only coverage, checkpoints below 100 KB, crew RSS below 450 MiB and checkpoint pauses below a second.
+The offline suite creates small temporary Git repositories and handwritten test cases. A scripted executable in `test/scripted-tirion.mjs` goes through the **real Omega agents and CommandSubagentRunner provider**; verdicts, coverage and fault results still come from the real code. Tests cover all outcomes, repairs, scope/import violations, load failures, timeouts/child cleanup, competing crews, SIGTERM, and deterministic SIGKILL/restart barriers during Tirion and between faults. The shift tests use small fakes of GitHub and SonarQube over real Git repositories: crews killed after the push, the comment and the merge landed and at the done line of every step, tools that fail, gate repairs, conflicts, moved branches, parked pull requests, usage limits, and a planted token. `test/standins.test.ts` runs the crew against the stand-ins in `plug-test/`. Test files run side by side, and independent cases in them overlap. The suite also checks preserved interrupted work, report size, changed-file-only coverage, checkpoints below 100 KB, crew RSS below 450 MiB and checkpoint pauses below a second.
 
-An explicit **online**, plain-code Clerk smoke check fetches mathjs PR 4 and inventories its diff, lines and faults without starting either agent or running a review:
+An explicit **online**, plain-code Clerk smoke check fetches our mathjs pull request 1 and inventories its diff, lines and faults without Tirion and without running a review:
 
 ```sh
 node test/check-mathjs.ts https://github.com/SihyeonJeon/mathjs.git
@@ -174,9 +176,12 @@ Its result is `.countersign/clerk-smoke/summary.json`. It is deliberately exclud
 
 ## Built with
 
-- **Tirion on `gpt-6.1-sol`** wrote every commit up to and including `5d3d0ae`, and the first part of the queue and the Gatekeeper.
-- **Tirion on `claude-opus-5-6`** wrote the code from there on.
-- **Claude (Opus 5.6) in Claude Code** wrote the prompts, read the diffs and ran the checks.
+- **Tirion 0.6.0** wrote the code: with `gpt-6.1-sol` through a ChatGPT sign-in for the commits up to `5d3d0ae`, the bundled repository with its stand-ins, and the first part of the queue and the Gatekeeper; with `claude-opus-5-6` through a Claude plan sign-in for `29c367c` and everything else after it.
+- **Claude Code with Claude Opus 5.6** wrote the prompts given to Tirion, ran its sessions and the commands, and made the commits.
+- **A separate Claude Opus 5.6 session** wrote the acceptance checks before the build and tests each named commit from a fresh clone.
+- **Claude Fable 5.2** planned the entry and reviews each version.
 - [Omega](https://www.npmjs.com/package/@future-agi/omega-core) runs the workflow and its checkpoints.
+
+At run time the crew's two agents that use a model, the Clerk and the Pinner, call Tirion, and no other model.
 
 Licensed under Apache-2.0; see `LICENSE`.

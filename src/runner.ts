@@ -148,7 +148,7 @@ export async function runTests(ctx: Context, folder: string, files: string[], op
       const done = await ctx.exec(argv, cwd, 'target')
       run = { code: done.exitCode, stdout: done.stdout, stderr: done.stderr, timedOut: !!done.timedOut, duration: done.durationMs }
     } else {
-      const temp = await mkdtemp(path.join(await realpath(tmpdir()), 'countersign-run-'))
+      const temp = await mkdtemp(path.join(await realpath(tmpdir()), `countersign-run-${process.pid}-`))
       try { run = await execute(argv.map(arg => arg.replaceAll(temporaryFolder, temp)), cwd, ctx.target.timeoutMs * limit, temp) }
       finally { await rm(temp, { recursive: true, force: true }) }
     }

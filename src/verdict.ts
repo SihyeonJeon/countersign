@@ -23,7 +23,7 @@ export function report(_ctx: Context, result: Verdict): string {
   for (const f of [...result.failures].sort((a, b) => Number(b.level === 'public') - Number(a.level === 'public'))) {
     if (seen.has(f.input)) continue
     seen.add(f.input)
-    lines.push(`| ${f.level} | ${cell(f.input)} | ${cell(f.before?.startsWith('throws ') ? firstLine(f.before) : f.before ?? 'loaded and passed on base')} | ${cell(f.after?.startsWith('throws ') ? firstLine(f.after) : f.after ?? firstLine(f.error) + (f.kind === 'load' ? ` (${f.level === 'public' ? 'public entry' : 'internal path'})` : ''))} |`)
+    lines.push(`| ${f.level} | ${cell(f.input)} | ${cell(f.before?.startsWith('throws ') ? firstLine(f.before) : f.before ?? 'loaded and passed on base')} | ${cell(f.after?.startsWith('throws ') ? firstLine(f.after) : f.after ?? firstLine(f.error) + (f.kind === 'load' ? ` (${f.level === 'public' ? 'public entry' : 'direct test file'})` : ''))} |`)
   }
   if (!seen.size) lines.push('| — | No differing observations recorded | — | — |')
   lines.push('', '## Reproduce', '', '```sh', result.reproduce, '```', '', '## Executed evidence', '')

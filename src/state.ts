@@ -10,10 +10,12 @@ import { workflow, workflowVersion } from './workflow.ts'
 import { cleanup, cutText, failureOutput, writeReplay } from './publication.ts'
 import type { Origin } from './publication.ts'
 import { saveArtifact, loadArtifact } from './artifacts.ts'
+import { duration, plainReason, unavailable } from './outside.ts'
+import { interruptibleSleep } from './gatekeeper.ts'
 import type { Context, Target, Verdict } from './contracts.ts'
 
 export interface ReviewOptions { root: string; state: string; target: string; pr: string; run: string }
-export interface ReviewHooks { afterActivity?: (key: string) => Promise<void>; recovery?: Recovery; target?: Target; namespace?: string; shared?: boolean; gatekeeper?: boolean; failureReason?: string; runtime?: import('./gatekeeper.ts').GateRuntime }
+export interface ReviewHooks { afterActivity?: (key: string) => Promise<void>; recovery?: Recovery; target?: Target; namespace?: string; shared?: boolean; gatekeeper?: boolean; failureReason?: string; runtime?: import('./gatekeeper.ts').GateRuntime; quiet?: boolean; answered?: () => void; progress?: () => void; waits?: number[]; found?: (review: { run: string; folder: string; finished: boolean }) => void }
 export interface Request { id: string; version: string; pr: string; run: string; artifacts: string; target: Target; bins: Binaries; workspace?: string; testPatterns?: string[] }
 const digest = (text: string) => createHash('sha256').update(text).digest('hex')
 export async function readJSON<T>(file: string): Promise<T | undefined> {
@@ -50,6 +52,7 @@ export async function review(options: ReviewOptions, hooks: ReviewHooks = {}): P
   const onInt = () => recovery.abort('SIGINT'), onTerm = () => recovery.abort('SIGTERM')
   process.on('SIGINT', onInt); process.on('SIGTERM', onTerm)
   try {
+    if (request) hooks.found?.({ run: request.run, folder: request.artifacts, finished: !!await readJSON(path.join(dir, 'complete.json')) })
     if (!request) {
       request = { id, version: workflowVersion, pr: options.pr, run: options.run, artifacts: `runs/${options.run}/${options.pr.replaceAll('/', '-').replace('#', '-')}`, target, bins, testPatterns, ...(hooks.shared ? { workspace: `targets/${digest(config).slice(0, 24)}` } : {}) }
       atomic(path.join(dir, 'request.json'), request)
@@ -65,13 +68,14 @@ export async function review(options: ReviewOptions, hooks: ReviewHooks = {}): P
     await recovery.recover([ctx.pinner, ctx.referee, ctx.mirror])
     const completed = await readJSON<{ verdict: string }>(path.join(dir, 'complete.json'))
     if (completed) {
-      ctx.event('crew', 'completed review; no steps repeated', undefined, { event: 'skipped' })
+      ctx.event('crew', 'completed review; no steps repeated', undefined, { event: 'skipped', human: 'this review is already finished' })
       const result = await readJSON<Verdict>(path.join(ctx.artifacts, 'verdict.json'))
       if (!result) throw new Error('completed review is missing verdict.json')
       if (hooks.gatekeeper) await cleanup(ctx, true) // a crash may have come before it
       return result
     }
     journal = await SqliteOmegaDurableTaskJournalStore.open(path.join(state, 'activities.sqlite'))
+    ctx.known = async key => (await journal!.get(`${id}:${key}`))?.status as 'started' | 'succeeded' | undefined
     ctx.activity = async <T>(key: string, fn: () => Promise<T>): Promise<T> => {
       recovery.controller.signal.throwIfAborted()
       const identity = { taskId: id, epochId: 'evidence', stepId: key, idempotencyKey: `${id}:${key}`, stepKind: 'activity' as const }
@@ -97,7 +101,21 @@ export async function review(options: ReviewOptions, hooks: ReviewHooks = {}): P
       await hooks.afterActivity?.(key)
       return result
     }
-    const result = await workflow(ctx, recovery, hooks.failureReason ? `${id}-failure` : id, (step, attempt) => { log.state.step = step; log.state.attempt = attempt; recovery.progress(step, attempt) }, hooks.gatekeeper ? hooks.runtime ?? {} : undefined)
+    const visit = (quiet?: boolean) => workflow(ctx, recovery, hooks.failureReason ? `${id}-failure` : id, (step, attempt) => { log.state.step = step; log.state.attempt = attempt; recovery.progress(step, attempt); hooks.progress?.() },
+      { gate: hooks.gatekeeper ? hooks.runtime ?? {} : undefined, quiet, answered: hooks.answered })
+    // A shift waits itself. A review on its own waits a little, then leaves it to a later start.
+    const waits = hooks.recovery ? [] : [...hooks.waits ?? [10000, 30000]]
+    let result: Verdict | undefined
+    for (let quiet = hooks.quiet; !result; quiet = true) {
+      try { result = await visit(quiet) } catch (error) {
+        recovery.controller.signal.throwIfAborted()
+        if (hooks.recovery || !unavailable(error)) throw error
+        const wait = waits.shift(), reason = plainReason(error)
+        if (wait === undefined) { ctx.event('crew', `stopped without a verdict: ${reason}`, undefined, { event: 'done', human: `stopped without a verdict: ${reason}; the same command continues later` }); throw error }
+        ctx.event('crew', `waiting: ${reason}`, undefined, { event: 'retry', human: `waiting ${duration(wait)}: ${reason}` })
+        await interruptibleSleep(recovery.controller.signal)(wait)
+      }
+    }
     atomic(path.join(dir, 'complete.json'), { verdict: result.verdict })
     await cleanup(ctx, !!hooks.gatekeeper)
     return result
