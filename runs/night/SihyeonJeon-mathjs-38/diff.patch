@@ -1,0 +1,7 @@
+diff --git a/src/expression/parse.js b/src/expression/parse.js
+index 65de3eebb..24f3540c7 100644
+--- a/src/expression/parse.js
++++ b/src/expression/parse.js
+@@ -1567 +1567 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
+-            str += String.fromCharCode(parseInt(unicode, 16))
++            str += String.fromCharCode(Number.parseInt(unicode, 16))

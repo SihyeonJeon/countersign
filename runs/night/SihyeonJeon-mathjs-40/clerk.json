@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "6e0c6fb319f5e587a4c1e367c15c38e138cdcb72",
+  "message": "nighttrace(sonar-AaKYT-pR6lLNtZW8rvBf): Fix SonarQube CODE_SMELL (MINOR): Do not use an object literal as default for parameter `options`.\n\nCarried over from commit cd07c26e04fed34b9718e2cc7f84432e0e4f418e, pull request 27 of vitatAkhil/mathjs.",
+  "files": [
+    "src/function/algebra/derivative.js"
+  ],
+  "lines": 3,
+  "faults": 2
+}

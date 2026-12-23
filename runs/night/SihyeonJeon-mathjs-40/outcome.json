@@ -1,0 +1,26 @@
+{
+  "action": "commented",
+  "verdict": "changed",
+  "reason": "11 results differ on head",
+  "original": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 27,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/27",
+    "commit": "cd07c26e04fed34b9718e2cc7f84432e0e4f418e",
+    "title": "nighttrace(sonar-AaKYT-pR6lLNtZW8rvBf): Fix SonarQube CODE_SMELL (MINOR): Do not use an object literal as default for parameter `options`.",
+    "how": "carried over"
+  },
+  "commits": [],
+  "gate": null,
+  "mergeCommit": null,
+  "comment": "https://github.com/SihyeonJeon/mathjs/pull/40#issuecomment-7988788754",
+  "durationMs": 206714,
+  "tokens": {
+    "input": 312713,
+    "cached": 260315,
+    "output": 11369
+  },
+  "finishedAt": "2026-12-23T10:20:06.158Z",
+  "stateBytes": 165875
+}

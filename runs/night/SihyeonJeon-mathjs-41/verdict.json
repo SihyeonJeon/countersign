@@ -1,0 +1,173 @@
+{
+  "verdict": "kept",
+  "pr": "SihyeonJeon/mathjs#41",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "4281f3953afa363048bed140f94a7fad2479fbd9",
+  "failures": [],
+  "evidence": {
+    "ok": true,
+    "feedback": "all listed lines executed and faults noticed on base and head",
+    "fingerprint": "ac1cb2cf3183cba0ffaef5bca0b7528a5d304fe30519d21fcd24b6abda8e69db",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 1
+    },
+    "base": {
+      "ok": true,
+      "tests": 56,
+      "assertions": 56,
+      "durationMs": 2668
+    },
+    "head": {
+      "ok": true,
+      "tests": 56,
+      "assertions": 56,
+      "durationMs": 2524
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 56,
+        "assertions": 56,
+        "durationMs": 2598
+      },
+      {
+        "ok": true,
+        "tests": 56,
+        "assertions": 56,
+        "durationMs": 2668
+      }
+    ],
+    "testNames": [
+      "public:math.gamma(big(-Infinity))",
+      "public:math.gamma(big(Infinity))",
+      "public:math.gamma(big(NaN))",
+      "public:math.gamma(big(NaN).neg())",
+      "public:math.gamma(big(`-Infinity`))",
+      "public:math.gamma(big(`-1e9000000000000001`))",
+      "public:math.gamma(big(`1e9000000000000001`))",
+      "public:math.gamma(big(-1).div(0))",
+      "public:math.gamma(big(1).div(-0))",
+      "public:math.gamma(big(0).div(0))",
+      "public:math.gamma(bigMath().bignumber(-Infinity))",
+      "public:parts(math.gamma(big(-Infinity)))",
+      "public:parts(math.gamma(big(Infinity)))",
+      "public:parts(math.gamma(big(NaN)))",
+      "public:math.gamma(big(-Infinity)) instanceof math.BigNumber",
+      "public:math.gamma(bigMath().bignumber(-Infinity)) instanceof math.BigNumber",
+      "public:JSON.stringify(math.gamma(big(-Infinity)))",
+      "public:math.gamma(big(-Infinity)).plus(1)",
+      "public:math.gamma(big(0))",
+      "public:math.gamma(big(-0))",
+      "public:math.gamma(big(-1))",
+      "public:math.gamma(big(`-9e9000000000000000`))",
+      "public:math.gamma(big(1))",
+      "public:math.gamma(big(9))",
+      "public:math.gamma(big(0.5))",
+      "public:math.gamma(big(-0.5))",
+      "public:math.gamma(-Infinity)",
+      "public:math.gamma(Infinity)",
+      "public:math.gamma(NaN)",
+      "public:math.gamma(`-Infinity`)",
+      "public:math.typeOf(math.gamma(`-Infinity`))",
+      "public:math.gamma(math.complex(-Infinity, 0))",
+      "public:math.gamma(-5n)",
+      "public:math.gamma(math.fraction(1, 2))",
+      "public:math.gamma([big(-Infinity)])",
+      "public:math.map([big(-Infinity), big(Infinity), big(NaN)], math.gamma)",
+      "public:math.gamma(big(-Infinity), 1)",
+      "public:math.factorial(big(Infinity))",
+      "public:math.factorial(big(NaN))",
+      "public:math.factorial(big(-Infinity))",
+      "public:math.factorial([big(Infinity), big(3)])",
+      "public:math.permutations(big(Infinity))",
+      "public:math.permutations(big(NaN))",
+      "public:math.zeta(big(-Infinity))",
+      "public:math.zeta(big(Infinity))",
+      "public:math.chain(big(-Infinity)).gamma().done()",
+      "public:math.evaluate(`gamma(bignumber(-Infinity))`)",
+      "public:math.evaluate(`gamma(x)`, { x: big(-Infinity) })",
+      "public:parts(bigMath().evaluate(`gamma(-Infinity)`))",
+      "public:parts(bigMath().evaluate(`gamma(-1/0)`))",
+      "public:parts(bigMath().evaluate(`gamma(NaN)`))",
+      "public:bigMath().evaluate(`(1/0)!`)",
+      "public:bigMath().simplify(`gamma(-Infinity)`).toString()",
+      "direct:gamma(math.bignumber(-Infinity))",
+      "direct:gamma(math.bignumber(Infinity))",
+      "direct:gamma(math.bignumber(NaN))"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fprobability%2Fgamma.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-41-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Fprobability%2Fgamma.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-41-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-41-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-41-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/probability/gamma.js",
+        "line": 86,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/probability/gamma.js",
+        "line": 86,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/probability/gamma.js",
+        "line": 86,
+        "original": "NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "gamma(math.bignumber(-Infinity))",
+            "level": "direct",
+            "before": "Made { args: [ NaN ] }",
+            "after": "Made { args: [ undefined ] }"
+          }
+        ]
+      },
+      {
+        "side": "head",
+        "file": "src/function/probability/gamma.js",
+        "line": 86,
+        "original": "Number.NaN",
+        "planted": [
+          "undefined"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "gamma(math.bignumber(-Infinity))",
+            "level": "direct",
+            "before": "Made { args: [ NaN ] }",
+            "after": "Made { args: [ undefined ] }"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [],
+  "origin": {
+    "repository": "Atharva2026/mathjs",
+    "number": 15,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/15",
+    "commit": "4281f3953afa363048bed140f94a7fad2479fbd9",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/probability/gamma.js",
+    "how": "as it was"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-41'",
+  "claim": "The change claims to resolve the Sonar rule `javascript:S7773` in `src/function/probability/gamma.js` by using `Number.NaN` in place of `NaN` in the `BigNumber` returned when `n.isNegative()` is true. The only project function it names is `createGamma`."
+}

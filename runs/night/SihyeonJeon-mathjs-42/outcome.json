@@ -1,0 +1,33 @@
+{
+  "action": "merged",
+  "verdict": "kept",
+  "reason": "the tests gave the same results on base and head, and the gate is OK",
+  "original": {
+    "repository": "Atharva2026/mathjs",
+    "number": 16,
+    "account": "Atharva2026",
+    "url": "https://github.com/Atharva2026/mathjs/pull/16",
+    "commit": "0b4af905c4efe419a5e2c903dbea384b3c62f7d7",
+    "title": "fix(sonar): resolve javascript:S7773 in src/function/probability/lgamma.js",
+    "how": "as it was"
+  },
+  "commits": [
+    "1d7873e7d80788d71259762032bc80f500a7c3f2"
+  ],
+  "gate": {
+    "status": "OK",
+    "commit": "1d7873e7d80788d71259762032bc80f500a7c3f2",
+    "issues": 0,
+    "url": "https://sonarcloud.io/dashboard?id=SihyeonJeon_mathjs&pullRequest=42"
+  },
+  "mergeCommit": "ef0e0e4bda9cdcc967b2042032634f74ec9e29ff",
+  "comment": null,
+  "durationMs": 225161,
+  "tokens": {
+    "input": 182375,
+    "cached": 138938,
+    "output": 11117
+  },
+  "finishedAt": "2026-12-23T10:29:03.333Z",
+  "stateBytes": 158368
+}

@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+  "head": "4281f3953afa363048bed140f94a7fad2479fbd9",
+  "message": "fix(sonar): resolve javascript:S7773 in src/function/probability/gamma.js",
+  "files": [
+    "src/function/probability/gamma.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}

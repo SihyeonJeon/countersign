@@ -1,0 +1,217 @@
+✖ evaluate(`undefined | 3`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`a | 3`, { a: undefined })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`"abc" | 3`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Cannot convert "abc" to a number'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`"NaN" | 3`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Cannot convert "NaN" to a number'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`"true" | 3`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Cannot convert "true" to a number'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`"5n" | 3`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Cannot convert "5n" to a number'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`"5 cm" | 3`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Cannot convert "5 cm" to a number'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`a | 1.5`, { a: bignumber(NaN) })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Integers expected in function bitOr'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`a | b`, { a: 5n, b: 3n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '7n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`a | b`, { a: 0n, b: 3n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '3n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`a | b`, { a: -1n, b: 3n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '-1n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`a | b`, { a: 2n ** 70n, b: 3n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '1180591620717411303427n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`a | 3`, { a: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '7'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`a | 1.5`, { a: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws Error: Integers expected in function bitOr'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`a | true`, { a: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '5n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`a | "3"`, { a: 5n })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '7n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`a | b`, { a: 5n, b: bignumber(3) })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '7'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`a | b`, { a: 5n, b: [1n, 2n] })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[ 5n, 7n ]'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`bigint(5) | bigint(3)`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '7n'
+  - 'throws TypeError: Cannot convert a BigInt value to a number'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`i | 3`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`2 + 3i | 3`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`a | 3`, { a: complex(NaN, NaN) })
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`sqrt(-4) | 3`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`5 cm | 3`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`cm | 3`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`5 cm | 3 cm`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: Unit, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-37-public.test.mjs:239:57)
+✖ evaluate(`{} | 3`)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'throws TypeError: Unexpected type of argument in function bitOr (expected: Array or DenseMatrix or SparseMatrix or Matrix, actual: number, index: 1)'
+  - 'NaN'
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8
+[full output: 32570 bytes, cut here]

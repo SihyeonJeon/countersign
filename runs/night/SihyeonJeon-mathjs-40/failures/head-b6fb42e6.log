@@ -1,0 +1,94 @@
+✖ signature(`Node,SymbolNode`)(parse(`x^2`), parse(`x`), null).toString()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'2 * x'"
+  - "throws TypeError: Cannot read properties of null (reading 'simplify')"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-40-public.test.mjs:139:57)
+✖ signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), null).toString()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'2 * x'"
+  - "throws TypeError: Cannot read properties of null (reading 'simplify')"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-40-public.test.mjs:139:57)
+✖ signature(`Node,string,Object`)(parse(`x^2`), `x`, null).toString()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'2 * x'"
+  - "throws TypeError: Cannot read properties of null (reading 'simplify')"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-40-public.test.mjs:139:57)
+✖ signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), false).toString()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'2 * x'"
+  - "'2 * 1 * x ^ (2 - 1)'"
+          ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-40-public.test.mjs:139:57)
+✖ signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), 0).toString()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'2 * x'"
+  - "'2 * 1 * x ^ (2 - 1)'"
+          ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-40-public.test.mjs:139:57)
+✖ signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), NaN).toString()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'2 * x'"
+  - "'2 * 1 * x ^ (2 - 1)'"
+          ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-40-public.test.mjs:139:57)
+✖ signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), 0n).toString()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'2 * x'"
+  - "'2 * 1 * x ^ (2 - 1)'"
+          ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-40-public.test.mjs:139:57)
+✖ signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), ``).toString()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'2 * x'"
+  - "'2 * 1 * x ^ (2 - 1)'"
+          ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-40-public.test.mjs:139:57)
+✖ signature(`Node,string,Object`)(parse(`x^2`), `x`, false).toString()
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'2 * x'"
+  - "'2 * 1 * x ^ (2 - 1)'"
+          ^
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-40-public.test.mjs:139:57)
+✖ derive(`Node,SymbolNode`, null)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'simplify(2 * 1 * x ^ (2 - 1))'"
+  - "throws TypeError: Cannot read properties of null (reading 'simplify')"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-40-direct.test.mjs:51:57)
+✖ derive(`Node,SymbolNode`, false)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "'simplify(2 * 1 * x ^ (2 - 1))'"
+  - "'2 * 1 * x ^ (2 - 1)'"
+  
+      at TestContext.<anonymous> (file://.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee/test/countersign/pr-40-direct.test.mjs:51:57)

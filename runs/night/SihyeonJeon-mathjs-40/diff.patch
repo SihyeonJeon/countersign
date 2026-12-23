@@ -1,0 +1,8 @@
+diff --git a/src/function/algebra/derivative.js b/src/function/algebra/derivative.js
+index a64765bfe..3a7ff442a 100644
+--- a/src/function/algebra/derivative.js
++++ b/src/function/algebra/derivative.js
+@@ -80 +80,2 @@ export const createDerivative = /* #__PURE__ */ factory(name, dependencies, ({
+-  function plainDerivative (expr, variable, options = { simplify: true }) {
++  function plainDerivative (expr, variable, options) {
++    options = options || { simplify: true }

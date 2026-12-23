@@ -1,0 +1,14 @@
+{
+  "role": "pinner",
+  "attempt": 1,
+  "retry": 0,
+  "wallMs": 160676,
+  "peakRssKb": 769828,
+  "requests": 7,
+  "inputTokens": 237830,
+  "cachedTokens": 203672,
+  "outputTokens": 9360,
+  "model": "claude-opus-5-6",
+  "status": "succeeded",
+  "stderr": "tirion: session sess_5fb38cb40e481763\ntool: shell, sed -n '1500,1680p' src/expression/parse.js; ls test test/countersign; git log --oneline | head -3; node --version; cat src/defaultInstance.js\nwarning: The Linux sandbox can't protect your files here, so shell commands can change any file you can · `tirion doctor --only sandbox` checks this machine's sandbox; Cause: `linux-direct-syscalls`: user namespaces here hold no capabilities: the command runs in none, as you, with every socket refused, loopback included; linux Landlock cannot enforce protected metadata write carve-outs under writable roots; running with seccomp isolation but no filesystem enforcement because mode is best_effort\ntool: grep, parseStringToken|parseDoubleQuotesString|parseSingleQuotesString|fromCharCode\ntool: shell, sed -n '1,60p;95,420p' src/expression/parse.js; grep -n '\\\\\\\\u' test/unit-tests/expression/parse.test.js | head -30\ntool: shell, cat test/countersign/pr-4-public.test.mjs | head -70; cat test/countersign"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "bc1fa0787382ac9c22707d1eed2de0cd9e81c139",
+  "message": "nighttrace(sonar-AaKYT-rI6lLNtZW8rvB5): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.\n\nCarried over from commit 20c11f84a5b32429477a776de7ab067a64b8b85a, pull request 25 of vitatAkhil/mathjs.",
+  "files": [
+    "src/expression/parse.js"
+  ],
+  "lines": 2,
+  "faults": 2
+}

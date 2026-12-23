@@ -1,0 +1,333 @@
+{
+  "verdict": "changed",
+  "pr": "SihyeonJeon/mathjs#40",
+  "base": "aa69c6dc7bf25eadefb9890c1fe507812c73c1bb",
+  "head": "6e0c6fb319f5e587a4c1e367c15c38e138cdcb72",
+  "failures": [
+    {
+      "input": "signature(`Node,SymbolNode`)(parse(`x^2`), parse(`x`), null).toString()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot read properties of null (reading 'simplify')",
+      "after": "'2 * x'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), null).toString()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot read properties of null (reading 'simplify')",
+      "after": "'2 * x'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "signature(`Node,string,Object`)(parse(`x^2`), `x`, null).toString()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot read properties of null (reading 'simplify')",
+      "after": "'2 * x'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), false).toString()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'2 * 1 * x ^ (2 - 1)'",
+      "after": "'2 * x'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), 0).toString()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'2 * 1 * x ^ (2 - 1)'",
+      "after": "'2 * x'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), NaN).toString()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'2 * 1 * x ^ (2 - 1)'",
+      "after": "'2 * x'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), 0n).toString()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'2 * 1 * x ^ (2 - 1)'",
+      "after": "'2 * x'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), ``).toString()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'2 * 1 * x ^ (2 - 1)'",
+      "after": "'2 * x'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "signature(`Node,string,Object`)(parse(`x^2`), `x`, false).toString()",
+      "level": "public",
+      "kind": "assertion",
+      "before": "'2 * 1 * x ^ (2 - 1)'",
+      "after": "'2 * x'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "derive(`Node,SymbolNode`, null)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "throws TypeError: Cannot read properties of null (reading 'simplify')",
+      "after": "'simplify(2 * 1 * x ^ (2 - 1))'",
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "input": "derive(`Node,SymbolNode`, false)",
+      "level": "direct",
+      "kind": "assertion",
+      "before": "'2 * 1 * x ^ (2 - 1)'",
+      "after": "'simplify(2 * 1 * x ^ (2 - 1))'",
+      "error": "Expected values to be strictly equal:"
+    }
+  ],
+  "evidence": {
+    "ok": true,
+    "feedback": "head differs from base",
+    "fingerprint": "b6fb42e6a8b114a86d750e53bfb14e6d4a0d9a9d0014dd50906fd4c5f0752b29",
+    "present": [
+      "public",
+      "direct"
+    ],
+    "omitted": [],
+    "lines": {
+      "base": 1,
+      "head": 2
+    },
+    "base": {
+      "ok": true,
+      "tests": 77,
+      "assertions": 77,
+      "durationMs": 2156
+    },
+    "head": {
+      "ok": false,
+      "tests": 77,
+      "assertions": 66,
+      "durationMs": 2132
+    },
+    "baseRuns": [
+      {
+        "ok": true,
+        "tests": 77,
+        "assertions": 77,
+        "durationMs": 2154
+      },
+      {
+        "ok": true,
+        "tests": 77,
+        "assertions": 77,
+        "durationMs": 2156
+      }
+    ],
+    "testNames": [
+      "public:derivative(`x^2`, `x`).toString()",
+      "public:derivative(`x^2`, parse(`x`)).toString()",
+      "public:derivative(parse(`x^2`), `x`).toString()",
+      "public:derivative(parse(`x^2`), parse(`x`)).toString()",
+      "public:derivative(`2x`, `x`)",
+      "public:derivative(`x + y`, `x`).toString()",
+      "public:derivative(`(x)`, `x`).toString()",
+      "public:derivative(`f(x) = 5x + x + 2`, `x`).toString()",
+      "public:derivative(``, `x`).toString()",
+      "public:chain(`x^2`).derivative(`x`).done().toString()",
+      "public:evaluate(`derivative(\"x^2\", \"x\")`).toString()",
+      "public:derivative(`x^2`, `x`, { simplify: true }).toString()",
+      "public:derivative(`x^2`, `x`, { simplify: false }).toString()",
+      "public:derivative(parse(`x^2`), parse(`x`), { simplify: true }).toString()",
+      "public:derivative(parse(`x^2`), parse(`x`), { simplify: false }).toString()",
+      "public:derivative(`x^2`, `x`, {}).toString()",
+      "public:derivative(parse(`x^2`), parse(`x`), {}).toString()",
+      "public:derivative(`x^2`, `x`, { other: true }).toString()",
+      "public:derivative(`x^2`, `x`, { simplify: undefined }).toString()",
+      "public:derivative(`x^2`, `x`, { simplify: null }).toString()",
+      "public:derivative(`x^2`, `x`, { simplify: 0 }).toString()",
+      "public:derivative(`x^2`, `x`, { simplify: 1 }).toString()",
+      "public:derivative(`x^2`, `x`, { simplify: `false` }).toString()",
+      "public:derivative(`x^2`, `x`, Object.create({ simplify: true })).toString()",
+      "public:derivative(`(x)`, `x`, { simplify: false }).toString()",
+      "public:chain(`x^2`).derivative(`x`, { simplify: false }).done().toString()",
+      "public:evaluate(`derivative(\"x^2\", \"x\", {simplify: false})`).toString()",
+      "public:evaluate(`derivative(\"x^2\", \"x\", {})`).toString()",
+      "public:derivative(`x^2`, `x`, undefined)",
+      "public:derivative(`x^2`, `x`, null)",
+      "public:derivative(parse(`x^2`), parse(`x`), undefined)",
+      "public:derivative(parse(`x^2`), parse(`x`), null)",
+      "public:derivative(`x^2`, `x`, false)",
+      "public:derivative(`x^2`, `x`, 0)",
+      "public:derivative(`x^2`, `x`, ``)",
+      "public:derivative(`x^2`, `x`, [])",
+      "public:derivative(`x^2`, `x`, new Map([[`simplify`, true]]))",
+      "public:derivative(`x^2`, `x`, Object.create(null))",
+      "public:evaluate(`derivative(\"x^2\", \"x\", null)`)",
+      "public:evaluate(`derivative(\"x^2\", \"x\", undefined)`)",
+      "public:signature(`Node,SymbolNode`)(parse(`x^2`), parse(`x`)).toString()",
+      "public:signature(`Node,SymbolNode`)(parse(`x^2`), parse(`x`), undefined).toString()",
+      "public:signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`)).toString()",
+      "public:signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), undefined).toString()",
+      "public:signature(`Node,string,Object`)(parse(`x^2`), `x`).toString()",
+      "public:signature(`Node,string,Object`)(parse(`x^2`), `x`, undefined).toString()",
+      "public:signature(`Node,SymbolNode`)(parse(`x^2`), parse(`x`), null).toString()",
+      "public:signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), null).toString()",
+      "public:signature(`Node,string,Object`)(parse(`x^2`), `x`, null).toString()",
+      "public:signature(`Node,string`)(parse(`x^2`), `x`, null).toString()",
+      "public:signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), false).toString()",
+      "public:signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), 0).toString()",
+      "public:signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), NaN).toString()",
+      "public:signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), 0n).toString()",
+      "public:signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), ``).toString()",
+      "public:signature(`Node,string,Object`)(parse(`x^2`), `x`, false).toString()",
+      "public:signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), true).toString()",
+      "public:signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), `simplify`).toString()",
+      "public:signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), []).toString()",
+      "public:signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), Object.assign(Object.create(null), { simplify: true })).toString()",
+      "public:derivative(`foo(x)`, `x`)",
+      "public:derivative(`foo(x)`, `x`, { get simplify () { throw new Error(`simplify was read`) } })",
+      "public:derivative(`x^2`, `x`, { get simplify () { throw new Error(`simplify was read`) } })",
+      "public:derivative(`x^2`, `2x`, { simplify: false })",
+      "public:signature(`Node,SymbolNode`)(parse(`foo(x)`), parse(`x`), null)",
+      "public:signature(`Node,SymbolNode`)(parse(`x^2`), undefined, null)",
+      "public:signature(`Node,string,Object`)(parse(`x^2`), `2x`, null)",
+      "public:derivative(`x^2`)",
+      "public:derivative(`x^2`, `x`, {}, 1)",
+      "direct:derive(``)",
+      "direct:derive(``, { simplify: true })",
+      "direct:derive(``, { simplify: false })",
+      "direct:derive(``, {})",
+      "direct:derive(``, null)",
+      "direct:derive(`Node,SymbolNode`, undefined)",
+      "direct:derive(`Node,SymbolNode`, null)",
+      "direct:derive(`Node,SymbolNode`, false)"
+    ],
+    "commands": [
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Falgebra%2Fderivative.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-40-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--allow-natives-syntax' '--import' 'data:text/javascript,import%20%7B%20startCoverage%20%7D%20from%20%22file%3A%2F%2F%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2Fsrc%2Frunner.ts%22%3B%20startCoverage(%5B%22%2Fhome%2F<user>%2Fprojects%2Fcompetitions%2Fruns-night%2Fcountersign%2F.countersign%2Ftargets%2F8f6fa889d9117a9cd12a2a2f%2Freferee%2Fsrc%2Ffunction%2Falgebra%2Fderivative.js%22%5D)' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-40-direct.test.mjs'",
+      "cd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-40-public.test.mjs'\ncd '.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' && 'node' '--permission' '--no-experimental-sqlite' '--freeze-flags-after-init' '--allow-fs-read=.countersign/targets/8f6fa889d9117a9cd12a2a2f/referee' '--allow-fs-read=src/runner.ts' '--test' '--experimental-test-isolation=none' '--test-reporter' 'src/runner.ts' '--test-reporter-destination' 'stdout' 'test/countersign/pr-40-direct.test.mjs'"
+    ],
+    "coverage": [
+      {
+        "side": "base",
+        "file": "src/function/algebra/derivative.js",
+        "line": 80,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/algebra/derivative.js",
+        "line": 80,
+        "executed": true
+      },
+      {
+        "side": "head",
+        "file": "src/function/algebra/derivative.js",
+        "line": 81,
+        "executed": true
+      }
+    ],
+    "faults": [
+      {
+        "side": "base",
+        "file": "src/function/algebra/derivative.js",
+        "line": 80,
+        "original": "{ simplify: true }",
+        "planted": [
+          "undefined",
+          "false"
+        ],
+        "result": "noticed",
+        "noticedBy": [
+          {
+            "input": "derivative(`x^2`, `x`).toString()",
+            "level": "public",
+            "before": "'2 * x'",
+            "after": "'2 * 1 * x ^ (2 - 1)'"
+          },
+          {
+            "input": "derivative(`x^2`, parse(`x`)).toString()",
+            "level": "public",
+            "before": "'2 * x'",
+            "after": "'2 * 1 * x ^ (2 - 1)'"
+          },
+          {
+            "input": "derivative(parse(`x^2`), `x`).toString()",
+            "level": "public",
+            "before": "'2 * x'",
+            "after": "'2 * 1 * x ^ (2 - 1)'"
+          }
+        ]
+      }
+    ]
+  },
+  "noFault": [
+    {
+      "file": "src/function/algebra/derivative.js",
+      "line": 80,
+      "side": "head",
+      "noFault": "changed code has no supported expression or removable statement"
+    }
+  ],
+  "origin": {
+    "repository": "vitatAkhil/mathjs",
+    "number": 27,
+    "account": "vitatAkhil",
+    "url": "https://github.com/vitatAkhil/mathjs/pull/27",
+    "commit": "cd07c26e04fed34b9718e2cc7f84432e0e4f418e",
+    "title": "nighttrace(sonar-AaKYT-pR6lLNtZW8rvBf): Fix SonarQube CODE_SMELL (MINOR): Do not use an object literal as default for parameter `options`.",
+    "how": "carried over"
+  },
+  "reproduce": "node src/cli.ts reproduce 'runs/night/SihyeonJeon-mathjs-40'",
+  "claim": "The change claims to fix a minor SonarQube code smell, \"Do not use an object literal as default for parameter `options`\", and says it is carried over from commit cd07c26e04fed34b9718e2cc7f84432e0e4f418e, pull request 27 of vitatAkhil/mathjs. It names the function `plainDerivative`, inside `createDerivative`, where the `{ simplify: true }` default for `options` is now assigned in the function body instead of the parameter list.",
+  "grouped": {
+    "groups": [
+      {
+        "results": 7,
+        "public": 6,
+        "examples": [
+          {
+            "input": "derive(`Node,SymbolNode`, false)",
+            "level": "direct",
+            "before": "'2 * 1 * x ^ (2 - 1)'",
+            "after": "'simplify(2 * 1 * x ^ (2 - 1))'"
+          },
+          {
+            "input": "signature(`Node,SymbolNode,Object`)(parse(`x^2`), parse(`x`), false).toString()",
+            "level": "public",
+            "before": "'2 * 1 * x ^ (2 - 1)'",
+            "after": "'2 * x'"
+          }
+        ]
+      },
+      {
+        "results": 4,
+        "public": 3,
+        "examples": [
+          {
+            "input": "derive(`Node,SymbolNode`, null)",
+            "level": "direct",
+            "before": "throws TypeError: Cannot read properties of null (reading 'simplify')",
+            "after": "'simplify(2 * 1 * x ^ (2 - 1))'"
+          },
+          {
+            "input": "signature(`Node,SymbolNode`)(parse(`x^2`), parse(`x`), null).toString()",
+            "level": "public",
+            "before": "throws TypeError: Cannot read properties of null (reading 'simplify')",
+            "after": "'2 * x'"
+          }
+        ]
+      }
+    ],
+    "otherGroups": 0,
+    "otherResults": 0
+  }
+}
