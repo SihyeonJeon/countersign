@@ -7,6 +7,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { inspect } from 'node:util'
 import { setFlagsFromString } from 'node:v8'
+import vm from 'node:vm'
 import type { CaseFailure, Command, Context, TestRun } from './contracts.ts'
 
 // Loaded by node --test-reporter, inside the restricted process: this file is
@@ -40,9 +41,11 @@ export default async function* reporter(events: AsyncIterable<any>) {
 // reachable through its runtime functions. This opens nothing: --permission leaves
 // v8.setFlagsFromString to every program. The syntax is on only while this compiles.
 const noCoverage = 'countersign: this Node version offers no coverage under --permission'
-function native(code: string): any {
+const START = '%DebugTogglePreciseCoverage(true); %DebugToggleBlockCoverage(true)'
+const TAKE = '%DebugCollectCoverage()'
+function collector(step: 'start' | 'take'): any {
   setFlagsFromString('--allow-natives-syntax')
-  try { return new Function(code)() }
+  try { return (step === 'start' ? new vm.Script(START) : new vm.Script(TAKE)).runInThisContext() }
   catch (error) { throw new Error(noCoverage, { cause: error }) }
   finally { setFlagsFromString('--no-allow-natives-syntax') }
 }
@@ -56,12 +59,12 @@ export function startCoverage(files: string[]) {
     if (/\.[cm]?ts$/.test(file)) try { loaded = stripTypeScriptTypes(text) } catch { /* it will not load either */ }
     return { path: file, text, loaded }
   })
-  native('%DebugTogglePreciseCoverage(true); %DebugToggleBlockCoverage(true)')
+  collector('start')
 }
 type Range = { start: number; end: number; count: number }
 function takeCoverage(files: Measured[]): { path: string; lines: number[] }[] {
   // One entry per loaded script: its ranges, outer before inner, and its source text but no name.
-  const scripts: (Range[] & { script: string })[] = native('return %DebugCollectCoverage()')
+  const scripts: (Range[] & { script: string })[] = collector('take')
   return files.flatMap(({ path, text, loaded }) => {
     const own = scripts.filter(({ script }) => script === loaded || (loaded !== text && script.startsWith(`${loaded}\n\n//# sourceURL=`)))
     if (!own.length) return []
