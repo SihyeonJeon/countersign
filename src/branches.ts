@@ -120,13 +120,13 @@ const readers = [decision, operator, assignment, chain, defaulted, comparison, n
 export function branchPlants(tree: ts.SourceFile, nodes: ts.Node[], touched: Span[], own: Span): Plant[] {
   const holdsAll = (at: Span) => touched.every(t => within(t, at))
   // A change in the body of a callback isn't one of the expression around that callback.
-  const bodies = nodes.filter(n => ts.isBlock(n) && ts.isFunctionLike(n.parent)).map(span).filter(holdsAll)
-  const functions = nodes.filter(ts.isFunctionLike).map(span)
+  const bodies = nodes.filter(n => ts.isBlock(n) && ts.isFunctionLike(n.parent)).map(n => span(n)).filter(body => holdsAll(body))
+  const functions = nodes.filter(n => ts.isFunctionLike(n)).map(n => span(n))
   return nodes.flatMap(node => {
     const around = changedWith(node), at = span(around)
     // Nor is a change in any function that stands beside a number in a call.
     const counts = (t: Span) => within(t, at) && (around === node || !functions.some(f => within(t, f) && within(f, at)))
-    if (!touched.some(counts) || bodies.some(body => within(body, at))) return []
+    if (!touched.some(t => counts(t)) || bodies.some(body => within(body, at))) return []
     const plants = readers.flatMap(reader => reader(node))
     // A change within one side leaves the others as they were. It needs the fault of that
     // side, and not even that if the line's own fault is in there.
