@@ -5,12 +5,23 @@ import { reproduce } from './reproduce.ts'
 import { shift } from './shift.ts'
 import { plainReason, unavailable } from './outside.ts'
 import { intakeCommand } from './intake.ts'
+import { writeReport } from './report.ts'
 
 export async function main(argv = process.argv.slice(2)) {
   const command = argv.shift()
   if (command === 'reproduce') {
     if (argv.length !== 1) throw new Error('usage: node src/cli.ts reproduce runs/<run>/<pr>')
     console.log(await reproduce(argv[0]!)); return
+  }
+  if (command === 'report') {
+    const options: Record<string, string> = {}
+    while (argv.length) {
+      const key = argv.shift()!, value = argv.shift()
+      if (!['--run', '--published-list', '--state'].includes(key) || !value || value.startsWith('--') || key in options) throw new Error('usage: node src/cli.ts report --run NAME [--published-list FILE] [--state DIR]')
+      options[key] = value
+    }
+    if (!options['--run']) throw new Error('report needs --run')
+    console.log((await writeReport({ root: process.cwd(), run: options['--run'], state: options['--state'], publishedList: options['--published-list'] })).join('\n')); return
   }
   if (command === 'shift') {
     const options: Record<string, string> = {}

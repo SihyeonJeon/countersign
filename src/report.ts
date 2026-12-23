@@ -1,0 +1,523 @@
+import { createHash } from 'node:crypto'
+import { readdir, readFile, stat } from 'node:fs/promises'
+import path from 'node:path'
+import { atomic, count, relativeText } from './log.ts'
+import { page } from './report-page.ts'
+import type { Origin } from './publication.ts'
+import type { CaseFailure } from './contracts.ts'
+
+// The report is written once, as blocks; report.md and report.html are two views of it.
+export type Inline = string | { code: string } | { text: string; href: string }
+export type Rich = Inline[]
+export interface Change { input: string; before: string; after: string; note?: string }
+export type Block =
+  | { kind: 'heading'; text: string }
+  | { kind: 'paragraph'; text: Rich; quiet?: boolean }
+  | { kind: 'entry'; title: Rich; blocks: Block[] }
+  | { kind: 'changes'; rows: Change[] }
+  | { kind: 'table'; head: string[]; rows: Rich[][] }
+  | { kind: 'command'; text: string }
+  | { kind: 'fold'; summary: string; blocks: Block[] }
+export interface Page { title: string; blocks: Block[] }
+export interface ReportOptions { root: string; run: string; state?: string; shift?: string; publishedList?: string }
+
+// ---- the records, as the crew writes them ----
+interface Event { time: string; at: number; pr: string; role: string; step: string; attempt: number; event: string; message: string; data: Record<string, any> }
+interface Outcome { action: string; verdict: string; reason?: string; original?: Origin | null; commits?: string[]; gate?: { status: string; commit: string; url: string; issues: number } | null; mergeCommit?: string | null; durationMs?: number; tokens?: { input: number; cached: number; output: number }; finishedAt?: string | null }
+interface Evidence { ok: boolean; reason?: string; present?: string[]; omitted?: string[]; base?: { tests: number }; head?: { tests: number }; coverage?: { executed: boolean }[]; faults?: { result: string }[] }
+interface PublicVerdict { verdict: string; reason?: string; pr: string; head?: string; failures: CaseFailure[]; failuresNotListed?: number; evidence?: Evidence | null; reproduce?: string; claim?: string; origin?: Origin }
+interface Call { role: string; attempt: number; retry: number; wallMs?: number; peakRssKb?: number; inputTokens?: number | null; cachedTokens?: number | null; outputTokens?: number | null; model?: string | null; status?: string; error?: any }
+interface QueueEntry { target: number; number: number; verdict?: string; action?: string; parked?: { reason: string }; deferred?: number }
+interface Queue { config: { targets: { target: string }[] }; targets: { pullRequests?: { repository: string } }[]; queue: QueueEntry[]; active?: { target: number; number: number } }
+type Kind = 'public' | 'direct' | 'cannot tell' | 'merged' | 'kept' | 'out of scope' | 'working' | 'not reached'
+interface Pull {
+  key: string; repository: string; number: number; folder: string; kind: Kind
+  verdict?: PublicVerdict; outcome?: Outcome; clerk?: { message?: string }; mergeCheck?: { ok: boolean; tests: number }
+  calls: Call[]; origin?: Origin; queued?: QueueEntry; last?: Event; waiting: boolean
+}
+interface Night { run: string; pulls: Pull[]; events: Event[]; hasLog: boolean; ended: boolean; missing: string[]; several: boolean }
+
+const minute = 60000
+const digest = (text: string) => createHash('sha256').update(text).digest('hex')
+const short = (sha: string) => sha.slice(0, 7)
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const day = (at: number) => { const d = new Date(at); return `${d.getUTCDate()} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}` }
+const clock = (at: number, seconds = false) => new Date(at).toISOString().slice(11, seconds ? 19 : 16)
+export function duration(ms: number): string {
+  if (ms < 950) return `${Math.max(0, Math.round(ms / 100) / 10)} s`
+  const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60)
+  return h ? `${h} h${m ? ` ${m} min` : ''}` : m ? `${m} min${s % 60 ? ` ${s % 60} s` : ''}` : `${s} s`
+}
+const number = (n: number) => n.toLocaleString('en-US')
+const oneLine = (text: string, max: number) => { const line = text.replace(/\s*\r?\n\s*/g, ' ').trim(); return line.length > max ? line.slice(0, max - 1) + '…' : line }
+const sentence = (text: string, max = 400) => { const line = oneLine(text, max); return (/^[a-z]+(?:['’]s)?(?=[\s:,]|$)/.test(line) ? line.charAt(0).toUpperCase() + line.slice(1) : line) + (/[.!?…]$/.test(line) ? '' : '.') }
+// The crew names a line `base file:3`; a reader knows the old code and the new code.
+const sides = (text: string) => text.replace(/\b(base|head) (\S+:\d+)/g, (_, side, place) => `${place} in the ${side === 'base' ? 'old' : 'new'} code`)
+const during: Record<string, string> = { clerk: 'reading the pull request', claim: 'summarising the claim', pinner: 'writing tests', tests: 'checking the test files', base: 'running the tests on the old code',
+  'base-faults': 'planting faults in the old code', head: 'running the tests on the new code', 'head-faults': 'planting faults in the new code', verdict: 'recording the verdict', publish: 'pushing the tests',
+  gate: "reading SonarQube's gate", 'sonar-repair': 'repairing the tests for SonarQube', 'merge-check': 'testing the merged result', merge: 'merging', comment: 'commenting', label: 'labelling', outcome: 'recording the outcome',
+  waiting: 'choosing the next pull request', starting: 'starting', startup: 'starting' }
+const doing = (step: string) => during[step] ?? step
+
+// Text with `code` in it, as the agents write it.
+const prose = (text: string): Rich => text.split(/(`[^`]+`)/).filter(Boolean).map(part => /^`[^`]+`$/.test(part) ? { code: part.slice(1, -1) } : part)
+const link = (text: string, href: string | undefined): Inline => href && /^https?:\/\//i.test(href) ? { text, href } : text
+
+// ---- reading ----
+async function load(options: ReportOptions): Promise<Night & { list?: Set<string> }> {
+  const { run } = options
+  if (!/^[\w.-]+$/.test(run) || ['.', '..'].includes(run)) throw new Error('invalid run name')
+  const root = path.resolve(options.root), state = path.resolve(root, options.state ?? '.countersign'), folder = path.join(root, 'runs', run)
+  if (!await stat(folder).then(s => s.isDirectory(), () => false)) throw new Error(`there is no folder runs/${run}`)
+  const missing: string[] = []
+  const clean = (text: string) => relativeText(text, { root, state, artifacts: folder })
+  const read = async (file: string) => { try { return clean(await readFile(file, 'utf8')) } catch (error) { if (['ENOENT', 'ENOTDIR'].includes((error as NodeJS.ErrnoException).code!)) return undefined; throw error } }
+  const json = async <T>(file: string): Promise<T | undefined> => {
+    const text = await read(file)
+    if (text === undefined) return undefined
+    try { return JSON.parse(text) } catch { missing.push(`${clean(file).replace(/^\.\//, '')} cannot be read.`); return undefined }
+  }
+  const names = (dir: string) => readdir(dir).catch(() => [] as string[])
+
+  const events: Event[] = [], log = await read(path.join(folder, 'events.jsonl')), lines = log?.split('\n') ?? []
+  let broken = 0
+  for (const [i, line] of lines.entries()) {
+    if (!line) continue
+    try { const e = JSON.parse(line); events.push({ ...e, at: Date.parse(e.time), data: e.data ?? {} }) } catch { if (i < lines.length - 1) broken++ } // the last line may still be being written
+  }
+  if (log === undefined) missing.push('events.jsonl is missing, so times, stops, waits and repairs are not known.')
+  if (broken) missing.push(`${count(broken, 'line')} of events.jsonl cannot be read.`)
+  // `reproduce` writes into the same log, possibly days later. That is not part of the night.
+  const night = events.filter(e => Number.isFinite(e.at) && (e.step !== 'reproduce' || e.event === 'crash' && e.role === 'crew'))
+
+  // The queue is saved under a name made from the shift file and the run.
+  const shifts = options.shift ? [path.resolve(root, options.shift.endsWith('.json') ? options.shift : `shifts/${options.shift}.json`)]
+    : (await names(path.join(root, 'shifts'))).filter(n => n.endsWith('.json')).map(n => path.join(root, 'shifts', n))
+  let queue: Queue | undefined
+  for (const file of shifts) queue ??= await json<Queue>(path.join(state, 'shifts', digest(`${file}:${run}`).slice(0, 24) + '.json'))
+  if (!queue) missing.push('The saved queue of this run was not found, so pull requests that were never started may be missing here.')
+
+  const found = new Map<string, QueueEntry | undefined>()
+  for (const q of queue?.queue ?? []) { const repository = queue!.targets[q.target]?.pullRequests?.repository; if (repository) found.set(`${repository}#${q.number}`, q) }
+  for (const e of night) if (/^[\w.-]+\/[\w.-]+#\d+$/.test(e.pr ?? '') && !found.has(e.pr)) found.set(e.pr, undefined)
+  const folderOf = (key: string) => key.replaceAll('/', '-').replace('#', '-')
+  for (const name of await names(folder)) {
+    if ([...found.keys()].some(key => folderOf(key) === name)) continue
+    const verdict = await json<PublicVerdict>(path.join(folder, name, 'verdict.json'))
+    if (verdict?.pr) found.set(verdict.pr, undefined)
+  }
+
+  // Which intake file belongs to a repository: the queue knows, else the target files do.
+  const target = new Map<string, string>()
+  for (const [i, t] of (queue?.targets ?? []).entries()) if (t.pullRequests) target.set(t.pullRequests.repository, path.basename(queue!.config.targets[i]!.target, '.json'))
+  for (const name of await names(path.join(root, 'targets'))) if (name.endsWith('.json')) {
+    const repository = (await json<Queue['targets'][0]>(path.join(root, 'targets', name)))?.pullRequests?.repository
+    if (repository && !target.has(repository)) target.set(repository, name.slice(0, -5))
+  }
+  const intake = new Map<string, Record<string, Origin> | undefined>()
+  for (const name of new Set(target.values())) intake.set(name, await json(path.join(root, 'intake', `${name}.json`)))
+
+  const lastEnd = night.findLastIndex(e => e.role === 'crew' && e.message.startsWith('end of the shift'))
+  const ended = lastEnd >= 0 && !night.slice(lastEnd + 1).some(e => ['start', 'resume', 'crash', 'retry'].includes(e.event))
+  const pulls: Pull[] = []
+  for (const [key, queued] of found) {
+    const name = folderOf(key), dir = path.join(folder, name), [repository, digits] = key.split('#') as [string, string]
+    const own = night.filter(e => e.pr === key), last = own.findLast(e => e.role !== 'command')
+    const [verdict, outcome, clerk, mergeCheck] = [await json<PublicVerdict>(path.join(dir, 'verdict.json')), await json<Outcome>(path.join(dir, 'outcome.json')), await json<Pull['clerk']>(path.join(dir, 'clerk.json')), await json<Pull['mergeCheck']>(path.join(dir, 'merge-check.json'))]
+    const calls: Call[] = []
+    for (const file of (await names(path.join(dir, 'calls'))).filter(n => n.endsWith('.json')).sort()) { const call = await json<Call>(path.join(dir, 'calls', file)); if (call) calls.push(call) }
+    const targetName = target.get(repository), origins = targetName ? intake.get(targetName) : undefined
+    const p: Pull = { key, repository, number: Number(digits), folder: name, kind: 'not reached', verdict, outcome, clerk, mergeCheck, calls, queued, last, waiting: false,
+      origin: verdict?.origin ?? outcome?.original ?? origins?.[digits] }
+    p.waiting = outcome ? outcome.action.startsWith('kept, waiting') : !!queued?.parked
+    const said = verdict?.verdict ?? outcome?.verdict ?? queued?.verdict, inHand = !ended && !queued?.verdict && !outcome && !!last && last.event !== 'verdict'
+    if (said === 'changed') p.kind = !verdict || verdict.failures.some(f => f.level === 'public') ? 'public' : 'direct'
+    else if (said === 'cannot tell' || said === 'out of scope') p.kind = said
+    else if (said === 'kept') p.kind = outcome?.action === 'merged' || !outcome && queued?.action === 'merged' ? 'merged' : inHand && !p.waiting ? 'working' : 'kept'
+    else if (own.length) p.kind = 'working'
+    pulls.push(p)
+    if (said && !verdict) missing.push(`${name}/verdict.json is missing.`)
+    if (said && !outcome && !inHand) missing.push(`${name}/outcome.json is missing.`)
+    if (!p.origin) missing.push(targetName && !origins ? `${key}: intake/${targetName}.json is missing, so the original and its author are not named.` : `${key}: ${targetName ? `intake/${targetName}.json` : 'no intake file'} names ${targetName ? 'no' : 'an'} original for it.`)
+  }
+  const result: Night & { list?: Set<string> } = { run, pulls, events: night, hasLog: log !== undefined, ended, missing, several: new Set(pulls.map(p => p.repository)).size > 1 }
+  if (options.publishedList) result.list = publishedList(clean(await readFile(path.resolve(root, options.publishedList), 'utf8')))
+  return result
+}
+
+// Authors publish their lists in their own way: any text or JSON that has links to pull
+// requests, OWNER/REPO#NUMBER, or objects with `repository` and `number`.
+export function publishedList(text: string): Set<string> {
+  const found = new Set<string>(), add = (repository: string, n: string | number) => found.add(`${repository}#${n}`.toLowerCase())
+  for (const m of text.matchAll(/github\.com\/([\w.-]+\/[\w.-]+)\/pull\/(\d+)/gi)) add(m[1]!, m[2]!)
+  for (const m of text.matchAll(/(?<![\w./-])([\w.-]+\/[\w.-]+)#(\d+)/g)) add(m[1]!, m[2]!)
+  const walk = (value: any) => {
+    if (!value || typeof value !== 'object') return
+    if (typeof value.repository === 'string' && /^\d+$/.test(String(value.number))) add(value.repository, value.number)
+    Object.values(value).forEach(walk)
+  }
+  try { walk(JSON.parse(text)) } catch {}
+  if (!found.size && !/^\s*(?:\[\s*\]|\{\s*\})?\s*$/.test(text)) throw new Error('the published list names no pull request: it needs links to pull requests, OWNER/REPO#NUMBER, or objects with repository and number')
+  return found
+}
+
+// ---- what to show of a difference ----
+const firstLine = (text: string) => text.split(/\r?\n/)[0]!
+export function change(f: CaseFailure): Change {
+  const input = f.input.length > 200 ? f.input.slice(0, 199) + '…' : f.input
+  if (f.kind === 'load' || f.kind === 'hang') return { input, before: f.kind === 'load' ? 'loads' : 'finishes', after: oneLine(f.error, 200) }
+  const value = (text: string | undefined, otherwise: string) => text === undefined ? otherwise : text.startsWith('throws ') ? firstLine(text) : text
+  let before = value(f.before, 'passes'), after = value(f.after, firstLine(f.error))
+  const same = before === after, max = 160
+  if (!same && Math.max(before.length, after.length) > max) {
+    let i = 0; while (before[i] === after[i]) i++ // the difference must stay visible
+    if (i > 100) { before = '…' + before.slice(i - 30); after = '…' + after.slice(i - 30) }
+  }
+  const cut = (text: string) => text.length > max ? text.slice(0, max - 1) + '…' : text
+  return { input, before: cut(before), after: cut(after), ...(same ? { note: before.endsWith('…') ? 'the record is cut before the difference' : 'prints the same, but is not equal' } : {}) }
+}
+// Lower is clearer to somebody who doesn't know the code.
+export function clarity(f: CaseFailure): number {
+  if (f.kind === 'load' || f.kind === 'hang') return -50
+  const before = f.before ?? '', after = f.after ?? '', throws = [before, after].filter(t => t.startsWith('throws ')).length
+  return (/Symbol|valueOf|toString|toPrimitive|toJSON|Proxy|Reflect|defineProperty|Object\.|Object\(|__proto__|prototype|=>|\bfunction\b|\bclass\b|\bnew\b|\bthrow|\bget \w|Promise|\bscope\b|withConfig|Array\(/.test(f.input) ? 100 : 0)
+    + (f.input.includes('…') ? 60 : 0) + (f.input.includes('\\') ? 10 : 0) + (before === after ? 50 : 0) + (throws === 2 ? 40 : throws * 10)
+    + (/undefined|null|NaN|Infinity|\{|-0\b/.test(f.input) ? 15 : 0) + (/\d+n\b|bigint/i.test(f.input) ? 12 : 0)
+    + ((before + after).includes('…') ? 15 : 0) + f.input.length / 4 + (before.length + after.length) / 10
+}
+// Clear first, each input once, and different effects before more of the same.
+export function clearest(failures: CaseFailure[], max: number): CaseFailure[] {
+  const left = failures.map(f => ({ f, score: clarity(f) })), chosen: CaseFailure[] = []
+  const effect = (f: CaseFailure) => `${f.before} ${f.after}`.replace(/"[^"]*"|'[^']*'/g, '""').replace(/\d+/g, '0')
+  const cost = (x: { f: CaseFailure; score: number }) => x.score + (chosen.some(c => effect(c) === effect(x.f)) ? 25 : 0)
+  while (chosen.length < max) {
+    const open = left.filter(x => !chosen.some(c => c.input === x.f.input))
+    if (!open.length) break
+    chosen.push(open.reduce((a, b) => cost(b) < cost(a) ? b : a).f)
+  }
+  return chosen
+}
+const shown = (p: Pull, max: number) => clearest((p.verdict?.failures ?? []).filter(f => p.kind === 'direct' || f.level === 'public'), max)
+const total = (v: PublicVerdict) => v.failures.length + (v.failuresNotListed ?? 0)
+function told(f: CaseFailure): Rich {
+  const c = change(f)
+  if (f.kind === 'load') return ['the test file ', { code: c.input }, ' loads before the change and does not load with it: ', { code: c.after }]
+  if (f.kind === 'hang') return ['the test file ', { code: c.input }, ' finishes before the change and runs out of time with it']
+  const say = (value: string, gives: string, throws: string): Rich => value.startsWith('throws ') ? [` ${throws} `, { code: value.slice(7) }] : [` ${gives} `, { code: value }]
+  return [{ code: c.input }, ...say(c.before, 'gave', 'threw'), ' before and', ...say(c.after, 'gives', 'throws'), ' with the change', ...(c.note ? [` (${c.note})`] : [])]
+}
+
+// ---- what went wrong ----
+export interface Incident { at: number; end?: number; cost: number; title: Rich; text: Rich[]; stop?: { wentOn: boolean } }
+function incidents(night: Night, name: (key: string) => Rich): Incident[] {
+  const { events, pulls } = night, found: Incident[] = []
+  const about = (e: Event, text: string): Rich => /#\d+$/.test(e.pr) ? [...name(e.pr), `: ${text}`] : [text.charAt(0).toUpperCase() + text.slice(1)]
+  const signal = (e: Event) => /^(SIG\w+); ending children/.exec(e.message)?.[1]
+  const vanished = (e: Event) => e.event === 'crash' && e.role === 'crew'
+  const back = (e: Event) => e.role !== 'command' && ['resume', 'start', 'skipped', 'retry'].includes(e.event)
+
+  // Stops. A crash is logged by the next crew, so the last record before it is the last sign of life.
+  for (const [i, e] of events.entries()) {
+    const by = signal(e), previous = events.slice(0, i).findLast(x => signal(x) || back(x) || vanished(x))
+    if (!by && !vanished(e)) continue
+    if (vanished(e) && previous && signal(previous)) continue // told as that stop
+    const from = by ? e : events[i - 1] ?? e, crashed = /disappeared during ([\w-]+)/.exec(e.message)?.[1]
+    const start = events.slice(i + 1).findIndex(x => back(x) || by && vanished(x)), returned = by ? events[i + 1 + start] : e
+    const rest = events.slice(i + 1), next = rest.find(x => x.event === 'start' && x.role !== 'command'), another = rest.findIndex(x => vanished(x) || signal(x))
+    const wentOn = !!next && (another < 0 || rest.indexOf(next) < another), end = by ? start < 0 ? undefined : returned!.at : wentOn ? e.at : undefined
+    const cutOff = events.slice(i, i + 40).some(x => x.role === 'Tirion' && x.event === 'crash' && x.at - e.at < 5000 || x.data.interrupted)
+    const text: Rich[] = [[by ? `It was told to stop (${by}) at ${clock(e.at, true)}.` : `The last record before it is from ${clock(from.at, true)}; the next crew started at ${clock(e.at, true)}.`,
+      ...(wentOn ? [' It went on with ', ...name(next!.pr), `: ${doing(next!.step)}${next!.attempt && next!.step === 'pinner' ? `, attempt ${next!.attempt}` : ''}.`] : [end ? ' It came back, and stopped again before the next step.' : ' It has not gone on since.']),
+      ...(cutOff ? [' A Tirion call was cut off, and its tokens are not in the records.'] : [])]]
+    found.push({ at: from.at, end, cost: (end ?? from.at) - from.at, title: about(e, `the crew was stopped${by ? '' : ' without warning'} while ${doing(crashed ?? e.step)}`), text, stop: { wentOn } })
+  }
+
+  // Waits for a service: one entry for each unbroken row of them.
+  let row: { incident: Incident; pr: string; reason: string; times: number; next: number } | undefined
+  for (const [i, e] of events.entries()) {
+    const wait = e.role === 'crew' && e.event === 'retry' && /^waiting ([\d.]+ \w+)(?: to read the list of pull requests)?: (.*)$/s.exec(e.message)
+    if (!wait) { if (row && e.role === 'crew' && e.event !== 'skipped') row = undefined; continue }
+    const next = events[i + 1], broken = !next || vanished(next) || signal(next), ms = broken ? 0 : next.at - e.at
+    if (row && row.pr === e.pr && row.reason === wait[2]) { row.times++; row.incident.cost += ms; row.incident.end = e.at + ms }
+    else {
+      row = { incident: { at: e.at, end: e.at + ms, cost: ms, title: [], text: [] }, pr: e.pr, reason: wait[2]!, times: 1, next: i }
+      found.push(row.incident)
+    }
+    row.incident.title = about(e, `waited ${row.incident.cost ? duration(row.incident.cost) : wait[1]} for a service that did not answer`)
+    row.incident.text = [[sentence(row.reason), ` The crew tried again ${row.times === 1 ? 'once' : `${row.times} times`}.${broken ? ' The last wait was cut short by a stop and is not in the total.' : ''}`]]
+  }
+
+  // Repairs of the tests, one entry for each pull request.
+  const within = (from: number, to: number) => found.filter(x => x.at >= from && x.at <= to).reduce((sum, x) => sum + x.cost, 0)
+  for (const p of pulls) {
+    const own = events.filter(e => e.pr === p.key), repairs = own.filter(e => e.role === 'Referee' && e.event === 'retry')
+    if (repairs.length) {
+      const from = repairs[0]!.at, end = own.find(e => e.at >= repairs.at(-1)!.at && e.event === 'verdict')
+      found.push({ at: from, end: end?.at, cost: end ? Math.max(0, end.at - from - within(from, end.at)) : 0, title: about(repairs[0]!, `the tests were sent back ${repairs.length === 1 ? 'once' : repairs.length === 2 ? 'twice' : `${repairs.length} times`}`),
+        text: [...repairs.map(e => [`At ${clock(e.at, true)}, after ${doing(e.step)}: ${sentence(sides(e.message.replace(/^[\w-]+ done: /, '')), 240)}`]),
+          [!end ? 'No verdict is recorded after that yet.' : end.data.verdict === 'cannot tell' ? 'They were still not good enough after the last attempt, so the crew could not tell.' : 'The next tests were good enough for a verdict.']] })
+    }
+    for (const e of own.filter(e => e.step === 'sonar-repair' && e.event === 'start' && Array.isArray(e.data.findings))) {
+      const end = own.find(x => x.at >= e.at && x.event === 'done' && (x.message === 'repaired tests accepted' || x.message.includes('The repair of these tests failed: ')))
+      found.push({ at: e.at, end: end?.at, cost: end ? Math.max(0, end.at - e.at - within(e.at, end.at)) : 0, title: about(e, 'SonarQube had findings on our own tests'),
+        text: [[sentence(e.data.findings.join('; '), 300)], [!end ? 'The repair is not finished in the records.' : end.message === 'repaired tests accepted' ? 'The tests were repaired and gave the same results on the old and the new code.' : sentence(end.message)]] })
+    }
+    const parked = own.find(e => e.role === 'crew' && e.message.includes('; it stays waiting'))
+    if (parked) {
+      const began = own.find(e => e.step === 'gate' && e.event === 'start') ?? parked, result = own.find(e => e.at > parked.at && /^gate \w+ on /.test(e.message))
+      found.push({ at: began.at, end: result?.at, cost: 0, title: about(parked, result ? `SonarQube's result came after ${duration(result.at - began.at)}` : "SonarQube's result has not come"), text: [[sentence(parked.message.split('; it stays waiting')[0]!), ' The crew went on with other pull requests in the meantime.']] })
+    }
+  }
+
+  // Everything else that went wrong, in the crew's own words.
+  let disk: Incident | undefined, project: Incident | undefined, publishing: Incident | undefined
+  for (const [i, e] of events.entries()) {
+    const m = e.message
+    if ((e.role === 'claim' || e.role === 'pinner') && e.data.status && e.data.status !== 'succeeded') {
+      const after = events.slice(i + 1).find(x => x.role === 'crew')
+      if (after?.pr === e.pr && /^(?:waiting|put at the end|set aside|an error)/.test(after.message)) continue // told there
+      const call = pulls.find(p => p.key === e.pr)?.calls.find(c => c.role === e.role && c.attempt === e.attempt && c.retry === e.data.retry)
+      const why = call?.error?.message ?? call?.error ?? events.slice(i + 1, i + 6).find(x => x.pr === e.pr && /failed: /.test(x.message))?.message
+      found.push({ at: e.at - (e.data.wallMs ?? 0), end: e.at, cost: e.data.wallMs ?? 0, title: about(e, `a Tirion call for ${doing(e.role)} failed after ${duration(e.data.wallMs ?? 0)}`), text: [[why ? sentence(String(why)) : 'The records do not say why.']] })
+    } else if (e.role === 'crew' && m.startsWith('only ') && m.includes('disk free')) found.push(disk = { at: e.at, cost: 0, title: ['No new pull request for lack of disk space'], text: [[sentence(m)]] })
+    else if (disk && e.role === 'crew' && /MB of disk free again/.test(m)) { disk.end = e.at; disk.cost = e.at - disk.at; disk.text.push([sentence(m)]); disk = undefined }
+    else if (e.role === 'crew' && /^SonarQube has (?:no|not opened) project/.test(m)) {
+      if (!project) found.push(project = { at: e.at, cost: 0, title: ['SonarQube had no readable project'], text: [] })
+      project.text = [[sentence(m)]]
+    } else if (project && e.role === 'crew' && /^SonarQube has project/.test(m)) { project.end = e.at; project.text.push([sentence(m)]); project = undefined }
+    else if (e.role === 'crew' && m.startsWith('cannot publish the log')) found.push(publishing = { at: e.at, cost: 0, title: ['The log could not be published'], text: [[sentence(m)]] })
+    else if (publishing && m.startsWith('published ')) { publishing.end = e.at; publishing.text.push(['Publishing worked again later.']); publishing = undefined }
+    else if (m.startsWith('publishing stopped')) found.push({ at: e.at, cost: 0, title: ['Publishing the log was stopped for the rest of the shift'], text: [[sentence(m)]] })
+    else if (/^(?:an error in the crew|could not finish|put at the end of the queue|set aside without a verdict|cannot read intake|no \w+ on GitHub)/.test(m)) {
+      const [what, ...why] = m.split(': ')
+      found.push({ at: e.at, cost: 0, title: about(e, what!), text: why.length ? [[sentence(why.join(': '))]] : [] })
+    } else if (e.role === 'crew' && e.event === 'retry' && !/^waiting [\d.]+ \w+/.test(m)) found.push({ at: e.at, cost: 0, title: about(e, 'something went wrong'), text: [[sentence(m)]] })
+  }
+  return found.sort((a, b) => a.at - b.at)
+}
+
+// ---- the report ----
+export function compose(night: Night & { list?: Set<string> }): Page {
+  const { pulls, events } = night, of = (kind: Kind) => pulls.filter(p => p.kind === kind), blocks: Block[] = []
+  const heading = (text: string) => blocks.push({ kind: 'heading', text }), say = (...text: Rich) => blocks.push({ kind: 'paragraph', text })
+  const page = (p: Pull) => `https://github.com/${p.repository}/pull/${p.number}`
+  const ours = (p: Pull): Inline => link(`${night.several ? p.repository.split('/')[1] : ''}#${p.number}`, page(p))
+  const name = (key: string): Rich => { const p = pulls.find(p => p.key === key); return [p ? ours(p) : key] }
+  const title = (p: Pull) => oneLine(p.origin?.title ?? p.clerk?.message?.split('\n')[0] ?? '', 140)
+  const heads = (p: Pull, what: string): Rich => [ours(p), `${title(p) ? ` ${title(p)}` : ''}: ${what}`]
+  const account = (o: Origin): Inline => { try { return link(o.account, `${new URL(o.url).origin}/${encodeURIComponent(o.account)}`) } catch { return o.account } }
+  const original = (p: Pull): Rich => p.origin ? [link(`${p.origin.repository}#${p.origin.number}`, p.origin.url), ' by ', account(p.origin)] : ['original not recorded']
+  const credit = (p: Pull): Block => ({ kind: 'paragraph', quiet: true, text: p.origin ? ['Original: ', ...original(p)] : ['The original and its author are not recorded.'] })
+  const record = (p: Pull, file: string): Inline => ({ text: file, href: `${p.folder}/${file}` })
+  const tests = (p: Pull) => p.verdict?.evidence?.base?.tests ?? p.verdict?.evidence?.head?.tests
+  const differ = (p: Pull) => {
+    const v = p.verdict
+    if (!v) return 'results differ'
+    if (v.failures.some(f => f.kind === 'load')) return 'the tests no longer load'
+    const n = total(v), all = v.evidence?.head?.tests ?? 0
+    return `${all >= n ? `${n} of ${count(all, 'result')}` : count(n, 'result')} ${n === 1 ? 'differs' : 'differ'}`
+  }
+  const same = (p: Pull) => {
+    const e = p.verdict?.evidence, lines = e?.coverage ?? [], faults = e?.faults ?? [], n = tests(p)
+    if (!e || n === undefined) return 'The measurements are not recorded.'
+    return `${count(n, 'test')} gave the same results before and after. ${lines.filter(l => l.executed).length} of ${count(lines.length, 'changed line')} ran, and ${faults.filter(f => f.result === 'noticed').length} of ${count(faults.length, 'planted fault')} ${faults.length === 1 ? 'was' : 'were'} noticed.${e.omitted?.length ? ` There was no test ${e.omitted.map(l => l === 'public' ? 'through the public entry' : 'that calls the changed code directly').join(' and none ')}.` : ''}`
+  }
+  const wrong = incidents(night, name), stops = wrong.filter(x => x.stop), first = events[0], last = events.at(-1)
+  const seen = of('public'), direct = of('direct'), unclear = of('cannot tell'), merged = of('merged'), kept = of('kept'), scope = of('out of scope'), working = of('working'), unreached = of('not reached')
+
+  // 1. The night in a paragraph
+  heading('The night in a paragraph')
+  const period = first && last ? `from ${clock(first.at)}${day(first.at) === day(last.at) ? '' : ` on ${day(first.at)}`} to ${clock(last.at)} UTC on ${day(last.at)}, ${duration(last.at - first.at)}` : undefined
+  const parts = ([[scope.length, 'out of scope'], [working.length, 'not finished'], [unreached.length, 'not reached']] as const).filter(([n]) => n).map(([n, what]) => `${n} ${n === 1 ? 'is' : 'are'} ${what}`)
+  const text: Rich = [pulls.length ? `The queue had ${count(pulls.length, 'pull request')}${period ? `, and the log runs ${period}` : ''}. ` : `The queue was empty${period ? `; the log runs ${period}` : ''}. `]
+  if (pulls.length) {
+    const changed = seen.length + direct.length, some = (n: number) => n || 'None'
+    text.push(`${some(merged.length)} ${merged.length > 1 ? 'were' : 'was'} merged. ${some(changed)} changed behaviour${!seen.length ? changed ? ', and none of these needs a person for something users can see. ' : ', so none needs a person for that. '
+      : `, and ${seen.length === changed ? changed === 1 ? 'it needs' : 'all of them need' : `${seen.length} of them ${seen.length === 1 ? 'needs' : 'need'}`} a person, because the change shows through the public entry. `}`,
+      ...(unclear.length ? [`For ${unclear.length} the crew could not tell. `] : []), ...(kept.length ? [`${kept.length} kept behaviour but ${kept.length === 1 ? 'was' : 'were'} not merged. `] : []), ...(parts.length ? [`Of the others, ${parts.join(', ')}. `] : []))
+  }
+  const continued = stops.filter(x => x.stop!.wentOn).length
+  if (night.hasLog) text.push(!stops.length ? 'The crew was not stopped.' : `The crew was stopped ${stops.length === 1 ? 'once' : stops.length === 2 ? 'twice' : `${stops.length} times`} and ${continued === stops.length ? `went on ${stops.length === 1 ? 'from there' : stops.length === 2 ? 'both times' : 'every time'}` : continued ? `went on ${continued === 1 ? 'once' : `${continued} times`}` : 'has not gone on since'}.`)
+  say(...text)
+  const best = (list: Pull[]) => list.flatMap(p => shown(p, 1).map(f => ({ p, f }))).sort((a, b) => clarity(a.f) - clarity(b.f))
+  for (const { p, f } of [...best(seen), ...best(direct)].slice(0, 2)) say('In ', ours(p), ' (', ...original(p), '), ', ...told(f), p.kind === 'direct' ? ', on a direct call.' : '.')
+  if (!night.ended && last) say(`The end of the shift is not in the log. Everything here counts up to ${clock(last.at, true)} UTC on ${day(last.at)}, the last record.`)
+  if (night.missing.length) say('Missing records: ', night.missing.join(' '))
+
+  // 2. and 3. Changed
+  heading('Needs a person: behaviour changed where users can see it')
+  if (!seen.length) say('None.')
+  for (const p of seen) {
+    const v = p.verdict, inner: Block[] = [credit(p)]
+    if (v) {
+      const claim = claimSentence(v.claim), rows = shown(p, 3), n = total(v), listed = v.failures.filter(f => f.level === 'public').length
+      inner.push({ kind: 'paragraph', text: claim ? prose(claim) : ['The claim was not recorded.'] })
+      inner.push({ kind: 'changes', rows: rows.map(change) })
+      const least = v.failuresNotListed ? 'At least ' : ''
+      if (n > rows.length) inner.push({ kind: 'paragraph', text: [`${least}${listed} of the ${n} differences ${listed === 1 ? 'shows' : 'show'} through the public entry. `, record(p, 'verdict.json'), v.failuresNotListed ? ` lists the first ${v.failures.length}.` : ' lists them all.'] })
+      if (v.reproduce) inner.push({ kind: 'command', text: v.reproduce })
+    } else inner.push({ kind: 'paragraph', text: [`${sentence(p.outcome?.reason ?? 'results differ')} The inputs, and whether they go through the public entry, are not known: verdict.json is missing.`] })
+    blocks.push({ kind: 'entry', title: heads(p, differ(p)), blocks: inner })
+  }
+  heading('Changed on direct calls only')
+  if (!direct.length) say('None.')
+  else say('Users of the public entry did not see a difference with the inputs that were tested. Code that calls the changed module directly does.')
+  for (const p of direct) {
+    const f = shown(p, 1)[0], inner: Block[] = [credit(p)]
+    if (f) inner.push({ kind: 'paragraph', text: [...told(f), '.', ...(p.verdict!.evidence?.omitted?.includes('public') ? [' No test went through the public entry here, so nothing is known about its users.'] : [])] })
+    if (p.verdict?.reproduce) inner.push({ kind: 'command', text: p.verdict.reproduce })
+    blocks.push({ kind: 'entry', title: heads(p, differ(p)), blocks: inner })
+  }
+
+  // 4. Couldn't tell
+  heading("Couldn't tell")
+  if (!unclear.length) say('None.')
+  const groups = new Map<string, Pull[]>()
+  const reasonOf = (p: Pull) => p.verdict?.reason ?? p.outcome?.reason ?? 'no reason is recorded'
+  for (const p of unclear) { const group = unclearGroup(reasonOf(p)); groups.set(group, [...groups.get(group) ?? [], p]) }
+  for (const [group, list] of groups) {
+    say(`${group}: ${count(list.length, 'pull request')}.`)
+    for (const p of list) blocks.push({ kind: 'entry', title: heads(p, 'no verdict'), blocks: [credit(p), { kind: 'paragraph', text: [sentence(sides(reasonOf(p)), 300)] }] })
+  }
+
+  // 5. Merged
+  heading('Merged')
+  if (!merged.length) say('None.')
+  else {
+    const odd = merged.filter(p => p.outcome && (p.outcome.gate?.status !== 'OK' || p.outcome.gate.commit !== p.outcome.commits?.at(-1)))
+    say(`Before a merge the same tests gave the same results on the old and the new code, every changed line ran, the tests noticed a planted fault on each of them, and SonarQube's gate was OK for exactly the commit that was merged. This covers the tested inputs, not every input.`)
+    if (odd.length) say('The records do not show an OK gate on the last commit for ', ...odd.flatMap((p, i) => [...(i ? [', '] : []), ours(p)]), '.')
+    const commit = (p: Pull, sha: string): Inline => link(short(sha), `https://github.com/${p.repository}/commit/${sha}`)
+    blocks.push({ kind: 'table', head: ['Pull request', 'Original', 'Tests added', 'Gate', 'Merge commit'], rows: merged.map(p => {
+      const g = p.outcome?.gate, omitted = p.verdict?.evidence?.omitted ?? []
+      return [[ours(p), ` ${title(p)}`], original(p), [tests(p) === undefined ? 'not recorded' : `${tests(p)}${omitted.length ? `, none ${omitted.includes('public') ? 'through the public entry' : 'on direct calls'}` : ''}`],
+        g ? [link(g.status, g.url), ' on ', commit(p, g.commit)] : ['not recorded'], p.outcome?.mergeCommit ? [commit(p, p.outcome.mergeCommit)] : ['not recorded']]
+    }) })
+    const combined = merged.filter(p => p.mergeCheck?.ok)
+    if (combined.length) say(`For ${combined.length} of them the target branch had moved. There the merged result was tested too, with the tests of the pull requests merged before.`)
+  }
+
+  // 6. Kept but not merged
+  heading('Kept but not merged')
+  if (!kept.length) say('None.')
+  for (const p of kept) {
+    const reason = p.outcome?.reason ?? p.queued?.parked?.reason, g = p.outcome?.gate
+    blocks.push({ kind: 'entry', title: heads(p, p.waiting ? 'waiting for SonarQube' : reason ? keptGroup(reason) : 'the reason is not recorded'), blocks: [credit(p),
+      { kind: 'paragraph', text: [reason ? sentence(reason) : 'outcome.json is missing, so the reason is not known.', ...(g ? [' The gate was ', link(g.status, g.url), ` on ${short(g.commit)}, which holds the change and the tests the crew added.`] : []), ` ${same(p)}`] }] })
+  }
+
+  // 7. What went wrong
+  heading('What went wrong tonight')
+  const most = wrong.reduce<Incident | undefined>((a, b) => b.cost > (a?.cost ?? 0) ? b : a, undefined)
+  if (!night.hasLog) say('Not known: events.jsonl is missing.')
+  else if (!wrong.length) say('Nothing.')
+  const long = !!first && !!last && last.at - first.at >= 24 * 60 * minute, when = (at: number) => (long ? `${day(at).replace(/ \d+$/, '')} ` : '') + clock(at, true)
+  for (const x of most ? [most, ...wrong.filter(x => x !== most)] : wrong) blocks.push({ kind: 'entry', title: x.title, blocks: [
+    { kind: 'paragraph', quiet: true, text: [`${when(x.at)}${x.end !== undefined && x.end - x.at >= 1000 ? ` to ${when(x.end)}, ${duration(x.end - x.at)}` : ''}${x === most ? wrong.length > 1 ? '. This cost the most time.' : '' : ''}`] },
+    ...x.text.map((text): Block => ({ kind: 'paragraph', text }))] })
+
+  // 8. The whole queue
+  heading('Every pull request in the queue')
+  const result = (p: Pull): string => ({ public: 'changed, seen through the public entry', direct: 'changed, on direct calls only', 'cannot tell': 'cannot tell', merged: 'kept, merged', kept: p.waiting ? 'kept, waiting for SonarQube' : 'kept, not merged',
+    'out of scope': `out of scope: ${oneLine(p.verdict?.reason ?? p.outcome?.reason ?? 'no reason is recorded', 160)}`, working: `${p.verdict ? `${p.verdict.verdict}, ` : ''}not finished${p.last ? `: last seen ${doing(p.last.step)}, ${clock(p.last.at)}` : ''}`, 'not reached': p.queued?.deferred ? 'not finished: a service did not answer' : 'not reached' })[p.kind]
+  if (!pulls.length) say('The queue was empty.')
+  else blocks.push({ kind: 'fold', summary: `${pulls.length === 1 ? 'The one pull request' : pulls.length === 2 ? 'Both pull requests' : `All ${pulls.length} pull requests`}, in the order of the queue`, blocks: [{ kind: 'table', head: ['Pull request', 'Original', 'Result'], rows: pulls.map(p => [[ours(p), ` ${title(p)}`], original(p), [result(p)]]) }] })
+
+  // 9. What it cost
+  heading('What it cost')
+  const made: Call[] = night.hasLog ? events.filter(e => ['claim', 'pinner'].includes(e.role) && e.data.status).map(e => e.data as Call) : pulls.flatMap(p => p.calls)
+  const cut = events.filter(e => e.role === 'Tirion' && e.event === 'crash' || e.data.interrupted).length, silent = made.filter(c => typeof c.inputTokens !== 'number').length
+  const sum = (key: 'inputTokens' | 'cachedTokens' | 'outputTokens') => made.some(c => typeof c[key] === 'number') ? number(made.reduce((n, c) => n + (c[key] ?? 0), 0)) : 'not recorded'
+  const times = pulls.flatMap(p => p.outcome?.finishedAt && p.outcome.durationMs !== undefined ? [{ p, ms: p.outcome.durationMs }] : []).sort((a, b) => a.ms - b.ms), middle = times.length / 2
+  const median = times.length ? (times[Math.ceil(middle) - 1]!.ms + times[Math.floor(middle)]!.ms) / 2 : undefined
+  const models = new Map<string, number>(); for (const c of made) if (c.model) models.set(c.model, (models.get(c.model) ?? 0) + 1)
+  const memory = Math.max(0, ...events.map(e => e.data.peakRssKb ?? 0), ...pulls.flatMap(p => p.calls.map(c => c.peakRssKb ?? 0)))
+  const down = stops.reduce((n, x) => n + x.cost, 0), idle = events.reduce((n, e, i) => n + (e.message.startsWith('the queue is empty') && events[i + 1] ? events[i + 1]!.at - e.at : 0), 0)
+  const extra = [...(down ? [`the crew was down for ${duration(down)} of it`] : []), ...(idle ? [`the queue was empty for ${duration(idle)}`] : [])]
+  const cost: Rich[][] = [
+    [['Time'], [first && last ? `${duration(last.at - first.at)}${extra.length ? `; ${extra.join(', ')}` : ''}` : 'not recorded']],
+    [['Time per finished pull request'], times.length ? [`median ${duration(median!)}, longest ${duration(times.at(-1)!.ms)} (`, ours(times.at(-1)!.p), `)${stops.length ? '. Time before a stop is not in these numbers' : ''}`] : ['none is finished']],
+    [['Tirion calls'], [`${made.length + cut}${cut ? `, ${cut} of them cut off by a stop without a record of tokens` : ''}${silent ? `; ${silent} did not report tokens` : ''}`]],
+    [['Tokens in'], [sum('inputTokens')]], [['Tokens cached'], [sum('cachedTokens')]], [['Tokens out'], [sum('outputTokens')]],
+    [['Model'], models.size ? [...models].flatMap(([model, n], i): Rich => [...(i ? [', '] : []), { code: model }, ...(models.size > 1 ? [` (${count(n, 'call')})`] : [])]) : ['not recorded']],
+    [['Peak memory'], [memory ? `${number(Math.round(memory / 1024))} MB, the largest command with its children` : 'not recorded']]]
+  blocks.push({ kind: 'fold', summary: `Time, ${count(made.length + cut, 'Tirion call')}, tokens and memory`, blocks: [{ kind: 'table', head: ['What', 'How much'], rows: cost }] })
+
+  // 10. The authors' own lists
+  if (night.list) {
+    const list = night.list, id = (p: Pull) => `${p.origin!.repository}#${p.origin!.number}`.toLowerCase(), owners = new Set([...list].map(x => x.split('/')[0]!))
+    const compared = pulls.filter(p => p.origin && (list.has(id(p)) || owners.has(p.origin.account.toLowerCase()) || owners.has(id(p).split('/')[0]!)))
+    const changed = (p: Pull) => p.kind === 'public' || p.kind === 'direct'
+    const both = compared.filter(p => list.has(id(p)) && changed(p)), they = compared.filter(p => list.has(id(p)) && !changed(p)), we = compared.filter(p => !list.has(id(p)) && changed(p))
+    const known = new Set(pulls.filter(p => p.origin).map(id)), outside = [...list].filter(x => !known.has(x)).length
+    heading("Beside the authors' own lists")
+    say(`Some authors published which of their own pull requests they later named as changing results. Their list has ${count(list.size, 'pull request')}, ${outside} of them not in this queue. ${count(compared.length, 'pull request')} in this queue ${compared.length === 1 ? 'is' : 'are'} by these authors. "Differs" means that a result is not the same as before, which can be intended.`)
+    const measured = (p: Pull): Rich => {
+      if (changed(p)) { const f = shown(p, 1)[0]; return [sentence(differ(p)), ...(f ? [' For example, ', ...told(f), p.kind === 'direct' ? ', on a direct call.' : '.'] : [])] }
+      if (p.kind === 'merged' || p.kind === 'kept' || p.verdict?.verdict === 'kept') return [same(p)]
+      return [p.kind === 'cannot tell' ? `No verdict: ${sentence(sides(reasonOf(p)), 300)}` : sentence(result(p))]
+    }
+    const side = (what: string, list: Pull[], detail: boolean) => {
+      say(`${what}: ${list.length || 'none'}.`)
+      if (!detail && list.length) say(...list.flatMap((p, i): Rich => [...(i ? ['; '] : []), ours(p), ' (', ...original(p), ')']), '.')
+      if (detail) for (const p of list) blocks.push({ kind: 'entry', title: heads(p, changed(p) ? 'differs in our tests, not in their list' : 'in their list, no difference in our tests'), blocks: [credit(p), { kind: 'paragraph', text: measured(p) }, ...(p.verdict?.reproduce && p.verdict.evidence?.present?.length ? [{ kind: 'command', text: p.verdict.reproduce } as Block] : [])] })
+    }
+    side('Both say it differs', both, false); side('Only they say it differs', they, true); side('Only we say it differs', we, true)
+  }
+  return { title: `Morning report: ${night.run}`, blocks }
+}
+
+export function claimSentence(claim: string | undefined): string | undefined {
+  if (!claim || claim.startsWith('Claim missing')) return undefined
+  const text = claim.replace(/\s+/g, ' ').trim()
+  for (let i = 0, code = false; i < text.length; i++) {
+    if (text[i] === '`') code = !code
+    else if (!code && /[.!?]/.test(text[i]!) && /^(?: ["'`(]?[A-Z`]|$)/.test(text.slice(i + 1))) return oneLine(text.slice(0, i + 1), 400)
+  }
+  return oneLine(text, 400)
+}
+const unclearGroup = (reason: string) => reason.startsWith('the crew failed') ? 'The crew itself failed, which says nothing about the change'
+  : /^waited twice/.test(reason) ? 'A service did not answer'
+  : /^tests did not execute/.test(reason) ? 'The tests did not reach every changed line'
+  : /^fault not noticed/.test(reason) ? 'The tests did not notice a planted fault'
+  : /no value-changing fault possible|only .*throw/.test(reason) ? 'On a changed line every possible fault throws, so nothing shows that the tests check its value'
+  : /^base (?:run|test)/.test(reason) ? 'The tests did not give steady results on the old code'
+  : /^head /.test(reason) ? 'The run on the new code could not be compared'
+  : /Tirion/.test(reason) ? 'A Tirion call failed' : 'Another reason'
+const keptGroup = (reason: string) => /merge conflict/.test(reason) ? 'merge conflict' : /^the merge with/.test(reason) ? 'the merged result fails a test' : /SonarQube/.test(reason) ? "SonarQube's gate is not OK"
+  : /moved the branch|keeps moving/.test(reason) ? 'a branch moved' : /closed|someone else merged/.test(reason) ? 'no longer open' : /GitHub refused/.test(reason) ? 'GitHub refused it' : 'not merged'
+
+// ---- report.md ----
+// Control characters and direction marks are shown, not obeyed.
+export const visible = (text: string) => text.replaceAll('\n', '\\n').replaceAll('\r', '\\r').replaceAll('\t', '\\t').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, c => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`)
+function md(rich: Rich, table = false): string {
+  const plain = (text: string) => visible(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replace(/[\\`*_[\]~|$]/g, '\\$&').replace(/^(\s*)([#+-]|\d+[.)](?=\s))/, (_, space, mark) => `${space}${mark.length > 1 ? mark.slice(0, -1) + '\\' + mark.at(-1) : '\\' + mark}`)
+  return rich.map(item => {
+    if (typeof item === 'string') return plain(item)
+    if ('href' in item) return `[${plain(item.text).replace(/^\\#/, '#')}](${encodeURI(item.href).replaceAll('%25', '%').replace(/[()|]/g, c => '%' + c.charCodeAt(0).toString(16))})`
+    const text = visible(item.code)
+    if (!text) return '(empty)'
+    const fence = '`'.repeat(1 + Math.max(0, ...(text.match(/`+/g) ?? []).map(run => run.length))), pad = /^[ `]|[ `]$/.test(text) ? ' ' : ''
+    return fence + pad + (table ? text.replaceAll('|', '\\|') : text) + pad + fence
+  }).join('')
+}
+export function markdown(page: Page): string {
+  const row = (cells: string[]) => `| ${cells.join(' | ')} |`, table = (head: string[], rows: string[][]) => [row(head), row(head.map(() => '---')), ...rows.map(row)].join('\n')
+  const block = (b: Block): string => {
+    if (b.kind === 'heading') return `## ${b.text}`
+    if (b.kind === 'paragraph') return md(b.text)
+    if (b.kind === 'entry') return [`### ${md(b.title)}`, ...b.blocks.map(block)].join('\n\n')
+    if (b.kind === 'changes') return table(['Input', 'Before', 'After'], b.rows.map(r => [md([{ code: r.input }], true), md([{ code: r.before }], true), md([{ code: r.after }, ...(r.note ? [` (${r.note})`] : [])], true)]))
+    if (b.kind === 'table') return table(b.head, b.rows.map(r => r.map(cell => md(cell, true))))
+    if (b.kind === 'command') return '```sh\n' + visible(b.text) + '\n```'
+    return b.blocks.map(block).join('\n\n')
+  }
+  return [`# ${md([page.title])}`, ...page.blocks.map(block)].join('\n\n') + '\n'
+}
+
+export async function writeReport(options: ReportOptions): Promise<string[]> {
+  const document = compose(await load(options)), folder = path.join(path.resolve(options.root), 'runs', options.run)
+  atomic(path.join(folder, 'report.md'), markdown(document), true)
+  atomic(path.join(folder, 'report.html'), page(document), true)
+  return ['report.md', 'report.html'].map(file => `runs/${options.run}/${file}`)
+}

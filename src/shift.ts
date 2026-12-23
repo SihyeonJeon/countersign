@@ -8,6 +8,7 @@ import { atomic, logger, relativeText } from './log.ts'
 import { review, readJSON } from './state.ts'
 import { interruptibleSleep } from './gatekeeper.ts'
 import type { GateRuntime, Parking } from './gatekeeper.ts'
+import { writeReport } from './report.ts'
 import { Journal } from './journal.ts'
 import type { PublishSettings } from './journal.ts'
 import { missingProject, Sonar } from './sonar.ts'
@@ -240,6 +241,9 @@ export async function shift(options: ShiftOptions, hooks: ShiftHooks = {}) {
       say(e.verdict ? `${e.verdict}${e.action ? `, ${e.action}` : ''}` : e.parked ? 'kept, waiting for SonarQube' : e.aside ? `no verdict yet, a later start tries again: ${e.aside.reason}` : e.deferred ? 'no verdict yet, a later start tries again' : 'not reached')
     }
     ctx.pr = 'shift'; say(`end of the shift: ${summary()}`)
+    // Before the last publish, so that the branch gets it.
+    try { await writeReport(options) }
+    catch (error) { say(`cannot write the morning report: ${plainReason(error)}`) }
     s.closed = true; save()
     await journal?.publish(`Night shift: ${summary()}`)
   } finally { process.off('SIGINT', stopInt); process.off('SIGTERM', stopTerm); await recovery.close() }
