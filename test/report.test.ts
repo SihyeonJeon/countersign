@@ -221,6 +221,16 @@ test('stops of a practice run are said to be on purpose, those of a real run are
   assert.doesNotMatch((await report(t, { events, pulls: { 1: {} } })).md, /on purpose/)
 })
 
+test('a changed file that no check covers is named, and a record without the list reads as before', async t => {
+  const files = [{ file: 'a.js', status: 'checked' }, { file: 'data.json', status: 'not checkable' }], reason = 'no check covers data.json, which this pull request also changes'
+  const changed = { failures: [failure('f(1)', '2', '3')] }
+  const pulls = (more: object) => ({ 1: { verdict: verdict(1, 'cannot tell', { reason, ...more }), outcome: outcome('commented', 'cannot tell', { reason }) }, 2: { verdict: verdict(2, 'changed', { ...changed, ...more }), outcome: outcome('commented', 'changed') } })
+  const { md } = await report(t, { pulls: pulls({ files }) }), old = (await report(t, { pulls: pulls({}) })).md
+  assert.match(section(md, "Couldn't tell"), /The pull request also changes a file that the tests can't check: 1 pull request\.[^]*No check covers data\.json, which this pull request also changes\./)
+  assert.match(section(md, 'Needs a person'), /Besides, no check covers data\.json, which this pull request also changes\./)
+  assert.doesNotMatch(old, /Besides/); assert.equal(md.replace('Besides, no check covers data.json, which this pull request also changes.\n\n', ''), old)
+})
+
 describe('the real crew over the practice repository', () => {
   test('killed once: the shift writes the report at its end, and the command writes it again', async t => {
     const dir = await mkdtemp(path.join(tmpdir(), 'countersign-report-'))

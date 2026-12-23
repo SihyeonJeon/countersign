@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises'
+import { chmod, mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
@@ -10,6 +10,8 @@ import { checkTests, referee, runBase, runHead } from '../src/referee.ts'
 import { verdict, report } from '../src/verdict.ts'
 import { publicVerdict } from '../src/publication.ts'
 import { runTests } from '../src/runner.ts'
+import { unchecked, uncheckedText } from '../src/files.ts'
+import { Gatekeeper } from '../src/gatekeeper.ts'
 import type { Context } from '../src/contracts.ts'
 
 const exec = promisify(execFile)
@@ -20,7 +22,8 @@ function tests(module: string, cases = [["f(1)", '2']]) {
     + cases.map(([input, expected]) => `test(${JSON.stringify(input)}, () => assert.equal(outcome(() => ${input}), ${JSON.stringify(expected)}))`).join('\n') + '\n'
 }
 
-async function fixture(t: { after: (fn: () => Promise<void>) => void }, base: string, head: string, options: { publicHead?: string; publicBase?: string } = {}) {
+async function fixture(t: { after: (fn: () => Promise<void>) => void }, base: string, head: string, options: { publicHead?: string; publicBase?: string; baseFiles?: Record<string, string>; headFiles?: Record<string, string> } = {}) {
+  const put = async (files: Record<string, string> = {}) => { for (const [file, text] of Object.entries(files)) { await mkdir(path.dirname(path.join(origin, file)), { recursive: true }); await writeFile(path.join(origin, file), text) } }
   const root = await mkdtemp(path.join(tmpdir(), 'countersign-test-'))
   t.after(() => rm(root, { recursive: true, force: true }))
   const origin = path.join(root, 'origin')
@@ -29,10 +32,10 @@ async function fixture(t: { after: (fn: () => Promise<void>) => void }, base: st
   await git('init', '-b', 'main'); await git('config', 'user.email', 'tests@example.invalid'); await git('config', 'user.name', 'Tests')
   await writeFile(path.join(origin, 'package.json'), '{"type":"module"}\n')
   await writeFile(path.join(origin, 'index.js'), options.publicBase ?? "export { f } from './module.js'\n")
-  await writeFile(path.join(origin, 'module.js'), base)
+  await writeFile(path.join(origin, 'module.js'), base); await put(options.baseFiles)
   await git('add', '.'); await git('commit', '-m', 'base')
   await git('branch', 'base')
-  await writeFile(path.join(origin, 'module.js'), head)
+  await writeFile(path.join(origin, 'module.js'), head); await put(options.headFiles)
   if (options.publicHead !== undefined) await writeFile(path.join(origin, 'index.js'), options.publicHead)
   await git('add', '.'); await git('commit', '--allow-empty', '-m', 'change f')
   await git('update-ref', 'refs/pull/1/head', 'HEAD')
@@ -198,6 +201,64 @@ test('a changed operand that can decide nothing ends as cannot tell and is named
   const e = await referee(ctx, scope)
   assert.equal(verdict(ctx, scope, e).verdict, 'cannot tell')
   assert.match(e.feedback, /: `isNaN\(x\)` never decided a result$/)
+})
+
+test('a changed blank in a string on a line no test reaches is not kept beside a harmless rewrite', async t => {
+  const base = "export function f(x) {\n if (x < 0) {\n  return 'a b'\n }\n return x + 1\n}\n"
+  const { ctx, scope, add } = await fixture(t, base, base.replace('a b', 'a  b').replace('x + 1', '1 + x'))
+  await add('public')
+  const e = await referee(ctx, scope)
+  assert.equal(verdict(ctx, scope, e).verdict, 'cannot tell'); assert.match(e.feedback, /didn't execute: base module.js:3/)
+  await add('public', tests('./index.js', [['f(1)', '2'], ['f(-1)', "'a b'"]]))
+  assert.equal(verdict(ctx, scope, await referee(ctx, scope)).verdict, 'changed')
+})
+
+test('a changed file that no check covers makes kept impossible, and changed stays changed', async t => {
+  const base = "import data from './data.json' with { type: 'json' }\nexport const other = () => data.other\nexport function f(x) {\n return x + data.fee\n}\n"
+  const json = (fee: number, other: number) => ({ 'data.json': JSON.stringify({ fee, other }) }), reason = 'no check covers data.json, which this pull request also changes'
+  for (const [fee, other, expected] of [[1, 9, 'cannot tell'], [2, 1, 'changed']] as const) {
+    const { ctx, scope, add } = await fixture(t, base, base.replace('x + data.fee', 'data.fee + x'), { baseFiles: json(1, 1), headFiles: json(fee, other) })
+    await add('public')
+    const e = await referee(ctx, scope), v = verdict(ctx, scope, e)
+    assert.equal(v.verdict, expected, e.feedback); assert.equal(e.ok, true, 'settled without another call of the Pinner'); assert.deepEqual(e.faults, [])
+    assert.equal(v.reason, expected === 'changed' ? undefined : reason)
+    const files = [{ file: 'data.json', status: 'not checkable' }, { file: 'module.js', status: 'checked' }]
+    assert.deepEqual(v.files, files); assert.deepEqual(publicVerdict(v, scope).files, files)
+    assert.match(report(ctx, v), /## Changed files\n\n\| File \| What was done with it \|\n\| --- \| --- \|\n\| data\.json \| not checkable \|\n\| module\.js \| checked: /)
+    // A record of an earlier version has no list, and its report no table.
+    assert.doesNotMatch(report(ctx, { ...v, files: undefined }), /Changed files/)
+    const comment = Gatekeeper.prototype.commentText.call({} as never, v, { repairs: 0, commits: [] })
+    assert.ok(comment.includes(expected === 'changed' ? `Besides, ${reason}.` : `What is missing: ${reason}.`), comment); assert.equal(comment.split(reason).length, 2)
+  }
+})
+
+test('plain documentation beside a harmless rewrite is kept', async t => {
+  const { ctx, scope, add } = await fixture(t, original, original.replace('x + 1', '1 + x'), { headFiles: { 'HISTORY.md': 'news\n', LICENSE: 'free\n' } })
+  await add('public')
+  const e = await referee(ctx, scope), v = verdict(ctx, scope, e)
+  assert.equal(v.verdict, 'kept', e.feedback); assert.deepEqual(v.files?.map(f => f.status), ['documentation', 'documentation', 'checked'])
+})
+
+test('every changed file has a status, and the own tests of the crew have none', async t => {
+  const source = "export const a = () => readFileSync('texts/used.txt')\n// see free.txt\n"
+  const baseFiles = { 'reader.js': source, 'texts/used.txt': 'a', 'free.txt': 'a', 'notes.js': '// a\n', 'mode.js': 'f()\n', 'run.sh': 'a', 'gone.js': '// only words\n', 'old.yml': 'a: 1\nb: 2\n', 'lib/built.json': '1', 'Changelog': 'a', '.gitattributes': '*.js -diff\n' }
+  const { ctx, add, git, origin } = await fixture(t, original, original.replace('+ 1', '+ 2'), { baseFiles, headFiles: { 'texts/used.txt': 'b', 'free.txt': 'b', 'notes.js': '// b\n', 'lib/built.json': '2', Changelog: 'b', 'public.test.mjs': 'ours', 'docs/a b.MD': 'x', 'data.wasm': '\0' } })
+  await chmod(path.join(origin, 'mode.js'), 0o755); await chmod(path.join(origin, 'run.sh'), 0o755)
+  await git('mv', 'old.yml', 'new.yml'); await git('rm', '-q', 'gone.js'); await symlink('module.js', path.join(origin, 'link.js'))
+  await git('add', '.'); await git('commit', '-m', 'more'); await git('update-ref', 'refs/pull/1/head', 'HEAD')
+  ctx.target.excluded = ['lib/']
+  const scope = await clerk(ctx)
+  assert.deepEqual(Object.fromEntries(scope.changed!.map(f => [f.file, f.why ? `${f.status}: ${f.why}` : f.status])), {
+    'module.js': 'checked', 'notes.js': 'no executable change', 'lib/built.json': 'excluded', Changelog: 'documentation', 'free.txt': 'documentation', 'docs/a b.MD': 'documentation',
+    'texts/used.txt': 'not checkable: reader.js names it', 'mode.js': 'not checkable: its file mode changed', 'gone.js': 'not checkable: it was deleted and held no code that could run',
+    'run.sh': 'not checkable', 'old.yml': 'not checkable', 'new.yml': 'not checkable', 'data.wasm': 'not checkable', 'link.js': 'not checkable' })
+  await add('public')
+  const v = verdict(ctx, scope, null)
+  assert.match(report(ctx, v), /\| module\.js \| source code to check, but no tests ran \|/)
+  assert.equal(uncheckedText(unchecked(scope.changed)).split(' and 3 more, which').length, 2)
+  ctx.target.maxFiles = 0
+  const large = await clerk(ctx)
+  assert.equal(large.status, 'out of scope'); assert.deepEqual(large.changed!.find(f => f.file === 'module.js'), { file: 'module.js', status: 'not checkable', why: 'the change exceeds the limits' })
 })
 
 test('an additions-only PR is kept only when its new line is reached and its fault noticed', async t => {

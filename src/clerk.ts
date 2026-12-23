@@ -2,8 +2,9 @@ import { mkdir, readFile, rename, rm, writeFile, access } from 'node:fs/promises
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { analyzeSyntax } from './syntax.ts'
+import { fileChanges, listFiles, sourceFiles } from './files.ts'
 import { fetchFailure, networkFailure, Unavailable } from './outside.ts'
-import type { ClerkResult, Context } from './contracts.ts'
+import type { ClerkResult, CodeLine, Context } from './contracts.ts'
 
 export async function git(ctx: Context, args: string[], cwd = ctx.mirror): Promise<string> {
   const result = await ctx.exec(['git', ...args], cwd, 'git')
@@ -34,15 +35,16 @@ export async function inventory(ctx: Context): Promise<ClerkResult> {
   const base = await git(ctx, ['merge-base', 'refs/heads/review-base', head])
   if (ctx.reviewId) for (const [name, sha] of [['base', base], ['head', head]]) await git(ctx, ['update-ref', `refs/countersign/${ctx.reviewId}/${name}`, sha!])
   // Our own tests from an earlier review of this pull request are not part of the change.
-  const all = (await git(ctx, ['diff', '--name-only', '-z', '--no-renames', base, head])).split('\0').filter(Boolean)
-  const tests = [ctx.target.publicTest, ctx.target.directTest], files = all.filter(f => !tests.includes(f))
+  const all = await fileChanges(ctx, base, head)
+  const tests = [ctx.target.publicTest, ctx.target.directTest], files = all.filter(c => !tests.includes(c.file))
   const others = files.length < all.length ? ['.', ...tests.map(f => `:(exclude,literal)${f}`)] : []
   const diff = await git(ctx, ['diff', '--no-ext-diff', '--no-renames', '--unified=0', base, head, '--', ...others])
   const message = others.length && await git(ctx, ['log', '-1', '--format=%B', `${base}..${head}`, '--', ...others]) || await git(ctx, ['show', '-s', '--format=%B', head])
   await writeFile(path.join(ctx.artifacts, 'diff.patch'), diff + '\n')
-  const source = files.filter(f => /\.(?:[cm]?js|jsx|tsx?)$/.test(f) && !ctx.target.excluded.some(p => f === p || f.startsWith(p)))
+  const source = sourceFiles(ctx, files)
   const result: ClerkResult = { status: 'ready', base, head, diff, message, files: source, lines: [], faults: [] }
-  const out = (reason: string) => ({ ...result, status: 'out of scope' as const, reason })
+  const list = (lines?: CodeLine[]) => listFiles(ctx, files, [base, head], lines)
+  const out = async (reason: string, lines?: CodeLine[]) => ({ ...result, status: 'out of scope' as const, reason, changed: await list(lines) })
   if (!source.length) return out('no included source changes (non-source or excluded files only)')
   let count = 0, inHunk = false
   for (const line of diff.split('\n')) {
@@ -59,11 +61,13 @@ export async function inventory(ctx: Context): Promise<ClerkResult> {
       if (!listed) return ''
       throw new Error(`can't read ${revision}:${file}: ${found.stderr}`)
     }
-    const patch = await git(ctx, ['diff', '--no-ext-diff', '--no-renames', '--unified=0', base, head, '--', file])
+    // As text also where an attribute of the repository calls the file binary.
+    const patch = await git(ctx, ['diff', '--text', '--no-ext-diff', '--no-renames', '--unified=0', base, head, '--', file])
     const analyzed = await analyzeSyntax(file, await contents(base), await contents(head), patch)
     result.lines.push(...analyzed.lines); result.faults.push(...analyzed.faults)
   }
-  if (!result.lines.length) return out('source changes contain no executable code (comments, whitespace or types only)')
+  if (!result.lines.length) return out('source changes contain no executable code (comments, whitespace or types only)', [])
+  result.changed = await list(result.lines)
   await writeFile(path.join(ctx.artifacts, 'clerk.json'), JSON.stringify(result, null, 2) + '\n')
   return result
 }

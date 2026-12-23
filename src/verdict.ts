@@ -1,11 +1,14 @@
 import { quote, refusedText } from './runner.ts'
 import { clip as oneLine, count } from './log.ts'
-import type { CaseFailure, ClerkResult, Context, Evidence, Refusal, Verdict } from './contracts.ts'
+import { unchecked, uncheckedText } from './files.ts'
+import type { CaseFailure, ChangedFile, ClerkResult, Context, Evidence, Refusal, Verdict } from './contracts.ts'
 
 export function verdict(ctx: Context, clerk: ClerkResult, evidence: Evidence | null, claim?: string): Verdict {
+  const open = unchecked(clerk.changed)
   const decision = clerk.status !== 'ready' ? clerk.status : !evidence?.ok ? 'cannot tell'
-    : evidence.head && !evidence.head.ok ? 'changed' : evidence.noFault?.length || evidence.head?.refusals?.length ? 'cannot tell' : 'kept'
-  return { verdict: decision, reason: clerk.reason ?? evidence?.reason, pr: ctx.pr, base: clerk.base, head: clerk.head,
+    : evidence.head && !evidence.head.ok ? 'changed' : evidence.noFault?.length || evidence.head?.refusals?.length || open.length ? 'cannot tell' : 'kept'
+  const reason = clerk.reason ?? evidence?.reason ?? (decision === 'cannot tell' && open.length ? uncheckedText(open) : undefined)
+  return { verdict: decision, reason, ...(clerk.changed ? { files: clerk.changed } : {}), pr: ctx.pr, base: clerk.base, head: clerk.head,
     failures: evidence?.head?.failures ?? [], evidence, noFault: [...clerk.lines.filter(l => l.noFault), ...(evidence?.noFault ?? [])],
     origin: ctx.origin, reproduce: ctx.reproduce ?? `node --test ${[ctx.target.publicTest, ctx.target.directTest].filter(f => evidence?.present.includes(f === ctx.target.publicTest ? 'public' : 'direct')).map(quote).join(' ')}`, claim }
 }
@@ -93,6 +96,14 @@ function noDifference(e: Evidence | null): string {
   if (!e?.fingerprint) return 'No tests ran for this verdict, so there are no results to compare or to run again.'
   return e.head ? 'No recorded result differs between the old and the new code.' : "The tests didn't run on the new code, so there are no results to compare."
 }
+const did = ({ status, why }: ChangedFile, ran: boolean) => {
+  if (status === 'checked') return ran ? 'checked: the evidence below is about its changed lines' : 'source code to check, but no tests ran'
+  return { 'no executable change': 'no executable change: only comments, white space or types', excluded: 'excluded by the settings', documentation: 'documentation',
+    'not checkable': `not checkable${why ? `: ${why}` : ''}` }[status]
+}
+// Records of earlier versions have no such list.
+const fileTable = (files: ChangedFile[] | undefined, ran: boolean) => files?.length
+  ? ['', '## Changed files', '', '| File | What was done with it |', '| --- | --- |', ...files.map(f => `| ${cell(f.file)} | ${cell(did(f, ran))} |`)] : []
 export function report(_ctx: Context, result: Verdict): string {
   const e = result.evidence, accepted = !!e?.fingerprint // only accepted tests get one
   const lines = [`# ${result.verdict}`, '', ...(result.reason ? [firstLine(result.reason), ''] : []),
@@ -113,7 +124,7 @@ export function report(_ctx: Context, result: Verdict): string {
   if (refused.length) lines.push('', '## Refused by the restriction', '', "The code asked for this and didn't get it, whether or not it caught the error.", '', '| Run | Test | Asked for |', '| --- | --- | --- |',
     ...refused.slice(0, 20).map(r => `| ${cell(r.run)} | ${cell(r.test ?? `${r.file}, outside a test`)} | ${cell(refusedText(r))} |`), ...(refused.length > 20 ? ['', `${count(refused.length - 20, 'more refusal')}, not listed here.`] : []))
   if (accepted) lines.push('', '## Reproduce', '', '```sh', result.reproduce, '```')
-  lines.push('', '## Executed evidence', '')
+  lines.push(...fileTable(result.files, accepted), '', '## Executed evidence', '')
   const base = e?.baseRuns?.[0]
   const whole = e?.head?.failures.filter(f => f.kind === 'hang' || f.kind === 'load').length ?? 0
   const levels = (['public', 'direct'] as const).map(level => `${level}: ${base?.names.filter(n => n.startsWith(level + ':')).length ?? 0} tests`)

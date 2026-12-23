@@ -68,19 +68,9 @@ const defaulted: Reader = node => {
 }
 const readers = [decision, operator, assignment, chain, defaulted]
 
-const quiet = new Set([K.OpenBraceToken, K.CloseBraceToken, K.OpenParenToken, K.CloseParenToken, K.CommaToken, K.SemicolonToken, K.EndOfFileToken, K.SyntaxList])
-// The changed tokens as the tree has them: a scan of one line goes wrong after `${a} it's`.
-function changedTokens(node: ts.Node, change: Span): Span[] {
-  const at = span(node), touches = change.start === change.end ? at.start <= change.start && at.end >= change.start : at.start < change.end && at.end > change.start
-  if (!touches || (node.kind >= K.FirstJSDocNode && node.kind <= K.LastJSDocNode)) return []
-  const children = node.getChildren()
-  if (children.length) return children.flatMap(child => changedTokens(child, change))
-  return quiet.has(node.kind) ? [] : [at]
-}
-
-// `nodes` are those of the file that aren't types; `own` is where the line's own fault is.
-export function branchPlants(tree: ts.SourceFile, nodes: ts.Node[], change: Span, own: Span): Plant[] {
-  const touched = changedTokens(tree, change)
+// `nodes` are those of the file that aren't types, `touched` the changed tokens; `own` is
+// where the line's own fault is.
+export function branchPlants(tree: ts.SourceFile, nodes: ts.Node[], touched: Span[], own: Span): Plant[] {
   const holdsAll = (at: Span) => touched.every(t => within(t, at))
   // A change in the body of a callback isn't one of the expression around that callback.
   const bodies = nodes.filter(n => ts.isBlock(n) && ts.isFunctionLike(n.parent)).map(span).filter(holdsAll)

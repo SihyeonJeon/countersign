@@ -1,35 +1,60 @@
 import ts from 'typescript'
 import { branchPlants } from './branches.ts'
 import type { Plant } from './branches.ts'
+import { readSource, touchedTokens, typeOnly } from './tokens.ts'
+import type { Source } from './tokens.ts'
 import type { CodeLine, Fault } from './contracts.ts'
 
 type Change = { line: number; from: number; to: number }
 type Side = 'base' | 'head'
 
-// Zero-context hunks retain the exact old/new line correspondence. Narrow paired
-// replacements to the changed characters, rather than mutating an unrelated call.
-function changes(diff: string): Record<Side, Change[]> {
+type Line = { line: number; text: string }
+const lineText = ({ text, starts }: Source, line: number) => text.slice(starts[line - 1], starts[line] === undefined ? undefined : starts[line] - 1)
+// Narrow paired replacements to the changed characters, rather than mutating an unrelated call.
+function alike(a: string, b: string): [prefix: number, suffix: number] {
+  const shorter = Math.min(a.length, b.length)
+  let prefix = 0, suffix = 0
+  while (prefix < shorter && a[prefix] === b[prefix]) prefix++
+  while (suffix < shorter - prefix && a.at(-1 - suffix) === b.at(-1 - suffix)) suffix++
+  return [prefix, suffix]
+}
+// A line that stayed can change too: between two new lines `/*` and `*/` it's a comment now.
+function otherCode(base: Source, head: Source, from: Record<Side, number>, until: number): Record<Side, Change>[] {
+  const found: Record<Side, Change>[] = []
+  for (let old = from.base, next = from.head; old < until && next <= head.starts.length; old++, next++) {
+    const text = lineText(base, old), whole = { from: 0, to: text.length }
+    if (text === lineText(head, next) && base.code(old) !== head.code(next)) found.push({ base: { line: old, ...whole }, head: { line: next, ...whole } })
+  }
+  return found
+}
+
+// Zero-context hunks retain the exact old/new line correspondence. Whether a pair holds
+// changed code is decided by the tokens of both whole lines.
+function changes(diff: string, base: Source, head: Source): Record<Side, Change[]> {
   const result: Record<Side, Change[]> = { base: [], head: [] }
-  let old = 0, next = 0, inHunk = false
-  let removed: { line: number; text: string }[] = [], added: typeof removed = []
+  let old = 0, next = 0, inHunk = false, after = { base: 1, head: 1 }
+  const stayed = (until: number) => otherCode(base, head, after, until).forEach(c => { result.base.push(c.base); result.head.push(c.head) })
+  let removed: Line[] = [], added: Line[] = []
   const flush = () => {
     for (let i = 0; i < Math.max(removed.length, added.length); i++) {
       const a = removed[i], b = added[i]
-      let prefix = 0, suffix = 0
-      if (a && b) {
-        while (prefix < Math.min(a.text.length, b.text.length) && a.text[prefix] === b.text[prefix]) prefix++
-        while (suffix < Math.min(a.text.length, b.text.length) - prefix && a.text.at(-1 - suffix) === b.text.at(-1 - suffix)) suffix++
-      }
-      const hasCode = (text: string) => ts.createScanner(ts.ScriptTarget.Latest, true, ts.LanguageVariant.Standard, text).scan() !== ts.SyntaxKind.EndOfFileToken
-      if (a && b && !hasCode(a.text.slice(prefix, a.text.length - suffix)) && !hasCode(b.text.slice(prefix, b.text.length - suffix))) continue
+      if (a && b && base.code(a.line) === head.code(b.line)) continue
+      const [prefix, suffix] = a && b ? alike(a.text, b.text) : [0, 0]
       if (a) result.base.push({ line: a.line, from: prefix, to: a.text.length - suffix })
       if (b) result.head.push({ line: b.line, from: prefix, to: b.text.length - suffix })
     }
     removed = []; added = []
   }
   for (const line of diff.split('\n')) {
-    const hunk = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(line)
-    if (hunk) { flush(); old = Number(hunk[1]); next = Number(hunk[2]); inHunk = true; continue }
+    const hunk = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/.exec(line)
+    if (hunk) {
+      const [, oldStart, oldCount = 1, nextStart, nextCount = 1] = hunk.map(n => n === undefined ? n : Number(n)) as [number, number, number | undefined, number, number | undefined]
+      flush(); old = oldStart; next = nextStart; inHunk = true
+      // Without lines on a side, a hunk names the line before it.
+      stayed(oldCount ? oldStart : oldStart + 1)
+      after = { base: oldStart + (oldCount || 1), head: nextStart + (nextCount || 1) }
+      continue
+    }
     if (line.startsWith('diff --git')) { flush(); inHunk = false }
     if (!inHunk) continue
     if (line.startsWith('-')) removed.push({ line: old++, text: line.slice(1) })
@@ -37,6 +62,7 @@ function changes(diff: string): Record<Side, Change[]> {
     else if (line.startsWith(' ')) { flush(); old++; next++ }
   }
   flush()
+  stayed(base.starts.length + 1)
   return result
 }
 
@@ -44,11 +70,6 @@ function condition(node: ts.Node): ts.Expression | undefined {
   if (ts.isIfStatement(node) || ts.isWhileStatement(node) || ts.isDoStatement(node)) return node.expression
   if (ts.isForStatement(node) || ts.isConditionalExpression(node)) return node.condition
   return undefined
-}
-function typeOnly(node: ts.Node): boolean {
-  return ts.isTypeNode(node) || ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)
-    || (ts.isImportDeclaration(node) && !!node.importClause?.isTypeOnly)
-    || (ts.isExportDeclaration(node) && node.isTypeOnly)
 }
 function valueExpression(node: ts.Node): node is ts.Expression {
   if (!ts.isExpression(node)) return false
@@ -65,6 +86,7 @@ function valueExpression(node: ts.Node): node is ts.Expression {
       || (ts.isForOfStatement(p) || ts.isForInStatement(p) || ts.isSwitchStatement(p)) && p.expression === node
   }
   if (ts.isStringLiteral(node) && (ts.isImportDeclaration(node.parent) || ts.isExportDeclaration(node.parent))) return false
+  if (ts.isTaggedTemplateExpression(node.parent) && node.parent.template === node) return false // `tag` needs a template
   if (ts.isLiteralExpression(node) && ts.isPropertyAssignment(node.parent) && node.parent.name === node) return false
   return !ts.isArrowFunction(node) && !ts.isFunctionExpression(node) && !ts.isClassExpression(node)
 }
@@ -73,28 +95,30 @@ function alternatives(node: ts.Expression): string[] {
   if (node.kind === ts.SyntaxKind.FalseKeyword) return ['true']
   if (ts.isNumericLiteral(node)) return [`(${Number(node.text) === 0 ? 1 : 0})`]
   if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return ['""', '"fault"']
+  // One matches nothing, the other everything.
+  if (ts.isRegularExpressionLiteral(node)) return ['(?!)', '(?:)'].map(never => `/${never}/${node.text.slice(node.text.lastIndexOf('/') + 1)}`)
   if (ts.isCallExpression(node) && node.arguments.length) return [`(${node.arguments[0]!.getText()})`]
   return ['false', '(0)', '""']
 }
 
 // The faults for the sides of changed branches, after those of the lines themselves and
 // without the ones that are already there. Each is named by its place, since a line can have many.
-function forSides(file: string, side: Side, tree: ts.SourceFile, plants: Plant[], own: Fault[]): Fault[] {
+function forSides(file: string, side: Side, { text, starts }: Source, plants: Plant[], own: Fault[]): Fault[] {
   const key = (f: { start: number; end: number; replacement: string }) => `${f.start}-${f.end}:${f.replacement}`
   const planted = new Set(own.filter(f => f.side === side).map(key))
   return plants.filter(p => !planted.has(key(p)) && planted.add(key(p))).map(({ start, end, replacement, deciding }) => {
-    const at = tree.getLineAndCharacterOfPosition(start), line = at.line + 1, original = tree.text.slice(start, end)
-    return { id: `${side}:${file}:${line}:${at.character + 1}-${at.character + 1 + end - start}:${replacement}`, file, line, side, start, end, replacement, original,
+    const line = starts.findLastIndex(s => s <= start) + 1, column = start - starts[line - 1]! + 1, original = text.slice(start, end)
+    return { id: `${side}:${file}:${line}:${column}-${column + end - start}:${replacement}`, file, line, side, start, end, replacement, original,
       description: `${side} ${file}:${line}: ${original} -> ${replacement}`, deciding }
   })
 }
 
 export function analyze(file: string, base: string, head: string, diff: string): { lines: CodeLine[]; faults: Fault[] } {
-  const inventory = changes(diff), lines: CodeLine[] = [], faults: Fault[] = []
+  const sources = { base: readSource(file, base), head: readSource(file, head) }
+  const inventory = changes(diff, sources.base, sources.head), lines: CodeLine[] = [], faults: Fault[] = []
   for (const side of ['base', 'head'] as const) {
-    const text = side === 'base' ? base : head
+    const source = sources[side], { text, starts } = source
     const tree = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true)
-    const starts = tree.getLineStarts()
     const nodes: ts.Node[] = [], plants: Plant[] = []
     const visit = (node: ts.Node) => { if (!typeOnly(node)) { nodes.push(node); ts.forEachChild(node, visit) } }
     visit(tree)
@@ -102,17 +126,7 @@ export function analyze(file: string, base: string, head: string, diff: string):
       const offset = starts[change.line - 1]
       if (offset === undefined) continue
       const end = starts[change.line] ?? text.length
-      const scanner = ts.createScanner(ts.ScriptTarget.Latest, true, tree.languageVariant, text.slice(offset, end))
-      const tokens: { start: number; end: number }[] = []
-      for (let token = scanner.scan(); token !== ts.SyntaxKind.EndOfFileToken; token = scanner.scan()) {
-        if ([ts.SyntaxKind.OpenBraceToken, ts.SyntaxKind.CloseBraceToken, ts.SyntaxKind.SemicolonToken,
-          ts.SyntaxKind.CommaToken, ts.SyntaxKind.OpenParenToken, ts.SyntaxKind.CloseParenToken].includes(token)) continue
-        const start = offset + scanner.getTokenPos(), stop = offset + scanner.getTextPos()
-        if (nodes.some(n => n !== tree && n.getStart(tree) <= start && n.end >= stop && !typeOnly(n))) tokens.push({ start, end: stop })
-      }
-      // Ignore changes confined to comments/trivia, including a comment on a code line.
-      const from = offset + change.from, to = offset + change.to
-      const touched = tokens.filter(t => from === to ? t.start <= from && t.end >= from : t.start < to && t.end > from)
+      const { touched, from, to } = touchedTokens(source, change.line, offset + change.from, offset + change.to)
       if (!touched.length) continue
       const obligation: CodeLine = { file, line: change.line, side }
       lines.push(obligation)
@@ -160,9 +174,9 @@ export function analyze(file: string, base: string, head: string, diff: string):
           description: `${side} ${file}:${change.line}: ${text.slice(start, stop)} -> ${replacement || '(remove statement)'}`,
           ...(replacement === 'undefined' ? { alternatives: alternatives(selected as ts.Expression) } : {}) })
       }
-      plants.push(...branchPlants(tree, nodes, { start: from, end: to }, { start, end: stop }))
+      plants.push(...branchPlants(tree, nodes, touched, { start, end: stop }))
     }
-    faults.push(...forSides(file, side, tree, plants, faults))
+    faults.push(...forSides(file, side, source, plants, faults))
   }
   return { lines, faults }
 }

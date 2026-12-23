@@ -17,4 +17,5 @@ async function parse(request: unknown): Promise<any> {
   })
 }
 export const analyzeSyntax = (file: string, base: string, head: string, diff: string): Promise<{ lines: CodeLine[]; faults: Fault[] }> => parse({ kind: 'analyze', file, base, head, diff })
+export const namesInText = (files: { file: string; text: string }[], names: string[]): Promise<{ file: string; names: string[] }[]> => parse({ kind: 'names', files, names })
 export const inspectImports = (file: string, text: string): Promise<{ imports: string[]; unsafe: boolean }> => parse({ kind: 'imports', file, text })

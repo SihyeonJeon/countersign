@@ -10,6 +10,7 @@ import { Tirion } from './tirion.ts'
 import type { AgentAnswer, Left } from './tirion.ts'
 import { report, verdict } from './verdict.ts'
 import { atomic, clip, count, relativeText, stepName } from './log.ts'
+import { unchecked } from './files.ts'
 import { refusedText } from './runner.ts'
 import type { Recovery } from './recovery.ts'
 import { Gatekeeper } from './gatekeeper.ts'
@@ -35,6 +36,7 @@ function startText(name: string, s: Review, attempt: number, left?: Left): strin
   if (name === 'verdict' || gateSteps.includes(name)) return false
   if (name === 'clerk') return 'reading the pull request'
   if (name === 'claim') return 'reading the change’s claim'
+  if (name.endsWith('faults') && unchecked(s.clerk!.changed).length) return false // none are planted
   if (name === 'pinner') return left ? `attempt ${attempt} of 3 ${leftText(left)}` : `attempt ${attempt} of 3: writing tests on base ${s.clerk!.base.slice(0, 7)}`
   return { tests: 'checking the test files', base: 'running tests twice on base', 'base-faults': 'planting faults on base', head: 'running tests on head', 'head-faults': 'planting faults on head' }[name] ?? name
 }
@@ -59,6 +61,7 @@ function doneText(name: string, s: Review): string | false {
   const side = name.startsWith('base') ? 'base' : 'head', changed = s.clerk!.lines.some(l => l.side === side)
   if (name === 'base') return `base: ${count(s.evidence!.base!.tests, 'test')} passed twice${changed ? ', every changed line executed' : '; the change only adds lines, so none to execute here'}`
   if (name === 'head') return `head: ${count(s.evidence!.head!.tests, 'test')}, ${count(s.evidence!.head!.failures.length, 'difference')}${refusedIn([s.evidence!.head!])}`
+  if (name.endsWith('faults') && unchecked(s.clerk!.changed).length) return `${side}: no faults planted, since a changed file that no check covers rules out "kept"`
   if (name.endsWith('faults')) return `${side}: ${faultText(s.evidence!, side, changed)}`
   return 'test files accepted'
 }

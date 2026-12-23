@@ -4,7 +4,8 @@ import path from 'node:path'
 import { answeredEarlier, atomic, count, clip as oneLine, relativeText } from './log.ts'
 import { page } from './report-page.ts'
 import type { Origin } from './publication.ts'
-import type { CaseFailure } from './contracts.ts'
+import type { CaseFailure, ChangedFile } from './contracts.ts'
+import { unchecked, uncheckedText } from './files.ts'
 import { groupFailures, oddness } from './verdict.ts'
 import type { Example, GroupedFailures } from './verdict.ts'
 import { copiedLines } from './sonar.ts'
@@ -30,7 +31,7 @@ export interface ReportOptions { root: string; run: string; state?: string; shif
 interface Event { time: string; at: number; pr: string; role: string; step: string; attempt: number; event: string; message: string; data: Record<string, any> }
 interface Outcome { action: string; verdict: string; reason?: string; missing?: string; original?: Origin | null; commits?: string[]; gate?: { status: string; commit: string; url: string; issues: number } | null; mergeCommit?: string | null; durationMs?: number; tokens?: { input: number; cached: number; output: number }; finishedAt?: string | null }
 interface Evidence { ok: boolean; reason?: string; present?: string[]; omitted?: string[]; base?: { tests: number }; head?: { tests: number }; coverage?: { executed: boolean }[]; faults?: { result: string }[] }
-interface PublicVerdict { verdict: string; reason?: string; pr: string; head?: string; failures: CaseFailure[]; failuresNotListed?: number; grouped?: GroupedFailures; evidence?: Evidence | null; reproduce?: string; claim?: string; origin?: Origin }
+interface PublicVerdict { verdict: string; reason?: string; pr: string; head?: string; failures: CaseFailure[]; failuresNotListed?: number; grouped?: GroupedFailures; evidence?: Evidence | null; reproduce?: string; claim?: string; origin?: Origin; files?: ChangedFile[] }
 interface Call { role: string; attempt: number; retry: number; wallMs?: number; peakRssKb?: number; inputTokens?: number | null; cachedTokens?: number | null; outputTokens?: number | null; model?: string | null; status?: string; error?: any }
 interface QueueEntry { target: number; number: number; verdict?: string; action?: string; parked?: { reason: string }; deferred?: number }
 interface Queue { config: { targets: { target: string }[] }; targets: { standIn?: boolean; pullRequests?: { repository: string } }[]; queue: QueueEntry[]; active?: { target: number; number: number } }
@@ -399,7 +400,11 @@ export function compose(night: Night & { list?: Set<string> }): Page {
   }
   // Nobody misses the originals of a stand-in: no line, no brackets, and no column of nothing else.
   const noOriginal = (p: Pull) => p.standIn && !p.origin, originals = !pulls.every(noOriginal)
-  const credit = (p: Pull): Block[] => noOriginal(p) ? [] : [{ kind: 'paragraph', quiet: true, text: p.origin ? ['Original: ', ...original(p)] : ["The original and its author aren't recorded."] }]
+  const uncovered = (p: Pull): Block[] => {
+    const open = unchecked(p.verdict?.files), also = uncheckedText(open)
+    return open.length && p.verdict!.reason !== also ? [{ kind: 'paragraph', text: [sentence(`besides, ${also}`)] }] : []
+  }
+  const credit = (p: Pull): Block[] => [...(noOriginal(p) ? [] : [{ kind: 'paragraph' as const, quiet: true, text: p.origin ? ['Original: ', ...original(p)] : ["The original and its author aren't recorded."] }]), ...uncovered(p)]
   const inBrackets = (p: Pull): Rich => noOriginal(p) ? [] : [' (', ...original(p), ')']
   const originalCell = (p: Pull): Rich[] => originals ? [original(p)] : [], originalHead = originals ? ['Original'] : []
   const record = (p: Pull, file: string): Inline => ({ text: file, href: `${p.folder}/${file}` })
@@ -619,6 +624,7 @@ export function claimSentence(claim: string | undefined): string | undefined {
 const unclearGroup = (reason: string) => reason.startsWith('the crew failed') ? 'The crew itself failed, which says nothing about the change'
   : /^waited twice/.test(reason) ? "A service didn't answer"
   : /^tests did(?:n't| not) execute/.test(reason) ? "The tests didn't reach every changed line"
+  : /^no check covers /.test(reason) ? "The pull request also changes a file that the tests can't check"
   : /^fault not noticed/.test(reason) ? "The tests didn't notice a planted fault"
   : /no value-changing fault possible|only throws|only hangs/.test(reason) ? 'On a changed line every possible fault throws, so nothing shows that the tests check its value'
   : /^base (?:run|test)/.test(reason) ? "The tests didn't give steady results on the old code"

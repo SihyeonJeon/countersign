@@ -34,6 +34,7 @@ export async function fixture(t: { after: (fn: () => Promise<void>) => void }, s
   await git('add', '.'); await git('commit', '-m', 'base'); await git('branch', 'base')
   if (scenario === 'out of scope') await writeFile(path.join(origin, 'note.md'), 'documentation only\n')
   else await writeFile(path.join(origin, 'module.js'), base.replace('x + 1', scenario === 'changed' ? 'x + 2' : '1 + x'))
+  if (scenario === 'data file') await writeFile(path.join(origin, 'data.json'), '{}\n')
   await git('add', '.'); await git('commit', '-m', 'change f'); await git('update-ref', 'refs/pull/1/head', 'HEAD')
   const target: Target = { repository: origin, branch: 'base', install: [], publicEntry: 'index.js', publicTest: 'public.test.mjs', directTest: 'direct.test.mjs', excluded: [], maxLines: 100, maxFiles: 5, timeoutMs: 30000, agentTimeoutMs: 30000,
     binaries: { tirion: fileURLToPath(new URL('./scripted-tirion.mjs', import.meta.url)) } }

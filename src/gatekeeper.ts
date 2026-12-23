@@ -4,6 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { atomic, count, clip as oneLine, relativeText } from './log.ts'
 import { checkout, git, install } from './clerk.ts'
+import { unchecked, uncheckedText } from './files.ts'
 import { refusedCases, runTests } from './runner.ts'
 import { Forge } from './forge.ts'
 import type { Comment, Pull } from './forge.ts'
@@ -282,6 +283,8 @@ export class Gatekeeper {
       lines.push('**This change alters behaviour.**', '', `${runs} ${count(n, 'result')} differ${n === 1 ? 's' : ''}${n > 1 ? ', grouped by what changed' : ''}:`, '', ...groupTable(saved.grouped ?? groupFailures(v.failures)),
         '', 'Whether the new results are wanted is for a person to decide. This check changed nothing on the branch.')
     } else lines.push("**The tests couldn't establish whether this change keeps behaviour.**", '', v.reason === 'the crew failed on this one' ? 'The check itself stopped with an error, which says nothing about this change.' : `What is missing: ${e?.missing?.length ? 'no test reached ' + e.missing.slice(0, 10).map(l => `line ${l.line} of ${l.file} ${l.side === 'base' ? 'before' : 'after'} the change`).join(', ') : oneLine(v.reason ?? 'no complete set of results', 1000)}.`, '', 'This check changed nothing on the branch.')
+    const open = v.verdict === 'kept' ? [] : unchecked(v.files), also = uncheckedText(open)
+    if (open.length && v.reason !== also) lines.push('', `Besides, ${oneLine(also, 1000)}.`)
     if (v.claim && !v.claim.startsWith('Claim missing')) lines.push('', 'What the change says it does, summarised from its commit message and diff:', '', ...v.claim.trim().split('\n').map(line => `> ${line}`))
     if (e?.present.length && v.base) lines.push('', 'To run the same tests on both versions again, in the folder of the Countersign crew that made this check:', '', '```sh', v.reproduce, '```')
     return lines.join('\n')

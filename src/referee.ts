@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { checkout } from './clerk.ts'
+import { unchecked } from './files.ts'
 import { atomic } from './log.ts'
 import { checkPolicy } from './policy.ts'
 import { needsMore, refusedCases, runTests } from './runner.ts'
@@ -79,6 +80,11 @@ export async function runHead(ctx: Context, clerk: ClerkResult, e: Evidence): Pr
   return e
 }
 export async function runFaults(ctx: Context, clerk: ClerkResult, e: Evidence, side: 'base' | 'head'): Promise<Evidence> {
+  // Faults only support "kept". Where that is impossible, equal results on head end it.
+  if (unchecked(clerk.changed).length) {
+    if (side === 'head') { e.ok = true; e.feedback = 'the same results on base and head, and a changed file that no check covers' }
+    return e
+  }
   await setup(ctx, clerk, e, side)
   for (const fault of clerk.faults.filter(f => f.side === side)) {
     const result = await ctx.activity<FaultResult>(`referee:${e.fingerprint}:fault:${hash(fault)}`, async () => {

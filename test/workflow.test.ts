@@ -126,6 +126,17 @@ test('out of scope does not call either agent', async t => {
   assert.equal(starts(await f.events(), 'verdict'), 1)
 })
 
+test('a changed file that no check covers ends after one Pinner call, without planted faults', async t => {
+  const f = await fixture(t, 'data file')
+  const result = await f.start().finished
+  assert.equal(result.code, 0, result.stderr); assert.match(result.stdout, /^cannot tell/)
+  assert.deepEqual((await f.calls()).map(c => c.role), ['claim', 'pinner'])
+  const v = JSON.parse(await readFile(path.join(f.artifacts, 'verdict.json'), 'utf8'))
+  assert.equal(v.reason, 'no check covers data.json, which this pull request also changes'); assert.deepEqual(v.evidence.faults, [])
+  assert.deepEqual(v.files, [{ file: 'data.json', status: 'not checkable' }, { file: 'module.js', status: 'checked' }])
+  assert.match(await readFile(path.join(f.root, 'runs/test-run/crew.log'), 'utf8'), /base: no faults planted, since a changed file/)
+})
+
 test('a missing claim after one retry is reported but cannot decide the verdict', async t => {
   const f = await fixture(t, 'changed', { claimFailures: 2 })
   const result = await f.start().finished

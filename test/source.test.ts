@@ -73,7 +73,7 @@ test('a branch that a line brings in gets a fault for each side, on base when it
     '? :': ['return a', 'return a ? b : c', 'a ? b : c -> undefined', 'a -> true', 'a -> false'],
     'nested ? :': ['return a ? b : c', 'return a ? b : d ? c : e', 'd ? c : e -> undefined', 'd -> true', 'd -> false'],
     'in a call': ['return f(a)', 'return f(a ? b : c)', 'a ? b : c -> undefined', 'a -> true', 'a -> false'],
-    'in a template literal': ["return `${b} it's ${a}`", "return `${b} it's ${a ? c : d}`", "`${b} it's ${a ? c : d}` -> undefined", 'a -> true', 'a -> false'],
+    'in a template literal': ["return `${b} it's ${a}`", "return `${b} it's ${a ? c : d}`", 'a ? c : d -> undefined', 'a -> true', 'a -> false'],
     'in an arrow function': ['const f = a => a', 'const f = a => a ? b : c', 'a ? b : c -> undefined', 'a -> true', 'a -> false'],
     'in an object': ['return { k: a }', 'return { k: a ? b : c }', 'a ? b : c -> undefined', 'a -> true', 'a -> false'],
     'in an array': ['return [a]', 'return [a ? b : c]', 'a ? b : c -> undefined', 'a -> true', 'a -> false'],
@@ -127,6 +127,51 @@ test('what is planted for three harmless changes of the kind that gets merged', 
     assert.deepEqual(planted('base', base, head), onBase)
     assert.deepEqual(planted('head', base, head), onHead)
   }
+})
+
+// Whole files, with the hunk that Git would give for lines `from` to `to` of each side.
+const inFile = (file: string, base: string[], head: string[], [at, old, next]: [number, number, number]) => analyze(file, base.join('\n'), head.join('\n'),
+  `diff --git a/a b/a\n@@ -${old ? at : at - 1},${old} +${next ? at : at - 1},${next} @@\n${[...base.slice(at - 1, at - 1 + old).map(l => `-${l}`), ...head.slice(at - 1, at - 1 + next).map(l => `+${l}`)].join('\n')}\n`)
+const places = (found: ReturnType<typeof analyze>) => found.lines.map(l => `${l.side} ${l.line}`)
+
+test('the text of a literal is code, also where only a blank or something like a comment differs', () => {
+  const cases: Record<string, [base: string, head: string, original: string]> = {
+    'a blank in a string': ["return 'a b'", "return 'a  b'", "'a b'"], '// in a string': ["return 'http:'", "return 'http://x'", "'http:'"], '/* in a string': ['return "a"', 'return "a/* b */"', '"a"'],
+    'a blank in a template': ['return `a b`', 'return `a  b`', '`a b`'], 'after a substitution': ['return `${a} b`', 'return `${a}  b`', '`${a} b`'], '// in a template': ['return `${a}`', 'return `${a}// b`', '`${a}`'],
+    'a tagged template': ['return String.raw`a b`', 'return String.raw`a  b`', 'String.raw`a b`'], 'a blank in a regular expression': ['return /a b/.test(c)', 'return /a  b/.test(c)', '/a b/']
+  }
+  for (const [name, [base, head, original]] of Object.entries(cases)) for (const [from, to, side] of [[base, head, 'base'], [head, base, 'head']] as const) {
+    const found = analyze('a.js', from, to, diff(from, to))
+    assert.deepEqual(places(found), ['base 1', 'head 1'], name)
+    assert.deepEqual(found.faults.filter(f => f.side === side).map(f => [f.original, f.replacement]), [[original, 'undefined']], name)
+  }
+  assert.deepEqual(analyze('a.js', cases['a blank in a regular expression']![0], '', diff('return /a b/.test(c)', '')).faults[0]?.alternatives, ['/(?!)/', '/(?:)/'])
+  assert.deepEqual(places(analyze('a.jsx', 'const a = <b>c d</b>', 'const a = <b>c  d</b>', diff('const a = <b>c d</b>', 'const a = <b>c  d</b>'))), ['base 1', 'head 1'])
+})
+
+test('a template over several lines is code on each of them, a blank line in it included', () => {
+  const text = ['const t = `a', '', '// b', '  c`', 'f(t)'], edit = (line: number, value: string) => text.map((l, i) => i === line - 1 ? value : l)
+  for (const [line, value] of [[2, '  '], [3, ' // b'], [3, '/* b'], [4, '    c`']] as const) {
+    const found = inFile('a.js', text, edit(line, value), [line, 1, 1])
+    assert.deepEqual(places(found), [`base ${line}`, `head ${line}`]); assert.ok(found.faults.every(f => f.original.startsWith('`a')) && found.faults.length === 2)
+  }
+  assert.deepEqual(places(inFile('a.js', text, [...text.slice(0, 2), '', ...text.slice(2)], [3, 0, 1])), ['head 3'])
+})
+
+test('comments, white space between tokens and types hold no code', () => {
+  for (const [base, head] of [['f(a) // b', 'f(a) // c'], ['f(a)', 'f(a) // b'], ['f(a) /* b */', 'f(a)'], ['f(a)', 'f(/* b */ a)'], ['f(a)', '    f(a)'], ['f(a,b)', 'f( a,  b )'], ['f(a)', 'f(a)\r'],
+    ['const a = 1', 'const a: number = 1'], ['f(a as b)', 'f(a)'], ['const f = (a) => a', 'const f = <T,>(a?: T): T => a'], ['// `a b`', '// `a  b`']]) assert.deepEqual(analyze('a.ts', base!, head!, diff(base!, head!)).lines, [], head)
+  const comment = ['/*', " * 'a b'", ' */', 'f()']
+  assert.deepEqual(inFile('a.js', comment, comment.map(l => l.replace('a b', 'a  b')), [2, 1, 1]).lines, [])
+  assert.deepEqual(inFile('a.js', comment, comment.slice(3), [1, 3, 0]).lines, [])
+})
+
+test('a line that stayed is changed where it became a comment, and brackets and semicolons count', () => {
+  const base = ['f()', 'g()', 'h()'], head = ['f()', '/*', 'g()', '*/', 'h()']
+  const patch = 'diff --git a/a b/a\n@@ -1,0 +2 @@\n+/*\n@@ -2,0 +4 @@\n+*/\n'
+  assert.deepEqual(places(analyze('a.js', base.join('\n'), head.join('\n'), patch)), ['base 2'])
+  assert.deepEqual(places(analyze('a.js', head.join('\n'), base.join('\n'), patch.replaceAll('+', '!').replaceAll('-', '+').replaceAll('!', '-').replace(/@@ \+(\S+) -(\S+) @@/g, '@@ -$2 +$1 @@'))), ['head 2'])
+  for (const [a, b] of [['if (a) f()', 'if (a); f()'], ['f([1,,2])', 'f([1,2])'], ['return void f()', 'return f()'], ['class A extends B {}', 'class A extends C {}']]) assert.deepEqual(places(analyze('a.js', a!, b!, diff(a!, b!))), ['base 1', 'head 1'], b)
 })
 
 test('standalone additions and removals are inventoried on the side where they exist', () => {

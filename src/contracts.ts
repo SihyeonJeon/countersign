@@ -32,13 +32,16 @@ export interface Fault {
   deciding?: string // for one side of a branch: what a test has to show, in words
 }
 export interface CodeLine { file: string; line: number; side: 'base' | 'head'; noFault?: string }
+// What the crew did with one changed file of the pull request; `why` where that needs a reason.
+export interface ChangedFile { file: string; status: 'checked' | 'no executable change' | 'excluded' | 'documentation' | 'not checkable'; why?: string }
 export interface ClerkResult {
   status: 'ready' | 'out of scope' | 'cannot tell'
   reason?: string
   base: string
   head: string
   diff: string
-  files: string[]
+  files: string[] // the source files to check
+  changed?: ChangedFile[] // every changed file; records of earlier versions have none
   lines: CodeLine[]
   faults: Fault[]
   message: string
@@ -138,6 +141,7 @@ export interface Verdict {
   failures: CaseFailure[]
   evidence: Evidence | null
   noFault: CodeLine[]
+  files?: ChangedFile[]
   reproduce: string
   claim?: string
   origin?: import('./publication.ts').Origin
